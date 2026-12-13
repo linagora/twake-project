@@ -6,7 +6,9 @@ import type { HttpServer } from './http.ts'
 export function allowOrigins(
   app: HttpServer,
   url: string,
-  origins: readonly string[]
+  origins: readonly string[],
+  method = 'GET',
+  headers = 'Authorization'
 ): onRequestHookHandler {
   const allowed = new Set(origins)
   const allowedOrigin = (origin: string | undefined) =>
@@ -22,8 +24,8 @@ export function allowOrigins(
   app.options(url, { onRequest }, (request, reply) => {
     if (allowedOrigin(request.headers.origin)) {
       reply.headers({
-        'access-control-allow-methods': 'GET',
-        'access-control-allow-headers': 'Authorization',
+        'access-control-allow-methods': method,
+        'access-control-allow-headers': headers,
         'access-control-max-age': '600'
       })
     }

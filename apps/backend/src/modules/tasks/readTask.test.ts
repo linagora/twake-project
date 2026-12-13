@@ -5,7 +5,8 @@ import { aUser, joinBoard, startApp, type TestUser } from '../../testing/app.ts'
 // Twake Chat shows a card for a pasted link `boards/<boardId>?task=<key>`:
 // it reads that one task by board and key.
 //   GET /api/boards/:boardId/task?key=<key>
-//   200 { key, title, status, done, assignees: [{ displayName }], dueDate }
+//   200 { key, title, status, done, assignees: [{ displayName, userId }],
+//         dueDate, id, sectionId, estimate, canEdit, canMove }
 const CHAT_ORIGIN = 'https://chat.example.com'
 
 let api: Awaited<ReturnType<typeof startApp>>
@@ -41,6 +42,21 @@ async function aBoard(owner: TestUser) {
 const read = (user: TestUser, boardId: string, key: string) =>
   api.as(user).get(`/boards/${boardId}/task?key=${key}`)
 
+// A token of Chat's audience, listed for writes; one of Twake Space's, which
+// is listed for search only.
+const WRITE = { searchOnly: true, search: false, taskWrite: true }
+const SEARCH_ONLY = { searchOnly: true, search: true, taskWrite: false }
+const readWith = (
+  user: TestUser,
+  boardId: string,
+  claims: Record<string, unknown>
+) =>
+  api.inject({
+    method: 'GET',
+    url: `/api/boards/${boardId}/task?key=DES-1`,
+    headers: { authorization: `Bearer ${api.tokenOf(user, claims)}` }
+  })
+
 describe('reading one task by board and key', () => {
   it('gives its key, title, status, open state, assignees and due date', async () => {
     const owner = aUser({ name: 'Alice Martin' })
@@ -62,8 +78,13 @@ describe('reading one task by board and key', () => {
       title: 'Draw the logo',
       status: first?.name,
       done: false,
-      assignees: [{ displayName: 'Alice Martin' }],
-      dueDate: '2026-12-24'
+      assignees: [{ displayName: 'Alice Martin', userId: owner.userId }],
+      dueDate: '2026-12-24',
+      id: task.id,
+      sectionId: first?.id,
+      estimate: null,
+      canEdit: true,
+      canMove: true
     })
   })
 
@@ -76,10 +97,12 @@ describe('reading one task by board and key', () => {
     })
 
     const { assignees } = (await read(owner, board.id, 'DES-1')).json<{
-      assignees: { displayName: string }[]
+      assignees: { displayName: string; userId: string }[]
     }>()
 
-    expect(assignees).toEqual([{ displayName: 'nameless@example.com' }])
+    expect(assignees).toEqual([
+      { displayName: 'nameless@example.com', userId: owner.userId }
+    ])
   })
 
   it('has no assignee and no due date for a bare task', async () => {
@@ -151,6 +174,186 @@ describe('reading one task by board and key', () => {
 
     expect(searchOnly.statusCode).toBe(200)
     expect(searchOnly.json()).toEqual(full.json())
+  })
+})
+
+describe('what the card needs to edit a task', () => {
+  it('gives the estimate in days, and null for a task without one', async () => {
+    const owner = aUser()
+    const { board, add } = await aBoard(owner)
+    const task = await add('Logo')
+    await add('Poster')
+    await api.as(owner).patch(`/boards/${board.id}/tasks/${task.id}`, {
+      estimate: 3
+    })
+
+    expect((await read(owner, board.id, 'DES-1')).json()).toMatchObject({
+      estimate: 3
+    })
+    expect((await read(owner, board.id, 'DES-2')).json()).toMatchObject({
+      estimate: null
+    })
+  })
+
+  it('gives a null section for a task outside every section', async () => {
+    const owner = aUser()
+    const { board } = await aBoard(owner)
+    const loose = (
+      await api
+        .as(owner)
+        .post(`/boards/${board.id}/tasks`, { sectionId: null, title: 'Loose' })
+    ).json<{ key: string }>()
+
+    expect((await read(owner, board.id, loose.key)).json()).toMatchObject({
+      sectionId: null,
+      status: null
+    })
+  })
+
+  it('says an editor can edit with a full token and with a write token', async () => {
+    const owner = aUser()
+    const { board, add } = await aBoard(owner)
+    await add('Logo')
+
+    const full = await read(owner, board.id, 'DES-1')
+    const write = await readWith(owner, board.id, WRITE)
+
+    expect(full.json()).toMatchObject({ canEdit: true })
+    expect(write.statusCode).toBe(200)
+    expect(write.json()).toMatchObject({ canEdit: true })
+  })
+
+  it('says a viewer cannot edit', async () => {
+    const owner = aUser()
+    const viewer = aUser({ organizationId: owner.organizationId })
+    const { board, add } = await aBoard(owner)
+    await add('Logo')
+    await joinBoard(db, owner, board.id, viewer, 'viewer')
+
+    expect((await read(viewer, board.id, 'DES-1')).json()).toMatchObject({
+      canEdit: false
+    })
+    expect((await readWith(viewer, board.id, WRITE)).json()).toMatchObject({
+      canEdit: false
+    })
+  })
+
+  it('says an editor whose token is of a search-only app cannot edit', async () => {
+    const owner = aUser()
+    const { board, add } = await aBoard(owner)
+    await add('Logo')
+
+    const response = await readWith(owner, board.id, SEARCH_ONLY)
+
+    expect(response.statusCode).toBe(200)
+    expect(response.json()).toMatchObject({ canEdit: false })
+  })
+
+  it('says an editor can move a plain task, a viewer and a search-only token cannot', async () => {
+    const owner = aUser()
+    const viewer = aUser({ organizationId: owner.organizationId })
+    const { board, add } = await aBoard(owner)
+    await add('Logo')
+    await joinBoard(db, owner, board.id, viewer, 'viewer')
+
+    expect((await read(owner, board.id, 'DES-1')).json()).toMatchObject({
+      canMove: true
+    })
+    expect((await readWith(owner, board.id, WRITE)).json()).toMatchObject({
+      canMove: true
+    })
+    expect((await read(viewer, board.id, 'DES-1')).json()).toMatchObject({
+      canMove: false
+    })
+    expect((await readWith(owner, board.id, SEARCH_ONLY)).json()).toMatchObject(
+      { canMove: false }
+    )
+  })
+
+  it('says a subtask can be edited but not moved, and the routes agree', async () => {
+    const owner = aUser()
+    const { board, add } = await aBoard(owner)
+    const parent = await add('Logo')
+    const child = (
+      await api.as(owner).post(`/boards/${board.id}/tasks`, {
+        title: 'Sketch',
+        parentId: parent.id
+      })
+    ).json<{ id: string; key: string }>()
+    const second = board.sections[1]
+
+    const card = (await read(owner, board.id, child.key)).json<unknown>()
+    const assigned = await api
+      .as(owner)
+      .put(`/boards/${board.id}/tasks/${child.id}/assignees`, {
+        userIds: [owner.userId]
+      })
+    const moved = await api
+      .as(owner)
+      .post(`/boards/${board.id}/tasks/${child.id}/move`, {
+        sectionId: second?.id
+      })
+
+    expect(assigned.statusCode).toBe(204)
+    expect(card).toMatchObject({ canEdit: true, canMove: false })
+    expect(moved.statusCode).toBeGreaterThanOrEqual(400)
+    expect((await read(owner, board.id, child.key)).json()).toMatchObject({
+      assignees: [{ userId: owner.userId }]
+    })
+  })
+
+  it('still reads an archived task, says it cannot be edited nor moved, and refuses both writes', async () => {
+    const owner = aUser()
+    const { board, add } = await aBoard(owner)
+    const task = await add('Logo')
+    const second = board.sections[1]
+    await api.as(owner).post(`/boards/${board.id}/tasks/${task.id}/archive`, {})
+
+    const response = await read(owner, board.id, 'DES-1')
+    const moved = await api
+      .as(owner)
+      .post(`/boards/${board.id}/tasks/${task.id}/move`, {
+        sectionId: second?.id
+      })
+    const assigned = await api
+      .as(owner)
+      .put(`/boards/${board.id}/tasks/${task.id}/assignees`, {
+        userIds: [owner.userId]
+      })
+
+    expect(response.statusCode).toBe(200)
+    expect(response.json()).toMatchObject({
+      title: 'Logo',
+      canEdit: false,
+      canMove: false
+    })
+    expect(moved.statusCode).toBeGreaterThanOrEqual(400)
+    expect(assigned.statusCode).toBeGreaterThanOrEqual(400)
+  })
+
+  it('tells of an archived board what its write routes answer', async () => {
+    const owner = aUser()
+    const { board, add } = await aBoard(owner)
+    const task = await add('Logo')
+    const second = board.sections[1]
+    await api.as(owner).post(`/boards/${board.id}/archive`, {})
+
+    const response = await read(owner, board.id, 'DES-1')
+    const moved = await api
+      .as(owner)
+      .post(`/boards/${board.id}/tasks/${task.id}/move`, {
+        sectionId: second?.id
+      })
+    const assigned = await api
+      .as(owner)
+      .put(`/boards/${board.id}/tasks/${task.id}/assignees`, {
+        userIds: [owner.userId]
+      })
+
+    expect(moved.statusCode).toBe(409)
+    expect(assigned.statusCode).toBe(409)
+    expect(response.statusCode).toBe(200)
+    expect(response.json()).toMatchObject({ canEdit: false, canMove: false })
   })
 })
 

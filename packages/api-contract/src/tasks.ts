@@ -3,7 +3,7 @@ import { instant, timeZone } from './common.ts'
 import { dayAmount, fieldValues } from './fields.ts'
 import { label } from './labels.ts'
 import { person } from './people.ts'
-import { category } from './sections.ts'
+import { category, section } from './sections.ts'
 
 export const DURATION_UNITS = ['minutes', 'days'] as const
 
@@ -131,13 +131,29 @@ export const searchQuery = z.object({
 // What Twake Chat shows for a pasted link to a task, read by its key.
 export const taskByKeyQuery = z.object({ key: z.string().trim().min(1) })
 
+const cardPerson = z.object({ displayName: z.string(), userId: z.string() })
+
 export const taskByKeyResponse = z.object({
   key: z.string(),
   title: z.string(),
   status: z.string().nullable(),
   done: z.boolean(),
-  assignees: z.array(z.object({ displayName: z.string() })),
-  dueDate: z.string().nullable()
+  assignees: z.array(cardPerson),
+  dueDate: z.string().nullable(),
+  id: z.string(),
+  sectionId: z.string().nullable(),
+  /** In days. */
+  estimate: z.number().nullable(),
+  /** Whether the caller, with this token, may set its assignees. */
+  canEdit: z.boolean(),
+  /** The same for its section, which a sub-task does not have. */
+  canMove: z.boolean()
+})
+
+/** What an editor may choose from: the sections, and who can be assigned. */
+export const taskOptionsResponse = z.object({
+  sections: z.array(section.pick({ id: true, name: true })),
+  members: z.array(cardPerson)
 })
 
 export const agendaQuery = z.object({

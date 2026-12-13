@@ -11,6 +11,8 @@ export function anIdentity(overrides: Partial<Identity> = {}): Identity {
     organizationId: 'org-1',
     organizationRole: 'member',
     searchOnly: false,
+    search: true,
+    taskWrite: false,
     ...overrides
   }
 }

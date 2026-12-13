@@ -3,7 +3,9 @@ import type { Db } from '../../infra/db.ts'
 import type { Identity } from '../auth/index.ts'
 import {
   boards,
+  checkRole,
   memberLooks,
+  membersOf,
   projectMembers,
   roleOn,
   sections,
@@ -13,6 +15,12 @@ import {
 } from '../boards/index.ts'
 import { userSettings } from '../settings/index.ts'
 import { Refused, writeOrRefuse } from '../kernel/index.ts'
+
+const cardPerson = (person: {
+  userId: string
+  email: string
+  name: string | null
+}) => ({ displayName: person.name ?? person.email, userId: person.userId })
 
 // A task by the key its board shows, such as DES-12. Someone who cannot open
 // the board learns nothing, not even that the board exists.
@@ -25,13 +33,19 @@ export function readTaskByKey(
   const cut = key.lastIndexOf('-')
   const number = Number(key.slice(cut + 1))
   return writeOrRefuse(db, identity, async tx => {
+    const role = await roleOn(tx, identity.userId, boardId)
     const [task] =
-      (await roleOn(tx, identity.userId, boardId)) && Number.isInteger(number)
+      role && Number.isInteger(number)
         ? await tx
             .select({
               id: tasks.id,
               title: tasks.title,
               dueDate: tasks.dueDate,
+              sectionId: tasks.sectionId,
+              parentId: tasks.parentId,
+              estimate: tasks.estimate,
+              archivedAt: tasks.archivedAt,
+              boardArchivedAt: boards.archivedAt,
               status: sections.name,
               category: sections.category,
               projectId: boards.projectId
@@ -50,7 +64,11 @@ export function readTaskByKey(
         : []
     if (!task) throw new Refused('not_found')
     const people = await tx
-      .select({ email: projectMembers.email, name: memberLooks.name })
+      .select({
+        userId: projectMembers.userId,
+        email: projectMembers.email,
+        name: memberLooks.name
+      })
       .from(taskAssignees)
       .innerJoin(
         projectMembers,
@@ -62,15 +80,43 @@ export function readTaskByKey(
       .leftJoin(userSettings, settingsOfMember)
       .where(eq(taskAssignees.taskId, task.id))
       .orderBy(asc(projectMembers.email))
+    const canEdit =
+      role !== 'viewer' &&
+      (!identity.searchOnly || identity.taskWrite) &&
+      !task.archivedAt &&
+      !task.boardArchivedAt
     return {
       key,
       title: task.title,
       status: task.status,
       done: task.category === 'completed',
-      assignees: people.map(person => ({
-        displayName: person.name ?? person.email
-      })),
-      dueDate: task.dueDate
+      assignees: people.map(cardPerson),
+      dueDate: task.dueDate,
+      id: task.id,
+      sectionId: task.sectionId,
+      estimate: task.estimate,
+      canEdit,
+      canMove: canEdit && task.parentId === null
+    }
+  })
+}
+
+// What the card offers to an editor. The members are those setAssignees takes.
+export function readTaskOptions(db: Db, identity: Identity, boardId: string) {
+  return writeOrRefuse(db, identity, async tx => {
+    await checkRole(tx, identity, boardId, 'editor')
+    const [board] = await tx
+      .select({ projectId: boards.projectId })
+      .from(boards)
+      .where(eq(boards.id, boardId))
+    if (!board) throw new Refused('not_found')
+    return {
+      sections: await tx
+        .select({ id: sections.id, name: sections.name })
+        .from(sections)
+        .where(eq(sections.boardId, boardId))
+        .orderBy(asc(sections.position)),
+      members: (await membersOf(tx, board)).map(cardPerson)
     }
   })
 }

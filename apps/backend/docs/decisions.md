@@ -453,3 +453,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Clément Guyon (Twake Chat), Claude Code session, 2026-12-10
 - Why: a Tasks link in a Chat message shows a live card (title, status, assignees) to readers who can see the task.
 - Scope: `readTask.ts`, `routes.ts`, the task contract, `config.ts`; Twake Chat is the first caller.
+
+## 2026-12-13, [Architecture] Twake Chat changes the section and the assignees of a task
+
+- Decision: `OIDC_TASK_WRITE_AUDIENCES` (empty by default) lists the audiences of other apps whose tokens may call `POST /boards/:boardId/tasks/:taskId/move`, `PUT /boards/:boardId/tasks/:taskId/assignees` and the new `GET /boards/:boardId/task/options` (the sections, and the members who can be assigned; editors only), and read the card. A token of `OIDC_SEARCH_AUDIENCES` alone still writes nothing, and a token of the new list alone does not search. The card read adds `id`, `sectionId`, `estimate`, the `userId` of each assignee, `canEdit` and `canMove`, false for a viewer, a token that may not write, an archived task or an archived board; `canMove` is false for a sub-task too. `TASK_ALLOWED_ORIGINS` opens the three routes as well. Adds to "Twake Chat reads one task by board and key" (2026-12-10).
+- Decided by: Clément Guyon, 2026-12-13
+- Why: the card of a task link in Chat edits these two fields in place. A list of its own keeps the apps allowed to search, such as TwakeSpace, from gaining a write; the person's role on the board is checked as for any caller.
+- Scope: `auth/oidc.ts`, `auth/routes.ts`, `infra/cors.ts`, `readTask.ts`, `tasks/routes.ts`, the task contract, `docs/configuration.md`. The sections and members stay out of the card read, which every reader of a message makes.

@@ -124,7 +124,8 @@ const server = await buildApp({
       clientId: config.OIDC_CLIENT_ID,
       clientSecret: config.OIDC_CLIENT_SECRET,
       audience: config.OIDC_AUDIENCE,
-      searchAudiences: config.OIDC_SEARCH_AUDIENCES
+      searchAudiences: config.OIDC_SEARCH_AUDIENCES,
+      taskWriteAudiences: config.OIDC_TASK_WRITE_AUDIENCES
     }
   })),
   searchAllowedOrigins: config.SEARCH_ALLOWED_ORIGINS,

@@ -16,8 +16,13 @@ export interface Identity {
   expiresAt: Date
   organizationId: string | null
   organizationRole: OrganizationRole | null
-  // The token was issued to another app, and is good on search routes alone.
+  // The token was issued to another app: it is refused on every route but those
+  // that take its kind, `search` or `taskWrite`.
   searchOnly: boolean
+  // The token carries an audience of OIDC_SEARCH_AUDIENCES.
+  search: boolean
+  // The token carries an audience of OIDC_TASK_WRITE_AUDIENCES.
+  taskWrite: boolean
 }
 
 export interface IdentityProvider {
@@ -31,6 +36,7 @@ export interface OidcOptions {
   clientSecret: string
   audience: string
   searchAudiences: readonly string[]
+  taskWriteAudiences: readonly string[]
 }
 
 const BACKCHANNEL_LOGOUT_EVENT =
@@ -101,14 +107,11 @@ export async function discoverIdentityProvider(
         return null
       }
       const searchOnly = !hasAudience(token.aud, options.audience)
-      if (
-        searchOnly &&
-        !options.searchAudiences.some(audience =>
-          hasAudience(token.aud, audience)
-        )
-      ) {
-        return null
-      }
+      const carriesOneOf = (audiences: readonly string[]) =>
+        audiences.some(audience => hasAudience(token.aud, audience))
+      const search = carriesOneOf(options.searchAudiences)
+      const taskWrite = carriesOneOf(options.taskWriteAudiences)
+      if (searchOnly && !search && !taskWrite) return null
       const userinfo = await client.fetchUserInfo(
         config,
         accessToken,
@@ -129,7 +132,9 @@ export async function discoverIdentityProvider(
         expiresAt: new Date(token.exp * 1000),
         organizationId: claims.org_id ?? null,
         organizationRole: claims.org_role ?? null,
-        searchOnly
+        searchOnly,
+        search,
+        taskWrite
       }
     },
 

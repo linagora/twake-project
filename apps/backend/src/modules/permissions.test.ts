@@ -507,6 +507,7 @@ const EXAMPLES: Record<string, Example> = {
   'GET /boards/:boardId/task': fixture => ({
     query: { key: fixture.taskKey }
   }),
+  'GET /boards/:boardId/task/options': none,
   'GET /search': () => ({ query: { q: 'logo' } }),
   'POST /boards/:boardId/tasks': () => ({
     body: { sectionId: null, title: 'Brief' }

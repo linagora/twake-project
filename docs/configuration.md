@@ -23,9 +23,10 @@ Search:
 
 Search from another app, such as TwakeSpace's Ctrl+K, which calls `GET /api/search?q=` from the browser with the user's own token:
 
-- `OIDC_SEARCH_AUDIENCES` (empty): other audiences, comma separated, whose tokens `GET /api/search` and `GET /api/boards/:boardId/task` also take, such as `twakespace` or the client of Twake Chat. Every other route still takes `OIDC_AUDIENCE` alone.
+- `OIDC_SEARCH_AUDIENCES` (empty): other audiences, comma separated, whose tokens `GET /api/search` and `GET /api/boards/:boardId/task` also take, such as `twakespace` or the client of Twake Chat. They write nothing.
+- `OIDC_TASK_WRITE_AUDIENCES` (empty): other audiences, comma separated, such as the client of Twake Chat, whose tokens read a task's card, list what it can change to, and change its section and its assignees, with the person's own role on the board: `GET /api/boards/:boardId/task`, `GET /api/boards/:boardId/task/options`, `POST /api/boards/:boardId/tasks/:taskId/move` and `PUT /api/boards/:boardId/tasks/:taskId/assignees`. They search only when also listed in `OIDC_SEARCH_AUDIENCES`. Every route named by neither setting takes `OIDC_AUDIENCE` alone.
 - `SEARCH_ALLOWED_ORIGINS` (empty): bare origins, comma separated, such as `https://space.example.com`, allowed to call `GET /api/search` across origins. No other route allows any.
-- `TASK_ALLOWED_ORIGINS` (empty): bare origins, comma separated, such as `https://chat.example.com`, allowed to call `GET /api/boards/:boardId/task` across origins, which Twake Chat reads to show a card for a pasted task link. The call takes a user token of `OIDC_AUDIENCE` or of `OIDC_SEARCH_AUDIENCES`. No other route allows any.
+- `TASK_ALLOWED_ORIGINS` (empty): bare origins, comma separated, such as `https://chat.example.com`, allowed to call across origins the four routes of `OIDC_TASK_WRITE_AUDIENCES`, with which Twake Chat shows and edits a card for a pasted task link. No other route allows them.
 
 Space mode:
 

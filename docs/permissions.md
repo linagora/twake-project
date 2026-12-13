@@ -80,6 +80,7 @@ Generated from the route tables by `apps/backend/src/modules/permissions.test.ts
 - `POST /api/boards/:boardId/labels`
 - `DELETE /api/boards/:boardId/labels/:labelId`
 - `PATCH /api/boards/:boardId/labels/:labelId`
+- `GET /api/boards/:boardId/task/options`
 - `POST /api/boards/:boardId/tasks`
 - `DELETE /api/boards/:boardId/tasks/:taskId`
 - `PATCH /api/boards/:boardId/tasks/:taskId`

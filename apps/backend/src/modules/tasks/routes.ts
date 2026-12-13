@@ -17,6 +17,7 @@ import {
   taskByKeyResponse,
   taskChanges,
   taskMove,
+  taskOptionsResponse,
   taskParams,
   taskReferencesResponse,
   transferTarget
@@ -42,7 +43,7 @@ import { createDuplicateStore } from './duplicate.ts'
 import { historyOf } from './history.ts'
 import { createImportExportStore } from './importExport.ts'
 import { createReminderStore } from './reminders.ts'
-import { readTaskByKey } from './readTask.ts'
+import { readTaskByKey, readTaskOptions } from './readTask.ts'
 import { createTaskStore } from './tasks.ts'
 import { createTransferStore } from './transfer.ts'
 
@@ -59,7 +60,7 @@ export function registerTasks(
     requireIdentity: RequireIdentity
     // 0 for no cap.
     pendingReminders: number
-    // Empty, or left out, opens the task read to no origin.
+    // Empty, or left out, opens the routes of the task card to no origin.
     taskAllowedOrigins?: readonly string[]
   }
 ): TaskRoute[] {
@@ -79,23 +80,42 @@ export function registerTasks(
     ...accessChecks(deps.db)
   }
 
+  const taskOrigins = deps.taskAllowedOrigins ?? []
+  // For the routes Chat's task card edits with.
+  const editsCard = (method: 'GET' | 'POST' | 'PUT', url: string) => ({
+    method,
+    url,
+    access: editor,
+    onRequest: allowOrigins(
+      app,
+      url,
+      taskOrigins,
+      method,
+      'Authorization, Content-Type'
+    ),
+    config: { taskWriteTokens: true }
+  })
+
   const routes: TaskRoute[] = [
     defineRoute({
       method: 'GET',
       url: '/boards/:boardId/task',
       access: viewer,
-      onRequest: allowOrigins(
-        app,
-        '/boards/:boardId/task',
-        deps.taskAllowedOrigins ?? []
-      ),
+      onRequest: allowOrigins(app, '/boards/:boardId/task', taskOrigins),
       // Chat calls it with the user's token for its own audience.
-      config: { searchTokens: true },
+      config: { searchTokens: true, taskWriteTokens: true },
       params: boardParams,
       query: taskByKeyQuery,
       response: taskByKeyResponse,
       handler: ({ identity, params, query }) =>
         readTaskByKey(deps.db, identity, params.boardId, query.key)
+    }),
+    defineRoute({
+      ...editsCard('GET', '/boards/:boardId/task/options'),
+      params: boardParams,
+      response: taskOptionsResponse,
+      handler: ({ identity, params }) =>
+        readTaskOptions(deps.db, identity, params.boardId)
     }),
     ...(
       [
@@ -326,9 +346,7 @@ export function registerTasks(
         )
     }),
     defineRoute({
-      method: 'POST',
-      url: '/boards/:boardId/tasks/:taskId/move',
-      access: editor,
+      ...editsCard('POST', '/boards/:boardId/tasks/:taskId/move'),
       params: taskParams,
       body: taskMove,
       status: 204,
@@ -360,9 +378,7 @@ export function registerTasks(
         taskStore.editTask(identity, params.boardId, params.taskId, body)
     }),
     defineRoute({
-      method: 'PUT',
-      url: '/boards/:boardId/tasks/:taskId/assignees',
-      access: editor,
+      ...editsCard('PUT', '/boards/:boardId/tasks/:taskId/assignees'),
       params: taskParams,
       body: assignment,
       status: 204,

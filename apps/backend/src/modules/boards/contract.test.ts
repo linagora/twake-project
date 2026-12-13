@@ -37,6 +37,7 @@ import {
   sharingResponse,
   suggestionsResponse,
   taskByKeyResponse,
+  taskOptionsResponse,
   taskDetailsResponse,
   taskReferencesResponse,
   tasksResponse,
@@ -380,8 +381,19 @@ describe('the API contract', () => {
       contracted(
         taskByKeyResponse,
         await api.as(alice).get(`${board}/task?key=DES-1`)
-      ).title
-    ).toBe('Brief')
+      )
+    ).toMatchObject({
+      title: 'Brief',
+      estimate: null,
+      canEdit: true,
+      canMove: true
+    })
+    expect(
+      contracted(
+        taskOptionsResponse,
+        await api.as(alice).get(`${board}/task/options`)
+      ).members.length
+    ).toBeGreaterThan(0)
 
     expect(
       contracted(notificationsResponse, await api.as(bob).get('/notifications'))

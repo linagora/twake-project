@@ -1,5 +1,9 @@
 import { normalizeIP } from '@fastify/rate-limit'
-import type { FastifyReply, FastifyRequest } from 'fastify'
+import type {
+  FastifyContextConfig,
+  FastifyReply,
+  FastifyRequest
+} from 'fastify'
 import { z } from 'zod'
 import type { Budget } from '../../config.ts'
 import type { HttpServer } from '../../infra/http.ts'
@@ -24,6 +28,8 @@ declare module 'fastify' {
   interface FastifyContextConfig {
     // Takes the tokens of OIDC_SEARCH_AUDIENCES too.
     searchTokens?: boolean
+    // Takes the tokens of OIDC_TASK_WRITE_AUDIENCES too.
+    taskWriteTokens?: boolean
   }
 }
 
@@ -66,6 +72,14 @@ function failuresPerAddress(app: HttpServer, name: string, budget: Budget) {
       await limit(request)
     }
   }
+}
+
+function takesToken(identity: Identity, config: FastifyContextConfig) {
+  return (
+    !identity.searchOnly ||
+    (config.searchTokens === true && identity.search) ||
+    (config.taskWriteTokens === true && identity.taskWrite)
+  )
 }
 
 export type RequireIdentity = (
@@ -164,10 +178,7 @@ export function registerAuth(
       }
       return reply.code(503).send({ error: 'unavailable' })
     }
-    if (
-      !identity ||
-      (identity.searchOnly && !request.routeOptions.config.searchTokens)
-    ) {
+    if (!identity || !takesToken(identity, request.routeOptions.config)) {
       return unauthorized(reply, 'invalid_token')
     }
     if (

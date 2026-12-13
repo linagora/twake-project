@@ -119,7 +119,8 @@ afterEach(() => {
 
 async function setUp(
   tokens: Record<string, FakeToken> = {},
-  searchAudiences: string[] = []
+  searchAudiences: string[] = [],
+  taskWriteAudiences: string[] = []
 ) {
   const sso = fakeSso({ keys: [publicJwk] }, new Map(Object.entries(tokens)))
   vi.stubGlobal('fetch', sso.fetch)
@@ -128,7 +129,8 @@ async function setUp(
     clientId: 'twaketasks-backend',
     clientSecret: 'secret',
     audience: 'twaketasks',
-    searchAudiences
+    searchAudiences,
+    taskWriteAudiences
   })
   return { provider, sso }
 }
@@ -182,6 +184,63 @@ describe('identify', () => {
       })
     }
   )
+
+  // OIDC_TASK_WRITE_AUDIENCES: the token of Chat may change a task's section
+  // and assignees, and reads the card. OIDC_SEARCH_AUDIENCES alone never writes.
+  it.each([
+    [
+      'only a write audience',
+      ['chat'],
+      { searchOnly: true, search: false, taskWrite: true }
+    ],
+    [
+      'only a search audience',
+      ['twakespace'],
+      { searchOnly: true, search: true, taskWrite: false }
+    ],
+    [
+      'an audience in both lists',
+      ['both'],
+      { searchOnly: true, search: true, taskWrite: true }
+    ]
+  ])(
+    'marks a token carrying %s as it may write or not',
+    async (_case, aud, expected) => {
+      const token = validToken()
+      token.introspection = { ...token.introspection, aud }
+      const { provider } = await setUp(
+        { token },
+        ['twakespace', 'both'],
+        ['chat', 'both']
+      )
+
+      await expect(provider.identify('token')).resolves.toMatchObject(expected)
+    }
+  )
+
+  it('refuses a token of an audience in no list, even with write audiences set', async () => {
+    const token = validToken()
+    token.introspection = { ...token.introspection, aud: ['tmail'] }
+    const { provider } = await setUp({ token }, ['twakespace'], ['chat'])
+
+    await expect(provider.identify('token')).resolves.toBeNull()
+  })
+
+  it('does not let a token for the app itself lose its rights to the write list', async () => {
+    const { provider } = await setUp({ good: validToken() }, [], ['chat'])
+
+    await expect(provider.identify('good')).resolves.toMatchObject({
+      searchOnly: false
+    })
+  })
+
+  it('refuses a write audience that is not configured', async () => {
+    const token = validToken()
+    token.introspection = { ...token.introspection, aud: 'chat' }
+    const { provider } = await setUp({ token }, ['twakespace'])
+
+    await expect(provider.identify('token')).resolves.toBeNull()
+  })
 
   it('refuses a search audience that is not configured', async () => {
     const token = validToken()

@@ -169,6 +169,23 @@ describe('the search settings', () => {
   })
 })
 
+describe('the task write settings', () => {
+  it('open the writes of the card to no audience by default', () => {
+    expect(loadConfig(required)).toMatchObject({
+      OIDC_TASK_WRITE_AUDIENCES: []
+    })
+  })
+
+  it('read a comma separated list of audiences', () => {
+    expect(
+      loadConfig({
+        ...required,
+        OIDC_TASK_WRITE_AUDIENCES: ' twakechat, ,other '
+      })
+    ).toMatchObject({ OIDC_TASK_WRITE_AUDIENCES: ['twakechat', 'other'] })
+  })
+})
+
 describe('the task read settings', () => {
   it('open the task read to no origin by default', () => {
     expect(loadConfig(required)).toMatchObject({ TASK_ALLOWED_ORIGINS: [] })
