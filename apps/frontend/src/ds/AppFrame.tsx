@@ -314,9 +314,6 @@ export const SidebarNav = styled(Nav)(({ theme }) => ({
   [theme.breakpoints.up('lg')]: { '&&': { marginBottom: 16 } }
 }))
 
-// The buttons beside a sidebar entry, on one row.
-export const NavActions = styled('span')({ display: 'flex' })
-
 // NavText lays its text out as a flex item, which the text's own ellipsis
 // needs to be set on.
 export const OneLineNavText = styled(NavText)({
