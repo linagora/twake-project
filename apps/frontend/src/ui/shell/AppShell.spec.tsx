@@ -639,12 +639,26 @@ describe('AppShell', () => {
       vi.unstubAllGlobals()
     })
 
+    it('puts the menu and the search on their own row, under the platform bar', async () => {
+      const session = fakeSession(() => Promise.resolve(fakeUser('id-token')))
+      renderRoute('/', { session, boardsApi: fakeBoardsApi() })
+
+      const bar = within(await screen.findByRole('banner'))
+      expect(bar.getByText('Twake Project')).toBeInTheDocument()
+      expect(bar.queryByRole('search')).toBe(null)
+      expect(bar.queryByRole('button', { name: 'Main menu' })).toBe(null)
+      const search = screen.getByRole('search')
+      expect(search.parentElement).toContainElement(
+        screen.getByRole('button', { name: 'Main menu' })
+      )
+    })
+
     it('keeps the navigation in a menu opened beside the search, closed by the next page', async () => {
       const { router } = renderRoute('/', { boardsApi: fakeBoardsApi() })
 
-      const header = within(await screen.findByRole('banner'))
+      expect(await screen.findByRole('banner')).toBeInTheDocument()
       expect(screen.queryByRole('complementary')).toBe(null)
-      fireEvent.click(header.getByRole('button', { name: 'Main menu' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Main menu' }))
       const menu = within(
         await screen.findByRole('dialog', { name: 'Main menu' })
       )
@@ -663,11 +677,37 @@ describe('AppShell', () => {
     })
 
     it('creates a task from the floating button, not from the header', async () => {
-      renderRoute('/', { boardsApi: fakeBoardsApi() })
+      renderRoute('/today', { boardsApi: fakeBoardsApi() })
 
       const header = within(await screen.findByRole('banner'))
       expect(header.queryByRole('button', { name: 'Create task' })).toBe(null)
       fireEvent.click(screen.getByRole('button', { name: 'Create task' }))
+
+      expect(
+        await screen.findByRole('dialog', { name: 'Create a task' })
+      ).toBeInTheDocument()
+    })
+
+    it('creates a board from the floating button of the boards page', async () => {
+      renderRoute('/', { boardsApi: fakeBoardsApi([aBoard()]) })
+
+      fireEvent.click(await screen.findByRole('button', { name: 'New board' }))
+
+      expect(
+        await screen.findByRole('dialog', { name: 'New board' })
+      ).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Create task' })).toBe(null)
+    })
+
+    it('titles the menu Boards, with a + that creates a task', async () => {
+      renderRoute('/', { boardsApi: fakeBoardsApi() })
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Main menu' }))
+      const menu = within(
+        await screen.findByRole('dialog', { name: 'Main menu' })
+      )
+      expect(menu.getByRole('heading', { name: 'Boards' })).toBeInTheDocument()
+      fireEvent.click(menu.getByRole('button', { name: 'Create task' }))
 
       expect(
         await screen.findByRole('dialog', { name: 'Create a task' })

@@ -168,7 +168,9 @@ export function BoardCard({
                 alignItems: 'center',
                 gap: 0.5,
                 '& .MuiIconButton-root': { p: 0.25 },
-                '& > [data-card-menu]': { bgcolor: 'background.paper' }
+                '& > [data-card-menu]': { bgcolor: 'background.paper' },
+                // Where the menu always shows, it keeps the corner.
+                '@media (hover: none)': { flexDirection: 'row-reverse' }
               }}
             >
               {menu && <Box data-card-menu="">{menu}</Box>}

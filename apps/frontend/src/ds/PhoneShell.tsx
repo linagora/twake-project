@@ -1,10 +1,13 @@
 import { Burger } from '@linagora/twake-icons'
 import {
+  Box,
   createTheme,
   Drawer,
   Fab,
   IconButton,
+  styled,
   ThemeProvider,
+  Typography,
   useMediaQuery,
   useTheme,
   type Theme
@@ -61,6 +64,47 @@ export function MenuButton(): ReactElement | null {
     >
       <Icon icon={Burger} size={20} />
     </IconButton>
+  )
+}
+
+// Below lg, the menu and the search under the bar, at the page's margins.
+export const SearchRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flex: '0 0 auto',
+  padding: theme.spacing(2, 2, 1),
+  backgroundColor: theme.vars.palette.background.paper
+}))
+
+// As `u-ph-2 u-pt-half u-pb-2`, but on a phone at the breadcrumb's margins.
+export const PageMain = styled('main')(({ theme }) => ({
+  padding: theme.spacing(1, 4, 4),
+  [theme.breakpoints.down('sm')]: { paddingInline: theme.spacing(2) }
+}))
+
+// Where the menu drawer starts, in place of the sidebar's main action.
+export function DrawerTitle({
+  title,
+  action
+}: {
+  title: string
+  action: ReactNode
+}): ReactElement {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        pt: 2,
+        pl: 2,
+        pr: 1
+      }}
+    >
+      <Typography variant="h4" component="h2">
+        {title}
+      </Typography>
+      {action}
+    </Box>
   )
 }
 

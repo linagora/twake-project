@@ -7,7 +7,7 @@ import { BoardChip } from '@/ds/BoardChip'
 import { BoardIcon } from '@/ds/BoardIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { useNarrowScreen } from '@/ds/PhoneShell'
+import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
 import { BoardCard, CardGrid, CreateCard } from '@/ds/TileGrid'
 import { Toast } from '@/ds/Toast'
 import {
@@ -231,29 +231,25 @@ export function BoardsScreen({
     />
   )
 
+  // Below lg, the menu drawer holds All boards and Archives, and the floating
+  // button creates a board: the page is titled Boards.
+  const phoneBoards = narrow && !archives
   return (
-    <main className="u-ph-2 u-pt-half u-pb-2">
+    <PageMain>
       <PageCrumbs
-        origin={boardsOrigin}
+        origin={
+          phoneBoards
+            ? { ...boardsOrigin, label: t('boards.title') }
+            : boardsOrigin
+        }
         current={archives ? origin.label : undefined}
         heading
-        subtitle={!archives && t('boards.subtitle')}
+        subtitle={!narrow && !archives && t('boards.subtitle')}
         actions={
           archives ? (
             <ArchivesActions archived={shown} />
           ) : (
-            <>
-              {/* Below lg, the sidebar with Archives is a drawer. */}
-              {narrow && (
-                <Button
-                  component={RouterLink}
-                  to="/archives"
-                  variant="text"
-                  startIcon={<Icon icon={Archive} />}
-                >
-                  {t('boards.archives')}
-                </Button>
-              )}
+            !narrow && (
               <Button
                 variant="secondary"
                 startIcon={<Icon icon={Plus} />}
@@ -261,7 +257,7 @@ export function BoardsScreen({
               >
                 {t('boards.create')}
               </Button>
-            </>
+            )
           )
         }
       />
@@ -307,13 +303,17 @@ export function BoardsScreen({
           </BoardSection>
         )}
         {!archives && all.length > 0 && (
-          <BoardSection title={t('boards.title')}>
-            <CreateCard
-              icon={<Icon icon={Plus} size={16} />}
-              title={t('boards.createCard')}
-              text={t('boards.createHint')}
-              onClick={startCreating}
-            />
+          <BoardSection
+            title={t(phoneBoards ? 'boards.allBoards' : 'boards.title')}
+          >
+            {!narrow && (
+              <CreateCard
+                icon={<Icon icon={Plus} size={16} />}
+                title={t('boards.createCard')}
+                text={t('boards.createHint')}
+                onClick={startCreating}
+              />
+            )}
             {others.map(board => item(board, 'h3'))}
           </BoardSection>
         )}
@@ -365,7 +365,7 @@ export function BoardsScreen({
           }}
         />
       )}
-    </main>
+    </PageMain>
   )
 }
 
