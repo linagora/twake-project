@@ -409,3 +409,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: issue [#1054](https://github.com/linagora/twake-tasks/issues/1054), from the TwakeSpace Figma illustration (node 1753:53653)
 - Why: the round blue bell read as a plain icon, not the designed illustration.
 - Scope: the Notifications page only. The tile and its place come from "A page's empty state is centered, with a 100 px tile".
+
+## 2026-12-14, [UI] A board card's open count gives way to its footer action
+
+- Decision: refines "A board card's footer keeps its open count whole" (2026-12-09). The count stays whole while the row has room; when it does not, the footer action and the members keep their width and the count ends in an ellipsis, as the Archives card of the design does. The footer action is drawn as text, without the button's side padding, as in the design.
+- Decided by: agent (issue [#1056](https://github.com/linagora/twake-tasks/issues/1056)), to be confirmed by Khaled Ferjani
+- Why: a long count, such as "Aucune tâche ouverte", ran under the Unarchive button on a narrow card, and "Archivierung aufheben" wrapped onto two lines.
+- Scope: `BoardCard` in `TileGrid`. The "for you" chip still shrinks before the count.

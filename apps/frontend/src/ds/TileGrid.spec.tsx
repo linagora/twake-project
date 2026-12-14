@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { CardGrid, CreateCard } from '@/ds/TileGrid'
+import { BoardCard, CardGrid, CreateCard } from '@/ds/TileGrid'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('CreateCard', () => {
@@ -27,5 +27,29 @@ describe('CreateCard', () => {
     expect(
       getComputedStyle(screen.getByText('Plan work with your team')).color
     ).toContain('palette-text-secondary')
+  })
+})
+
+describe('BoardCard', () => {
+  it('cuts a long open count short before the footer action', async () => {
+    renderWithProviders(
+      <ul>
+        <BoardCard
+          label="test"
+          title="test"
+          icon={null}
+          meta="Aucune tâche ouverte"
+          starred={false}
+          footerAction={<button type="button">Désarchiver</button>}
+        />
+      </ul>
+    )
+
+    expect(await screen.findByText('Aucune tâche ouverte')).toHaveStyle({
+      maxWidth: '100%'
+    })
+    expect(
+      screen.getByRole('button', { name: 'Désarchiver' }).parentElement
+    ).toHaveStyle({ flexShrink: '0' })
   })
 })

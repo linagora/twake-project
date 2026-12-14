@@ -217,7 +217,9 @@ export function BoardCard({
             variant="caption"
             color="textSecondary"
             noWrap
-            sx={{ flexShrink: 0 }}
+            // Keeps its width while the chip beside it shrinks, then ends in
+            // an ellipsis rather than run under the footer action.
+            sx={{ flexShrink: 0, maxWidth: '100%' }}
           >
             {meta}
           </Typography>
@@ -225,7 +227,17 @@ export function BoardCard({
         </Box>
         {chip}
         {late && <TintChip label={late} tint="error" />}
-        {footerAction && <Box data-above="">{footerAction}</Box>}
+        {footerAction && (
+          <Box
+            data-above=""
+            sx={{
+              flexShrink: 0,
+              '& .MuiButton-root': { minWidth: 0, px: 0.5 }
+            }}
+          >
+            {footerAction}
+          </Box>
+        )}
         {members && (
           <Box data-above="" sx={{ flexShrink: 0 }}>
             {members}
