@@ -10,7 +10,7 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { ICON } from '@/ds/BoardIcon'
 import { useContrast } from '@/ds/contrast'
-import { ACTION, COVER_RADIUS } from '@/ds/Pictures'
+import { COVER_RADIUS } from '@/ds/Pictures'
 
 const CARD = {
   display: 'flex',
@@ -269,13 +269,13 @@ export function CreateCard({
   text: string
   onClick: () => void
 }): ReactElement {
+  const { high } = useContrast()
   return (
     <Box component="li" sx={{ minWidth: 0, display: 'flex' }}>
       <ButtonBase
         onClick={onClick}
         sx={{
           ...CARD,
-          ...ACTION,
           flex: 1,
           minWidth: 0,
           flexDirection: 'row',
@@ -283,7 +283,10 @@ export function CreateCard({
           justifyContent: 'flex-start',
           gap: 1.25,
           textAlign: 'left',
-          borderColor: 'transparent',
+          bgcolor: 'background.default',
+          // High contrast wants a 3:1 edge, and in both schemes the grey is
+          // too close to the page to give one.
+          borderColor: high ? 'divider' : 'transparent',
           '&:hover': { borderColor: 'primary.main' }
         }}
       >
@@ -303,6 +306,7 @@ export function CreateCard({
           <Typography
             variant="body2"
             component="span"
+            color="textPrimary"
             noWrap
             sx={{ display: 'block', fontWeight: 500 }}
           >

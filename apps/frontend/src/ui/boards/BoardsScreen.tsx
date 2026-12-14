@@ -309,7 +309,7 @@ export function BoardsScreen({
         {!archives && all.length > 0 && (
           <BoardSection title={t('boards.title')}>
             <CreateCard
-              icon={<Icon icon={Plus} size={20} />}
+              icon={<Icon icon={Plus} size={16} />}
               title={t('boards.createCard')}
               text={t('boards.createHint')}
               onClick={startCreating}

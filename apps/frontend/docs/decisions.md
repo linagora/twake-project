@@ -368,3 +368,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann (designer), issue [#1061](https://github.com/linagora/twake-tasks/issues/1061). Keeping the boards page title, breadcrumb, shortcut help and embed list as "All boards" is the agent's reading of an issue that names the sidebar only, to be confirmed by Khaled Ferjani.
 - Why: nested entries sat two levels in, wasting width, and a long boards name in some languages ran under the arrow and the +.
 - Scope: `AppShell` (`BoardsNav`, `FiltersNav`), `ds/SidebarNavItems`.
+## 2026-12-14, [UI] The create card sits on the page background
+
+- Decision: the boards page's "Create a board" card takes the `background.default` color instead of the primary tint, with a 16px plus in its white icon box, its title in `text.primary` and its hint in `text.secondary`. It keeps the height and radius of the board cards, and dark mode follows the same tokens.
+- Decided by: issue [#1062](https://github.com/linagora/twake-tasks/issues/1062), from the designers' Figma file (TwakeProject, "board" frame)
+- Why: the blue tint stood out from the board cards, where the design shows a neutral grey card.
+- Scope: `CreateCard` in `ds/TileGrid`, used by `BoardsScreen` only.
