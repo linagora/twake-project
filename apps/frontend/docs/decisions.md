@@ -350,3 +350,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1057](https://github.com/linagora/twake-tasks/issues/1057)), to be confirmed by Khaled Ferjani
 - Why: a scrolling row clips what overflows it, which cut the chosen tab's shadow into a hard edge. With two tabs left, the row fits a 360 px screen in every locale; only German at 320 px shortens its labels.
 - Scope: the settings tabs only. A third tab would need the row checked on a phone again.
+## 2026-12-14, [UI] The templates empty state draws a 100 px illustration
+
+- Decision: the empty state of Settings, Templates draws its illustration as a 100 px tile with a 60 px icon, centred, 16 px above the title, as twake-mui's own illustrated empty state.
+- Decided by: agent (issue [#1059](https://github.com/linagora/twake-tasks/issues/1059)), to be confirmed by Khaled Ferjani
+- Why: the issue asks for 100 × 100 px there; at 160 px the illustration outweighs a state that sits in a section of the page.
+- Scope: Settings, Templates only. The full page empty states (boards, archives, bin, agenda, filters) keep their 160 px illustration.
