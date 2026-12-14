@@ -325,3 +325,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat (Claude Code session), 2026-12-14
 - Why: `npm run check` runs the whole suite, and one worker per core loads a developer machine until it stops responding.
 - Scope: `apps/frontend` and `apps/backend` test configs. A run can still pass `--maxWorkers` to override.
+
+## 2026-12-14, [UX] The board filter offers labels only when there is one to pick
+
+- Decision: the board filter bar shows the Label criterion only while the board has a label, or while the filter still picks one (a link or a saved filter naming a deleted label), so it can be removed. It appears with the first label and leaves with the last.
+- Decided by: agent (issue [#1066](https://github.com/linagora/twake-tasks/issues/1066)), to be confirmed by Khaled Ferjani
+- Why: on a board without labels the criterion opened an empty menu.
+- Scope: `BoardFilterBar`. The other criteria keep showing whatever their options.

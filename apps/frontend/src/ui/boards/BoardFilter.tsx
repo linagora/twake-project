@@ -312,7 +312,7 @@ export function BoardFilterBar({
           options={assignees}
         />
       )}
-      {shown('labels') && (
+      {shown('labels') && labelNames.length > 0 && (
         <Criterion
           name={t('filters.label')}
           value={pickedLabels}

@@ -287,6 +287,28 @@ describe('the board filter', () => {
     ).toHaveTextContent('1')
   })
 
+  it('offers no label criterion on a board without labels', async () => {
+    const board = eventBoard({ labels: [] })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Filter' }))
+
+    expect(screen.queryByRole('button', { name: /^Label/ })).toBeNull()
+    expect(screen.getByRole('button', { name: /^Priority/ })).toBeVisible()
+  })
+
+  it('keeps a label picked from a link removable once the board has none', async () => {
+    const board = eventBoard({ labels: [] })
+    renderRoute(`/boards/${board.id}?label=Urgent`, {
+      boardsApi: fakeBoardsApi([board])
+    })
+
+    await screen.findByRole('search', { name: 'Filter the board' })
+    expect(screen.getByRole('button', { name: /^Label/ })).toHaveTextContent(
+      'Urgent'
+    )
+  })
+
   describe('on custom fields', () => {
     it('filters by an option of a select, kept in the URL', async () => {
       const board = fieldBoard()
