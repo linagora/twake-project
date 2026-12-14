@@ -1,7 +1,7 @@
-import { Pen } from '@linagora/twake-icons'
 import { Box, ButtonBase } from '@linagora/twake-mui'
 import type { MouseEvent, ReactElement, ReactNode } from 'react'
 
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 
 /** A large round picture with a pen on its edge, which opens its picker. */
@@ -48,7 +48,7 @@ export function AvatarButton({
           color: 'primary.contrastText'
         }}
       >
-        <Icon icon={Pen} size={14} />
+        <Icon icon={EditIcon} size={14} />
       </Box>
     </ButtonBase>
   )

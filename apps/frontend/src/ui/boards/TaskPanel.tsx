@@ -5,7 +5,6 @@ import {
   Cross,
   Dots,
   FolderMoveto,
-  Pen,
   Trash
 } from '@linagora/twake-icons'
 import {
@@ -28,6 +27,7 @@ import {
 
 import { ApiError } from '@/application/boards'
 import { DiscardDialog } from '@/ds/DiscardDialog'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
@@ -465,7 +465,7 @@ function Description({
                 setDraftVersion(description.data.version)
               }}
             >
-              <Icon icon={Pen} size={14} />
+              <Icon icon={EditIcon} size={14} />
             </IconButton>
           </Tooltip>
         )

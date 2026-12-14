@@ -1,8 +1,7 @@
 import {
   CalendarToday,
   CrossMedium,
-  Number as NumberIcon,
-  Pen
+  Number as NumberIcon
 } from '@linagora/twake-icons'
 import {
   Button,
@@ -19,6 +18,7 @@ import { useId, useState, type ReactElement } from 'react'
 
 import { AddReactionIcon } from '@/ds/AddReactionIcon'
 import { DialogHeader } from '@/ds/DialogHeader'
+import { EditIcon } from '@/ds/EditIcon'
 import { EmojiPicker } from '@/ds/EmojiPicker'
 import { Icon } from '@/ds/Icon'
 import { DayPopover } from '@/ds/Pickers'
@@ -131,7 +131,7 @@ function EndDateSetting({ board }: { board: Board }): ReactElement {
           size="small"
           aria-haspopup="dialog"
           aria-label={t('manage.pickEndDate', { day: shown })}
-          endIcon={<Icon icon={Pen} size={14} />}
+          endIcon={<Icon icon={EditIcon} size={14} />}
           onClick={event => {
             setAnchor(event.currentTarget)
           }}
@@ -180,7 +180,7 @@ function IconSetting({ board }: { board: Board }): ReactElement {
           size="small"
           aria-haspopup="dialog"
           aria-label={t('manage.pickIcon', { icon: shown })}
-          endIcon={<Icon icon={Pen} size={14} />}
+          endIcon={<Icon icon={EditIcon} size={14} />}
           onClick={event => {
             setAnchor(event.currentTarget)
           }}

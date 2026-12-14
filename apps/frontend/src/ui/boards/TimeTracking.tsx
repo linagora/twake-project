@@ -1,4 +1,4 @@
-import { Hourglass, Pen } from '@linagora/twake-icons'
+import { Hourglass } from '@linagora/twake-icons'
 import {
   IconButton,
   InputAdornment,
@@ -9,6 +9,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { MetaChip, Row } from '@/ds/Columns'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { Property } from '@/ds/SidePanel'
 import type { Task } from '@/domain/board'
@@ -66,7 +67,7 @@ export function TimeTracking({
               setAnchor(event.currentTarget)
             }}
           >
-            <Icon icon={Pen} size={14} />
+            <Icon icon={EditIcon} size={14} />
           </IconButton>
         )}
       </Row>

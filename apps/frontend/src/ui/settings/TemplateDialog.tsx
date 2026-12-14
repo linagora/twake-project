@@ -1,4 +1,4 @@
-import { Flag, Folder, Label, Pen, People } from '@linagora/twake-icons'
+import { Flag, Folder, Label, People } from '@linagora/twake-icons'
 import {
   Button,
   Dialog,
@@ -17,6 +17,7 @@ import { ApiError } from '@/application/boards'
 import { ClosableTitle } from '@/ds/ClosableTitle'
 import { LabelChip } from '@/ds/Columns'
 import { DiscardDialog } from '@/ds/DiscardDialog'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { RichTextEditor } from '@/ds/RichText'
 import { Inline, Properties, Property, PropertySelect } from '@/ds/SidePanel'
@@ -274,7 +275,7 @@ export function TemplateDialog({
                       })
                     }}
                   >
-                    <Icon icon={Pen} size={14} />
+                    <Icon icon={EditIcon} size={14} />
                   </IconButton>
                 )}
               </Property>
@@ -303,7 +304,7 @@ export function TemplateDialog({
                       })
                     }}
                   >
-                    <Icon icon={Pen} size={14} />
+                    <Icon icon={EditIcon} size={14} />
                   </IconButton>
                 )}
               </Property>

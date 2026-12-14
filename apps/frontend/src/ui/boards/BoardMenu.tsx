@@ -7,7 +7,6 @@ import {
   Files,
   FolderMoveto,
   Logout,
-  Pen,
   Restore,
   Settings,
   Stack,
@@ -19,6 +18,7 @@ import { useState, type ElementType, type ReactElement } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import type { Shelf } from '@/application/boards'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
@@ -194,7 +194,7 @@ export function BoardMenu({
         {archivable && <Divider />}
         {renamable &&
           onRename &&
-          item(Pen, t('board.rename'), () => {
+          item(EditIcon, t('board.rename'), () => {
             setNext('rename')
           })}
         {onMove && item(FolderMoveto, t('moveBoard.action'), onMove)}

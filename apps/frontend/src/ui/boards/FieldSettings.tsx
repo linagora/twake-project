@@ -11,7 +11,6 @@ import {
   Link,
   Lock,
   Number as NumberIcon,
-  Pen,
   People,
   Peoples,
   Percent,
@@ -32,6 +31,7 @@ import {
 import { useId, useState, type ElementType, type ReactElement } from 'react'
 
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { SettingsRow } from '@/ds/SettingsTable'
 import type { Board } from '@/domain/board'
@@ -287,7 +287,7 @@ function CustomFieldRow({
           aria-haspopup="dialog"
           onClick={onEdit}
         >
-          <Icon icon={Pen} size={16} />
+          <Icon icon={EditIcon} size={16} />
         </IconButton>
       </Tooltip>
       <Tooltip title={t('fields.delete', { name: field.name })}>
