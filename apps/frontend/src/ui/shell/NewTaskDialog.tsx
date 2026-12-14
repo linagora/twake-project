@@ -77,7 +77,9 @@ import { useNewTask, useNewTaskBoard } from '@/ui/queries/tasks'
 import { useTemplates } from '@/ui/queries/templates'
 import { PriorityChip } from '@/ui/boards/TaskFacts'
 import { MAX_DESCRIPTION, MAX_TITLE } from '@/ui/boards/TaskPanel'
+import { useEmojiInput } from '@/ui/boards/useEmojiInput'
 import { useRichTextLabels } from '@/ui/boards/useRichTextLabels'
+import { useDrivePicker } from '@/ui/drive/useDrivePicker'
 import { focusOnMount } from '@/ui/focusOnMount'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useSession } from '@/ui/session/SessionGate'
@@ -249,6 +251,8 @@ export function NewTaskDialog({
   const titleId = useId()
   const untitledId = useId()
   const richTextLabels = useRichTextLabels()
+  const drive = useDrivePicker()
+  const emojiInput = useEmojiInput()
   const [title, setTitle] = useState(request?.title ?? '')
   const [untitled, setUntitled] = useState(false)
   const [description, setDescription] = useState(request?.description ?? '')
@@ -642,6 +646,10 @@ export function NewTaskDialog({
               labels={richTextLabels}
               minHeight={120}
               bare
+              // Drive's own intent is untested from inside another app's intent
+              linkPicker={request ? undefined : drive.linkPicker}
+              emoji={emojiInput.emoji}
+              suggestions={[emojiInput.suggestions]}
               onChange={setDescription}
               onSubmit={handleSubmit}
             />
@@ -950,6 +958,7 @@ export function NewTaskDialog({
           </MenuItem>
         ))}
       </Menu>
+      {drive.dialog}
     </Dialog>
   )
 }

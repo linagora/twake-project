@@ -292,6 +292,38 @@ describe('markdown tab', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('groups the link, Drive and emoji buttons, each named by a tooltip', async () => {
+    renderWithProviders(
+      <RichTextEditor
+        label="Description"
+        initial=""
+        labels={LABELS}
+        linkPicker={{ label: 'Twake Drive', pick: () => Promise.resolve([]) }}
+        emoji={{
+          labels: { open: 'Emoji', search: 'Search', list: 'Emoji', none: '' },
+          search: () => []
+        }}
+        onChange={vi.fn()}
+      />
+    )
+
+    const toolbar = await screen.findByRole('toolbar', { name: 'Formatting' })
+    const separators = [...toolbar.querySelectorAll('hr, [role="separator"]')]
+    const link = screen.getByRole('button', { name: 'Link' })
+    expect(
+      (separators.at(-1)?.compareDocumentPosition(link) ?? 0) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+    for (const name of ['Bold', 'Link', 'Twake Drive', 'Emoji']) {
+      fireEvent.mouseOver(screen.getByRole('button', { name }))
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(name)
+      fireEvent.mouseLeave(screen.getByRole('button', { name }))
+      await waitFor(() => {
+        expect(screen.queryByRole('tooltip')).toBe(null)
+      })
+    }
+  })
+
   it('puts the toolbar and the tabs after the text when bare', async () => {
     renderWithProviders(
       <RichTextEditor
