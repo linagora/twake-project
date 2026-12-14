@@ -236,7 +236,8 @@ export function BoardCard({
               flexShrink: 0,
               '& .MuiButton-root': { minWidth: 0, px: 0.5 }
             }}
-          >            {footerAction}
+          >
+            {footerAction}
           </Box>
         )}
         {members && (
