@@ -460,3 +460,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: a route, an audience or a setting per app grows with every app that works with Tasks; token exchange and intents need no change in Tasks for the next one.
 - Scope: `readTask.ts`, `routes.ts`, the task contract, `config.ts`, `app.ts`. The search routes keep `OIDC_SEARCH_AUDIENCES`.
+
+## 2026-12-14, [Architecture] Tasks behaves the same for every app
+
+- Decision: adds to "No route or audience for one app" (2026-12-14). An app that works with Tasks picks how it gets a token for Tasks' audience: a token exchange at the SSO, or Tasks' client listed in the additional audiences of its own SSO client. Either way Tasks only sees a token for its own audience and treats it as it treats its own frontend's, on the regular API.
+- Decided by: Khaled Ferjani in chat
+- Why: Tasks keeps one behaviour whatever app calls it, and the next app needs no change in Tasks. The SSO decides which apps can act on Tasks.
+- Scope: SSO configuration only. Browser calls from another app also need allowed origins on the API, which this entry doesn't cover.
