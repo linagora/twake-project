@@ -5,6 +5,9 @@ name: Backend PR
 on:
   pull_request:
     branches: [main]
+    # closed starts a run that skips every job: joining the concurrency group,
+    # it cancels the pull request's run without waiting for a runner.
+    types: [opened, synchronize, reopened, closed]
   merge_group:
   workflow_dispatch:
 
@@ -17,6 +20,7 @@ permissions:
 
 jobs:
   changes:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
@@ -63,7 +67,7 @@ jobs:
 
   backend-image-passed:
     needs: [changes, image]
-    if: always()
+    if: always() && github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - env:

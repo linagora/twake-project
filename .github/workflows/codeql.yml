@@ -3,6 +3,9 @@ name: CodeQL
 on:
   pull_request:
     branches: [main]
+    # closed starts a run that skips every job: joining the concurrency group,
+    # it cancels the pull request's run without waiting for a runner.
+    types: [opened, synchronize, reopened, closed]
   push:
     branches: [main]
   schedule:
@@ -19,6 +22,7 @@ permissions:
 
 jobs:
   analyze:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
