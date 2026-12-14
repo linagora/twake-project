@@ -344,3 +344,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1058](https://github.com/linagora/twake-tasks/issues/1058), Figma frame 5:12 of the TwakeProject file), to be confirmed by Khaled Ferjani
 - Why: the notification settings did not match the design's typography, icons and spacing.
 - Scope: `ds/SettingsSection` (also the Templates tab's title and the tabs), `ds/NotificationKindIcons`, `NotificationSettings`.
+## 2026-12-14, [UI] Settings tabs fit their row instead of scrolling
+
+- Decision: the settings tabs no longer scroll sideways, and the chosen tab's shadow spills out of the grey row. Each tab takes the width of its label, with tighter padding on a phone; a row still too wide for the screen shortens its labels with an ellipsis. The chosen tab's label is semibold (`subtitle2`), as in the design library's tab.
+- Decided by: agent (issue [#1057](https://github.com/linagora/twake-tasks/issues/1057)), to be confirmed by Khaled Ferjani
+- Why: a scrolling row clips what overflows it, which cut the chosen tab's shadow into a hard edge. With two tabs left, the row fits a 360 px screen in every locale; only German at 320 px shortens its labels.
+- Scope: the settings tabs only. A third tab would need the row checked on a phone again.

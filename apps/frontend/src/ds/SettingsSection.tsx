@@ -86,8 +86,6 @@ export function SettingsTabs<T extends string>({
     <Tabs
       segmented
       value={value}
-      variant="scrollable"
-      scrollButtons={false}
       aria-label={label}
       onChange={(_event, next: T) => {
         onChange(next)
@@ -96,10 +94,19 @@ export function SettingsTabs<T extends string>({
         display: 'inline-flex',
         maxWidth: '100%',
         mb: 3,
-        '& .MuiTab-root': { minHeight: 40, px: 2 },
+        // twake-mui squeezes the tabs to equal widths on a phone, which
+        // crushes the icon of the longer label. A row too wide for the
+        // screen shortens its labels rather than scroll, as scrolling clips
+        // the shadow of the chosen tab.
+        '& .MuiTab-root': {
+          minHeight: 40,
+          px: { xs: 1, sm: 2 },
+          flexBasis: 'auto'
+        },
+        '& .MuiTab-icon': { flexShrink: 0 },
         '&& .MuiTab-root.Mui-selected': {
           color: 'primary.main',
-          fontWeight: 'fontWeightBold'
+          typography: 'subtitle2'
         }
       }}
     >
@@ -109,7 +116,11 @@ export function SettingsTabs<T extends string>({
           value={tab.id}
           icon={<Icon icon={tab.icon} size={18} />}
           iconPosition="start"
-          label={tab.label}
+          label={
+            <Typography component="span" variant="inherit" noWrap>
+              {tab.label}
+            </Typography>
+          }
           id={idOf(tab.id)}
           aria-controls={panelId}
         />
