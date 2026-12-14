@@ -191,7 +191,7 @@ export function NewBoardDialog({
           close={{ label: t('newBoard.close'), onClick: onClose }}
         />
         <Divider />
-        <DialogContent>
+        <DialogContent className="u-pb-1-half">
           <FormRows>
             {!copying && (
               <Typography variant="body1" color="textSecondary">
@@ -247,6 +247,7 @@ export function NewBoardDialog({
             >
               <TextField
                 id={prefixId}
+                size="small"
                 value={keyPrefix}
                 placeholder={t('newBoard.keyPrefixPlaceholder')}
                 onChange={event => {

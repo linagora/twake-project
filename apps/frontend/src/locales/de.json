@@ -377,9 +377,10 @@
     "moveFailed": "Die Aufgabe konnte nicht verschoben werden.",
     "addFailed": "Die Aufgabe konnte nicht hinzugefügt werden.",
     "rename": "Board umbenennen",
+    "edit": "Board bearbeiten",
     "renameName": "Board-Name",
-    "renameSave": "Umbenennen",
-    "renameFailed": "Das Board konnte nicht umbenannt werden."
+    "renameFailed": "Das Board konnte nicht umbenannt werden.",
+    "editFailed": "Das Board konnte nicht gespeichert werden."
   },
   "task": {
     "template": "Vorlage",

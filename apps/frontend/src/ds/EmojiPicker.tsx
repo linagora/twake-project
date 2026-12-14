@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   IconButton,
   InputBase,
   Popover,
@@ -37,11 +38,14 @@ export function EmojiPicker({
   anchor,
   options,
   onPick,
+  remove,
   onClose
 }: {
   anchor: HTMLElement | null
   options: EmojiPickerOptions
   onPick: (emoji: EmojiChoice) => void
+  /** Offered under the grid, to clear the emoji picked before. */
+  remove?: { label: string; onClick: () => void } | undefined
   onClose: () => void
 }): ReactElement {
   const [query, setQuery] = useState('')
@@ -127,6 +131,20 @@ export function EmojiPicker({
               </IconButton>
             ))}
           </Box>
+        )}
+        {remove && (
+          <Button
+            variant="text"
+            size="small"
+            fullWidth
+            onClick={() => {
+              remove.onClick()
+              handleClose()
+            }}
+            sx={{ mt: 1 }}
+          >
+            {remove.label}
+          </Button>
         )}
       </Box>
     </Popover>

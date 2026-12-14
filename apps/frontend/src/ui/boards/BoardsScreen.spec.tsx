@@ -780,26 +780,59 @@ describe('BoardsScreen', () => {
     ).toBeDisabled()
   })
 
-  it('renames a board from the menu of its card', async () => {
-    const board = aBoard({ name: 'Design' })
+  it('edits the name and the icon of a board from the menu of its card', async () => {
+    const board = aBoard({ name: 'Design', icon: '😀' })
     const boardsApi = fakeBoardsApi([board])
     renderRoute('/', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Options for Design' })
     )
-    fireEvent.click(
-      await screen.findByRole('menuitem', { name: 'Rename board' })
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit board' }))
+    const dialog = within(
+      await screen.findByRole('dialog', { name: 'Edit board' })
     )
-    const dialog = within(await screen.findByRole('dialog'))
-    fireEvent.change(dialog.getByLabelText(/Board name/), {
+    fireEvent.change(dialog.getByRole('textbox', { name: 'Board name' }), {
       target: { value: 'Brand' }
     })
-    fireEvent.click(dialog.getByRole('button', { name: 'Rename' }))
+    fireEvent.click(dialog.getByRole('button', { name: 'Icon 😀, change it' }))
+    fireEvent.click(
+      within(await screen.findByRole('group', { name: 'Emoji' })).getByRole(
+        'button',
+        { name: 'bullseye' }
+      )
+    )
+    fireEvent.click(dialog.getByRole('button', { name: 'Save' }))
 
     expect(
       await screen.findByRole('link', { name: 'Brand' })
     ).toBeInTheDocument()
+    expect(boardsApi.renameBoard).toHaveBeenCalledWith(board.id, 'Brand')
+    expect(boardsApi.setIcon).toHaveBeenCalledWith(board.id, '🎯')
+  })
+
+  it('removes the icon of a board from the menu of its card', async () => {
+    const board = aBoard({ name: 'Design', icon: '😀' })
+    const boardsApi = fakeBoardsApi([board])
+    renderRoute('/', { boardsApi })
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Options for Design' })
+    )
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit board' }))
+    const dialog = within(
+      await screen.findByRole('dialog', { name: 'Edit board' })
+    )
+    fireEvent.click(dialog.getByRole('button', { name: 'Icon 😀, change it' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Remove the icon' })
+    )
+    fireEvent.click(dialog.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() => {
+      expect(boardsApi.setIcon).toHaveBeenCalledWith(board.id, null)
+    })
+    expect(boardsApi.renameBoard).not.toHaveBeenCalled()
   })
 
   it('gives a board one does not run a star and no menu', async () => {

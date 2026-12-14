@@ -4,19 +4,20 @@ import { AddReactionIcon } from '@/ds/AddReactionIcon'
 import { AvatarButton } from '@/ds/AvatarButton'
 import { EmojiPicker } from '@/ds/EmojiPicker'
 import { Icon } from '@/ds/Icon'
+import { BOARD_ICONS } from '@/ui/boards/emojis'
 import { useEmojiInput } from '@/ui/boards/useEmojiInput'
 import { useI18n } from '@/ui/i18n/useI18n'
 
-/** The button of the new board dialog that picks the board's emoji. */
+/** The button of the new and edit board dialogs that picks the board's emoji. */
 export function BoardIconButton({
   icon,
   onPick
 }: {
   icon: string | null
-  onPick: (icon: string) => void
+  onPick: (icon: string | null) => void
 }): ReactElement {
   const { t } = useI18n()
-  const { emoji } = useEmojiInput()
+  const { emoji } = useEmojiInput(BOARD_ICONS)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   return (
     <>
@@ -34,6 +35,16 @@ export function BoardIconButton({
         onPick={picked => {
           onPick(picked.unicode)
         }}
+        remove={
+          icon
+            ? {
+                label: t('manage.removeIcon'),
+                onClick: () => {
+                  onPick(null)
+                }
+              }
+            : undefined
+        }
         onClose={() => {
           setAnchor(null)
         }}

@@ -377,9 +377,10 @@
     "moveFailed": "La tâche n'a pas pu être déplacée.",
     "addFailed": "La tâche n'a pas pu être ajoutée.",
     "rename": "Renommer le tableau",
+    "edit": "Modifier le tableau",
     "renameName": "Nom du tableau",
-    "renameSave": "Renommer",
-    "renameFailed": "Le tableau n'a pas pu être renommé."
+    "renameFailed": "Le tableau n'a pas pu être renommé.",
+    "editFailed": "Le tableau n'a pas pu être enregistré."
   },
   "task": {
     "template": "Modèle",

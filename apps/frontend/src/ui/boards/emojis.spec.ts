@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { fetchEmojis, findEmojis, findQuickReactions } from '@/ui/boards/emojis'
+import {
+  BOARD_ICONS,
+  fetchEmojis,
+  findEmojis,
+  findQuickReactions
+} from '@/ui/boards/emojis'
 
 const unicodes = (found: { unicode: string }[]) =>
   found.map(emoji => emoji.unicode)
@@ -63,6 +68,28 @@ describe('emojis', () => {
 
     expect(found).toHaveLength(24)
     expect(unicodes(found).slice(0, 2)).toEqual(['😀', '😂'])
+  })
+
+  it('gives icons for projects first to a board', async () => {
+    const emojis = await fetchEmojis('en')
+
+    const found = findEmojis(emojis, '', 48, BOARD_ICONS)
+
+    expect(unicodes(found).slice(0, 12)).toEqual([
+      '\u{1F4CB}\u{FE0F}',
+      '🚀',
+      '🎯',
+      '💼',
+      '🎨',
+      '\u{1F4BB}\u{FE0F}',
+      '📅',
+      '📊',
+      '💡',
+      '\u{1F6E0}\u{FE0F}',
+      '📁',
+      '👥'
+    ])
+    expect(new Set(unicodes(found)).size).toBe(found.length)
   })
 
   it('leaves out the skin tone swatches', async () => {

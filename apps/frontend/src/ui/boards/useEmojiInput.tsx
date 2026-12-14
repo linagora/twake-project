@@ -20,7 +20,8 @@ export interface EmojiInput {
   quick: EmojiChoice[]
 }
 
-export function useEmojiInput(): EmojiInput {
+/** `usual` lists by hexcode the emoji the grid shows before a search. */
+export function useEmojiInput(usual?: readonly string[]): EmojiInput {
   const { t, lang } = useI18n()
   const emojis = useEmojis(lang)
   return {
@@ -32,7 +33,7 @@ export function useEmojiInput(): EmojiInput {
         list: t('editor.emojiList'),
         none: t('editor.emojiNone')
       },
-      search: query => findEmojis(emojis, query, MAX_PICKED)
+      search: query => findEmojis(emojis, query, MAX_PICKED, usual)
     },
     suggestions: {
       trigger: ':',
