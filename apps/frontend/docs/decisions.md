@@ -416,3 +416,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1056](https://github.com/linagora/twake-tasks/issues/1056)), to be confirmed by Khaled Ferjani
 - Why: a long count, such as "Aucune tâche ouverte", ran under the Unarchive button on a narrow card, and "Archivierung aufheben" wrapped onto two lines.
 - Scope: `BoardCard` in `TileGrid`. The "for you" chip still shrinks before the count.
+
+## 2026-12-14, [UI] The Bin takes the layout of Archives
+
+- Decision: replaces, in "Archives restores or deletes its boards in bulk, and the Bin lists deleted boards" (2026-12-08), the Bin's rows of deleted boards. The Bin's breadcrumb starts from Boards, as Archives does, with "Restore all" and "Delete all" beside it; both act on the deleted boards only, ask first, and hide when there are none. "Delete all" deletes them for good. The 30-day notice sits under the header. Deleted boards show as board cards under "Deleted boards", each with Restore and Delete for good; the trashed tasks stay listed by board below. A deleted board's card cuts its open count short before its actions, as "A board card's open count gives way to its footer action" does for Archives.
+- Decided by: agent (issue [#1055](https://github.com/linagora/twake-tasks/issues/1055)), to be confirmed by Khaled Ferjani
+- Why: the issue asks for one layout on both pages.
+- Scope: the `/bin` page, `BinnedBoards`, `ArchivesActions`, `ds/TileGrid` `BoardCard`. `ds/BoardRows` is removed, the Bin was its only user.

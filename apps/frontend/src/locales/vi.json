@@ -193,7 +193,10 @@
     "deleteBoardForGoodTitle": "Xóa vĩnh viễn “%{name}”?",
     "deleteBoardForGoodText": "Bảng và mọi công việc của nó sẽ bị xóa với mọi người. Không thể khôi phục.",
     "emptyBoardTrash": "Dọn sạch thùng rác của %{name}",
-    "boardRestored": "Đã khôi phục “%{name}”"
+    "boardRestored": "Đã khôi phục “%{name}”",
+    "restoreAllText": "%{smart_count} bảng đã xóa sẽ trở lại Bảng.",
+    "deleteAllTitle": "Xóa vĩnh viễn tất cả bảng?",
+    "deleteAllText": "%{smart_count} bảng và mọi công việc của chúng sẽ bị xóa với mọi người. Không thể khôi phục."
   },
   "boards": {
     "title": "Bảng",

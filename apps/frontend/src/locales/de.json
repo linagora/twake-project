@@ -193,7 +193,10 @@
     "deleteBoardForGoodTitle": "„%{name}“ endgültig löschen?",
     "deleteBoardForGoodText": "Das Board und alle seine Aufgaben werden für alle gelöscht. Es kann nicht wiederhergestellt werden.",
     "emptyBoardTrash": "Papierkorb von %{name} leeren",
-    "boardRestored": "„%{name}“ wiederhergestellt"
+    "boardRestored": "„%{name}“ wiederhergestellt",
+    "restoreAllText": "Das gelöschte Board kehrt zu den Boards zurück. |||| Die %{smart_count} gelöschten Boards kehren zu den Boards zurück.",
+    "deleteAllTitle": "Alle Boards endgültig löschen?",
+    "deleteAllText": "Das Board und alle seine Aufgaben werden für alle gelöscht. Es kann nicht wiederhergestellt werden. |||| Die %{smart_count} Boards und alle ihre Aufgaben werden für alle gelöscht. Sie können nicht wiederhergestellt werden."
   },
   "boards": {
     "title": "Boards",

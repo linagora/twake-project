@@ -541,11 +541,13 @@ export function useBinnedBoards(): UseQueryResult<BinnedBoard[]> {
   })
 }
 
-export function useRestoreBoard(): UseMutationResult<void, Error, string> {
+/** Takes the boards out of the Bin, each on its own. */
+export function useRestoreBoards(): UseMutationResult<void, Error, string[]> {
   const api = useBoardsApi()
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: boardId => api.restoreBoard(boardId),
+    mutationFn: boardIds =>
+      allDone(boardIds.map(boardId => api.restoreBoard(boardId))),
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: keys.boards() }),
@@ -554,18 +556,30 @@ export function useRestoreBoard(): UseMutationResult<void, Error, string> {
   })
 }
 
-export function useDeleteBoardForGood(): UseMutationResult<
+export function useDeleteBoardsForGood(): UseMutationResult<
   void,
   Error,
-  string
+  string[]
 > {
   const api = useBoardsApi()
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: boardId => api.deleteBoardForGood(boardId),
+    mutationFn: boardIds =>
+      allDone(boardIds.map(boardId => api.deleteBoardForGood(boardId))),
     onSettled: () =>
       queryClient.invalidateQueries({ queryKey: keys.binnedBoards() })
   })
+}
+
+/**
+ * Waits for every request, unlike `Promise.all`, so the Bin refetches only
+ * once none is still on its way; then fails if any did.
+ */
+async function allDone(requests: Promise<void>[]): Promise<void> {
+  const failed = (await Promise.allSettled(requests)).find(
+    result => result.status === 'rejected'
+  )
+  if (failed) throw failed.reason
 }
 
 export function useSetBoardTemplate(): UseMutationResult<

@@ -20,9 +20,10 @@ import { Toast } from '@/ds/Toast'
 import { isAdmin, isEditable, type BoardSummary } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
 import { ago, daysLeft } from '@/ui/boards/Archive'
+import { BinActions } from '@/ui/boards/ArchivesActions'
 import { BinnedBoards } from '@/ui/boards/BinnedBoards'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
-import { PageCrumbs, type Origin } from '@/ui/boards/Crumbs'
+import { PageCrumbs, useBoardsOrigin } from '@/ui/boards/Crumbs'
 import { momentFormat } from '@/ui/boards/dueLabel'
 import { Assignees, PriorityChip } from '@/ui/boards/TaskFacts'
 import {
@@ -46,8 +47,9 @@ export function BinScreen(): ReactElement {
   const navigate = useNavigate()
   const boardName = useBoardName()
   const boards = useBoards()
-  const origin: Origin = { icon: Trash, label: t('bin.title'), to: '/bin' }
-  useDocumentTitle(origin.label)
+  const boardsOrigin = useBoardsOrigin()
+  const title = t('bin.title')
+  useDocumentTitle(title)
   const restorable = listBoards((boards.data ?? []).filter(isEditable))
   const trashes = useTrashes(restorable.map(board => board.id))
   const [restored, setRestored] = useState<Restored | null>(null)
@@ -66,7 +68,15 @@ export function BinScreen(): ReactElement {
 
   return (
     <main className="u-ph-2 u-pt-half u-pb-2">
-      <PageCrumbs origin={origin} heading subtitle={t('archive.retention')} />
+      <PageCrumbs
+        origin={boardsOrigin}
+        current={title}
+        heading
+        actions={<BinActions ids={binnedBoards.map(board => board.id)} />}
+      />
+      <Typography color="textSecondary" className="u-mt-half u-mb-1">
+        {t('archive.retention')}
+      </Typography>
       {failed && (
         <Alert severity="error" className="u-mb-1">
           {t('archive.loadFailed')}

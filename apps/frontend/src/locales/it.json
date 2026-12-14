@@ -193,7 +193,10 @@
     "deleteBoardForGoodTitle": "Eliminare definitivamente “%{name}”?",
     "deleteBoardForGoodText": "La bacheca e tutte le sue attività vengono eliminate per tutti. Non potrà essere ripristinata.",
     "emptyBoardTrash": "Svuota il cestino di %{name}",
-    "boardRestored": "“%{name}” ripristinata"
+    "boardRestored": "“%{name}” ripristinata",
+    "restoreAllText": "La bacheca eliminata torna tra le Bacheche. |||| Le %{smart_count} bacheche eliminate tornano tra le Bacheche.",
+    "deleteAllTitle": "Eliminare definitivamente tutte le bacheche?",
+    "deleteAllText": "La bacheca e tutte le sue attività vengono eliminate per tutti. Non potrà essere ripristinata. |||| Le %{smart_count} bacheche e tutte le loro attività vengono eliminate per tutti. Non potranno essere ripristinate."
   },
   "boards": {
     "title": "Bacheche",

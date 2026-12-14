@@ -231,11 +231,12 @@ export function BoardCard({
           <Box
             data-above=""
             sx={{
+              display: 'flex',
+              alignItems: 'center',
               flexShrink: 0,
               '& .MuiButton-root': { minWidth: 0, px: 0.5 }
             }}
-          >
-            {footerAction}
+          >            {footerAction}
           </Box>
         )}
         {members && (
