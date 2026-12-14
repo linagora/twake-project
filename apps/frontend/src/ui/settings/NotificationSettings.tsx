@@ -1,12 +1,4 @@
-import {
-  Check,
-  Clock,
-  Comment,
-  History,
-  People,
-  Reply,
-  WarningCircle
-} from '@linagora/twake-icons'
+import { Check, WarningCircle } from '@linagora/twake-icons'
 import { Button, MenuItem, Select, Switch, useAlert } from '@linagora/twake-mui'
 import type { ReactElement } from 'react'
 
@@ -15,6 +7,13 @@ import type {
   NotificationPreferences
 } from '@/application/boards'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
+import {
+  ChangesIcon,
+  CommentsIcon,
+  MentionIcon,
+  PersonIcon,
+  ReminderIcon
+} from '@/ds/NotificationKindIcons'
 import {
   SettingsLine,
   SettingsSection,
@@ -28,11 +27,11 @@ import {
 } from '@/ui/queries/notifications'
 
 const KINDS = [
-  ['assigned', People],
-  ['mentioned', Comment],
-  ['reminder', Clock],
-  ['changes', History],
-  ['comments', Reply]
+  ['assigned', PersonIcon],
+  ['mentioned', MentionIcon],
+  ['reminder', ReminderIcon],
+  ['changes', ChangesIcon],
+  ['comments', CommentsIcon]
 ] as const satisfies readonly (readonly [NotificationKind, unknown])[]
 
 const FREQUENCIES = ['instant', 'daily', 'never'] as const

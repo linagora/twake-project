@@ -27,6 +27,26 @@ describe('notification settings', () => {
     ).toHaveTextContent('Immediately')
   })
 
+  it('centers the switches under their column', async () => {
+    renderRoute('/settings')
+    const settings = await section()
+    const row = (
+      await settings.findByRole('switch', {
+        name: 'My reminders, in the app'
+      })
+    ).closest('tr')
+
+    for (const cell of [
+      settings.getByRole('columnheader', { name: 'In app' }),
+      settings.getByRole('columnheader', { name: 'Email' }),
+      ...within(row as HTMLElement)
+        .getAllByRole('cell')
+        .slice(1)
+    ]) {
+      expect(cell).toHaveClass('MuiTableCell-alignCenter')
+    }
+  })
+
   it('turns off the email of a kind and says it is saved', async () => {
     const boardsApi = fakeBoardsApi()
     renderRoute('/settings#notifications', { boardsApi })
