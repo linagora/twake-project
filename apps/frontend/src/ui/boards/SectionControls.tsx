@@ -8,19 +8,12 @@ import {
   TextField,
   Typography
 } from '@linagora/twake-mui'
-import {
-  Check,
-  Dots,
-  Next,
-  Pen,
-  Plus,
-  Previous,
-  Trash
-} from '@linagora/twake-icons'
+import { Check, Dots, Next, Plus, Previous, Trash } from '@linagora/twake-icons'
 import { useId, useState, type ReactElement } from 'react'
 
 import { ApiError } from '@/application/boards'
 import { NewColumnButton } from '@/ds/Columns'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
@@ -115,7 +108,7 @@ export function SectionMenu({
         }}
       >
         <IconMenuItem
-          icon={Pen}
+          icon={EditIcon}
           onClick={choose(() => {
             setDialog('edit')
           })}

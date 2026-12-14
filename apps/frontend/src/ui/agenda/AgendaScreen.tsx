@@ -4,7 +4,6 @@ import {
   CheckCircle,
   CheckList,
   Filter,
-  Pen,
   Plus,
   Profile
 } from '@linagora/twake-icons'
@@ -36,6 +35,7 @@ import {
   MetaChip
 } from '@/ds/Columns'
 import { displayName } from '@/domain/person'
+import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Highlight } from '@/ds/Highlight'
 import { Icon } from '@/ds/Icon'
@@ -253,7 +253,7 @@ function FilterView({ filterId }: { filterId: string }): ReactElement {
           {filter && (
             <Button
               variant="secondary"
-              startIcon={<Icon icon={Pen} />}
+              startIcon={<Icon icon={EditIcon} />}
               onClick={edit}
             >
               {t('filters.editTitle')}
@@ -292,7 +292,7 @@ function FilterView({ filterId }: { filterId: string }): ReactElement {
             illustrated
             title={t('filters.boardGone')}
             action={
-              <Button startIcon={<Icon icon={Pen} />} onClick={edit}>
+              <Button startIcon={<Icon icon={EditIcon} />} onClick={edit}>
                 {t('filters.edit', { name: filter.name })}
               </Button>
             }

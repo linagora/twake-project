@@ -1,4 +1,4 @@
-import { Pen, Plus } from '@linagora/twake-icons'
+import { Plus } from '@linagora/twake-icons'
 import {
   IconButton,
   ListItemText,
@@ -9,6 +9,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { PersonChip } from '@/ds/Columns'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { PickerEmpty, PickerOption, PickerPopover } from '@/ds/Picker'
 import { PropertyText } from '@/ds/SidePanel'
@@ -233,7 +234,7 @@ export function TaskValue({
           setAnchor(event.currentTarget)
         }}
       >
-        <Icon icon={otherId ? Pen : Plus} size={14} />
+        <Icon icon={otherId ? EditIcon : Plus} size={14} />
       </IconButton>
     </Tooltip>
   )

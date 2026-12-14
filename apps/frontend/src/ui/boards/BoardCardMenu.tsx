@@ -1,11 +1,4 @@
-import {
-  Archive,
-  Dots,
-  Palette,
-  Pen,
-  Restore,
-  Trash
-} from '@linagora/twake-icons'
+import { Archive, Dots, Palette, Restore, Trash } from '@linagora/twake-icons'
 import {
   Button,
   Dialog,
@@ -18,6 +11,7 @@ import {
 import { useId, useState, type ElementType, type ReactElement } from 'react'
 
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
@@ -109,7 +103,7 @@ export function BoardCardMenu({
             }
           )}
         {isRenamable(board) &&
-          item(Pen, t('board.rename'), () => {
+          item(EditIcon, t('board.rename'), () => {
             setNext('rename')
           })}
         {isArchivable(board) &&

@@ -1,4 +1,3 @@
-import { Pen } from '@linagora/twake-icons'
 import {
   IconButton,
   InputAdornment,
@@ -8,6 +7,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { LabelChip } from '@/ds/Columns'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
 import { PickerOption } from '@/ds/Picker'
@@ -63,7 +63,7 @@ export function MultiselectValue({
               setAnchor(event.currentTarget)
             }}
           >
-            <Icon icon={Pen} size={14} />
+            <Icon icon={EditIcon} size={14} />
           </IconButton>
         </Tooltip>
       )}

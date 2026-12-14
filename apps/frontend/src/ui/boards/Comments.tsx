@@ -1,9 +1,10 @@
-import { Pen, Trash } from '@linagora/twake-icons'
+import { Trash } from '@linagora/twake-icons'
 import { Button, Typography } from '@linagora/twake-mui'
 import { useMemo, useState, type ReactElement } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { ApiError } from '@/application/boards'
+import { EditIcon } from '@/ds/EditIcon'
 import { Highlight } from '@/ds/Highlight'
 import { RichText, RichTextEditor } from '@/ds/RichText'
 import { Feed, FeedAction, FeedItem } from '@/ds/SidePanel'
@@ -201,7 +202,7 @@ export function Comments({
                         {mine && (
                           <FeedAction
                             label={t('task.editComment')}
-                            icon={Pen}
+                            icon={EditIcon}
                             onClick={() => {
                               edit.reset()
                               setEditing({

@@ -8,7 +8,6 @@ import {
   Label,
   Mosaic,
   People,
-  Pen,
   Plus
 } from '@linagora/twake-icons'
 import {
@@ -46,6 +45,7 @@ import {
   ToolbarSelect
 } from '@/ds/DialogForm'
 import { DiscardDialog } from '@/ds/DiscardDialog'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
 import { EditorActions, EditorPopover } from '@/ds/Pickers'
@@ -736,7 +736,7 @@ export function NewTaskDialog({
                   aria-haspopup="dialog"
                   onClick={open('due')}
                 >
-                  <Icon icon={Pen} size={14} />
+                  <Icon icon={EditIcon} size={14} />
                 </IconButton>
               </Property>
               <Property icon={<Icon icon={Bell} />} label={t('task.reminders')}>
@@ -800,7 +800,7 @@ export function NewTaskDialog({
                   aria-haspopup="menu"
                   onClick={open('priority')}
                 >
-                  <Icon icon={Pen} size={14} />
+                  <Icon icon={EditIcon} size={14} />
                 </IconButton>
               </Property>
             </Properties>

@@ -1,4 +1,3 @@
-import { Pen } from '@linagora/twake-icons'
 import {
   Button,
   Divider,
@@ -11,6 +10,7 @@ import {
 import { Fragment, useState, type ReactElement } from 'react'
 
 import { Row } from '@/ds/Columns'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { DayField, EditorActions, EditorPopover, FieldRow } from '@/ds/Pickers'
 import {
@@ -114,7 +114,7 @@ export function Dates({
             setAnchor(event.currentTarget)
           }}
         >
-          <Icon icon={Pen} size={14} />
+          <Icon icon={EditIcon} size={14} />
         </IconButton>
       )}
       {anchor && (

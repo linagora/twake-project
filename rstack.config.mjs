@@ -44,6 +44,12 @@ const NO_RAW_ICON = {
   message: 'Use @/ds/Icon, which hides decorative icons from screen readers.'
 }
 
+const NO_FILLED_PEN = {
+  name: '@linagora/twake-icons',
+  importNames: ['Pen'],
+  message: 'Use @/ds/EditIcon, the outlined pencil of the design.'
+}
+
 const FRAMEWORKS = [
   'react',
   'react-dom',
@@ -82,7 +88,10 @@ const restrictImports = (layer, { wire = false } = {}) => {
       message: `Not allowed from ${layer}/ (hexagonal boundaries).`
     })
   }
-  const paths = layer === 'ds' ? [NO_RAW_ICON] : [NO_STYLED, NO_RAW_ICON]
+  const paths =
+    layer === 'ds'
+      ? [NO_RAW_ICON, NO_FILLED_PEN]
+      : [NO_STYLED, NO_RAW_ICON, NO_FILLED_PEN]
   return ['error', { paths, patterns }]
 }
 
@@ -285,7 +294,7 @@ const frontendConfig = ({ jsxA11yPlugin }) => [
     rules: {
       'no-restricted-imports': [
         'error',
-        { paths: [NO_RAW_ICON], patterns: [WIRE] }
+        { paths: [NO_RAW_ICON, NO_FILLED_PEN], patterns: [WIRE] }
       ]
     }
   },

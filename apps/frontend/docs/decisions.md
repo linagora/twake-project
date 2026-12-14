@@ -332,3 +332,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1066](https://github.com/linagora/twake-tasks/issues/1066)), to be confirmed by Khaled Ferjani
 - Why: on a board without labels the criterion opened an empty menu.
 - Scope: `BoardFilterBar`. The other criteria keep showing whatever their options.
+## 2026-12-14, [UI] Every edit action shows the outlined pencil
+
+- Decision: every edit and rename action shows the outlined pencil of the designers' task panel, which twake-icons lacks: its `Pen` is filled. The app draws it in `ds/EditIcon` from Material's `edit_outlined`, and lint refuses an import of twake-icons' `Pen`.
+- Decided by: issue [#1067](https://github.com/linagora/twake-tasks/issues/1067) and the designers' Dates row (Figma node 45:8864 of the TwakeProject file)
+- Why: the filled pen did not match the design, and the app mixed it with outlined icons in the same rows.
+- Scope: the task panel's property rows and description, comments, the New task dialog, template, label, section, field and filter editors, the board and board card menus, the board settings and the avatar picker.

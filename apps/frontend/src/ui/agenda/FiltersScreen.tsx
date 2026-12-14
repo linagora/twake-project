@@ -8,7 +8,6 @@ import {
   Label,
   Magnifier,
   Mosaic,
-  Pen,
   People,
   Plus,
   Star,
@@ -46,6 +45,7 @@ import {
 import { ClosableTitle } from '@/ds/ClosableTitle'
 import { DialogForm } from '@/ds/DialogForm'
 import { DiscardDialog } from '@/ds/DiscardDialog'
+import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { FilterCard, FilterCards } from '@/ds/FilterCard'
 import { Icon } from '@/ds/Icon'
@@ -294,7 +294,7 @@ function SavedFilterCard({
             onClick={onEdit}
             aria-label={t('filters.edit', { name: filter.name })}
           >
-            <Icon icon={Pen} size={16} />
+            <Icon icon={EditIcon} size={16} />
           </IconButton>
           <IconButton
             size="small"

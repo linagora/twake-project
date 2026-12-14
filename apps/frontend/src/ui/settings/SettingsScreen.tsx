@@ -3,7 +3,6 @@ import {
   Dots,
   Gear,
   Mosaic,
-  Pen,
   Plus,
   Trash,
   WarningCircle
@@ -20,6 +19,7 @@ import {
 import { useId, useState, type ReactElement } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
+import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
@@ -330,7 +330,7 @@ function TemplateItem({
                 setAnchor(null)
               }}
             >
-              <IconMenuItem icon={Pen} onClick={choose(onEdit)}>
+              <IconMenuItem icon={EditIcon} onClick={choose(onEdit)}>
                 {t('templates.edit')}
               </IconMenuItem>
               <IconMenuItem icon={Trash} onClick={choose(onDelete)}>

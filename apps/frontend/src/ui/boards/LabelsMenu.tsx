@@ -1,10 +1,10 @@
-import { Pen } from '@linagora/twake-icons'
 import { IconButton } from '@linagora/twake-mui'
 import { useRef, useState, type ReactElement, type ReactNode } from 'react'
 
 import { ApiError } from '@/application/boards'
 import { leastUsedColor } from '@/ds/ColorPicker'
 import { LabelChip } from '@/ds/Columns'
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import {
   PickerCreate,
@@ -125,7 +125,7 @@ export function LabelsMenu({
                   setEditing({ label: each })
                 }}
               >
-                <Icon icon={Pen} size={14} />
+                <Icon icon={EditIcon} size={14} />
               </IconButton>
             }
           >
