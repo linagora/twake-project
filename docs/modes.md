@@ -87,4 +87,4 @@ TwakeSpace's Ctrl+K searches tasks from the browser, with the user's own token, 
 - A query shorter than `SEARCH_MIN_LENGTH` answers no task.
 - Such a token works on this route alone. Every other route answers 401.
 
-To allow it, set `OIDC_SEARCH_AUDIENCES` to TwakeSpace's audience and `SEARCH_ALLOWED_ORIGINS` to its origin (see [configuration](configuration.md#backend)).
+To allow it, set `OIDC_SEARCH_AUDIENCES` to TwakeSpace's audience and add its origin to `ALLOWED_ORIGINS` (see [configuration](configuration.md#backend)).

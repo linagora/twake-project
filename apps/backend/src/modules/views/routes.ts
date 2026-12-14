@@ -11,7 +11,6 @@ import {
   zoneQuery
 } from '@twake-tasks/api-contract'
 import type { FastifyRequest } from 'fastify'
-import { allowOrigins } from '../../infra/cors.ts'
 import type { Db } from '../../infra/db.ts'
 import type { HttpServer } from '../../infra/http.ts'
 import {
@@ -34,7 +33,6 @@ export function registerViews(
   deps: {
     db: Db
     requireIdentity: RequireIdentity
-    searchAllowedOrigins: readonly string[]
     searchMinLength: number
     savedFilters: number
   }
@@ -151,7 +149,6 @@ export function registerViews(
       method: 'GET',
       url: '/search',
       access: self,
-      onRequest: allowOrigins(app, '/search', deps.searchAllowedOrigins),
       config: { searchTokens: true },
       query: searchQuery,
       response: searchResponse,

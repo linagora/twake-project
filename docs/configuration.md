@@ -24,7 +24,7 @@ Search:
 Search from another app, such as TwakeSpace's Ctrl+K, which calls `GET /api/search?q=` from the browser with the user's own token:
 
 - `OIDC_SEARCH_AUDIENCES` (empty): other audiences, comma separated, whose tokens `GET /api/search` also takes, such as `twakespace`. Every other route still takes `OIDC_AUDIENCE` alone.
-- `SEARCH_ALLOWED_ORIGINS` (empty): bare origins, comma separated, such as `https://space.example.com`, allowed to call `GET /api/search` across origins. No other route allows any.
+- `ALLOWED_ORIGINS` (empty): bare origins, comma separated, such as `https://space.example.com,https://chat.example.com`, allowed to call the API across origins. Every route allows the same ones. A `*` as the whole first label, such as `https://*.tenants.example.com`, allows any one label there (`https://chat-a.tenants.example.com`, not `https://a.b.tenants.example.com`). `SEARCH_ALLOWED_ORIGINS`, its former name, is still read when it is unset.
 
 Space mode:
 
