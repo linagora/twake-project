@@ -6,7 +6,9 @@ let api: Awaited<ReturnType<typeof startApp>>
 const SPACE_ORIGIN = 'https://space.example.com'
 
 beforeAll(async () => {
-  api = await startApp({ searchAllowedOrigins: [SPACE_ORIGIN] })
+  api = await startApp({
+    allowedOrigins: [SPACE_ORIGIN, 'https://*.tenants.example.com']
+  })
 })
 
 afterAll(async () => {
@@ -412,14 +414,14 @@ describe('search from another app', () => {
     expect(allowed.statusCode).toBe(204)
     expect(allowed.headers).toMatchObject({
       'access-control-allow-origin': SPACE_ORIGIN,
-      'access-control-allow-methods': 'GET',
-      'access-control-allow-headers': 'Authorization'
+      'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE',
+      'access-control-allow-headers': 'Authorization, Content-Type'
     })
     expect(unknown.headers['access-control-allow-origin']).toBeUndefined()
     expect(unknown.headers['access-control-allow-methods']).toBeUndefined()
   })
 
-  it('allows no origin on the other routes', async () => {
+  it('allows the origin on the other routes too', async () => {
     const response = await api.inject({
       method: 'GET',
       url: '/api/boards',
@@ -428,8 +430,44 @@ describe('search from another app', () => {
         origin: SPACE_ORIGIN
       }
     })
+    const preflight = await api.inject({
+      method: 'OPTIONS',
+      url: '/api/boards/b/tasks/t/assignees',
+      headers: {
+        origin: SPACE_ORIGIN,
+        'access-control-request-method': 'PUT',
+        'access-control-request-headers': 'authorization, content-type'
+      }
+    })
 
     expect(response.statusCode).toBe(200)
-    expect(response.headers['access-control-allow-origin']).toBeUndefined()
+    expect(response.headers['access-control-allow-origin']).toBe(SPACE_ORIGIN)
+    expect(preflight.statusCode).toBe(204)
+    expect(preflight.headers['access-control-allow-origin']).toBe(SPACE_ORIGIN)
+  })
+
+  it.each([
+    [
+      'one label under the wildcard',
+      'https://chat-a.tenants.example.com',
+      true
+    ],
+    ['two labels under the wildcard', 'https://a.b.tenants.example.com', false],
+    ['the domain itself', 'https://tenants.example.com', false],
+    ['another scheme', 'http://chat-a.tenants.example.com', false],
+    ['a lookalike domain', 'https://chat-a.tenants.example.com.evil.io', false]
+  ])('matches %s: %s', async (_case, origin, allowed) => {
+    const response = await api.inject({
+      method: 'GET',
+      url: '/api/boards',
+      headers: {
+        authorization: `Bearer ${api.tokenOf(aUser())}`,
+        origin
+      }
+    })
+
+    expect(response.headers['access-control-allow-origin']).toBe(
+      allowed ? origin : undefined
+    )
   })
 })

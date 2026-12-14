@@ -40,6 +40,12 @@ const origins = commaSeparated.pipe(
         url => URL.canParse(url) && new URL(url).origin === url,
         'must be a bare origin'
       )
+      .refine(url => {
+        if (!URL.canParse(url)) return true
+        const host = new URL(url).hostname
+        const rest = host.startsWith('*.') ? host.slice(2) : host
+        return !rest.includes('*') && (rest === host || rest.includes('.'))
+      }, 'may only have * as the whole first label, over a domain of two labels or more')
   )
 )
 
@@ -81,7 +87,7 @@ const configSchema = z
     OIDC_CLIENT_ID: z.string().min(1).default('twaketasks-backend'),
     OIDC_CLIENT_SECRET: z.string().min(1),
     OIDC_SEARCH_AUDIENCES: commaSeparated,
-    SEARCH_ALLOWED_ORIGINS: origins,
+    ALLOWED_ORIGINS: origins,
     SEARCH_MIN_LENGTH: z.coerce.number().int().min(1).max(200).default(2),
     SMTP_URL: z.url({ protocol: /^smtps?$/ }).optional(),
     MAIL_FROM: z.string().min(1).default('Twake Project <tasks@twake.app>'),
@@ -256,7 +262,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const result = configSchema.safeParse({
     SPACE_INTEGRATION: 'false',
     COMMON_CONTACTS: 'false',
-    ...env
+    ...env,
+    // Deployments set the origins under their former name.
+    ALLOWED_ORIGINS: env.ALLOWED_ORIGINS?.trim() || env.SEARCH_ALLOWED_ORIGINS
   })
   if (!result.success) {
     throw new Error(`Invalid configuration:\n${z.prettifyError(result.error)}`)

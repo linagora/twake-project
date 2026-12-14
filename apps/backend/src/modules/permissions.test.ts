@@ -120,7 +120,6 @@ function declaredRoutes(): Declared[] {
     ...registerViews(scratch, {
       db,
       requireIdentity,
-      searchAllowedOrigins: [],
       searchMinLength: 2,
       savedFilters: 0
     }),

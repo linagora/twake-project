@@ -54,6 +54,10 @@ export function versionStreams(app: HttpServer): StreamVersions {
   return async (request, reply, { changes, key, current, recheckMs }) => {
     reply.hijack()
     const stream = reply.raw
+    // A hijacked reply drops the headers hooks set, CORS among them.
+    for (const [name, value] of Object.entries(reply.getHeaders())) {
+      if (value !== undefined) stream.setHeader(name, value)
+    }
     stream.writeHead(200, {
       'content-type': 'text/event-stream',
       'cache-control': 'no-store',

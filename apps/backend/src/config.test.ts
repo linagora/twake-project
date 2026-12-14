@@ -133,11 +133,11 @@ describe('the common contacts setting', () => {
   })
 })
 
-describe('the search settings', () => {
-  it('open search to no other audience and no other origin by default', () => {
+describe('the search and origin settings', () => {
+  it('open the API to no other audience and no other origin by default', () => {
     expect(loadConfig(required)).toMatchObject({
       OIDC_SEARCH_AUDIENCES: [],
-      SEARCH_ALLOWED_ORIGINS: []
+      ALLOWED_ORIGINS: []
     })
   })
 
@@ -146,26 +146,51 @@ describe('the search settings', () => {
       loadConfig({
         ...required,
         OIDC_SEARCH_AUDIENCES: ' twakespace, ,other ',
-        SEARCH_ALLOWED_ORIGINS:
-          'https://space.example.com, http://localhost:5173'
+        ALLOWED_ORIGINS: 'https://space.example.com, http://localhost:5173'
       })
     ).toMatchObject({
       OIDC_SEARCH_AUDIENCES: ['twakespace', 'other'],
-      SEARCH_ALLOWED_ORIGINS: [
-        'https://space.example.com',
-        'http://localhost:5173'
-      ]
+      ALLOWED_ORIGINS: ['https://space.example.com', 'http://localhost:5173']
     })
+  })
+
+  it('still reads the origins under their former name, SEARCH_ALLOWED_ORIGINS', () => {
+    expect(
+      loadConfig({
+        ...required,
+        SEARCH_ALLOWED_ORIGINS: 'https://space.example.com'
+      })
+    ).toMatchObject({ ALLOWED_ORIGINS: ['https://space.example.com'] })
+    expect(
+      loadConfig({
+        ...required,
+        ALLOWED_ORIGINS: ' ',
+        SEARCH_ALLOWED_ORIGINS: 'https://space.example.com'
+      })
+    ).toMatchObject({ ALLOWED_ORIGINS: ['https://space.example.com'] })
+  })
+
+  it('read a wildcard as the first label of a domain', () => {
+    expect(
+      loadConfig({
+        ...required,
+        ALLOWED_ORIGINS: 'https://*.tenants.example.com'
+      })
+    ).toMatchObject({ ALLOWED_ORIGINS: ['https://*.tenants.example.com'] })
   })
 
   it.each([
     ['a path', 'https://space.example.com/'],
     ['no scheme', 'space.example.com'],
-    ['a wildcard', '*']
+    ['a bare wildcard', '*'],
+    ['a wildcard for every host', 'https://*'],
+    ['a wildcard over a top level domain', 'https://*.com'],
+    ['a wildcard inside the domain', 'https://chat.*.example.com'],
+    ['a partial wildcard', 'https://chat-*.example.com']
   ])('refuse an origin with %s', (_case, origin) => {
-    expect(() =>
-      loadConfig({ ...required, SEARCH_ALLOWED_ORIGINS: origin })
-    ).toThrow(/SEARCH_ALLOWED_ORIGINS/)
+    expect(() => loadConfig({ ...required, ALLOWED_ORIGINS: origin })).toThrow(
+      /ALLOWED_ORIGINS/
+    )
   })
 })
 

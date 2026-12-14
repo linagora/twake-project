@@ -1,8 +1,12 @@
 // Reads server-sent events as `id` and `data` pairs, one per message.
-export function openStream(url: string, token: string) {
+export function openStream(
+  url: string,
+  token: string,
+  headers: Record<string, string> = {}
+) {
   const controller = new AbortController()
   const response = fetch(url, {
-    headers: { authorization: `Bearer ${token}` },
+    headers: { ...headers, authorization: `Bearer ${token}` },
     signal: controller.signal
   })
   let buffer = ''

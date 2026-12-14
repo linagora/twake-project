@@ -467,3 +467,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: Tasks keeps one behaviour whatever app calls it, and the next app needs no change in Tasks. The SSO decides which apps can act on Tasks.
 - Scope: SSO configuration only. Browser calls from another app also need allowed origins on the API, which this entry doesn't cover.
+
+## 2026-12-14, [Architecture] One list of allowed origins for the whole API
+
+- Decision: `ALLOWED_ORIGINS` lists the origins allowed to call every route of the API from a browser, with the methods GET, POST, PUT, PATCH and DELETE and the headers Authorization and Content-Type. It replaces `SEARCH_ALLOWED_ORIGINS`, which allowed `GET /api/search` alone and is still read when `ALLOWED_ORIGINS` is unset. Credentials stay off: the token travels in the Authorization header. An origin may have `*` as its whole first label, over a domain of two labels or more, and then allows any one label there.
+- Decided by: Khaled Ferjani in chat
+- Why: completes "Tasks behaves the same for every app" (2026-12-14). An app that calls Tasks from a browser needs its origin allowed on the regular routes, and a list per route would grow with every app. Chat runs on one origin per tenant (`https://chat-<org>.tc-apps.<domain>`), so a list of exact origins would change with every tenant.
+- Scope: `infra/cors.ts`, `app.ts`, `config.ts`, the search route. An origin alone opens nothing: the routes still require a token for Tasks' audience, or for a search audience on search.

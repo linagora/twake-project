@@ -11,12 +11,14 @@ import {
 import { openStream } from '../../testing/stream.ts'
 import { bumpBoard } from '../boards/index.ts'
 
+const CHAT_ORIGIN = 'https://chat.example.com'
+
 let api: Awaited<ReturnType<typeof startApp>>
 let baseUrl: string
 const { sql, db } = createDb(inject('databaseUrl'))
 
 beforeAll(async () => {
-  api = await startApp()
+  api = await startApp({ allowedOrigins: [CHAT_ORIGIN] })
   baseUrl = await api.listen()
 })
 
@@ -51,6 +53,23 @@ async function nextVersion(stream: ReturnType<typeof openBoardStream>) {
 }
 
 describe('live board updates', () => {
+  it('lets an allowed origin read the stream', async () => {
+    const alice = aUser()
+    const board = await aBoardOf(alice)
+    const stream = openStream(
+      `${baseUrl}/api/boards/${board.id}/events`,
+      api.tokenOf(alice),
+      { origin: CHAT_ORIGIN }
+    )
+
+    await stream.messages.next()
+    stream.close()
+
+    const { headers } = await stream.response
+    expect(headers.get('access-control-allow-origin')).toBe(CHAT_ORIGIN)
+    expect(headers.get('content-type')).toBe('text/event-stream')
+  })
+
   it('sends the board version, then each new version as the board changes', async () => {
     const alice = aUser()
     const board = await aBoardOf(alice)
