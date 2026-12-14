@@ -3,6 +3,9 @@ name: End to end
 on:
   pull_request:
     branches: [main]
+    # closed starts a run that skips every job: joining the concurrency group,
+    # it cancels the pull request's run without waiting for a runner.
+    types: [opened, synchronize, reopened, closed]
     paths:
       - 'apps/**'
       - 'packages/api-contract/**'
@@ -26,6 +29,7 @@ permissions:
 
 jobs:
   e2e:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

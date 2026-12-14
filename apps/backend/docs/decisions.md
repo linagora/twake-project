@@ -474,3 +474,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: completes "Tasks behaves the same for every app" (2026-12-14). An app that calls Tasks from a browser needs its origin allowed on the regular routes, and a list per route would grow with every app. Chat runs on one origin per tenant (`https://chat-<org>.tc-apps.<domain>`), so a list of exact origins would change with every tenant.
 - Scope: `infra/cors.ts`, `app.ts`, `config.ts`, the search route. An origin alone opens nothing: the routes still require a token for Tasks' audience, or for a search audience on search.
+
+## 2026-12-14, [Infra] Closing a pull request cancels its runs through their concurrency group
+
+- Decision: each pull request workflow also runs on `closed`, with every job skipped. That run joins the pull request's concurrency group, so GitHub cancels the queued or running checks at once. It replaces the cancelling job of "Closing a pull request cancels its runs" (2026-12-09).
+- Decided by: Khaled Ferjani in chat
+- Why: the cancelling job waited for a runner in the same queue as the runs it had to cancel, so a merged pull request's checks still ran to the end.
+- Scope: `.github/workflows`; runs on `main` and on tags are not touched.
