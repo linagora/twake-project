@@ -448,11 +448,16 @@ describe('notifications', () => {
     })
   })
 
-  it('says when there are none', async () => {
+  it('says when there are none, under a 100 px illustration', async () => {
     renderRoute('/notifications', { boardsApi: fakeBoardsApi() })
 
-    expect(await findEmptyState('No notifications')).toHaveTextContent(
+    const empty = await findEmptyState('No notifications')
+    expect(empty).toHaveTextContent(
       'Follow a task to hear about its changes here.'
     )
+    const illustration = empty.querySelector('[aria-hidden="true"]')
+    if (!illustration) throw new Error('No illustration')
+    const { width, height } = getComputedStyle(illustration)
+    expect([width, height]).toEqual(['100px', '100px'])
   })
 })

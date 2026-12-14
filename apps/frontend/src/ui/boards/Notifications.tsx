@@ -14,6 +14,7 @@ import { useEffect, useReducer, useState, type ReactElement } from 'react'
 import { Link as RouterLink } from 'react-router'
 
 import type { Notification } from '@/application/boards'
+import emptyBell from '@/assets/notifications-empty.svg'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { ListSection } from '@/ds/ListView'
@@ -199,7 +200,8 @@ export function NotificationsScreen(): ReactElement {
       {notifications.isPending && <ListSkeleton label={t('app.loading')} />}
       {notifications.data?.length === 0 && (
         <EmptyState
-          icon={Bell}
+          // Half the Figma export, drawn on a 200 px tile.
+          icon={<img src={emptyBell} alt="" width={66.28} height={77.49} />}
           illustrated
           title={t('notifications.empty')}
           text={t('notifications.emptyHint')}
