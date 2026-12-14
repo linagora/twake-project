@@ -81,19 +81,29 @@ describe('BoardsScreen', () => {
     ).toBeVisible()
   })
 
-  it('opens Archives from the page header below the large breakpoint', async () => {
+  it('titles the page Boards on a phone, with the others under All boards and no header actions', async () => {
     phoneScreen()
-    const { router } = renderRoute('/', { boardsApi: fakeBoardsApi() })
+    renderRoute('/', {
+      boardsApi: fakeBoardsApi([
+        aBoard({ name: 'Design' }),
+        aBoard({ name: 'Front UI', keyPrefix: 'FUI' })
+      ])
+    })
 
-    const actions = (await screen.findByRole('button', { name: 'Create' }))
-      .parentElement
-    if (!actions) throw new Error('No page actions')
-    fireEvent.click(within(actions).getByRole('link', { name: 'Archives' }))
-
-    expect(router.state.location.pathname).toBe('/archives')
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Archives' })
+      await screen.findByRole('heading', { level: 1, name: 'Boards' })
     ).toBeInTheDocument()
+    expect(
+      boardNames(await screen.findByRole('list', { name: 'All boards' }))
+    ).toEqual(['Design', 'Front UI'])
+    expect(
+      screen.queryByText(
+        'Open a board to manage your tasks. Pin the ones you use most often.'
+      )
+    ).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Create' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Create a board/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Archives' })).toBeNull()
   })
 
   it('unarchives an admin board from Archives, which offers to open it', async () => {

@@ -60,7 +60,13 @@ import {
 import { useContrast } from '@/ds/contrast'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
-import { MenuButton, PhoneFab } from '@/ds/PhoneShell'
+import {
+  DrawerTitle,
+  MenuButton,
+  PhoneFab,
+  SearchRow,
+  useNarrowScreen
+} from '@/ds/PhoneShell'
 import { FoldingNavItem, SubNavItem } from '@/ds/SidebarNavItems'
 import { displayName } from '@/domain/person'
 import { SearchField } from '@/ui/agenda/SearchScreen'
@@ -97,6 +103,9 @@ export function AppShell(): ReactElement {
   }
   const search = useRef<HTMLInputElement>(null)
   const { t } = useI18n()
+  const navigate = useNavigate()
+  const narrow = useNarrowScreen()
+  const [creatingBoard, setCreatingBoard] = useState(false)
   const lit = useLitEntry()
   // The phone menu is open on the page it was opened on: the next one, or
   // the same one followed again, closes it. Forgotten on leaving, so that Back
@@ -117,7 +126,14 @@ export function AppShell(): ReactElement {
     <AppFrame
       topBar={<Header searchRef={search} onHelp={showHelp} />}
       fab={
-        <PhoneFab label={t('newTask.open')} onClick={startNewTask}>
+        // The boards page's one action is a new board.
+        <PhoneFab
+          label={t(pathname === '/' ? 'newBoard.title' : 'newTask.open')}
+          onClick={() => {
+            if (pathname === '/') setCreatingBoard(true)
+            else startNewTask()
+          }}
+        >
           <Icon icon={Plus} size={20} />
         </PhoneFab>
       }
@@ -131,14 +147,29 @@ export function AppShell(): ReactElement {
       }}
       sidebar={
         <>
-          {/* Twake Drive's wording; screen readers still hear what it creates. */}
-          <SidebarButton
-            startIcon={<Icon icon={Plus} size={12} />}
-            aria-label={t('newTask.open')}
-            onClick={startNewTask}
-          >
-            {t('newTask.create')}
-          </SidebarButton>
+          {narrow ? (
+            <DrawerTitle
+              title={t('boards.title')}
+              action={
+                <IconButton
+                  color="primary"
+                  aria-label={t('newTask.open')}
+                  onClick={startNewTask}
+                >
+                  <Icon icon={Plus} size={20} />
+                </IconButton>
+              }
+            />
+          ) : (
+            // Twake Drive's wording; screen readers still hear what it creates.
+            <SidebarButton
+              startIcon={<Icon icon={Plus} size={12} />}
+              aria-label={t('newTask.open')}
+              onClick={startNewTask}
+            >
+              {t('newTask.create')}
+            </SidebarButton>
+          )}
           <AppNav boardsLit={lit.boards} boardLit={lit.board} />
           <Recent />
           <Favorites lit={lit.favorite} onOpen={lit.openFavorite} />
@@ -158,6 +189,17 @@ export function AppShell(): ReactElement {
           }}
         />
       )}
+      {creatingBoard && (
+        <NewBoardDialog
+          onClose={() => {
+            setCreatingBoard(false)
+          }}
+          onCreated={board => {
+            setCreatingBoard(false)
+            void navigate(`/boards/${board.id}`, { state: { created: true } })
+          }}
+        />
+      )}
     </AppFrame>
   )
 }
@@ -171,9 +213,10 @@ function Header({
 }): ReactElement {
   const { t } = useI18n()
   const { sdk } = useSession()
+  const narrow = useNarrowScreen()
 
   // Small, as Twake Drive's search in its bar. Phones open the menu beside
-  // it, as Twake Space.
+  // it, on a row of their own under the bar.
   const search = (
     <TopBarSearch>
       <MenuButton />
@@ -182,16 +225,12 @@ function Header({
   )
 
   // The platform bar holds the account.
-  if (sdk) {
-    return (
-      <PlatformBar
-        sdk={sdk}
-        slots={{ search: <div className="u-mh-2">{search}</div> }}
-      />
-    )
-  }
-
-  return (
+  const bar = sdk ? (
+    <PlatformBar
+      sdk={sdk}
+      slots={narrow ? {} : { search: <div className="u-mh-2">{search}</div> }}
+    />
+  ) : (
     <TopBar>
       <Link
         component={RouterLink}
@@ -201,9 +240,18 @@ function Header({
       >
         <BrandMark name={t('app.name')} />
       </Link>
-      {search}
+      {narrow ? <span className="u-flex-grow-1" /> : search}
       <AccountMenu onHelp={onHelp} />
     </TopBar>
+  )
+
+  return narrow ? (
+    <>
+      {bar}
+      <SearchRow>{search}</SearchRow>
+    </>
+  ) : (
+    bar
   )
 }
 
