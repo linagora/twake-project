@@ -4,16 +4,19 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
+  Divider,
   IconButton,
-  TextField
+  TextField,
+  Typography
 } from '@linagora/twake-mui'
 import { useId, useState, type ElementType, type ReactElement } from 'react'
 
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
+import { DialogHeader } from '@/ds/DialogHeader'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
+import { BesideAvatar, FormRows, LabeledField } from '@/ds/LabeledField'
 import { Menu } from '@/ds/Menu'
 import {
   hasOwnCover,
@@ -25,15 +28,17 @@ import {
 } from '@/domain/board'
 import { BackgroundDialog } from '@/ui/boards/Backgrounds'
 import { ArchiveBoardDialog } from '@/ui/boards/ArchiveBoardDialog'
+import { BoardIconButton } from '@/ui/boards/BoardIconButton'
 import {
   useDeleteBoards,
   useRenameBoard,
-  useSetBoardArchived
+  useSetBoardArchived,
+  useSetIcon
 } from '@/ui/queries/boards'
 import { focusOnMount } from '@/ui/focusOnMount'
 import { useI18n } from '@/ui/i18n/useI18n'
 
-type Next = 'rename' | 'archive' | 'background' | 'delete'
+type Next = 'edit' | 'archive' | 'background' | 'delete'
 
 /** The actions on a board, from its card in the list of boards. */
 export function BoardCardMenu({
@@ -103,8 +108,8 @@ export function BoardCardMenu({
             }
           )}
         {isRenamable(board) &&
-          item(EditIcon, t('board.rename'), () => {
-            setNext('rename')
+          item(EditIcon, t('board.edit'), () => {
+            setNext('edit')
           })}
         {isArchivable(board) &&
           item(
@@ -130,8 +135,8 @@ export function BoardCardMenu({
           }}
         />
       )}
-      {dialog === 'rename' && (
-        <RenameBoardDialog
+      {dialog === 'edit' && (
+        <EditBoardDialog
           board={board}
           onClose={() => {
             setDialog(null)
@@ -173,7 +178,7 @@ export function BoardCardMenu({
   )
 }
 
-function RenameBoardDialog({
+function EditBoardDialog({
   board,
   onClose
 }: {
@@ -182,8 +187,11 @@ function RenameBoardDialog({
 }): ReactElement {
   const { t } = useI18n()
   const titleId = useId()
+  const nameId = useId()
   const [name, setName] = useState(board.name)
+  const [icon, setIcon] = useState(board.icon)
   const rename = useRenameBoard(board.id)
+  const saveIcon = useSetIcon(board.id)
 
   return (
     <Dialog open onClose={onClose} aria-labelledby={titleId} size="small">
@@ -191,33 +199,54 @@ function RenameBoardDialog({
         onSubmit={event => {
           event.preventDefault()
           const next = name.trim()
-          if (next === board.name) onClose()
-          else rename.mutate(next, { onSuccess: onClose })
+          void Promise.all([
+            next !== board.name && rename.mutateAsync(next),
+            icon !== board.icon && saveIcon.mutateAsync(icon)
+          ]).then(onClose, () => undefined)
         }}
       >
-        <DialogTitle id={titleId}>{t('board.rename')}</DialogTitle>
-        <DialogContent>
-          <TextField
-            label={t('board.renameName')}
-            value={name}
-            onChange={event => {
-              setName(event.target.value)
-              rename.reset()
-            }}
-            required
-            fullWidth
-            inputRef={focusOnMount}
-            margin="dense"
-            slotProps={{ htmlInput: { maxLength: 100 } }}
-          />
-          {rename.isError && <p role="alert">{t('board.renameFailed')}</p>}
+        <DialogHeader
+          id={titleId}
+          title={t('board.edit')}
+          close={{ label: t('newBoard.close'), onClick: onClose }}
+        />
+        <Divider />
+        <DialogContent className="u-pb-1-half">
+          <FormRows>
+            <BesideAvatar
+              avatar={<BoardIconButton icon={icon} onPick={setIcon} />}
+            >
+              <LabeledField id={nameId} label={t('board.renameName')}>
+                <TextField
+                  id={nameId}
+                  value={name}
+                  onChange={event => {
+                    setName(event.target.value)
+                  }}
+                  required
+                  fullWidth
+                  inputRef={focusOnMount}
+                  slotProps={{ htmlInput: { maxLength: 100 } }}
+                />
+              </LabeledField>
+            </BesideAvatar>
+            {(rename.isError || saveIcon.isError) && (
+              <Typography role="alert" color="error">
+                {t('board.editFailed')}
+              </Typography>
+            )}
+          </FormRows>
         </DialogContent>
+        <Divider />
         <DialogActions>
-          <Button variant="text" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>
             {t('section.cancel')}
           </Button>
-          <Button type="submit" disabled={rename.isPending || !name.trim()}>
-            {t('board.renameSave')}
+          <Button
+            type="submit"
+            disabled={rename.isPending || saveIcon.isPending || !name.trim()}
+          >
+            {t('board.save')}
           </Button>
         </DialogActions>
       </form>

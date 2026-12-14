@@ -374,3 +374,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: issue [#1062](https://github.com/linagora/twake-tasks/issues/1062), from the designers' Figma file (TwakeProject, "board" frame)
 - Why: the blue tint stood out from the board cards, where the design shows a neutral grey card.
 - Scope: `CreateCard` in `ds/TileGrid`, used by `BoardsScreen` only.
+## 2026-12-14, [UX] A board card's menu edits its name and its icon
+
+- Decision: the card menu's "Rename board" becomes "Edit board". Its dialog lays out as the new board dialog: the icon button beside the name. The icon picker of the new board dialog, the edit board dialog and the board settings first offers emoji for projects and teamwork (📋 🚀 🎯 💼 🎨 💻 📅 📊 💡 🛠️ 📁 👥), then the usual ones, and keeps the search. Once an icon is picked, the new and edit board pickers offer "Remove the icon" under the grid; a board without one shows its initials again. The task prefix field of the new board dialog is the small size, and both dialogs keep 24px under their last field.
+- Decided by: agent (issue [#1063](https://github.com/linagora/twake-tasks/issues/1063)), to be confirmed by Khaled Ferjani
+- Why: the icon picked at creation could only change from the board's settings, and the default emoji were reactions, not project markers.
+- Scope: `BoardCardMenu`, `BoardIconButton`, `EmojiPicker`, `NewBoardDialog`, the icon row of `ManageBoard`. The board header's inline rename stays a rename. The picker has no emoji categories.

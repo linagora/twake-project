@@ -377,9 +377,10 @@
     "moveFailed": "Impossibile spostare l’attività.",
     "addFailed": "Impossibile aggiungere l’attività.",
     "rename": "Rinomina bacheca",
+    "edit": "Modifica bacheca",
     "renameName": "Nome della bacheca",
-    "renameSave": "Rinomina",
-    "renameFailed": "Impossibile rinominare la bacheca."
+    "renameFailed": "Impossibile rinominare la bacheca.",
+    "editFailed": "Non è stato possibile salvare la bacheca."
   },
   "task": {
     "template": "Modello",

@@ -54,6 +54,24 @@ const FREQUENT = [
   '1F4CC'
 ]
 
+const PROJECT_ICONS = [
+  '1F4CB',
+  '1F680',
+  '1F3AF',
+  '1F4BC',
+  '1F3A8',
+  '1F4BB',
+  '1F4C5',
+  '1F4CA',
+  '1F4A1',
+  '1F6E0',
+  '1F4C1',
+  '1F465'
+]
+
+/** The usual emoji of a board's icon: projects and teamwork, then the others. */
+export const BOARD_ICONS = [...new Set([...PROJECT_ICONS, ...FREQUENT])]
+
 // The reactions Twake Chat offers first, then 🎉, which throws confetti,
 // written as emojibase writes them so that they match the same emoji picked
 // from the grid.
@@ -124,19 +142,17 @@ function computeRank(emoji: Emoji, query: string): number | null {
 /**
  * The emoji whose name or keywords start with the query, or whose name holds
  * it from the start of one of its words, best matches first.
- * An empty query gives the ones people use most.
+ * An empty query gives the `usual` ones, by default those people use most.
  */
 export function findEmojis(
   emojis: Emoji[],
   query: string,
-  max: number
+  max: number,
+  usual: readonly string[] = FREQUENT
 ): Emoji[] {
   if (query.trim() === '') {
     const byHexcode = new Map(emojis.map(emoji => [emoji.hexcode, emoji]))
-    return FREQUENT.flatMap(hexcode => byHexcode.get(hexcode) ?? []).slice(
-      0,
-      max
-    )
+    return usual.flatMap(hexcode => byHexcode.get(hexcode) ?? []).slice(0, max)
   }
   const wanted = fold(query).trim()
   if (wanted === '') return []

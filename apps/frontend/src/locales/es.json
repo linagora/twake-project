@@ -377,9 +377,10 @@
     "moveFailed": "No se pudo mover la tarea.",
     "addFailed": "No se pudo añadir la tarea.",
     "rename": "Renombrar tablero",
+    "edit": "Editar tablero",
     "renameName": "Nombre del tablero",
-    "renameSave": "Renombrar",
-    "renameFailed": "No se pudo renombrar el tablero."
+    "renameFailed": "No se pudo renombrar el tablero.",
+    "editFailed": "No se pudo guardar el tablero."
   },
   "task": {
     "template": "Plantilla",

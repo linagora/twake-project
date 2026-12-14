@@ -377,9 +377,10 @@
     "moveFailed": "The task could not be moved.",
     "addFailed": "The task could not be added.",
     "rename": "Rename board",
+    "edit": "Edit board",
     "renameName": "Board name",
-    "renameSave": "Rename",
-    "renameFailed": "The board could not be renamed."
+    "renameFailed": "The board could not be renamed.",
+    "editFailed": "The board could not be saved."
   },
   "task": {
     "template": "Template",

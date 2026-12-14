@@ -28,6 +28,7 @@ import { COLUMN_AGGREGATES, type ColumnAggregate } from '@/domain/fields'
 import { BackgroundPicker } from '@/ui/boards/Backgrounds'
 import { summedField } from '@/ui/boards/columnAggregate'
 import { formatDay } from '@/ui/boards/dueLabel'
+import { BOARD_ICONS } from '@/ui/boards/emojis'
 import { FieldSettings, SaveError } from '@/ui/boards/FieldSettings'
 import { useEmojiInput } from '@/ui/boards/useEmojiInput'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -164,7 +165,7 @@ function EndDateSetting({ board }: { board: Board }): ReactElement {
 
 function IconSetting({ board }: { board: Board }): ReactElement {
   const { t } = useI18n()
-  const { emoji } = useEmojiInput()
+  const { emoji } = useEmojiInput(BOARD_ICONS)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const save = useSetIcon(board.id)
   const shown = board.icon ?? t('manage.noIcon')

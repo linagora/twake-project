@@ -377,9 +377,10 @@
     "moveFailed": "Không thể di chuyển công việc.",
     "addFailed": "Không thể thêm công việc.",
     "rename": "Đổi tên bảng",
+    "edit": "Sửa bảng",
     "renameName": "Tên bảng",
-    "renameSave": "Đổi tên",
-    "renameFailed": "Không thể đổi tên bảng."
+    "renameFailed": "Không thể đổi tên bảng.",
+    "editFailed": "Không thể lưu bảng."
   },
   "task": {
     "template": "Mẫu",
