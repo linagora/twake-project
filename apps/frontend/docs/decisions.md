@@ -338,3 +338,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: issue [#1067](https://github.com/linagora/twake-tasks/issues/1067) and the designers' Dates row (Figma node 45:8864 of the TwakeProject file)
 - Why: the filled pen did not match the design, and the app mixed it with outlined icons in the same rows.
 - Scope: the task panel's property rows and description, comments, the New task dialog, template, label, section, field and filter editors, the board and board card menus, the board settings and the avatar picker.
+## 2026-12-14, [UI] The notification settings take the designers' type, icons and spacing
+
+- Decision: the settings section titles take the h5 type and the table headers subtitle2, "Event" in the primary text colour and the switch columns in the secondary one; the active settings tab is bold. Each event shows the frame's outlined icon, 16px drawn in a 20px box in the secondary text colour, centred on its name in the primary text colour and its description in the secondary one. The switches and their column headers are centred, and 24px separates the header's divider from the first event. The email frequency select has 16px corners. The chevron of the select keeps its size, which the frame shows as in the app. The frame's other changes (an "Invitations are always sent immediately" row with switches, the comments event moved under "Email frequency") are left out: issue [#1058](https://github.com/linagora/twake-tasks/issues/1058) asks for styling and to keep the events as they are.
+- Decided by: agent (issue [#1058](https://github.com/linagora/twake-tasks/issues/1058), Figma frame 5:12 of the TwakeProject file), to be confirmed by Khaled Ferjani
+- Why: the notification settings did not match the design's typography, icons and spacing.
+- Scope: `ds/SettingsSection` (also the Templates tab's title and the tabs), `ds/NotificationKindIcons`, `NotificationSettings`.

@@ -52,12 +52,7 @@ export function SettingsSection({
         }}
       >
         <Box sx={{ flex: '1 1 16rem', minWidth: 0 }}>
-          <Typography
-            id={headingId}
-            variant="h6"
-            component="h2"
-            sx={{ fontSize: 16, fontWeight: 500 }}
-          >
+          <Typography id={headingId} variant="h5" component="h2">
             {title}
           </Typography>
           <Typography variant="body1" color="textSecondary" component="p">
@@ -102,7 +97,10 @@ export function SettingsTabs<T extends string>({
         maxWidth: '100%',
         mb: 3,
         '& .MuiTab-root': { minHeight: 40, px: 2 },
-        '&& .MuiTab-root.Mui-selected': { color: 'primary.main' }
+        '&& .MuiTab-root.Mui-selected': {
+          color: 'primary.main',
+          fontWeight: 'fontWeightBold'
+        }
       }}
     >
       {tabs.map(tab => (
@@ -145,14 +143,16 @@ export function SwitchTable({
           overflowWrap: 'anywhere'
         },
         '& td': { borderBottom: 0, py: 1.5 },
-        '& th': { color: 'text.secondary', py: 1.5 }
+        '& th': { typography: 'subtitle2', color: 'text.secondary', py: 2 },
+        '& th:first-of-type': { color: 'text.primary' },
+        '& tbody tr:first-of-type td': { pt: 3 }
       }}
     >
       <TableHead>
         <TableRow>
           <TableCell>{first}</TableCell>
           {rest.map(column => (
-            <TableCell key={column} sx={SWITCH_CELL}>
+            <TableCell key={column} align="center" sx={SWITCH_CELL}>
               {column}
             </TableCell>
           ))}
@@ -180,15 +180,17 @@ export function SwitchRow({
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'flex-start',
-            gap: { xs: 1.5, sm: 3 }
+            alignItems: 'center',
+            gap: { xs: 1.5, sm: 2 }
           }}
         >
-          <Box sx={{ display: 'flex', color: 'text.secondary', pt: 0.25 }}>
+          <Box sx={{ display: 'flex', color: 'text.secondary' }}>
             <Icon icon={icon} size={20} />
           </Box>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="body1">{label}</Typography>
+            <Typography variant="body1" color="textPrimary">
+              {label}
+            </Typography>
             <Typography variant="caption" color="textSecondary" component="p">
               {hint}
             </Typography>
@@ -196,7 +198,7 @@ export function SwitchRow({
         </Box>
       </TableCell>
       {switches.map(each => (
-        <TableCell key={each.key} sx={SWITCH_CELL}>
+        <TableCell key={each.key} align="center" sx={SWITCH_CELL}>
           {each.control}
         </TableCell>
       ))}
@@ -226,16 +228,11 @@ export function SettingsLine({
         rowGap: 1.5,
         mt: 3,
         // A select keeps its width whichever choice it shows.
-        '& .MuiInputBase-root': { minWidth: 230 }
+        '& .MuiInputBase-root': { minWidth: 230, borderRadius: '16px' }
       }}
     >
       <Box sx={{ flex: '1 1 16rem', minWidth: 0 }}>
-        <Typography
-          id={titleId}
-          variant="h6"
-          component="h3"
-          sx={{ fontSize: 16, fontWeight: 500 }}
-        >
+        <Typography id={titleId} variant="h5" component="h3">
           {title}
         </Typography>
         <Typography variant="caption" color="textSecondary" component="p">
