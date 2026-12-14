@@ -49,11 +49,6 @@
     "loadFailed": "Impossibile caricare i modelli.",
     "empty": "Ancora nessun modello",
     "emptyHint": "Salva le attività che crei di continuo, come un report mensile, e avviale con un clic.",
-    "quickStarts": {
-      "monthlyReport": "Report mensile",
-      "newMember": "Arrivo di un nuovo membro",
-      "meetingPrep": "Preparazione della riunione"
-    },
     "labels": "%{smart_count} etichetta |||| %{smart_count} etichette",
     "assignees": "%{smart_count} assegnatario |||| %{smart_count} assegnatari",
     "withDescription": "Descrizione",

@@ -49,11 +49,6 @@
     "loadFailed": "Vorlagen konnten nicht geladen werden.",
     "empty": "Noch keine Vorlagen",
     "emptyHint": "Speichern Sie Aufgaben, die Sie immer wieder anlegen, etwa einen Monatsbericht, und starten Sie sie mit einem Klick.",
-    "quickStarts": {
-      "monthlyReport": "Monatsbericht",
-      "newMember": "Ankunft eines neuen Mitglieds",
-      "meetingPrep": "Besprechungsvorbereitung"
-    },
     "labels": "%{smart_count} Label |||| %{smart_count} Labels",
     "assignees": "%{smart_count} Zuständige(r) |||| %{smart_count} Zuständige",
     "withDescription": "Beschreibung",

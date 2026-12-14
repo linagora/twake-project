@@ -49,11 +49,6 @@
     "loadFailed": "Не удалось загрузить шаблоны.",
     "empty": "Шаблонов пока нет",
     "emptyHint": "Сохраняйте задачи, которые создаёте снова и снова, например ежемесячный отчёт, и запускайте их одним щелчком.",
-    "quickStarts": {
-      "monthlyReport": "Ежемесячный отчёт",
-      "newMember": "Приход нового участника",
-      "meetingPrep": "Подготовка к встрече"
-    },
     "labels": "%{smart_count} метка |||| %{smart_count} метки |||| %{smart_count} меток",
     "assignees": "%{smart_count} исполнитель |||| %{smart_count} исполнителя |||| %{smart_count} исполнителей",
     "withDescription": "Описание",

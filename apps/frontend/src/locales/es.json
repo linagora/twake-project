@@ -49,11 +49,6 @@
     "loadFailed": "No se pudieron cargar las plantillas.",
     "empty": "Aún no hay plantillas",
     "emptyHint": "Guarda las tareas que creas una y otra vez, como un informe mensual, y empiézalas con un clic.",
-    "quickStarts": {
-      "monthlyReport": "Informe mensual",
-      "newMember": "Llegada de un nuevo miembro",
-      "meetingPrep": "Preparación de reunión"
-    },
     "labels": "%{smart_count} etiqueta |||| %{smart_count} etiquetas",
     "assignees": "%{smart_count} responsable |||| %{smart_count} responsables",
     "withDescription": "Descripción",
