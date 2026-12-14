@@ -79,7 +79,7 @@ describe('board layouts', () => {
     renderRoute(`/boards/${board.id}`, { boardsApi })
     await screen.findByRole('heading', { level: 1, name: 'Design' })
     const read = boardsApi.getBoardChanges.getMockImplementation()
-    let answer = () => {}
+    let answer: (() => void) | undefined
     boardsApi.getBoardChanges.mockImplementationOnce(async (boardId, since) => {
       const before = await (read?.(boardId, since) ??
         Promise.reject(new Error('no board')))
@@ -98,7 +98,7 @@ describe('board layouts', () => {
     fireEvent.click(layouts().getByRole('button', { name: 'List' }))
     await screen.findByRole('list', { name: 'In progress' })
     await act(async () => {
-      answer()
+      answer?.()
       await new Promise(resolve => setTimeout(resolve, 20))
     })
 
