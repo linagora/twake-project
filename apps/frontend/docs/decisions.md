@@ -332,63 +332,80 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1066](https://github.com/linagora/twake-tasks/issues/1066)), to be confirmed by Khaled Ferjani
 - Why: on a board without labels the criterion opened an empty menu.
 - Scope: `BoardFilterBar`. The other criteria keep showing whatever their options.
+
 ## 2026-12-14, [UI] Every edit action shows the outlined pencil
 
 - Decision: every edit and rename action shows the outlined pencil of the designers' task panel, which twake-icons lacks: its `Pen` is filled. The app draws it in `ds/EditIcon` from Material's `edit_outlined`, and lint refuses an import of twake-icons' `Pen`.
 - Decided by: issue [#1067](https://github.com/linagora/twake-tasks/issues/1067) and the designers' Dates row (Figma node 45:8864 of the TwakeProject file)
 - Why: the filled pen did not match the design, and the app mixed it with outlined icons in the same rows.
 - Scope: the task panel's property rows and description, comments, the New task dialog, template, label, section, field and filter editors, the board and board card menus, the board settings and the avatar picker.
+
 ## 2026-12-14, [UI] The notification settings take the designers' type, icons and spacing
 
 - Decision: the settings section titles take the h5 type and the table headers subtitle2, "Event" in the primary text colour and the switch columns in the secondary one; the active settings tab is bold. Each event shows the frame's outlined icon, 16px drawn in a 20px box in the secondary text colour, centred on its name in the primary text colour and its description in the secondary one. The switches and their column headers are centred, and 24px separates the header's divider from the first event. The email frequency select has 16px corners. The chevron of the select keeps its size, which the frame shows as in the app. The frame's other changes (an "Invitations are always sent immediately" row with switches, the comments event moved under "Email frequency") are left out: issue [#1058](https://github.com/linagora/twake-tasks/issues/1058) asks for styling and to keep the events as they are.
 - Decided by: agent (issue [#1058](https://github.com/linagora/twake-tasks/issues/1058), Figma frame 5:12 of the TwakeProject file), to be confirmed by Khaled Ferjani
 - Why: the notification settings did not match the design's typography, icons and spacing.
 - Scope: `ds/SettingsSection` (also the Templates tab's title and the tabs), `ds/NotificationKindIcons`, `NotificationSettings`.
+
 ## 2026-12-14, [UI] Settings tabs fit their row instead of scrolling
 
 - Decision: the settings tabs no longer scroll sideways, and the chosen tab's shadow spills out of the grey row. Each tab takes the width of its label, with tighter padding on a phone; a row still too wide for the screen shortens its labels with an ellipsis. The chosen tab's label is semibold (`subtitle2`), as in the design library's tab.
 - Decided by: agent (issue [#1057](https://github.com/linagora/twake-tasks/issues/1057)), to be confirmed by Khaled Ferjani
 - Why: a scrolling row clips what overflows it, which cut the chosen tab's shadow into a hard edge. With two tabs left, the row fits a 360 px screen in every locale; only German at 320 px shortens its labels.
 - Scope: the settings tabs only. A third tab would need the row checked on a phone again.
+
 ## 2026-12-14, [UI] The templates empty state draws a 100 px illustration
 
 - Decision: the empty state of Settings, Templates draws its illustration as a 100 px tile with a 60 px icon, centred, 16 px above the title, as twake-mui's own illustrated empty state.
 - Decided by: agent (issue [#1059](https://github.com/linagora/twake-tasks/issues/1059)), to be confirmed by Khaled Ferjani
 - Why: the issue asks for 100 × 100 px there; at 160 px the illustration outweighs a state that sits in a section of the page.
 - Scope: Settings, Templates only. The full page empty states (boards, archives, bin, agenda, filters) keep their 160 px illustration.
+
 ## 2026-12-14, [UX] The templates empty state offers no quick starts
 
 - Decision: with no template, the Templates tab shows its empty state with no suggestion buttons; "New template" stays the way to make one. This replaces the quick starts of "Settings show one tab at a time" (2026-12-08).
 - Decided by: the designers (issue [#1060](https://github.com/linagora/twake-tasks/issues/1060)), applied by an agent, to be confirmed by Khaled Ferjani
 - Why: the quick starts only filled the title, and the designers ask to remove them unless they open a complete template; the Figma frame still shows them.
 - Scope: the Templates tab of the settings page.
+
 ## 2026-12-14, [UI] The sidebar names its boards entry "Boards" and sets nested entries one step in
 
 - Decision: replaces, in "The sidebar takes the designers' icons and names, and a page title keeps its place" (2026-12-09), "the sidebar's Boards entry is named All boards" and "All boards keeps its fold arrow beside the +". The sidebar entry is named "Boards" ("Tableaux" in French, the boards title in every locale). Its fold arrow sits 4px after its name and the + at the right end of the row; the name ends with an ellipsis before either is pushed out. Filters places its fold arrow the same way. A board under Boards and a favourite filter under Filters sit 16px in from their parent, not twake-mui's secondary 32px.
 - Decided by: Swann (designer), issue [#1061](https://github.com/linagora/twake-tasks/issues/1061). Keeping the boards page title, breadcrumb, shortcut help and embed list as "All boards" is the agent's reading of an issue that names the sidebar only, to be confirmed by Khaled Ferjani.
 - Why: nested entries sat two levels in, wasting width, and a long boards name in some languages ran under the arrow and the +.
 - Scope: `AppShell` (`BoardsNav`, `FiltersNav`), `ds/SidebarNavItems`.
+
 ## 2026-12-14, [UI] The create card sits on the page background
 
 - Decision: the boards page's "Create a board" card takes the `background.default` color instead of the primary tint, with a 16px plus in its white icon box, its title in `text.primary` and its hint in `text.secondary`. It keeps the height and radius of the board cards, and dark mode follows the same tokens.
 - Decided by: issue [#1062](https://github.com/linagora/twake-tasks/issues/1062), from the designers' Figma file (TwakeProject, "board" frame)
 - Why: the blue tint stood out from the board cards, where the design shows a neutral grey card.
 - Scope: `CreateCard` in `ds/TileGrid`, used by `BoardsScreen` only.
+
 ## 2026-12-14, [UX] A board card's menu edits its name and its icon
 
 - Decision: the card menu's "Rename board" becomes "Edit board". Its dialog lays out as the new board dialog: the icon button beside the name. The icon picker of the new board dialog, the edit board dialog and the board settings first offers emoji for projects and teamwork (📋 🚀 🎯 💼 🎨 💻 📅 📊 💡 🛠️ 📁 👥), then the usual ones, and keeps the search. Once an icon is picked, the new and edit board pickers offer "Remove the icon" under the grid; a board without one shows its initials again. The task prefix field of the new board dialog is the small size, and both dialogs keep 24px under their last field.
 - Decided by: agent (issue [#1063](https://github.com/linagora/twake-tasks/issues/1063)), to be confirmed by Khaled Ferjani
 - Why: the icon picked at creation could only change from the board's settings, and the default emoji were reactions, not project markers.
 - Scope: `BoardCardMenu`, `BoardIconButton`, `EmojiPicker`, `NewBoardDialog`, the icon row of `ManageBoard`. The board header's inline rename stays a rename. The picker has no emoji categories.
+
 ## 2026-12-14, [UI] Below lg, the boards page is titled Boards and its floating button creates a board
 
 - Decision: replaces, in "The phone board header redesign keeps what the header offered" (2026-12-09), "Below the `lg` breakpoint, the boards page header has an Archives button beside Create". Below lg, the menu and the search sit on their own row under the top bar, the search filling it. The boards page is titled "Boards", without its subtitle, Create, Archives or the "Create a board" card, and lists the boards that are not favorites under "All boards"; on a phone the page keeps the breadcrumb's 16px margins. Its floating + creates a board; on every other page it still creates a task. The menu drawer starts with a "Boards" title and a + that creates a task, in place of the sidebar's Create button. On a touch screen a board card's menu sits right of its star. Wide screens are unchanged.
 - Decided by: Swann Maillard, issue [#1064](https://github.com/linagora/twake-tasks/issues/1064), Figma TwakeProject frames 92-71 and 104-6701
 - Why: the phone page repeated the actions the drawer and the floating button already gave, and its header, margins and card controls did not match the mobile design.
 - Scope: `AppShell`, `BoardsScreen`, `ds/PhoneShell`, `ds/TileGrid`. Archives stays in the drawer. The unstarred star stays on a phone card (the frame shows none), since the card's menu cannot star a board. The board page header already matched frames 104-7062 and 104-8091.
+
 ## 2026-12-14, [UI] A page's empty state is centered, with a 100 px tile
 
 - Decision: the empty state of Boards, Archives, Bin, Today, Future, My tasks, Filters, a saved filter and Notifications is the design's tile, a 100 px white icon on a grey square, 16 px above its title, centered across and down the room the page leaves under its header. Boards and Notifications, which had a small round badge, take the tile too.
 - Decided by: agent (issue [#1053](https://github.com/linagora/twake-tasks/issues/1053)), from the Notifications frame of the TwakeProject Figma file, to be confirmed by Khaled Ferjani
 - Why: the tile was 160 px and sat near the top of the page, out of step with the design and from one page to the next.
 - Scope: `EmptyState` with `illustrated`, `AppFrame`. The small states inside cards, dialogs, settings and the embed keep their round badge and place.
+
+## 2026-12-14, [UI] The Notifications empty state draws the designed bell
+
+- Decision: with no notification, the page's empty state tile holds the filled white bell exported from Figma, in place of the bell icon.
+- Decided by: issue [#1054](https://github.com/linagora/twake-tasks/issues/1054), from the TwakeSpace Figma illustration (node 1753:53653)
+- Why: the round blue bell read as a plain icon, not the designed illustration.
+- Scope: the Notifications page only. The tile and its place come from "A page's empty state is centered, with a 100 px tile".
