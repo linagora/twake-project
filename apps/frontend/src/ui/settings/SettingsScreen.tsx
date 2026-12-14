@@ -162,7 +162,7 @@ function TemplateSettings(): ReactElement {
       {!failed && !loading && groups.length === 0 && (
         <EmptyState
           icon={Mosaic}
-          illustrated
+          illustrated="small"
           title={t('templates.empty')}
           text={t('templates.emptyHint')}
           action={

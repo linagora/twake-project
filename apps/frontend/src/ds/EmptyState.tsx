@@ -22,12 +22,14 @@ export function EmptyState({
   text?: string
   action?: ReactNode
   compact?: boolean
-  illustrated?: boolean
+  /** small: the 100 px tile of a state that sits in a section of a page. */
+  illustrated?: boolean | 'small'
   tone?: 'default' | 'error'
   /** The title is the page's own, for a page that is only this state. */
   heading?: boolean
 }): ReactElement {
-  const badge = illustrated ? 160 : compact ? 40 : 64
+  const small = illustrated === 'small'
+  const badge = small ? 100 : illustrated ? 160 : compact ? 40 : 64
   return (
     <Empty
       role={tone === 'error' ? 'alert' : 'status'}
@@ -52,7 +54,10 @@ export function EmptyState({
               : undefined
           }}
         >
-          <Icon icon={icon} size={illustrated ? 100 : compact ? 18 : 28} />
+          <Icon
+            icon={icon}
+            size={small ? 60 : illustrated ? 100 : compact ? 18 : 28}
+          />
         </Box>
       }
       title={title}
@@ -72,7 +77,7 @@ export function EmptyState({
         '& .Empty-icon': {
           display: 'flex',
           height: badge,
-          mb: illustrated ? 5 : compact ? 1 : 2
+          mb: illustrated && !small ? 5 : compact ? 1 : 2
         }
       }}
     >

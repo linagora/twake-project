@@ -38,6 +38,16 @@ describe('SettingsScreen', () => {
     ).toBeVisible()
   })
 
+  it('draws the empty templates illustration as a 100 px tile', async () => {
+    renderRoute('/settings#templates', aSetup())
+
+    const empty = await findEmptyState('No templates for now')
+    expect(empty.querySelector('svg')?.parentElement).toHaveStyle({
+      width: '100px',
+      height: '100px'
+    })
+  })
+
   it('lists each project’s templates', async () => {
     const { design, boardsApi } = aSetup()
     await boardsApi.createTemplate(design.project.id, {
