@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { inDays, localToday, localZone } from '@/ui/boards/dueLabel'
 import { aBoard, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { fakeSession, fakeUser } from '@/testing/fakeSession'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { typeRichText } from '@/testing/richText'
 
@@ -10,7 +11,8 @@ async function openNewTask(
   seed?: (
     boardsApi: ReturnType<typeof fakeBoardsApi>,
     design: ReturnType<typeof aBoard>
-  ) => Promise<unknown>
+  ) => Promise<unknown>,
+  options: Omit<Parameters<typeof renderRoute>[1], 'boardsApi'> = {}
 ) {
   const inbox = aBoard({
     name: 'Inbox',
@@ -26,7 +28,7 @@ async function openNewTask(
   })
   const boardsApi = fakeBoardsApi([inbox, design])
   await seed?.(boardsApi, design)
-  renderRoute(`/boards/${design.id}`, { boardsApi })
+  renderRoute(`/boards/${design.id}`, { ...options, boardsApi })
   fireEvent.click(await screen.findByRole('button', { name: 'Create task' }))
   const dialog = within(
     await screen.findByRole('dialog', { name: 'Create a task' })
@@ -204,6 +206,20 @@ describe('NewTaskDialog', () => {
 
     expect(title()).not.toHaveFocus()
     expect(title()).toHaveValue('')
+  })
+
+  it('offers Twake Drive and emoji right after the link in the description toolbar', async () => {
+    const { dialog } = await openNewTask(undefined, {
+      session: fakeSession(() => Promise.resolve(fakeUser('id-token'))),
+      drivePicker: () => ({ pick: vi.fn(), stop: vi.fn() })
+    })
+
+    const tools = within(
+      dialog.getByRole('toolbar', { name: 'Formatting' })
+    ).getAllByRole('button')
+    expect(
+      tools.slice(-3).map(tool => tool.getAttribute('aria-label'))
+    ).toEqual(['Link', 'Link a file from Twake Drive', 'Emoji'])
   })
 
   it('sets the description, assignees, labels, due date and priority', async () => {

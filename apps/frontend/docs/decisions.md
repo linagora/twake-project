@@ -423,3 +423,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1055](https://github.com/linagora/twake-tasks/issues/1055)), to be confirmed by Khaled Ferjani
 - Why: the issue asks for one layout on both pages.
 - Scope: the `/bin` page, `BinnedBoards`, `ArchivesActions`, `ds/TileGrid` `BoardCard`. `ds/BoardRows` is removed, the Bin was its only user.
+
+## 2026-12-14, [UI] The description toolbar groups the link, Drive and emoji buttons
+
+- Decision: in every task description editor (the create task dialog, the task panel on the board and the full task page) and in comments, the Twake Drive and emoji buttons sit right after the link button, in the same group, with no separator before the emoji. Each toolbar button shows the name of its action as a tooltip on hover. On a narrow screen the buttons wrap onto a second row instead of running past the edge. Image upload, also asked in the issue, is left out until where the file is stored and who can read it are decided.
+- Decided by: issue [#1071](https://github.com/linagora/twake-tasks/issues/1071), from its design images; image upload put on hold by Khaled Ferjani
+- Why: the create task dialog had neither button, and the buttons named their action to screen readers only.
+- Scope: `ds/RichTextToolbar`, `NewTaskDialog`. The template dialog keeps its toolbar without Drive and emoji. The create task form another app opens through an intent offers emoji but not Drive, whose own intent has not been tried from inside one.

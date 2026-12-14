@@ -11,7 +11,8 @@ import {
   Divider,
   IconButton,
   InputBase,
-  Popover
+  Popover,
+  Tooltip
 } from '@linagora/twake-mui'
 import { useEditorState, type Editor } from '@tiptap/react'
 import {
@@ -111,7 +112,7 @@ export function Toolbar({
       sx={{
         display: 'flex',
         alignItems: 'center',
-        flex: '1 0 auto',
+        flex: '1 1 auto',
         flexWrap: 'wrap',
         gap: 0.25,
         px: 0.5,
@@ -284,7 +285,6 @@ export function Toolbar({
       </Popover>
       {emoji && (
         <>
-          <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.5 }} />
           <Tool
             label={emoji.labels.open}
             pressed={emojiAnchor !== null}
@@ -322,24 +322,26 @@ function Tool({
   children: ReactNode
 }): ReactElement {
   return (
-    <IconButton
-      size="small"
-      aria-label={label}
-      aria-pressed={pressed}
-      onMouseDown={event => {
-        event.preventDefault()
-      }}
-      onClick={onClick}
-      sx={{
-        width: 28,
-        height: 28,
-        borderRadius: 1,
-        fontSize: 14,
-        color: pressed ? 'primary.main' : 'text.secondary',
-        bgcolor: pressed ? 'action.selected' : 'transparent'
-      }}
-    >
-      {children}
-    </IconButton>
+    <Tooltip title={label} disableInteractive>
+      <IconButton
+        size="small"
+        aria-label={label}
+        aria-pressed={pressed}
+        onMouseDown={event => {
+          event.preventDefault()
+        }}
+        onClick={onClick}
+        sx={{
+          width: 28,
+          height: 28,
+          borderRadius: 1,
+          fontSize: 14,
+          color: pressed ? 'primary.main' : 'text.secondary',
+          bgcolor: pressed ? 'action.selected' : 'transparent'
+        }}
+      >
+        {children}
+      </IconButton>
+    </Tooltip>
   )
 }
