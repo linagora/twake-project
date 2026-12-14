@@ -7,6 +7,20 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { Icon, type IconProps } from '@/ds/Icon'
 
+const FILLS_PAGE = 'data-fills-page'
+
+/**
+ * For the box a page scrolls in: each box down to the page's empty state
+ * stretches, which leaves the state the room under the header to center in.
+ */
+export const CENTERS_EMPTY_STATE = {
+  [`&:has([${FILLS_PAGE}]), & :has([${FILLS_PAGE}])`]: {
+    display: 'flex',
+    flexDirection: 'column'
+  },
+  [`& :has([${FILLS_PAGE}])`]: { flex: '1 0 auto' }
+} as const
+
 export function EmptyState({
   icon,
   title,
@@ -22,43 +36,38 @@ export function EmptyState({
   text?: string
   action?: ReactNode
   compact?: boolean
-  /** small: the 100 px tile of a state that sits in a section of a page. */
+  /** small: a state in a section of a page, which does not center in the page. */
   illustrated?: boolean | 'small'
   tone?: 'default' | 'error'
   /** The title is the page's own, for a page that is only this state. */
   heading?: boolean
 }): ReactElement {
-  const small = illustrated === 'small'
-  const badge = small ? 100 : illustrated ? 160 : compact ? 40 : 64
+  const badge = illustrated ? 100 : compact ? 40 : 64
   return (
     <Empty
       role={tone === 'error' ? 'alert' : 'status'}
+      {...(illustrated === true && { [FILLS_PAGE]: '' })}
+      iconLook={illustrated ? 'tile' : 'plain'}
       icon={
-        <Box
-          aria-hidden
-          sx={{
-            width: badge,
-            height: badge,
-            borderRadius: illustrated ? '33%' : '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            bgcolor: illustrated ? 'action.selected' : 'action.hover',
-            color: illustrated
-              ? 'common.white'
-              : tone === 'error'
-                ? 'error.main'
-                : 'primary.main',
-            '& svg': illustrated
-              ? { filter: 'drop-shadow(0 2px 10px rgb(0 0 0 / 10%))' }
-              : undefined
-          }}
-        >
-          <Icon
-            icon={icon}
-            size={small ? 60 : illustrated ? 100 : compact ? 18 : 28}
-          />
-        </Box>
+        illustrated ? (
+          icon
+        ) : (
+          <Box
+            aria-hidden
+            sx={{
+              width: badge,
+              height: badge,
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              bgcolor: 'action.hover',
+              color: tone === 'error' ? 'error.main' : 'primary.main'
+            }}
+          >
+            <Icon icon={icon} size={compact ? 18 : 28} />
+          </Box>
+        )
       }
       title={title}
       text={text}
@@ -77,7 +86,7 @@ export function EmptyState({
         '& .Empty-icon': {
           display: 'flex',
           height: badge,
-          mb: illustrated && !small ? 5 : compact ? 1 : 2
+          mb: compact ? 1 : 2
         }
       }}
     >
