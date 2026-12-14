@@ -151,7 +151,10 @@ export function registerViews(
       method: 'GET',
       url: '/search',
       access: self,
-      onRequest: allowOrigins(app, '/search', deps.searchAllowedOrigins),
+      onRequest: allowOrigins(app, '/search', deps.searchAllowedOrigins, {
+        methods: 'GET',
+        headers: 'Authorization'
+      }),
       config: { searchTokens: true },
       query: searchQuery,
       response: searchResponse,

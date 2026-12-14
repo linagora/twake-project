@@ -4,6 +4,7 @@ import { boardBudgets } from './budgets.ts'
 import type { RateLimits } from './config.ts'
 import { versionStreams, type Changes } from './infra/changes.ts'
 import type { ContactSearch } from './infra/contacts.ts'
+import { allowOrigins } from './infra/cors.ts'
 import type { Db } from './infra/db.ts'
 import { createServer } from './infra/http.ts'
 import type { Metrics } from './infra/metrics.ts'
@@ -35,6 +36,9 @@ export async function buildApp(deps: {
   boardChanges: Changes
   provider: IdentityProvider
   authenticate: Authenticate
+  // The origins of other apps whose pages may call the API.
+  allowedOrigins: readonly string[]
+  // More origins, for the search alone.
   searchAllowedOrigins: readonly string[]
   searchMinLength: number
   appUrl: string
@@ -68,6 +72,14 @@ export async function buildApp(deps: {
   // The frontend serves its own routes, such as /boards/<id>, on the same origin.
   await app.register(
     api => {
+      // Before the routes, so that a page can read a refusal too.
+      api.addHook(
+        'onRequest',
+        allowOrigins(api, '/*', deps.allowedOrigins, {
+          methods: 'GET, POST, PUT, PATCH, DELETE',
+          headers: 'Authorization, Content-Type'
+        })
+      )
       const { requireIdentity } = registerAuth(api, {
         authenticate: deps.authenticate,
         provider: deps.provider,
@@ -109,7 +121,10 @@ export async function buildApp(deps: {
       registerViews(api, {
         db: deps.db,
         requireIdentity,
-        searchAllowedOrigins: deps.searchAllowedOrigins,
+        searchAllowedOrigins: [
+          ...deps.allowedOrigins,
+          ...deps.searchAllowedOrigins
+        ],
         searchMinLength: deps.searchMinLength,
         savedFilters: deps.limits?.savedFilters ?? 0
       })

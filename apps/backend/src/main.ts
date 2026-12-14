@@ -127,6 +127,7 @@ const server = await buildApp({
       searchAudiences: config.OIDC_SEARCH_AUDIENCES
     }
   })),
+  allowedOrigins: config.API_ALLOWED_ORIGINS,
   searchAllowedOrigins: config.SEARCH_ALLOWED_ORIGINS,
   searchMinLength: config.SEARCH_MIN_LENGTH,
   appUrl: config.APP_URL,

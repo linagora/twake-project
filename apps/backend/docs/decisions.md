@@ -467,3 +467,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: Tasks keeps one behaviour whatever app calls it, and the next app needs no change in Tasks. The SSO decides which apps can act on Tasks.
 - Scope: SSO configuration only. Browser calls from another app also need allowed origins on the API, which this entry doesn't cover.
+
+## 2026-12-14, [Architecture] One list of allowed origins for the whole API
+
+- Decision: `API_ALLOWED_ORIGINS` lists the origins whose pages may call every `/api` route from the browser, empty by default. `SEARCH_ALLOWED_ORIGINS` stays, for the search alone. Refusals carry the CORS headers too; credentials stay off, since the token travels in the `Authorization` header.
+- Decided by: Khaled Ferjani (one setting for the whole API, not one per route); keeping the search list by Clément Guyon's Claude Code session, to be confirmed by Khaled Ferjani
+- Why: an app that holds a token for Tasks' audience ("Tasks behaves the same for every app", 2026-12-14) calls the regular API from its page. The search list is kept so that TwakeSpace, which only searches, gains no access and its deployments need no change.
+- Scope: `config.ts`, `app.ts`, `cors.ts`. The chart has to pass the variable.

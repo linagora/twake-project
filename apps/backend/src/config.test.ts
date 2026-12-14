@@ -169,6 +169,38 @@ describe('the search settings', () => {
   })
 })
 
+describe('the API origins setting', () => {
+  it('opens the API to no origin by default', () => {
+    expect(loadConfig(required).API_ALLOWED_ORIGINS).toEqual([])
+  })
+
+  it('reads a comma separated list, apart from the search one', () => {
+    expect(
+      loadConfig({
+        ...required,
+        API_ALLOWED_ORIGINS: 'https://chat.example.com, http://localhost:5173',
+        SEARCH_ALLOWED_ORIGINS: 'https://space.example.com'
+      })
+    ).toMatchObject({
+      API_ALLOWED_ORIGINS: [
+        'https://chat.example.com',
+        'http://localhost:5173'
+      ],
+      SEARCH_ALLOWED_ORIGINS: ['https://space.example.com']
+    })
+  })
+
+  it.each([
+    ['a path', 'https://chat.example.com/'],
+    ['no scheme', 'chat.example.com'],
+    ['a wildcard', '*']
+  ])('refuse an origin with %s', (_case, origin) => {
+    expect(() =>
+      loadConfig({ ...required, API_ALLOWED_ORIGINS: origin })
+    ).toThrow(/API_ALLOWED_ORIGINS/)
+  })
+})
+
 describe('the migration setting', () => {
   it('migrates at start by default', () => {
     expect(loadConfig(required).MIGRATE_ON_START).toBe(true)
