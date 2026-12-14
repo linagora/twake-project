@@ -49,7 +49,6 @@ import {
   AppFrame,
   BrandMark,
   CountBadge,
-  NavActions,
   OneLineNavText,
   SidebarButton,
   SidebarNav,
@@ -62,6 +61,7 @@ import { useContrast } from '@/ds/contrast'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
 import { MenuButton, PhoneFab } from '@/ds/PhoneShell'
+import { FoldingNavItem, SubNavItem } from '@/ds/SidebarNavItems'
 import { displayName } from '@/domain/person'
 import { SearchField } from '@/ui/agenda/SearchScreen'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
@@ -493,9 +493,9 @@ function FoldButton({
   )
 }
 
-// All boards, then each active board under it, as the address books of Twake
-// Contacts; its arrow folds them away and its + makes a board. Folded, All
-// boards stays lit on a board.
+// Boards, then each active board under it, as the address books of Twake
+// Contacts; its arrow folds them away and its + makes a board. Folded, Boards
+// stays lit on a board.
 function BoardsNav({
   boardsLit,
   boardLit
@@ -515,36 +515,34 @@ function BoardsNav({
 
   return (
     <>
-      <NavItem
+      <FoldingNavItem
         secondaryAction={
-          <NavActions>
-            <FoldButton
-              folded={folded}
-              label={t(folded ? 'boards.unfold' : 'boards.fold')}
-              onClick={toggleFolded}
-            />
-            <Tooltip disableInteractive title={t('newBoard.title')}>
-              <IconButton
-                size="xsmall"
-                aria-label={t('newBoard.title')}
-                onClick={() => {
-                  setCreating(true)
-                }}
-              >
-                <Icon icon={Plus} size={14} />
-              </IconButton>
-            </Tooltip>
-          </NavActions>
+          <Tooltip disableInteractive title={t('newBoard.title')}>
+            <IconButton
+              size="xsmall"
+              aria-label={t('newBoard.title')}
+              onClick={() => {
+                setCreating(true)
+              }}
+            >
+              <Icon icon={Plus} size={14} />
+            </IconButton>
+          </Tooltip>
         }
       >
         <SidebarLink to="/" active={boardsLit && (folded || !boardLit)}>
           <NavIcon icon={BoardNavIcon} />
-          <NavText>{t('boards.allBoards')}</NavText>
+          <OneLineNavText>{t('boards.title')}</OneLineNavText>
         </SidebarLink>
-      </NavItem>
+        <FoldButton
+          folded={folded}
+          label={t(folded ? 'boards.unfold' : 'boards.fold')}
+          onClick={toggleFolded}
+        />
+      </FoldingNavItem>
       {!folded &&
         boards.map(board => (
-          <NavItem key={board.id} variant="secondary">
+          <SubNavItem key={board.id} variant="secondary">
             <SidebarLink
               to={`/boards/${board.id}`}
               active={board.id === boardLit}
@@ -552,7 +550,7 @@ function BoardsNav({
               <NavIcon icon={BoardNavIcon} />
               <OneLineNavText>{board.name}</OneLineNavText>
             </SidebarLink>
-          </NavItem>
+          </SubNavItem>
         ))}
       {creating && (
         <NewBoardDialog
@@ -580,27 +578,24 @@ function FiltersNav(): ReactElement {
 
   return (
     <>
-      <NavItem
-        secondaryAction={
-          favorites.length > 0 && (
-            <FoldButton
-              folded={folded}
-              label={t(folded ? 'filters.unfold' : 'filters.fold')}
-              onClick={toggleFolded}
-            />
-          )
-        }
-      >
+      <FoldingNavItem>
         <SidebarLink
           to="/filters"
           active={onFilters && !listed.some(filter => filter.id === openId)}
         >
           <NavIcon icon={Filter} />
-          <NavText>{t('filters.title')}</NavText>
+          <OneLineNavText>{t('filters.title')}</OneLineNavText>
         </SidebarLink>
-      </NavItem>
+        {favorites.length > 0 && (
+          <FoldButton
+            folded={folded}
+            label={t(folded ? 'filters.unfold' : 'filters.fold')}
+            onClick={toggleFolded}
+          />
+        )}
+      </FoldingNavItem>
       {listed.map(filter => (
-        <NavItem key={filter.id} variant="secondary">
+        <SubNavItem key={filter.id} variant="secondary">
           <SidebarLink
             to={`/filters/${filter.id}`}
             active={filter.id === openId}
@@ -608,7 +603,7 @@ function FiltersNav(): ReactElement {
             <NavIcon icon={Filter} />
             <OneLineNavText>{filter.name}</OneLineNavText>
           </SidebarLink>
-        </NavItem>
+        </SubNavItem>
       ))}
     </>
   )

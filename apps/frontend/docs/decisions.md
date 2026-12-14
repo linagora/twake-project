@@ -362,3 +362,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: the designers (issue [#1060](https://github.com/linagora/twake-tasks/issues/1060)), applied by an agent, to be confirmed by Khaled Ferjani
 - Why: the quick starts only filled the title, and the designers ask to remove them unless they open a complete template; the Figma frame still shows them.
 - Scope: the Templates tab of the settings page.
+## 2026-12-14, [UI] The sidebar names its boards entry "Boards" and sets nested entries one step in
+
+- Decision: replaces, in "The sidebar takes the designers' icons and names, and a page title keeps its place" (2026-12-09), "the sidebar's Boards entry is named All boards" and "All boards keeps its fold arrow beside the +". The sidebar entry is named "Boards" ("Tableaux" in French, the boards title in every locale). Its fold arrow sits 4px after its name and the + at the right end of the row; the name ends with an ellipsis before either is pushed out. Filters places its fold arrow the same way. A board under Boards and a favourite filter under Filters sit 16px in from their parent, not twake-mui's secondary 32px.
+- Decided by: Swann (designer), issue [#1061](https://github.com/linagora/twake-tasks/issues/1061). Keeping the boards page title, breadcrumb, shortcut help and embed list as "All boards" is the agent's reading of an issue that names the sidebar only, to be confirmed by Khaled Ferjani.
+- Why: nested entries sat two levels in, wasting width, and a long boards name in some languages ran under the arrow and the +.
+- Scope: `AppShell` (`BoardsNav`, `FiltersNav`), `ds/SidebarNavItems`.

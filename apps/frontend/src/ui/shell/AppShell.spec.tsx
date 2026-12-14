@@ -280,7 +280,7 @@ describe('AppShell', () => {
       )
     ).toEqual([['/archives'], ['/settings'], ['/bin']])
     expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual([
-      'All boards',
+      'Boards',
       'Today',
       'Future',
       'My tasks',
@@ -291,7 +291,7 @@ describe('AppShell', () => {
       'aria-current',
       'page'
     )
-    expect(nav.getByRole('link', { name: 'All boards' })).not.toHaveAttribute(
+    expect(nav.getByRole('link', { name: 'Boards' })).not.toHaveAttribute(
       'aria-current'
     )
   })
@@ -309,7 +309,7 @@ describe('AppShell', () => {
     expect(
       within(screen.getByRole('list', { name: 'Main menu' })).getByRole(
         'link',
-        { name: 'All boards' }
+        { name: 'Boards' }
       )
     ).not.toHaveAttribute('aria-current')
   })
@@ -370,7 +370,7 @@ describe('AppShell', () => {
       await screen.findByRole('list', { name: 'Favorites' })
     )
     const favourite = await favourites.findByRole('link', { name: 'Launch' })
-    const boards = nav.getByRole('link', { name: 'All boards' })
+    const boards = nav.getByRole('link', { name: 'Boards' })
     expect(boards).toHaveAttribute('aria-current', 'page')
     fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
     const listed = await nav.findByRole('link', { name: 'Launch' })
@@ -414,7 +414,7 @@ describe('AppShell', () => {
       expect(
         within(screen.getByRole('list', { name: 'Main menu' })).getByRole(
           'link',
-          { name: 'All boards' }
+          { name: 'Boards' }
         )
       ).not.toHaveAttribute('aria-current')
     }
@@ -444,6 +444,20 @@ describe('AppShell', () => {
     expect(favourite).not.toHaveAttribute('aria-current')
   })
 
+  it('names its boards entry Boards and sets each board one step in from it', async () => {
+    const boardsApi = fakeBoardsApi([
+      { ...aBoard(), id: 'board-1', name: 'Launch' }
+    ])
+    renderRoute('/today', { boardsApi })
+
+    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
+    expect(nav.getByRole('link', { name: 'Boards' })).toBeInTheDocument()
+    fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
+    const listed = await nav.findByRole('link', { name: 'Launch' })
+
+    expect(listed.closest('li')).toHaveStyle({ paddingLeft: '16px' })
+  })
+
   it('lists the active boards under Boards, by name, and marks the current one', async () => {
     const boardsApi = fakeBoardsApi([
       { ...aBoard(), id: 'board-1', name: 'Launch' },
@@ -471,7 +485,7 @@ describe('AppShell', () => {
       'aria-current',
       'page'
     )
-    expect(nav.getByRole('link', { name: 'All boards' })).not.toHaveAttribute(
+    expect(nav.getByRole('link', { name: 'Boards' })).not.toHaveAttribute(
       'aria-current'
     )
   })
