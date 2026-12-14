@@ -1,10 +1,13 @@
+import { Trash } from '@linagora/twake-icons'
 import { screen } from '@testing-library/react'
 import { useContext, type ReactElement } from 'react'
 import { createPortal } from 'react-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { AppFrame } from '@/ds/AppFrame'
+import { EmptyState } from '@/ds/EmptyState'
 import { PanelHostContext } from '@/ds/SidePanel'
+import { findEmptyState } from '@/testing/emptyState'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('AppFrame', () => {
@@ -47,6 +50,40 @@ describe('AppFrame', () => {
     expect((await screen.findByText('Body')).parentElement).toHaveStyle({
       overflow: 'auto',
       scrollbarGutter: 'stable'
+    })
+  })
+
+  it("centers a page's empty state in the room under its header", async () => {
+    renderWithProviders(
+      <AppFrame
+        topBar={<header>Top</header>}
+        sidebar={<nav>Side</nav>}
+        menu={{ label: 'Menu', open: false, setOpen: () => undefined }}
+        fab={null}
+        skipLabel="Skip to content"
+      >
+        <main>
+          <h1>Bin</h1>
+          <EmptyState icon={Trash} illustrated title="The bin is empty" />
+        </main>
+      </AppFrame>
+    )
+
+    const state = await findEmptyState('The bin is empty')
+    const page = screen.getByRole('main')
+    expect(page.parentElement).toHaveStyle({
+      display: 'flex',
+      flexDirection: 'column'
+    })
+    expect(page).toHaveStyle({
+      display: 'flex',
+      flexDirection: 'column',
+      flexGrow: '1'
+    })
+    expect(state).toHaveStyle({ flexGrow: '1', justifyContent: 'center' })
+    expect(state.querySelector('.Empty-icon')).toHaveStyle({
+      width: '100px',
+      height: '100px'
     })
   })
 

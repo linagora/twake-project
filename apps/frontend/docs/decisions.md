@@ -386,3 +386,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, issue [#1064](https://github.com/linagora/twake-tasks/issues/1064), Figma TwakeProject frames 92-71 and 104-6701
 - Why: the phone page repeated the actions the drawer and the floating button already gave, and its header, margins and card controls did not match the mobile design.
 - Scope: `AppShell`, `BoardsScreen`, `ds/PhoneShell`, `ds/TileGrid`. Archives stays in the drawer. The unstarred star stays on a phone card (the frame shows none), since the card's menu cannot star a board. The board page header already matched frames 104-7062 and 104-8091.
+## 2026-12-14, [UI] A page's empty state is centered, with a 100 px tile
+
+- Decision: the empty state of Boards, Archives, Bin, Today, Future, My tasks, Filters, a saved filter and Notifications is the design's tile, a 100 px white icon on a grey square, 16 px above its title, centered across and down the room the page leaves under its header. Boards and Notifications, which had a small round badge, take the tile too.
+- Decided by: agent (issue [#1053](https://github.com/linagora/twake-tasks/issues/1053)), from the Notifications frame of the TwakeProject Figma file, to be confirmed by Khaled Ferjani
+- Why: the tile was 160 px and sat near the top of the page, out of step with the design and from one page to the next.
+- Scope: `EmptyState` with `illustrated`, `AppFrame`. The small states inside cards, dialogs, settings and the embed keep their round badge and place.

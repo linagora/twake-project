@@ -14,10 +14,11 @@ import {
   styled,
   Typography
 } from '@linagora/twake-mui'
-import { useEffect, useState, type ReactElement, type ReactNode } from 'react'
+import { useState, type ReactElement, type ReactNode } from 'react'
 
 import { COLLAPSED_HEIGHT } from '@/ds/BoardHero'
 import { CRUMB_HOST, CrumbHostContext, ScrollHostContext } from '@/ds/CrumbBar'
+import { CENTERS_EMPTY_STATE } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import {
   MenuContext,
@@ -27,6 +28,7 @@ import {
 } from '@/ds/PhoneShell'
 import { PanelHostContext } from '@/ds/SidePanel'
 import { FAB_ROOM } from '@/ds/Toast'
+import { useScrollbarWidth } from '@/ds/useScrollbarWidth'
 
 export const TOP_BAR_HEIGHT = 64
 
@@ -65,21 +67,6 @@ const SKIP_LINK = {
   px: 2,
   '&:focus': { position: 'fixed', top: 8, left: 8, zIndex: 2100 }
 } as const
-
-function useScrollbarWidth(host: HTMLElement | null): number {
-  const [width, setWidth] = useState(0)
-  useEffect(() => {
-    if (!host || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(() => {
-      setWidth(host.offsetWidth - host.clientWidth)
-    })
-    observer.observe(host)
-    return () => {
-      observer.disconnect()
-    }
-  }, [host])
-  return width
-}
 
 /** Below lg the sidebar is the `menu` drawer that `MenuButton` opens. */
 export function AppFrame({
@@ -176,7 +163,8 @@ export function AppFrame({
                     overflow: 'auto',
                     scrollbarGutter: 'stable',
                     isolation: 'isolate',
-                    pb: `var(${FAB_ROOM}, 0px)`
+                    pb: `var(${FAB_ROOM}, 0px)`,
+                    ...CENTERS_EMPTY_STATE
                   }}
                 >
                   <ScrollHostContext value={scrollHost}>

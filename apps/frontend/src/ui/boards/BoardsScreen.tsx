@@ -270,6 +270,7 @@ export function BoardsScreen({
         (!archives ? (
           <EmptyState
             icon={Mosaic}
+            illustrated
             title={t('boards.emptyTitle')}
             text={t('boards.emptyHint')}
             action={

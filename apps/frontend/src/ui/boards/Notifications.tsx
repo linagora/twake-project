@@ -200,6 +200,7 @@ export function NotificationsScreen(): ReactElement {
       {notifications.data?.length === 0 && (
         <EmptyState
           icon={Bell}
+          illustrated
           title={t('notifications.empty')}
           text={t('notifications.emptyHint')}
         />
