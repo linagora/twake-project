@@ -49,11 +49,6 @@
     "loadFailed": "Couldn’t load templates.",
     "empty": "No templates for now",
     "emptyHint": "Save tasks you often repeat and start them again in one click.",
-    "quickStarts": {
-      "monthlyReport": "Monthly report",
-      "newMember": "New member arrival",
-      "meetingPrep": "Meeting preparation"
-    },
     "labels": "%{smart_count} label |||| %{smart_count} labels",
     "assignees": "%{smart_count} assignee |||| %{smart_count} assignees",
     "withDescription": "Description",

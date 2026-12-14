@@ -356,3 +356,9 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (issue [#1059](https://github.com/linagora/twake-tasks/issues/1059)), to be confirmed by Khaled Ferjani
 - Why: the issue asks for 100 × 100 px there; at 160 px the illustration outweighs a state that sits in a section of the page.
 - Scope: Settings, Templates only. The full page empty states (boards, archives, bin, agenda, filters) keep their 160 px illustration.
+## 2026-12-14, [UX] The templates empty state offers no quick starts
+
+- Decision: with no template, the Templates tab shows its empty state with no suggestion buttons; "New template" stays the way to make one. This replaces the quick starts of "Settings show one tab at a time" (2026-12-08).
+- Decided by: the designers (issue [#1060](https://github.com/linagora/twake-tasks/issues/1060)), applied by an agent, to be confirmed by Khaled Ferjani
+- Why: the quick starts only filled the title, and the designers ask to remove them unless they open a complete template; the Figma frame still shows them.
+- Scope: the Templates tab of the settings page.

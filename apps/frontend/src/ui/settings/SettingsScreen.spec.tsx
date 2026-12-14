@@ -147,26 +147,13 @@ describe('SettingsScreen', () => {
     expect(router.state.location.hash).toBe('#templates')
   })
 
-  it('starts a template from a quick start, with its title', async () => {
-    const { design, boardsApi } = aSetup()
-    renderRoute('/settings#templates', { boardsApi })
+  it('offers no title-only suggestions when there is no template', async () => {
+    renderRoute('/settings#templates', aSetup())
 
-    fireEvent.click(
-      await screen.findByRole('button', { name: 'New member arrival' })
-    )
-    const dialog = within(
-      await screen.findByRole('dialog', { name: 'New template' })
-    )
-    expect(dialog.getByRole('textbox', { name: 'Task title' })).toHaveValue(
-      'New member arrival'
-    )
-    fireEvent.click(dialog.getByRole('button', { name: 'Create template' }))
-
-    await waitFor(async () => {
-      expect(await boardsApi.listTemplates()).toMatchObject([
-        { projectId: design.project.id, title: 'New member arrival' }
-      ])
-    })
+    expect(await findEmptyState('No templates for now')).toBeVisible()
+    expect(templatesRegion().getAllByRole('button')).toEqual([
+      templatesRegion().getByRole('button', { name: 'New template' })
+    ])
   })
 
   it('picks the business days, or every day, in one click', async () => {

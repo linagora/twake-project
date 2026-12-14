@@ -49,11 +49,6 @@
     "loadFailed": "Không thể tải các mẫu.",
     "empty": "Chưa có mẫu nào",
     "emptyHint": "Lưu những công việc bạn tạo đi tạo lại, như báo cáo hằng tháng, và bắt đầu chúng chỉ với một cú nhấp.",
-    "quickStarts": {
-      "monthlyReport": "Báo cáo hằng tháng",
-      "newMember": "Đón thành viên mới",
-      "meetingPrep": "Chuẩn bị cuộc họp"
-    },
     "labels": "%{smart_count} nhãn",
     "assignees": "%{smart_count} người được giao",
     "withDescription": "Mô tả",

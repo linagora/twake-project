@@ -49,11 +49,6 @@
     "loadFailed": "Impossible de charger les modèles.",
     "empty": "Aucun modèle pour l’instant",
     "emptyHint": "Enregistrez les tâches que vous répétez souvent et relancez-les en un clic.",
-    "quickStarts": {
-      "monthlyReport": "Rapport mensuel",
-      "newMember": "Arrivée d’un nouveau membre",
-      "meetingPrep": "Préparation de réunion"
-    },
     "labels": "%{smart_count} étiquette |||| %{smart_count} étiquettes",
     "assignees": "%{smart_count} responsable |||| %{smart_count} responsables",
     "withDescription": "Description",

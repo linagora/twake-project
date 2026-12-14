@@ -25,7 +25,6 @@ import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
 import { TonalButton } from '@/ds/NotificationList'
-import { ButtonRow } from '@/ds/ScheduleBox'
 import { SettingsSection, SettingsTabs } from '@/ds/SettingsSection'
 import { RowButton } from '@/ds/TaskList'
 import { CardGroup, NewCard, TemplateCard } from '@/ds/TemplateCards'
@@ -95,17 +94,11 @@ interface Group {
   editable: boolean
 }
 
-/**
- * The template to change, else a new one in one of `projects`, starting with
- * `title`.
- */
+/** The template to change, else a new one in one of `projects`. */
 interface Editing {
   template?: Template
-  title?: string
   projects: Project[]
 }
-
-const QUICK_STARTS = ['monthlyReport', 'newMember', 'meetingPrep'] as const
 
 function TemplateSettings(): ReactElement {
   const { t } = useI18n()
@@ -165,27 +158,6 @@ function TemplateSettings(): ReactElement {
           illustrated="small"
           title={t('templates.empty')}
           text={t('templates.emptyHint')}
-          action={
-            editable.length > 0 && (
-              <ButtonRow align="center">
-                {QUICK_STARTS.map(each => (
-                  <Button
-                    key={each}
-                    variant="secondary"
-                    startIcon={<Icon icon={Plus} />}
-                    onClick={() => {
-                      setEditing({
-                        title: t(`templates.quickStarts.${each}`),
-                        projects: editable
-                      })
-                    }}
-                  >
-                    {t(`templates.quickStarts.${each}`)}
-                  </Button>
-                ))}
-              </ButtonRow>
-            )
-          }
         />
       )}
       {!failed &&
@@ -221,7 +193,6 @@ function TemplateSettings(): ReactElement {
       {editing && (
         <TemplateDialog
           template={editing.template}
-          startTitle={editing.title}
           projects={editing.projects}
           projectName={projectName}
           onClose={() => {
