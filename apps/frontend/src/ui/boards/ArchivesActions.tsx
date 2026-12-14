@@ -1,14 +1,21 @@
 import { Restore, Trash } from '@linagora/twake-icons'
 import { Button } from '@linagora/twake-mui'
+import type { UseMutationResult } from '@tanstack/react-query'
 import { useState, type ReactElement } from 'react'
 
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { Icon } from '@/ds/Icon'
 import { isArchivable, type BoardSummary } from '@/domain/board'
-import { useDeleteBoards, useUnarchiveBoards } from '@/ui/queries/boards'
+import {
+  useDeleteBoards,
+  useDeleteBoardsForGood,
+  useRestoreBoards,
+  useUnarchiveBoards
+} from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 type Asking = 'restore' | 'delete'
+type BulkChange = UseMutationResult<void, Error, string[]>
 
 /** Restores, or moves to the Bin, every archived board the person administers. */
 export function ArchivesActions({
@@ -16,11 +23,41 @@ export function ArchivesActions({
 }: {
   archived: BoardSummary[]
 }): ReactElement | null {
+  return (
+    <BulkBoardActions
+      page="archive"
+      ids={archived.filter(isArchivable).map(board => board.id)}
+      restore={useUnarchiveBoards()}
+      remove={useDeleteBoards()}
+    />
+  )
+}
+
+/** Restores, or deletes for good, every board in the Bin. */
+export function BinActions({ ids }: { ids: string[] }): ReactElement | null {
+  return (
+    <BulkBoardActions
+      page="bin"
+      ids={ids}
+      restore={useRestoreBoards()}
+      remove={useDeleteBoardsForGood()}
+    />
+  )
+}
+
+function BulkBoardActions({
+  page,
+  ids,
+  restore,
+  remove
+}: {
+  page: 'archive' | 'bin'
+  ids: string[]
+  restore: BulkChange
+  remove: BulkChange
+}): ReactElement | null {
   const { t } = useI18n()
   const [asking, setAsking] = useState<Asking | null>(null)
-  const restore = useUnarchiveBoards()
-  const remove = useDeleteBoards()
-  const ids = archived.filter(isArchivable).map(board => board.id)
   if (ids.length === 0) return null
   const change = asking === 'restore' ? restore : remove
 
@@ -55,12 +92,12 @@ export function ArchivesActions({
             title: t(
               asking === 'restore'
                 ? 'archive.restoreAllTitle'
-                : 'archive.deleteAllTitle'
+                : `${page}.deleteAllTitle`
             ),
             text: t(
               asking === 'restore'
-                ? 'archive.restoreAllText'
-                : 'archive.deleteAllText',
+                ? `${page}.restoreAllText`
+                : `${page}.deleteAllText`,
               { smart_count: ids.length }
             ),
             cancel: t('archive.cancel'),

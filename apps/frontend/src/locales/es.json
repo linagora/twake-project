@@ -193,7 +193,10 @@
     "deleteBoardForGoodTitle": "¿Eliminar «%{name}» definitivamente?",
     "deleteBoardForGoodText": "El tablero y todas sus tareas se eliminan para todos. No se podrá restaurar.",
     "emptyBoardTrash": "Vaciar la papelera de %{name}",
-    "boardRestored": "«%{name}» restaurado"
+    "boardRestored": "«%{name}» restaurado",
+    "restoreAllText": "El tablero eliminado vuelve a Tableros. |||| Los %{smart_count} tableros eliminados vuelven a Tableros.",
+    "deleteAllTitle": "¿Eliminar definitivamente todos los tableros?",
+    "deleteAllText": "El tablero y todas sus tareas se eliminan para todos. No se podrá restaurar. |||| Los %{smart_count} tableros y todas sus tareas se eliminan para todos. No se podrán restaurar."
   },
   "boards": {
     "title": "Tableros",

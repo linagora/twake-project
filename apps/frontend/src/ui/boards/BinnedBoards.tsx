@@ -1,4 +1,4 @@
-import { Restore, Trash } from '@linagora/twake-icons'
+import { Trash } from '@linagora/twake-icons'
 import {
   Alert,
   Button,
@@ -10,15 +10,15 @@ import { useId, useState, type ReactElement } from 'react'
 import { useNavigate } from 'react-router'
 
 import { BoardIcon } from '@/ds/BoardIcon'
-import { BoardRow, BoardRows } from '@/ds/BoardRows'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { Icon } from '@/ds/Icon'
+import { BoardCard, CardGrid } from '@/ds/TileGrid'
 import { Toast } from '@/ds/Toast'
 import type { BinnedBoard } from '@/domain/board'
 import { ago } from '@/ui/boards/Archive'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { useProjectName } from '@/ui/boards/BoardsScreen'
-import { useDeleteBoardForGood, useRestoreBoard } from '@/ui/queries/boards'
+import { useDeleteBoardsForGood, useRestoreBoards } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 interface Restored {
@@ -49,9 +49,9 @@ export function BinnedBoards({
           >
             {t('bin.deletedBoards')}
           </Typography>
-          <BoardRows>
+          <CardGrid label={t('bin.deletedBoards')}>
             {boards.map(board => (
-              <BinnedBoardRow
+              <BinnedBoardCard
                 key={board.id}
                 board={board}
                 onRestored={failed => {
@@ -59,7 +59,7 @@ export function BinnedBoards({
                 }}
               />
             ))}
-          </BoardRows>
+          </CardGrid>
         </section>
       )}
       {restored && (
@@ -106,7 +106,7 @@ export function BinnedBoards({
   )
 }
 
-function BinnedBoardRow({
+function BinnedBoardCard({
   board,
   onRestored
 }: {
@@ -117,30 +117,29 @@ function BinnedBoardRow({
   const projectName = useProjectName()(board.project)
   // A picture an admin sent is served only while the board is out of the Bin.
   const cover = useBoardBackground(board, board.background !== 'custom')
-  const restore = useRestoreBoard()
-  const purge = useDeleteBoardForGood()
+  const restore = useRestoreBoards()
+  const purge = useDeleteBoardsForGood()
   const [purging, setPurging] = useState(false)
 
-  const deleted = t('bin.deletedAgo', { ago: ago(board.deletedAt, lang) })
-
   return (
-    <BoardRow
+    <BoardCard
+      heading="h3"
       icon={<BoardIcon name={board.name} icon={board.icon} cover={cover} />}
-      name={board.name}
-      subtitle={
-        projectName === board.name ? deleted : `${projectName} · ${deleted}`
-      }
-      actions={
+      label={board.name}
+      title={board.name}
+      subtitle={projectName === board.name ? undefined : projectName}
+      meta={t('bin.deletedAgo', { ago: ago(board.deletedAt, lang) })}
+      starred={false}
+      footerAction={
         <>
           <Button
-            variant="secondary"
+            variant="text"
             size="small"
-            startIcon={<Icon icon={Restore} />}
             disabled={restore.isPending || restore.isSuccess}
             aria-label={t('bin.restoreBoard', { name: board.name })}
             onClick={() => {
-              // Not mutate's callbacks, which the row's unmounting drops.
-              restore.mutateAsync(board.id).then(
+              // Not mutate's callbacks, which the card's unmounting drops.
+              restore.mutateAsync([board.id]).then(
                 () => {
                   onRestored(false)
                 },
@@ -179,7 +178,7 @@ function BinnedBoardRow({
                 setPurging(false)
               }}
               onConfirm={() => {
-                purge.mutate(board.id)
+                purge.mutate([board.id])
               }}
             />
           )}

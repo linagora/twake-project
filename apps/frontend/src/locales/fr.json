@@ -193,7 +193,10 @@
     "deleteBoardForGoodTitle": "Supprimer définitivement « %{name} » ?",
     "deleteBoardForGoodText": "Le tableau et toutes ses tâches sont supprimés pour tout le monde. Il ne pourra pas être restauré.",
     "emptyBoardTrash": "Vider la corbeille de %{name}",
-    "boardRestored": "« %{name} » est restauré"
+    "boardRestored": "« %{name} » est restauré",
+    "restoreAllText": "Le tableau supprimé revient dans Tableaux. |||| Les %{smart_count} tableaux supprimés reviennent dans Tableaux.",
+    "deleteAllTitle": "Supprimer définitivement tous les tableaux ?",
+    "deleteAllText": "Le tableau et toutes ses tâches sont supprimés pour tout le monde. Il ne pourra pas être restauré. |||| Les %{smart_count} tableaux et toutes leurs tâches sont supprimés pour tout le monde. Ils ne pourront pas être restaurés."
   },
   "boards": {
     "title": "Tableaux",

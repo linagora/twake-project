@@ -193,7 +193,10 @@
     "deleteBoardForGoodTitle": "Delete “%{name}” for good?",
     "deleteBoardForGoodText": "The board and all its tasks are deleted for everyone. It can't be restored.",
     "emptyBoardTrash": "Empty the trash of %{name}",
-    "boardRestored": "“%{name}” is restored"
+    "boardRestored": "“%{name}” is restored",
+    "restoreAllText": "The deleted board goes back to Boards. |||| The %{smart_count} deleted boards go back to Boards.",
+    "deleteAllTitle": "Delete all boards for good?",
+    "deleteAllText": "The board and all its tasks are deleted for everyone. It can't be restored. |||| The %{smart_count} boards and all their tasks are deleted for everyone. They can't be restored."
   },
   "boards": {
     "title": "Boards",
