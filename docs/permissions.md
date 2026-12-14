@@ -52,7 +52,6 @@ Generated from the route tables by `apps/backend/src/modules/permissions.test.ts
 - `PUT /api/boards/:boardId/favorite`
 - `PUT /api/boards/:boardId/layout`
 - `GET /api/boards/:boardId/progress`
-- `GET /api/boards/:boardId/task`
 - `GET /api/boards/:boardId/tasks/:taskId/comments`
 - `POST /api/boards/:boardId/tasks/:taskId/comments`
 - `DELETE /api/boards/:boardId/tasks/:taskId/comments/:commentId`

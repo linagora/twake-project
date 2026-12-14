@@ -453,3 +453,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Clément Guyon (Twake Chat), Claude Code session, 2026-12-10
 - Why: a Tasks link in a Chat message shows a live card (title, status, assignees) to readers who can see the task.
 - Scope: `readTask.ts`, `routes.ts`, the task contract, `config.ts`; Twake Chat is the first caller.
+
+## 2026-12-14, [Architecture] No route or audience for one app
+
+- Decision: replaces "Twake Chat reads one task by board and key" (2026-12-10). The route, `TASK_ALLOWED_ORIGINS` and its token rule are removed. Another app reads and changes tasks through the regular API, with a token for Tasks' own audience that it gets by OAuth token exchange at the SSO, or opens Tasks through a cozy-stack intent.
+- Decided by: Khaled Ferjani in chat
+- Why: a route, an audience or a setting per app grows with every app that works with Tasks; token exchange and intents need no change in Tasks for the next one.
+- Scope: `readTask.ts`, `routes.ts`, the task contract, `config.ts`, `app.ts`. The search routes keep `OIDC_SEARCH_AUDIENCES`.
