@@ -12,6 +12,7 @@ export default defineConfig({
     css: false,
     testTimeout: 15_000,
     restoreMocks: true,
+    ...(process.env.CI ? {} : { maxWorkers: 2 }),
     server: { deps: { inline: [/@linagora\//] } }
   }
 })

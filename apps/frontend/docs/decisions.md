@@ -318,3 +318,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat (Claude Code session), 2026-12-11, from epic [#1002](https://github.com/linagora/twake-tasks/issues/1002): the redesign improves the design without removing features
 - Why: before the redesign every board with tasks showed its bar; the end date only gated it through an agent choice.
 - Scope: the board header and its collapsed header. Board cards still show no progress ("Board cards show no progress", 2026-12-09).
+
+## 2026-12-14, [Tech] Tests run on two workers outside CI
+
+- Decision: the frontend and backend test runs use two workers unless `CI` is set; CI keeps one worker per core.
+- Decided by: Khaled Ferjani in chat (Claude Code session), 2026-12-14
+- Why: `npm run check` runs the whole suite, and one worker per core loads a developer machine until it stops responding.
+- Scope: `apps/frontend` and `apps/backend` test configs. A run can still pass `--maxWorkers` to override.

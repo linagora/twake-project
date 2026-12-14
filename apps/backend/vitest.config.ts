@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     globalSetup: ['./src/testing/postgres.ts'],
-    hookTimeout: 60_000
+    hookTimeout: 60_000,
+    ...(process.env.CI ? {} : { maxWorkers: 2 })
   }
 })
