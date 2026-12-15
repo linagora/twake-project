@@ -149,7 +149,6 @@ export function GanttBar({
           px: outside ? 0 : 1,
           overflow: 'visible',
           borderRadius: 1.5,
-          borderLeft: `3px solid ${tint}`,
           bgcolor: theme.alpha(tint, dragging ? 0.3 : 0.16),
           color: tone === 'done' ? 'text.secondary' : 'text.primary',
           cursor: onMovePointerDown ? 'grab' : 'pointer',

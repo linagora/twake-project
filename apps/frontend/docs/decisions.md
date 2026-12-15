@@ -451,3 +451,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1107](https://github.com/linagora/twake-project/issues/1107)
 - Why: a full page task that keeps the app bar and sidebar is not a focus mode, and a phone header with every action visible runs out of room.
 - Scope: `AppFrame`, `SidePanel`, the task panel on boards, archives and agenda pages. The embedded task (drawer) follows the same header rule by window width.
+
+## 2026-12-15, [UI] Gantt bars without an edge, a centred calendar header, weeks from Monday
+
+- Decision: a Gantt bar shows its span by its light background alone, with no coloured left edge. The calendar header has Today between the previous and next buttons on the left, the period centred, and Month/Week on the right, on one line on a phone too; there the period is 14 px with a short month ("Dec 2026"), and the toggles sit closer. A period too long for the line sends Month/Week to the next one rather than being cut. The Gantt keeps its title after the buttons, and on a phone shows the same buttons with Today written. Calendars, the Gantt, the progress chart and the date pickers start the week on Monday, whatever the language.
+- Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1108](https://github.com/linagora/twake-project/issues/1108)
+- Why: the edge repeated what the background already showed, and the header did not fit small screens.
+- Scope: `ds/GanttBar`, `ds/Calendar` `CalendarToolbar`, `ds/dayjsLocales`, the board's calendar and Gantt. A person's own first day of the week comes with the settings issue, [#1109](https://github.com/linagora/twake-project/issues/1109).
