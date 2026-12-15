@@ -258,6 +258,21 @@ export function httpBoardsApi(
   return {
     settings: () =>
       parsed('settings', wire.settingsResponse, 'GET', '/settings'),
+    generalSettings: () =>
+      parsed(
+        'general settings',
+        wire.generalSettings,
+        'GET',
+        '/settings/general'
+      ),
+    keepGeneralSettings: settings =>
+      parsed(
+        'general settings',
+        wire.generalSettings,
+        'PUT',
+        '/settings/general',
+        settings satisfies Body<'generalSettings'>
+      ),
     notificationPreferences: () =>
       parsed(
         'notification settings',

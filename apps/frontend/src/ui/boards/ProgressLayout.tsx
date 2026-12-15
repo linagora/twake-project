@@ -4,7 +4,6 @@ import type { ReactElement } from 'react'
 
 import { LabelChip } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
-import { useFirstDay } from '@/ds/firstDay'
 import { Icon } from '@/ds/Icon'
 import { LoadList, LoadRow } from '@/ds/LoadList'
 import {
@@ -27,6 +26,7 @@ import { boardProgress, completionsByWeek } from '@/ui/boards/progress'
 import { NO_FILTER, type BoardFilter } from '@/ui/boards/taskFilter'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useCompletions, useSetLayout } from '@/ui/queries/boards'
+import { useFirstDay } from '@/ui/settings/useGeneralSettings'
 
 /**
  * Where the board stands, from its top-level tasks. The on-screen filter

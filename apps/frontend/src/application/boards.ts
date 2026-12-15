@@ -422,9 +422,19 @@ export interface NotificationPreferences {
   emailFrequency: 'instant' | 'daily' | 'never'
 }
 
+/** Monday, Sunday, Saturday, as `Date.getDay` numbers them. */
+export const FIRST_DAYS = [1, 0, 6] as const
+
+/** The person's own Tasks settings, the same on each of their devices. */
+export interface GeneralSettings {
+  firstDay: (typeof FIRST_DAYS)[number]
+}
+
 /** Rejects with an ApiError when the backend refuses the request. */
 export interface BoardsApi {
   settings: () => Promise<UserSettings>
+  generalSettings: () => Promise<GeneralSettings>
+  keepGeneralSettings: (settings: GeneralSettings) => Promise<GeneralSettings>
   notificationPreferences: () => Promise<NotificationPreferences>
   keepNotificationPreferences: (
     preferences: NotificationPreferences

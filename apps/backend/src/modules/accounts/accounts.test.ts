@@ -20,7 +20,11 @@ import {
 import { notifications, projects } from '../boards/index.ts'
 import { NOTIFICATION_DIGEST_JOB } from '../notifications/index.ts'
 import { inviteEmails } from '../projects/index.ts'
-import { keepSettings, userSettings } from '../settings/index.ts'
+import {
+  generalSettings,
+  keepSettings,
+  userSettings
+} from '../settings/index.ts'
 import { calendarFeeds } from '../views/index.ts'
 import { accountRoutes } from './accounts.ts'
 
@@ -402,6 +406,21 @@ describe.each([
         .select()
         .from(userSettings)
         .where(eq(userSettings.email, gone.email.toLowerCase()))
+    ).toEqual([])
+  })
+
+  it('loses its first day of the week', async () => {
+    const gone = makeUser()
+    await boardsOf(gone)
+    await api.as(gone).put('/settings/general', { firstDay: 0 })
+
+    await deliver(routingKey, body(gone))
+
+    expect(
+      await db
+        .select()
+        .from(generalSettings)
+        .where(eq(generalSettings.userId, gone.userId))
     ).toEqual([])
   })
 })

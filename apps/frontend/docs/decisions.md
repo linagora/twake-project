@@ -500,3 +500,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1106](https://github.com/linagora/twake-project/issues/1106). Agent choices, to be confirmed by Khaled Ferjani: a deleted board's row shows no time left and the subtitle speaks of tasks only, since nothing purges a deleted board on its own (backend log, 2026-12-08); Archives shows no archive date, which the boards list does not carry; restoring from the selection bar does not ask first.
 - Why: the Bin and Archives hold the same kind of items, so they share one layout and one set of bulk actions, and clearing either no longer takes one item at a time.
 - Scope: `ds/ShelfList` (check boxes, selected rows, board rows, phone cards), `ds/BoardIcon` (a size), `BoardsScreen` on `/archives`, `ArchivedBoards`, `ArchivesActions`, the `/bin` page, `BinActions`, `useBinChange`, the English texts.
+
+## 2026-12-15, [Product] The first day of the week follows the person
+
+- Decision: replaces, in "Settings opens on a General tab with the first day of the week" (2026-12-15), "The choice is kept on the device, as the My tasks grouping is, not on the server". The first day of the week is kept on the Tasks server with the person's other Tasks settings and read on every device; Monday stays the default for someone who never chose. The app waits for it, as for the Twake Workplace settings, before it shows a page. A first day this browser kept is sent to the server once, the next time the app loads, then dropped from the browser, as it is after any save from the select. It replaces a day the server already held. A failed save puts the select back and says so.
+- Decided by: Khaled Ferjani in chat; sending the browser's day over the server's by agent, to be confirmed by Khaled Ferjani
+- Why: kept in the browser, the choice did not follow the person to another device and was lost when site data was cleared.
+- Scope: `useGeneralSettings`, `GeneralSettings`, `FollowSettings`, `ds/Pickers` (the first day is a prop), the calendar, Gantt and Progress layouts, the My tasks stats; `ds/firstDay` is gone. The backend entry of the same day.

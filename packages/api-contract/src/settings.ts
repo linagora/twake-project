@@ -8,6 +8,11 @@ export const settingsResponse = z.object({
   name: z.string().nullable()
 })
 
+/** The first day of the week as `Date.getDay` numbers it. */
+export const generalSettings = z.strictObject({
+  firstDay: z.literal([1, 0, 6])
+})
+
 export const notificationKind = z.enum([
   'assigned',
   'mentioned',

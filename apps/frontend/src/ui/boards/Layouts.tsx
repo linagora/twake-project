@@ -18,7 +18,6 @@ import {
   MonthGrid,
   WeekGrid
 } from '@/ds/Calendar'
-import { useFirstDay } from '@/ds/firstDay'
 import { GanttIcon } from '@/ds/GanttIcon'
 import { Icon } from '@/ds/Icon'
 import { ListHeader, ListSection, ListView } from '@/ds/ListView'
@@ -38,6 +37,7 @@ import type { CalendarPeriod } from '@/ui/boards/calendarPeriod'
 import type { ListSort, SortKey } from '@/ui/boards/listSort'
 import { useSetLayout } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
+import { useFirstDay } from '@/ui/settings/useGeneralSettings'
 
 const LAYOUT_ICONS = {
   board: MosaicMin,

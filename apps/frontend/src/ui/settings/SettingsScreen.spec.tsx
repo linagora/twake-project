@@ -151,7 +151,8 @@ describe('SettingsScreen', () => {
   })
 
   it('starts the weeks on Monday until another first day is picked', async () => {
-    renderRoute('/settings#general', aSetup())
+    const setup = aSetup()
+    renderRoute('/settings#general', setup)
 
     const firstDay = await screen.findByRole('combobox', {
       name: 'First day of the week'
@@ -170,7 +171,59 @@ describe('SettingsScreen', () => {
     await waitFor(() => {
       expect(firstDay).toHaveTextContent('Sunday')
     })
-    expect(localStorage.getItem('twake-tasks:first-day')).toBe('0')
+    expect(await setup.boardsApi.generalSettings()).toEqual({ firstDay: 0 })
+  })
+
+  it('shows the first day kept on the server', async () => {
+    const setup = aSetup()
+    await setup.boardsApi.keepGeneralSettings({ firstDay: 6 })
+    renderRoute('/settings#general', setup)
+
+    const firstDay = await screen.findByRole('combobox', {
+      name: 'First day of the week'
+    })
+    await waitFor(() => {
+      expect(firstDay).toHaveTextContent('Saturday')
+    })
+  })
+
+  it('sends the first day this browser kept to the server once', async () => {
+    localStorage.setItem('twake-tasks:first-day', '0')
+    const setup = aSetup()
+    renderRoute('/settings#general', setup)
+
+    const firstDay = await screen.findByRole('combobox', {
+      name: 'First day of the week'
+    })
+    await waitFor(() => {
+      expect(firstDay).toHaveTextContent('Sunday')
+    })
+    expect(setup.boardsApi.keepGeneralSettings).toHaveBeenCalledOnce()
+    expect(await setup.boardsApi.generalSettings()).toEqual({ firstDay: 0 })
+    expect(localStorage.getItem('twake-tasks:first-day')).toBe(null)
+  })
+
+  it('puts the first day back when the server refuses it', async () => {
+    const setup = aSetup()
+    setup.boardsApi.keepGeneralSettings.mockRejectedValueOnce(
+      new ApiError(500, 'internal')
+    )
+    renderRoute('/settings#general', setup)
+
+    const firstDay = await screen.findByRole('combobox', {
+      name: 'First day of the week'
+    })
+    fireEvent.mouseDown(firstDay)
+    fireEvent.click(
+      within(await screen.findByRole('listbox')).getByRole('option', {
+        name: 'Sunday'
+      })
+    )
+
+    expect(
+      await screen.findByText('Your settings could not be saved.')
+    ).toBeVisible()
+    expect(firstDay).toHaveTextContent('Monday')
   })
 
   it('offers no title-only suggestions when there is no template', async () => {

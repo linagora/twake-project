@@ -1,4 +1,5 @@
 import {
+  generalSettings as generalSettingsBody,
   notificationPreferences,
   unsubscribeQuery
 } from '@twake-tasks/api-contract'
@@ -17,7 +18,7 @@ import {
   preferencesOf,
   unsubscribe
 } from './notificationPreferences.ts'
-import { userSettings } from './schema.ts'
+import { generalSettings, userSettings } from './schema.ts'
 
 export function registerSettings(
   app: HttpServer,
@@ -49,6 +50,31 @@ export function registerSettings(
             name: kept?.name ?? null
           }
         }
+      }
+    }),
+    defineRoute({
+      method: 'GET',
+      url: '/settings/general',
+      access: { on: 'self' },
+      handler: async ({ identity }) => {
+        const [kept] = await deps.db
+          .select({ firstDay: generalSettings.firstDay })
+          .from(generalSettings)
+          .where(eq(generalSettings.userId, identity.userId))
+        return { ok: true, value: kept ?? { firstDay: 1 } }
+      }
+    }),
+    defineRoute({
+      method: 'PUT',
+      url: '/settings/general',
+      access: { on: 'self' },
+      body: generalSettingsBody,
+      handler: async ({ identity, body }) => {
+        await deps.db
+          .insert(generalSettings)
+          .values({ userId: identity.userId, ...body })
+          .onConflictDoUpdate({ target: generalSettings.userId, set: body })
+        return { ok: true, value: body }
       }
     }),
     defineRoute({
