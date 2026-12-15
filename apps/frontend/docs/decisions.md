@@ -507,3 +507,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat; sending the browser's day over the server's by agent, to be confirmed by Khaled Ferjani
 - Why: kept in the browser, the choice did not follow the person to another device and was lost when site data was cleared.
 - Scope: `useGeneralSettings`, `GeneralSettings`, `FollowSettings`, `ds/Pickers` (the first day is a prop), the calendar, Gantt and Progress layouts, the My tasks stats; `ds/firstDay` is gone. The backend entry of the same day.
+
+## 2026-12-15, [Product] A browser's old first day never replaces the server's
+
+- Decision: replaces, in "The first day of the week follows the person" (2026-12-15), "It replaces a day the server already held". A first day this browser kept is sent to the server only when the server holds none for the person; when it holds one, the browser's day is dropped and the server's is shown. Monday stays the day shown to someone who never chose.
+- Decided by: Khaled Ferjani in chat, issue [#1130](https://github.com/linagora/twake-project/issues/1130)
+- Why: a stale day left in one browser overwrote the day the person had picked on another device.
+- Scope: `useGeneralSettings`; the backend entry "The server says when no first day was picked" of the same day.

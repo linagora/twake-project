@@ -144,7 +144,10 @@ describe('the fake boards API', () => {
     expect(
       drifts({
         settings: [wire.settingsResponse, await fake.settings()],
-        generalSettings: [wire.generalSettings, await fake.generalSettings()],
+        generalSettings: [
+          wire.generalSettingsResponse,
+          await fake.generalSettings()
+        ],
         agenda: [wire.agendaResponse, await fake.agenda('Europe/Paris', 60)],
         listFilters: [
           wire.filtersResponse,

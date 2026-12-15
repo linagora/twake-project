@@ -361,7 +361,9 @@ export function fakeBoardsApi(boards: Board[] = []) {
     mutedEmail: [],
     emailFrequency: 'instant'
   }
-  let general: GeneralSettings = { firstDay: 1 }
+  let general: { firstDay: GeneralSettings['firstDay'] | null } = {
+    firstDay: null
+  }
   // The ids each board's reads served, so that a read of its changes can say
   // which tasks are gone since.
   const seen = new Map<string, Set<string>>()
@@ -877,7 +879,7 @@ export function fakeBoardsApi(boards: Board[] = []) {
     keepGeneralSettings: vi.fn<BoardsApi['keepGeneralSettings']>(kept =>
       Promise.resolve().then(() => {
         general = { ...kept }
-        return { ...general }
+        return { ...kept }
       })
     ),
     notificationPreferences: vi.fn<BoardsApi['notificationPreferences']>(() =>

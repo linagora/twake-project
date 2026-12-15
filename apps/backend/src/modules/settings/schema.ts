@@ -43,7 +43,7 @@ export const notificationPreferences = pgTable('notification_preferences', {
 })
 
 // Each person's own, in every organization, like the notification preferences.
-// No row means the weeks start on Monday.
+// No row means the person never chose a first day.
 export const generalSettings = pgTable(
   'general_settings',
   {

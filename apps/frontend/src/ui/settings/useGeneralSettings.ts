@@ -36,11 +36,15 @@ export function useGeneralSettings(): UseQueryResult<GeneralSettings> {
   const api = useBoardsApi()
   return useQuery({
     queryKey: keys.generalSettings(),
-    // A first day this browser kept goes to the server once, so nobody loses it.
+    // A first day this browser kept goes to the server only when the server
+    // holds none, so it never replaces a day picked on another device.
     queryFn: async () => {
-      const firstDay = keptOnDevice()
-      if (firstDay === undefined) return api.generalSettings()
-      const kept = await api.keepGeneralSettings({ firstDay })
+      const { firstDay } = await api.generalSettings()
+      const onDevice = firstDay === null ? keptOnDevice() : undefined
+      const kept =
+        onDevice === undefined
+          ? { firstDay: firstDay ?? 1 }
+          : await api.keepGeneralSettings({ firstDay: onDevice })
       forgetDevice()
       return kept
     }
@@ -65,12 +69,11 @@ export function useKeepGeneralSettings(): UseMutationResult<
   const last = () => queryClient.isMutating({ mutationKey: key }) === 1
   return useMutation({
     mutationKey: key,
-    // Once the person picks a day, the one this browser kept must not
-    // overwrite it at the next load.
-    mutationFn: async settings => {
-      const kept = await api.keepGeneralSettings(settings)
+    // Forgotten before the save goes out, so that a load still in flight
+    // cannot send this browser's old day after the person's pick.
+    mutationFn: settings => {
       forgetDevice()
-      return kept
+      return api.keepGeneralSettings(settings)
     },
     onMutate: async settings => {
       await queryClient.cancelQueries({ queryKey: key })

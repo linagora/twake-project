@@ -187,7 +187,25 @@ describe('SettingsScreen', () => {
     })
   })
 
-  it('sends the first day this browser kept to the server once', async () => {
+  it('drops the first day this browser kept when the server holds one', async () => {
+    localStorage.setItem('twake-tasks:first-day', '0')
+    const setup = aSetup()
+    await setup.boardsApi.keepGeneralSettings({ firstDay: 6 })
+    setup.boardsApi.keepGeneralSettings.mockClear()
+    renderRoute('/settings#general', setup)
+
+    const firstDay = await screen.findByRole('combobox', {
+      name: 'First day of the week'
+    })
+    await waitFor(() => {
+      expect(firstDay).toHaveTextContent('Saturday')
+    })
+    expect(setup.boardsApi.keepGeneralSettings).not.toHaveBeenCalled()
+    expect(await setup.boardsApi.generalSettings()).toEqual({ firstDay: 6 })
+    expect(localStorage.getItem('twake-tasks:first-day')).toBe(null)
+  })
+
+  it('sends the first day this browser kept when the server holds none', async () => {
     localStorage.setItem('twake-tasks:first-day', '0')
     const setup = aSetup()
     renderRoute('/settings#general', setup)

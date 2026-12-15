@@ -61,7 +61,7 @@ export function registerSettings(
           .select({ firstDay: generalSettings.firstDay })
           .from(generalSettings)
           .where(eq(generalSettings.userId, identity.userId))
-        return { ok: true, value: kept ?? { firstDay: 1 } }
+        return { ok: true, value: kept ?? { firstDay: null } }
       }
     }),
     defineRoute({
