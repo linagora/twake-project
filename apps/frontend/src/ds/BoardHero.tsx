@@ -21,6 +21,11 @@ import { CrumbHostContext, CrumbSlot, ScrollHostContext } from '@/ds/CrumbBar'
 import { motion, MOTION_MS } from '@/ds/motion'
 import { HEADER_ACTIONS, TITLE_FLEX } from '@/ds/PageHeader'
 import { backdropOf } from '@/ds/Pictures'
+import {
+  hiddenBySelection,
+  REPLACED_BY_SELECTION,
+  SelectionBarSlot
+} from '@/ds/SelectionBar'
 
 const COLLAPSE_AFTER = 48
 const EXPAND_BEFORE = 8
@@ -192,7 +197,11 @@ export function BoardHero({
   const keepFocus = useFocusAcrossRows(hero, collapsed)
   const viewsFirst = phone && !collapsed
   const tools = (
-    <Box sx={{ display: 'contents' }} {...keepFocus}>
+    <Box
+      sx={{ display: 'contents' }}
+      {...keepFocus}
+      {...{ [REPLACED_BY_SELECTION]: '' }}
+    >
       {!viewsFirst && filter}
       <PhoneHidden hidden={collapsed}>{views}</PhoneHidden>
       {viewsFirst && filter}
@@ -210,19 +219,22 @@ export function BoardHero({
           data-own-height=""
           data-collapsed={collapsed}
           data-tone={shownTone ?? undefined}
-          sx={{
-            position: 'relative',
-            flexBasis: '100%',
-            minWidth: 0,
-            // The frame's page has room at its top, under the strip; an embed none.
-            ...(embedded && { mb: 1 }),
-            // From the left edge of the content, where the picture starts.
-            ...(picture && {
-              flexBasis: { xs: 'calc(100% + 16px)', sm: 'calc(100% + 24px)' },
-              ml: { xs: -2, sm: -3 },
-              pl: { xs: 2, sm: 3 }
-            })
-          }}
+          sx={[
+            hiddenBySelection,
+            {
+              position: 'relative',
+              flexBasis: '100%',
+              minWidth: 0,
+              // The frame's page has room at its top, under the strip; an embed none.
+              ...(embedded && { mb: 1 }),
+              // From the left edge of the content, where the picture starts.
+              ...(picture && {
+                flexBasis: { xs: 'calc(100% + 16px)', sm: 'calc(100% + 24px)' },
+                ml: { xs: -2, sm: -3 },
+                pl: { xs: 2, sm: 3 }
+              })
+            }
+          ]}
         >
           {picture && (
             <Box
@@ -326,6 +338,7 @@ export function BoardHero({
           </Box>
           {!collapsed && (
             <Box
+              {...{ [REPLACED_BY_SELECTION]: '' }}
               sx={{
                 position: 'relative',
                 display: 'flex',
@@ -382,6 +395,7 @@ export function BoardHero({
               </Box>
             </Box>
           )}
+          <SelectionBarSlot />
         </Box>
       </CrumbSlot>
     </>

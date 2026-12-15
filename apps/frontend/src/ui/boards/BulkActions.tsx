@@ -7,6 +7,7 @@ import {
   Moveto,
   Trash
 } from '@linagora/twake-icons'
+import { Alert } from '@linagora/twake-mui'
 import { useState, type ReactElement, type ReactNode } from 'react'
 
 import type { BulkAction } from '@/application/boards'
@@ -16,7 +17,7 @@ import { Menu } from '@/ds/Menu'
 import { PersonAddIcon } from '@/ds/OutlineIcons'
 import { popoverOrigins } from '@/ds/Picker'
 import { DayPopover } from '@/ds/Pickers'
-import { BarAction, SelectionBar } from '@/ds/SelectionBar'
+import { SelectionBar, ToastAboveBar } from '@/ds/SelectionBar'
 import {
   isEditable,
   isFolded,
@@ -122,8 +123,8 @@ function BulkActions({
       }
     })
   }
-  const open = (menu: Opened) => (event: { currentTarget: HTMLElement }) => {
-    setOpened({ menu, anchor: event.currentTarget })
+  const open = (menu: Opened) => (anchor: HTMLElement) => {
+    setOpened({ menu, anchor })
   }
   const close = () => {
     setOpened(null)
@@ -140,79 +141,84 @@ function BulkActions({
       {ids.length > 0 && (
         <SelectionBar
           label={t('bulk.bar')}
-          count={
-            tooMany
-              ? t('bulk.tooMany', { max: BULK_LIMIT })
-              : t('bulk.selected', { smart_count: ids.length })
-          }
+          count={ids.length}
           clearLabel={t('bulk.clear')}
+          moreLabel={t('bulk.more')}
+          disabled={busy}
+          actions={[
+            ...(board.sections.length > 0
+              ? [
+                  {
+                    name: 'move',
+                    icon: Moveto,
+                    label: t('bulk.moveTo'),
+                    onClick: open('move')
+                  }
+                ]
+              : []),
+            {
+              name: 'assign',
+              icon: PersonAddIcon,
+              label: t('board.assign'),
+              onClick: open('assign')
+            },
+            {
+              name: 'labels',
+              icon: LabelIcon,
+              label: t('board.labels'),
+              onClick: open('labels')
+            },
+            {
+              name: 'due',
+              icon: CalendarToday,
+              label: t('board.dueDate'),
+              onClick: open('due')
+            },
+            {
+              name: 'priority',
+              icon: Flag,
+              label: t('task.priority'),
+              onClick: open('priority')
+            },
+            ...(transferable
+              ? [
+                  {
+                    name: 'transfer',
+                    icon: FolderMoveto,
+                    label: t('transfer.title'),
+                    onClick: () => {
+                      setDialog('transfer')
+                    }
+                  }
+                ]
+              : []),
+            {
+              name: 'archive',
+              icon: Archive,
+              label: t('archive.archive'),
+              onClick: () => {
+                run({ kind: 'archive' })
+              }
+            },
+            {
+              name: 'delete',
+              icon: Trash,
+              label: t('archive.delete'),
+              danger: true,
+              onClick: () => {
+                setDialog('delete')
+              }
+            }
+          ]}
           onClear={selection.clear}
-        >
-          {board.sections.length > 0 && (
-            <BarAction
-              icon={Moveto}
-              label={t('bulk.moveTo')}
-              disabled={busy}
-              expanded={anchorOf('move') !== null}
-              onClick={open('move')}
-            />
-          )}
-          <BarAction
-            icon={PersonAddIcon}
-            label={t('board.assign')}
-            disabled={busy}
-            expanded={anchorOf('assign') !== null}
-            onClick={open('assign')}
-          />
-          <BarAction
-            icon={LabelIcon}
-            label={t('board.labels')}
-            disabled={busy}
-            expanded={anchorOf('labels') !== null}
-            onClick={open('labels')}
-          />
-          <BarAction
-            icon={CalendarToday}
-            label={t('board.dueDate')}
-            disabled={busy}
-            expanded={anchorOf('due') !== null}
-            onClick={open('due')}
-          />
-          <BarAction
-            icon={Flag}
-            label={t('task.priority')}
-            disabled={busy}
-            expanded={anchorOf('priority') !== null}
-            onClick={open('priority')}
-          />
-          {transferable && (
-            <BarAction
-              icon={FolderMoveto}
-              label={t('transfer.title')}
-              disabled={busy}
-              onClick={() => {
-                setDialog('transfer')
-              }}
-            />
-          )}
-          <BarAction
-            icon={Archive}
-            label={t('archive.archive')}
-            disabled={busy}
-            onClick={() => {
-              run({ kind: 'archive' })
-            }}
-          />
-          <BarAction
-            icon={Trash}
-            label={t('archive.delete')}
-            danger
-            disabled={busy}
-            onClick={() => {
-              setDialog('delete')
-            }}
-          />
-        </SelectionBar>
+        />
+      )}
+      {tooMany && (
+        <ToastAboveBar open>
+          <Alert severity="warning" role="alert">
+            {t('bulk.tooMany', { max: BULK_LIMIT })}
+          </Alert>
+        </ToastAboveBar>
       )}
       <Menu
         anchorEl={anchorOf('move')}
@@ -332,7 +338,8 @@ function BulkActions({
           }}
         />
       )}
-      {notice && (
+      {/* The warning takes the notice's place above the bar while it shows. */}
+      {notice && !tooMany && (
         <BulkNotice
           boardId={board.id}
           notice={notice}

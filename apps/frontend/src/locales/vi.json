@@ -1160,8 +1160,8 @@
     "select": "Chọn %{key}",
     "selectTask": "Chọn",
     "bar": "Công việc đã chọn",
-    "selected": "Đã chọn %{smart_count}",
     "clear": "Bỏ chọn",
+    "more": "Thêm thao tác",
     "tooMany": "Chỉ chọn tối đa %{max} công việc.",
     "moveTo": "Chuyển đến",
     "assignTitle": "Giao %{smart_count} công việc",
@@ -1389,5 +1389,8 @@
     "estimateTotal": "Tổng ước tính: %{amount} ngày",
     "spentTotal": "Tổng đã dùng: %{amount} ngày",
     "columnTotal": "%{section}, %{total}"
+  },
+  "ActionsBar": {
+    "selected_light": "Đã chọn %{smart_count}"
   }
 }

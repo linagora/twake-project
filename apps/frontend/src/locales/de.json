@@ -1160,8 +1160,8 @@
     "select": "%{key} auswählen",
     "selectTask": "Auswählen",
     "bar": "Ausgewählte Aufgaben",
-    "selected": "%{smart_count} ausgewählt",
     "clear": "Auswahl aufheben",
+    "more": "Weitere Aktionen",
     "tooMany": "Wählen Sie höchstens %{max} Aufgaben aus.",
     "moveTo": "Verschieben nach",
     "assignTitle": "1 Aufgabe zuweisen |||| %{smart_count} Aufgaben zuweisen",
@@ -1389,5 +1389,8 @@
     "estimateTotal": "Schätzung gesamt: %{amount} Tag |||| Schätzung gesamt: %{amount} Tage",
     "spentTotal": "Aufwand gesamt: %{amount} Tag |||| Aufwand gesamt: %{amount} Tage",
     "columnTotal": "%{section}, %{total}"
+  },
+  "ActionsBar": {
+    "selected_light": "%{smart_count} ausgewählt"
   }
 }

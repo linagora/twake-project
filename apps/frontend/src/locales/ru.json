@@ -1160,8 +1160,8 @@
     "select": "Выбрать %{key}",
     "selectTask": "Выбрать",
     "bar": "Выбранные задачи",
-    "selected": "Выбрана %{smart_count} |||| Выбрано %{smart_count} |||| Выбрано %{smart_count}",
     "clear": "Снять выделение",
+    "more": "Другие действия",
     "tooMany": "Выберите не больше %{max} задач.",
     "moveTo": "Переместить в",
     "assignTitle": "Назначить %{smart_count} задачу |||| Назначить %{smart_count} задачи |||| Назначить %{smart_count} задач",
@@ -1389,5 +1389,8 @@
     "estimateTotal": "Сумма оценок: %{amount} день |||| Сумма оценок: %{amount} дня |||| Сумма оценок: %{amount} дней",
     "spentTotal": "Сумма затрат: %{amount} день |||| Сумма затрат: %{amount} дня |||| Сумма затрат: %{amount} дней",
     "columnTotal": "%{section}, %{total}"
+  },
+  "ActionsBar": {
+    "selected_light": "Выбрана %{smart_count} |||| Выбрано %{smart_count} |||| Выбрано %{smart_count}"
   }
 }

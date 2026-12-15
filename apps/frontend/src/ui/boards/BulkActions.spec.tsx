@@ -1,8 +1,9 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it, onTestFinished } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import type { Board } from '@/domain/board'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 
 function threeTasks(overrides: Partial<Board> = {}) {
@@ -25,11 +26,21 @@ async function pick(...keys: string[]) {
   return within(await screen.findByRole('toolbar', { name: 'Selected tasks' }))
 }
 
+// Below 1440px the last actions wait in a menu.
+async function moreAction(name: string): Promise<void> {
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }))
+  fireEvent.click(await screen.findByRole('menuitem', { name }))
+}
+
 describe('changing several tasks at once', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('moves the picked tasks, and puts them back on undo', async () => {
     const { board, boardsApi, done } = threeTasks()
     const bar = await pick('DES-1', 'DES-2', 'DES-3')
-    expect(bar.getByRole('status')).toHaveTextContent('3 selected')
+    expect(bar.getByText('3 selected')).toBeVisible()
 
     fireEvent.click(bar.getByRole('button', { name: 'Move to' }))
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Done' }))
@@ -62,7 +73,7 @@ describe('changing several tasks at once', () => {
     })
 
     const bar = within(screen.getByRole('toolbar', { name: 'Selected tasks' }))
-    expect(bar.getByRole('status')).toHaveTextContent('3 selected')
+    expect(bar.getByText('3 selected')).toBeVisible()
     expect(screen.getByRole('checkbox', { name: 'Select DES-2' })).toBeChecked()
 
     fireEvent.keyDown(window, { key: 'Escape' })
@@ -110,22 +121,22 @@ describe('changing several tasks at once', () => {
         ? Promise.reject(new Error('gone'))
         : Promise.resolve()
     )
-    const bar = await pick('DES-1', 'DES-2', 'DES-3')
+    await pick('DES-1', 'DES-2', 'DES-3')
 
-    fireEvent.click(bar.getByRole('button', { name: 'Archive' }))
+    await moreAction('Archive')
 
     expect(
       await screen.findByText('2 of 3 tasks updated. 1 could not be changed.')
     ).toBeVisible()
     const left = within(screen.getByRole('toolbar', { name: 'Selected tasks' }))
-    expect(left.getByRole('status')).toHaveTextContent('1 selected')
+    expect(left.getByText('1 selected')).toBeVisible()
   })
 
   it('asks before deleting the picked tasks', async () => {
     const { boardsApi } = threeTasks()
-    const bar = await pick('DES-1', 'DES-2')
+    await pick('DES-1', 'DES-2')
 
-    fireEvent.click(bar.getByRole('button', { name: 'Delete' }))
+    await moreAction('Delete')
     const dialog = within(
       await screen.findByRole('dialog', { name: 'Delete 2 tasks?' })
     )
@@ -136,6 +147,54 @@ describe('changing several tasks at once', () => {
 
     expect(await screen.findByText('2 tasks deleted')).toBeVisible()
     expect(boardsApi.trashTask).toHaveBeenCalledTimes(2)
+  })
+
+  it('shows the bar in the board header, in place of its toolbar', async () => {
+    threeTasks()
+    await pick('DES-1')
+
+    const header = screen.getByTestId('board-hero')
+    expect(
+      within(header).getByRole('toolbar', { name: 'Selected tasks' })
+    ).toBeVisible()
+    expect(
+      header.querySelector('[data-replaced-by-selection]')
+    ).toContainElement(screen.getByTestId('board-hero-numbers'))
+  })
+
+  it('docks the bar with four actions on a phone, Delete last in Others', async () => {
+    phoneScreen()
+    // twake-mui's bottom sheet measures itself.
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = () => undefined
+        unobserve = () => undefined
+        disconnect = () => undefined
+      }
+    )
+    threeTasks()
+    const bar = await pick('DES-1', 'DES-2')
+
+    expect(bar.getByText('2')).toBeVisible()
+    expect(
+      bar.getAllByRole('button').map(button => button.textContent)
+    ).toEqual(['', 'Move to', 'Assign', 'Labels', 'Others'])
+
+    fireEvent.click(bar.getByRole('button', { name: 'Others' }))
+    const items = await screen.findAllByRole('button', {
+      name: /Due date|Priority|Archive|Delete/
+    })
+    expect(items.map(item => item.textContent)).toEqual([
+      'Due date…',
+      'Priority',
+      'Archive',
+      'Delete'
+    ])
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+    expect(
+      await screen.findByRole('dialog', { name: 'Delete 2 tasks?' })
+    ).toBeVisible()
   })
 
   it('offers no picking to viewers', async () => {

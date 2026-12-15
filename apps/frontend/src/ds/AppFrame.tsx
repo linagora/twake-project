@@ -20,6 +20,7 @@ import { COLLAPSED_HEIGHT } from '@/ds/BoardHero'
 import { CRUMB_HOST, CrumbHostContext, ScrollHostContext } from '@/ds/CrumbBar'
 import { CENTERS_EMPTY_STATE } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
+import { SELECTION_BAR, WIDE_BAR_HEIGHT } from '@/ds/SelectionBar'
 import {
   MenuContext,
   MenuDrawer,
@@ -147,6 +148,11 @@ export function AppFrame({
                       },
                       '&:has(> [data-own-height]) + *': {
                         scrollPaddingTop: COLLAPSED_HEIGHT
+                      },
+                      [`&:has(> [data-own-height] [${SELECTION_BAR}]) + *`]: {
+                        scrollPaddingTop: {
+                          md: `calc(${String(COLLAPSED_HEIGHT)}px + ${WIDE_BAR_HEIGHT})`
+                        }
                       }
                     }
                   ]}
