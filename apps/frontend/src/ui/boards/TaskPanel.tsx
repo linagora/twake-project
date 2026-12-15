@@ -4,18 +4,25 @@ import {
   Copy,
   Cross,
   Dots,
+  Eye,
+  EyeClosed,
   FolderMoveto,
+  Left,
+  Link,
   Trash
 } from '@linagora/twake-icons'
 import {
   Button,
+  Divider,
   IconButton,
   Tab,
   Tabs,
   TextField,
   Tooltip,
   Typography,
-  useAlert
+  useAlert,
+  useMediaQuery,
+  useTheme
 } from '@linagora/twake-mui'
 import {
   useId,
@@ -48,10 +55,10 @@ import {
 } from '@/domain/board'
 import { useRemoveTask } from '@/ui/boards/Archive'
 import { Comments } from '@/ui/boards/Comments'
-import { CopyLinkButton } from '@/ui/boards/CopyLink'
+import { CopyLinkButton, useCopyLink } from '@/ui/boards/CopyLink'
 import { useDuplicate } from '@/ui/boards/DuplicateTask'
 import { History } from '@/ui/boards/History'
-import { FollowButton } from '@/ui/boards/Notifications'
+import { FollowButton, useFollow } from '@/ui/boards/Notifications'
 import { useBoard, useBoardChange } from '@/ui/queries/boards'
 import { useTaskDetails } from '@/ui/queries/taskDetails'
 import {
@@ -110,10 +117,16 @@ export function TaskPanel({
   const unsaved = useUnsavedFields()
   const [asking, setAsking] = useState(false)
   const [expanded, expand] = useExpandedPanel()
+  const phone = useMediaQuery(useTheme().breakpoints.down('md'), {
+    noSsr: true
+  })
   const close = () => {
     if (unsaved.any()) setAsking(true)
     else onClose()
   }
+  const complete = editable && !archived && board && (
+    <CompleteButton task={task} board={board} />
+  )
 
   return (
     <UnsavedContext value={unsaved.mark}>
@@ -126,29 +139,56 @@ export function TaskPanel({
         expandLabel={t('task.expand')}
         peekLabel={t('task.peek')}
         header={
-          <>
-            <TaskBreadcrumb task={task} board={board} />
-            {editable && !archived && board && (
-              <CompleteButton task={task} board={board} />
-            )}
-            <Grow />
-            <FollowButton task={task} boardId={boardId} />
-            <CopyLinkButton
-              boardId={boardId}
-              taskKey={task.key}
-              expanded={expanded}
-            />
-            {editable && (
-              <TaskMenu task={task} boardId={boardId} onRemoved={onClose} />
-            )}
-            <IconButton
-              size="small"
-              aria-label={t('task.close')}
-              onClick={close}
-            >
-              <Icon icon={Cross} />
-            </IconButton>
-          </>
+          // A phone keeps the header light: watching and the link move into
+          // the task's menu, and Close is a back arrow before the breadcrumb.
+          phone ? (
+            <>
+              <IconButton
+                size="small"
+                aria-label={t('task.close')}
+                onClick={close}
+              >
+                <Icon icon={Left} />
+              </IconButton>
+              <TaskBreadcrumb task={task} board={board} />
+              <Grow />
+              {complete}
+              <TaskMenu
+                task={task}
+                boardId={boardId}
+                editable={editable}
+                share={{ expanded }}
+                onRemoved={onClose}
+              />
+            </>
+          ) : (
+            <>
+              <TaskBreadcrumb task={task} board={board} />
+              {complete}
+              <Grow />
+              <FollowButton task={task} boardId={boardId} />
+              <CopyLinkButton
+                boardId={boardId}
+                taskKey={task.key}
+                expanded={expanded}
+              />
+              {editable && (
+                <TaskMenu
+                  task={task}
+                  boardId={boardId}
+                  editable
+                  onRemoved={onClose}
+                />
+              )}
+              <IconButton
+                size="small"
+                aria-label={t('task.close')}
+                onClick={close}
+              >
+                <Icon icon={Cross} />
+              </IconButton>
+            </>
+          )
         }
         lead={
           <>
@@ -315,6 +355,7 @@ function CompleteButton({
   if (task.canceledAt !== null) return null
   return (
     <DoneToggle
+      short={t('task.completeShort')}
       done={done}
       disabled={
         toggle.isPending || (done && task.sectionId !== null && !reopenIn)
@@ -341,10 +382,15 @@ function CompleteButton({
 function TaskMenu({
   task,
   boardId,
+  editable,
+  share,
   onRemoved
 }: {
   task: Task
   boardId: string
+  editable: boolean
+  /** Leads with watching the task and copying its link, out of the header. */
+  share?: { expanded: boolean }
   onRemoved: () => void
 }): ReactElement {
   const { t } = useI18n()
@@ -353,10 +399,72 @@ function TaskMenu({
   const remove = useRemoveTask(boardId, task)
   const movable = useTransferable(task, boardId)
   const copy = useDuplicate(boardId, task, useOpenTask())
+  const follow = useFollow(task, boardId)
+  const link = useCopyLink(boardId, task.key, share?.expanded ?? false)
   const choose = (action: () => void) => () => {
     setAnchor(null)
     action()
   }
+  const shareItems = share
+    ? [
+        <IconMenuItem
+          key="follow"
+          icon={follow.followed ? EyeClosed : Eye}
+          disabled={!follow.known}
+          onClick={choose(follow.toggle)}
+        >
+          {follow.followed
+            ? t('notifications.unfollow')
+            : t('notifications.follow')}
+        </IconMenuItem>,
+        <IconMenuItem
+          key="link"
+          icon={Link}
+          onClick={event => {
+            setAnchor(null)
+            link.copy(event.currentTarget)
+          }}
+        >
+          {t('task.copyLink')}
+        </IconMenuItem>
+      ]
+    : []
+  const editItems = editable
+    ? [
+        <IconMenuItem key="copy" icon={Copy} onClick={choose(copy.duplicate)}>
+          {t('task.duplicate')}
+        </IconMenuItem>,
+        movable && (
+          <IconMenuItem
+            key="move"
+            icon={FolderMoveto}
+            onClick={choose(() => {
+              setMoving(true)
+            })}
+          >
+            {t('transfer.title')}
+          </IconMenuItem>
+        ),
+        <IconMenuItem
+          key="archive"
+          icon={Archive}
+          onClick={choose(() => {
+            remove.mutate('archived', { onSuccess: onRemoved })
+          })}
+        >
+          {t('archive.archive')}
+        </IconMenuItem>,
+        <IconMenuItem
+          key="delete"
+          icon={Trash}
+          onClick={choose(() => {
+            remove.mutate('trash', { onSuccess: onRemoved })
+          })}
+        >
+          {t('archive.delete')}
+        </IconMenuItem>
+      ]
+    : []
 
   return (
     <>
@@ -383,36 +491,11 @@ function TaskMenu({
           setAnchor(null)
         }}
       >
-        <IconMenuItem icon={Copy} onClick={choose(copy.duplicate)}>
-          {t('task.duplicate')}
-        </IconMenuItem>
-        {movable && (
-          <IconMenuItem
-            icon={FolderMoveto}
-            onClick={choose(() => {
-              setMoving(true)
-            })}
-          >
-            {t('transfer.title')}
-          </IconMenuItem>
-        )}
-        <IconMenuItem
-          icon={Archive}
-          onClick={choose(() => {
-            remove.mutate('archived', { onSuccess: onRemoved })
-          })}
-        >
-          {t('archive.archive')}
-        </IconMenuItem>
-        <IconMenuItem
-          icon={Trash}
-          onClick={choose(() => {
-            remove.mutate('trash', { onSuccess: onRemoved })
-          })}
-        >
-          {t('archive.delete')}
-        </IconMenuItem>
+        {shareItems}
+        {share && editable && <Divider />}
+        {editItems}
       </Menu>
+      {link.notice}
       {copy.notice}
       {moving && (
         <TransferDialog

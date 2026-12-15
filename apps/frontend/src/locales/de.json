@@ -442,6 +442,7 @@
     "noDescription": "Keine Beschreibung.",
     "changeFailed": "Die Änderung konnte nicht gespeichert werden.",
     "markCompleted": "Als erledigt markieren",
+    "completeShort": "Erledigt",
     "addLabels": "Labels hinzufügen",
     "removeLabel": "Label %{name} entfernen",
     "addAssignees": "Zuständige hinzufügen",

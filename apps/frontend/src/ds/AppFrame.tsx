@@ -12,7 +12,9 @@ import {
   NavText,
   Sidebar,
   styled,
-  Typography
+  Typography,
+  useMediaQuery,
+  useTheme
 } from '@linagora/twake-mui'
 import { useState, type ReactElement, type ReactNode } from 'react'
 
@@ -29,12 +31,10 @@ import {
 } from '@/ds/PhoneShell'
 import { PanelHostContext } from '@/ds/SidePanel'
 import { FAB_ROOM } from '@/ds/Toast'
+import { useOffsetTop } from '@/ds/useOffsetTop'
 import { useScrollbarWidth } from '@/ds/useScrollbarWidth'
 
 export const TOP_BAR_HEIGHT = 64
-
-// twake-mui's Sidebar, from lg up.
-const SIDEBAR_WIDTH = 236
 
 // Layout forwards `sx` to its div, so it is styled from outside.
 const FrameLayout = styled(Layout)(({ theme }) => ({
@@ -90,12 +90,20 @@ export function AppFrame({
   const [scrollHost, setScrollHost] = useState<HTMLElement | null>(null)
   const narrow = useNarrowScreen()
   const scrollbarWidth = useScrollbarWidth(scrollHost)
+  const [barHeight, setUnderBar] = useOffsetTop()
+  // An open task sits over the whole window, the top bar included. A phone
+  // keeps the top bar, and its search row, over it. The layer keeps its place
+  // in the tree at every width: another parent would remount an open task.
+  const phone = useMediaQuery(useTheme().breakpoints.down('md'), {
+    noSsr: true
+  })
   return (
     <CrumbHostContext value={crumbHost}>
       <PanelHostContext value={panelHost}>
         <Box
           data-app-frame=""
           sx={{
+            position: 'relative',
             height: '100dvh',
             display: 'flex',
             flexDirection: 'column',
@@ -116,6 +124,7 @@ export function AppFrame({
           </Button>
           <MenuContext value={menu}>{topBar}</MenuContext>
           <Box
+            ref={setUnderBar}
             sx={{
               position: 'relative',
               flex: '1 1 auto',
@@ -180,24 +189,22 @@ export function AppFrame({
                 {narrow && fab}
               </FrameContent>
             </FrameLayout>
-            {/* An open task spans the height under the top bar and, expanded,
-              stops at the sidebar: the account, the search and the navigation
-              stay in reach. It sits under the menus and dialogs it opens. */}
-            <Box
-              ref={setPanelHost}
-              sx={theme => ({
-                position: 'absolute',
-                top: 0,
-                right: 0,
-                bottom: 0,
-                left: { xs: 0, lg: SIDEBAR_WIDTH },
-                zIndex: theme.zIndex.appBar,
-                pointerEvents: 'none',
-                overflow: 'hidden',
-                '& > *': { pointerEvents: 'auto' }
-              })}
-            />
           </Box>
+          <Box
+            ref={setPanelHost}
+            sx={theme => ({
+              position: 'absolute',
+              top: phone ? barHeight : 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+              // Under the menus and dialogs the task opens.
+              zIndex: theme.zIndex.appBar,
+              pointerEvents: 'none',
+              overflow: 'hidden',
+              '& > *': { pointerEvents: 'auto' }
+            })}
+          />
         </Box>
       </PanelHostContext>
     </CrumbHostContext>

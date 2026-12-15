@@ -442,6 +442,7 @@
     "noDescription": "Sin descripción.",
     "changeFailed": "No se pudo guardar el cambio.",
     "markCompleted": "Marcar como completada",
+    "completeShort": "Completar",
     "addLabels": "Añadir etiquetas",
     "removeLabel": "Quitar la etiqueta %{name}",
     "addAssignees": "Añadir responsables",

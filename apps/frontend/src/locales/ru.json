@@ -442,6 +442,7 @@
     "noDescription": "Нет описания.",
     "changeFailed": "Не удалось сохранить изменение.",
     "markCompleted": "Отметить как выполненную",
+    "completeShort": "Готово",
     "addLabels": "Добавить метки",
     "removeLabel": "Убрать метку %{name}",
     "addAssignees": "Добавить исполнителей",
