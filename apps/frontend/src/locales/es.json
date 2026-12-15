@@ -212,6 +212,7 @@
     "fold": "Contraer los tableros",
     "unfold": "Desplegar los tableros",
     "favorites": "Favoritos",
+    "dueMore": "%{title} y %{smart_count} más |||| %{title} y %{smart_count} más",
     "allBoards": "Todos los tableros",
     "createCard": "Crear un tablero",
     "createHint": "Planifica el trabajo con tu equipo",

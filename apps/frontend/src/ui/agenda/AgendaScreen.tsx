@@ -188,7 +188,7 @@ const OPEN_CATEGORIES = ['backlog', 'unstarted', 'started'] as const
 
 // Remembered on this device only: the server stores neither a filter's layout
 // nor the Upcoming span.
-function useStoredChoice<T extends string | number>(
+export function useStoredChoice<T extends string | number>(
   key: string,
   choices: readonly [T, ...T[]]
 ) {

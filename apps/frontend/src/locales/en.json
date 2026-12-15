@@ -212,6 +212,7 @@
     "fold": "Fold boards",
     "unfold": "Unfold boards",
     "favorites": "Favorites",
+    "dueMore": "%{title}, and %{smart_count} more |||| %{title}, and %{smart_count} more",
     "allBoards": "All boards",
     "createCard": "Create a board",
     "createHint": "Plan work with your team",

@@ -472,3 +472,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1110](https://github.com/linagora/twake-project/issues/1110). Agent choices, to be confirmed: the results page keeps All, Open and Done rather than Include done, so that done tasks alone stay findable; the footer leaves out the design's "Ctrl Enter to open beside the list" and "Type > for actions", which no feature backs; with nothing typed, the palette lists the pages to go to.
 - Why: a search that always leaves the page loses where the person was, and on a phone a field stacked under the top bar takes height from the results.
 - Scope: `ds/CommandPalette`, `ds/SearchBar` `SearchButton`, `ds/PhoneShell` `PhoneSearchHeader`, `ds/CrumbBar` (an empty strip takes no height), `AppShell`, `Shortcuts`, `SearchScreen`, `SearchScope`, `useNewTaskParam` (`&title=`).
+
+## 2026-12-15, [UI] The boards home opens on a Late and Today section
+
+- Decision: above Favorites, the boards home shows a bordered section of the tasks the Today page lists (late ones, then those due today), with "Late" and its count in the error colour and "Today · <date>" ("Today" on a phone) with a grey count. A group with no task is left out, and with no task at all the section is not drawn. Its header folds it to one line, which then ends with the first task's title and how many more; the folded state is kept on the device. A row opens the task over the page. On a desktop a row lines up title, key, board, priority and due date; on a phone the priority and due date go under the title with the key and board, and the assignees at the end.
+- Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1111](https://github.com/linagora/twake-project/issues/1111); keeping the folded state on the device by agent, to be confirmed by Khaled Ferjani
+- Why: late and due today tasks are spread across boards, and the home shows them in one place.
+- Scope: `ds/DueList`, `BoardsScreen`. It reads the Today agenda, so it lists the same tasks as the Today page. The phone design's "N tasks need you today" subtitle is not part of it.
