@@ -107,6 +107,8 @@ export interface BarAction {
   onClick: (anchor: HTMLElement) => void
   /** Last, after a separator, in the error colour. */
   danger?: boolean
+  /** The role of what its button opens. */
+  popup?: 'menu' | 'dialog'
 }
 
 // Made once, not per render: a new component type would remount the items.
@@ -145,38 +147,58 @@ const DangerMenuAction = menuAction(true)
 export function SelectionBar({
   label,
   count,
+  countLabel,
   clearLabel,
   moreLabel,
   disabled,
   actions,
+  opened,
   onClear
 }: {
   label: string
   count: number
+  countLabel: string
   clearLabel: string
   moreLabel: string
   disabled: boolean
   actions: BarAction[]
+  /** The name of the action whose popup is open. */
+  opened: string | null
   onClear: () => void
 }): ReactElement {
   const slot = use(SlotContext)?.element ?? null
   const bar = useRef<HTMLDivElement>(null)
+  const moreButton = useRef<HTMLButtonElement>(null)
+  const [moreOpen, setMoreOpen] = useState(false)
   const { isMobile } = useBreakpoints()
   const all =
     useMediaQuery((theme: Theme) => theme.breakpoints.up(ALL_ACTIONS_FROM)) &&
     !isMobile
 
-  // twake-mui leaves its icon buttons, clear and more, without a name.
+  // twake-mui leaves its icon buttons, clear and more, without a name, and no
+  // button says what it opens. On a phone, more is a text button, Others.
   useLayoutEffect(() => {
     const root = bar.current
     if (!root) return
     const more = root.querySelector('.MuiToolbar-root > :last-child')
     for (const button of root.querySelectorAll('button')) {
-      if (button.textContent || button.hasAttribute('aria-label')) continue
-      button.setAttribute(
-        'aria-label',
-        more?.contains(button) ? moreLabel : clearLabel
-      )
+      const action = actions.find(each => each.label === button.textContent)
+      if (action) {
+        if (action.popup) {
+          button.setAttribute('aria-haspopup', action.popup)
+          button.setAttribute('aria-expanded', String(action.name === opened))
+        }
+        continue
+      }
+      const isMore = more?.contains(button) ?? false
+      if (!button.textContent && !button.hasAttribute('aria-label')) {
+        button.setAttribute('aria-label', isMore ? moreLabel : clearLabel)
+      }
+      if (isMore) {
+        moreButton.current = button
+        button.setAttribute('aria-haspopup', 'menu')
+        button.setAttribute('aria-expanded', String(moreOpen))
+      }
     }
   })
 
@@ -209,6 +231,34 @@ export function SelectionBar({
       role="toolbar"
       aria-label={label}
       {...{ [SELECTION_BAR]: '' }}
+      // twake-mui keeps the more menu's state to itself. The events of its
+      // portal still bubble up here: it closes on a click on an action or
+      // outside the menu, on a right click, and on Escape or Tab, whose bubbling
+      // it stops.
+      onClick={event => {
+        const target = event.target as Element
+        if (moreButton.current?.contains(target)) setMoreOpen(true)
+        else if (
+          !event.currentTarget.contains(target) &&
+          (target.closest('[role="menuitem"]') ||
+            !target.closest('[role="menu"]'))
+        ) {
+          setMoreOpen(false)
+        }
+      }}
+      onContextMenu={event => {
+        if (!event.currentTarget.contains(event.target as Node)) {
+          setMoreOpen(false)
+        }
+      }}
+      onKeyDownCapture={event => {
+        if (
+          !event.currentTarget.contains(event.target as Node) &&
+          (event.key === 'Escape' || event.key === 'Tab')
+        ) {
+          setMoreOpen(false)
+        }
+      }}
       sx={theme => ({
         [theme.breakpoints.up('md')]: {
           '& .MuiAppBar-root': {
@@ -251,6 +301,9 @@ export function SelectionBar({
         {...(all && { maxDesktopActions: objects.length })}
         onClose={onClear}
       />
+      <span role="status" className="u-visuallyhidden">
+        {countLabel}
+      </span>
     </Box>
   )
   return slot ? createPortal(element, slot) : element

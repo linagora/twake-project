@@ -142,6 +142,9 @@ function BulkActions({
         <SelectionBar
           label={t('bulk.bar')}
           count={ids.length}
+          countLabel={t('ActionsBar.selected_light', {
+            smart_count: ids.length
+          })}
           clearLabel={t('bulk.clear')}
           moreLabel={t('bulk.more')}
           disabled={busy}
@@ -152,6 +155,7 @@ function BulkActions({
                     name: 'move',
                     icon: Moveto,
                     label: t('bulk.moveTo'),
+                    popup: 'menu' as const,
                     onClick: open('move')
                   }
                 ]
@@ -160,24 +164,28 @@ function BulkActions({
               name: 'assign',
               icon: PersonAddIcon,
               label: t('board.assign'),
+              popup: 'dialog',
               onClick: open('assign')
             },
             {
               name: 'labels',
               icon: LabelIcon,
               label: t('board.labels'),
+              popup: 'dialog',
               onClick: open('labels')
             },
             {
               name: 'due',
               icon: CalendarToday,
               label: t('board.dueDate'),
+              popup: 'dialog',
               onClick: open('due')
             },
             {
               name: 'priority',
               icon: Flag,
               label: t('task.priority'),
+              popup: 'menu',
               onClick: open('priority')
             },
             ...(transferable
@@ -210,6 +218,7 @@ function BulkActions({
               }
             }
           ]}
+          opened={opened?.menu ?? null}
           onClear={selection.clear}
         />
       )}

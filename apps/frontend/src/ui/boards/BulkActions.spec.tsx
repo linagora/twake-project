@@ -40,7 +40,7 @@ describe('changing several tasks at once', () => {
   it('moves the picked tasks, and puts them back on undo', async () => {
     const { board, boardsApi, done } = threeTasks()
     const bar = await pick('DES-1', 'DES-2', 'DES-3')
-    expect(bar.getByText('3 selected')).toBeVisible()
+    expect(bar.getByRole('status')).toHaveTextContent('3 selected')
 
     fireEvent.click(bar.getByRole('button', { name: 'Move to' }))
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Done' }))
@@ -73,7 +73,7 @@ describe('changing several tasks at once', () => {
     })
 
     const bar = within(screen.getByRole('toolbar', { name: 'Selected tasks' }))
-    expect(bar.getByText('3 selected')).toBeVisible()
+    expect(bar.getByRole('status')).toHaveTextContent('3 selected')
     expect(screen.getByRole('checkbox', { name: 'Select DES-2' })).toBeChecked()
 
     fireEvent.keyDown(window, { key: 'Escape' })
@@ -129,7 +129,7 @@ describe('changing several tasks at once', () => {
       await screen.findByText('2 of 3 tasks updated. 1 could not be changed.')
     ).toBeVisible()
     const left = within(screen.getByRole('toolbar', { name: 'Selected tasks' }))
-    expect(left.getByText('1 selected')).toBeVisible()
+    expect(left.getByRole('status')).toHaveTextContent('1 selected')
   })
 
   it('asks before deleting the picked tasks', async () => {
@@ -181,7 +181,11 @@ describe('changing several tasks at once', () => {
       bar.getAllByRole('button').map(button => button.textContent)
     ).toEqual(['', 'Move to', 'Assign', 'Labels', 'Others'])
 
-    fireEvent.click(bar.getByRole('button', { name: 'Others' }))
+    const others = bar.getByRole('button', { name: 'Others' })
+    expect(others).toHaveAttribute('aria-haspopup', 'menu')
+    expect(others).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(others)
+    expect(others).toHaveAttribute('aria-expanded', 'true')
     const items = await screen.findAllByRole('button', {
       name: /Due date|Priority|Archive|Delete/
     })
@@ -195,6 +199,51 @@ describe('changing several tasks at once', () => {
     expect(
       await screen.findByRole('dialog', { name: 'Delete 2 tasks?' })
     ).toBeVisible()
+  })
+
+  it('announces how many tasks are picked', async () => {
+    threeTasks()
+    const bar = await pick('DES-1', 'DES-2')
+    expect(bar.getByRole('status')).toHaveTextContent('2 selected')
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select DES-3' }))
+
+    expect(bar.getByRole('status')).toHaveTextContent('3 selected')
+  })
+
+  it('tells which actions open a popup, and whether it is open', async () => {
+    threeTasks()
+    const bar = await pick('DES-1')
+    const moveTo = bar.getByRole('button', { name: 'Move to' })
+    const more = bar.getByRole('button', { name: 'More actions' })
+    expect(moveTo).toHaveAttribute('aria-haspopup', 'menu')
+    expect(moveTo).toHaveAttribute('aria-expanded', 'false')
+    expect(bar.getByRole('button', { name: 'Assign' })).toHaveAttribute(
+      'aria-haspopup',
+      'dialog'
+    )
+    expect(more).toHaveAttribute('aria-haspopup', 'menu')
+    expect(more).toHaveAttribute('aria-expanded', 'false')
+
+    fireEvent.click(moveTo)
+    expect(moveTo).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.keyDown(await screen.findByRole('menu'), { key: 'Escape' })
+    await waitFor(() => {
+      expect(moveTo).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    fireEvent.click(more)
+    expect(more).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.keyDown(screen.getByRole('menuitem', { name: 'Archive' }), {
+      key: 'Escape'
+    })
+    await waitFor(() => {
+      expect(more).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    fireEvent.click(more)
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Priority' }))
+    expect(more).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('offers no picking to viewers', async () => {
