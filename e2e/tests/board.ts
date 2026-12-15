@@ -6,8 +6,10 @@ export const unique = () => Math.random().toString(36).slice(2, 7).toUpperCase()
 export async function newBoard(page: Page) {
   const prefix = `E${unique()}`
   const name = `Launch ${prefix}`
+  // A phone has no "Create a board" card: its floating button creates the board.
   await page
     .getByRole('button', { name: /^Create a board/ })
+    .or(page.getByRole('button', { name: 'New board', exact: true }))
     .first()
     .click()
   const dialog = page.getByRole('dialog', { name: 'New board' })
