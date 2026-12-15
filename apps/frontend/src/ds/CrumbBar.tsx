@@ -29,7 +29,9 @@ export const CRUMB_HOST = {
   flexWrap: 'wrap',
   alignContent: 'center',
   // A board's header sets its own height, which shrinks once collapsed.
-  '&:has(> [data-own-height])': { minHeight: 0 }
+  '&:has(> [data-own-height])': { minHeight: 0 },
+  // The phone's search, whose field is in the top bar, has no breadcrumb.
+  '&:empty': { minHeight: 0 }
 } as const
 
 /** The strip the frame holds; null in an embed, where a page has none. */

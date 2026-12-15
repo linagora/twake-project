@@ -20,6 +20,7 @@ const isDay = (text: string): boolean => {
 export interface NewTaskPreset {
   dueDate?: string | undefined
   assignToMe?: boolean
+  title?: string | undefined
 }
 
 /** So that a task created from an agenda shows in it. */
@@ -32,8 +33,9 @@ export const agendaPreset = (
 
 /**
  * The new task dialog is open while the URL holds `?new=task`, so a link opens
- * it; `&due=` fills in its due date, `&assign=me` its assignee. Like a task's
- * panel, it is not a page to go back to: it replaces the entry of the history.
+ * it; `&due=` fills in its due date, `&assign=me` its assignee, `&title=` its
+ * title. Like a task's panel, it is not a page to go back to: it replaces the
+ * entry of the history.
  */
 export function useNewTaskParam(): {
   creating: boolean
@@ -49,10 +51,12 @@ export function useNewTaskParam(): {
         const next = new URLSearchParams(current)
         next.delete('due')
         next.delete('assign')
+        next.delete('title')
         if (open) next.set('new', 'task')
         else next.delete('new')
         if (open && preset.dueDate) next.set('due', preset.dueDate)
         if (open && preset.assignToMe) next.set('assign', 'me')
+        if (open && preset.title) next.set('title', preset.title)
         return next
       },
       { replace: true }
@@ -62,7 +66,8 @@ export function useNewTaskParam(): {
     creating: params.get('new') === 'task',
     preset: {
       dueDate: due !== null && isDay(due) ? due : undefined,
-      assignToMe: params.get('assign') === 'me'
+      assignToMe: params.get('assign') === 'me',
+      title: params.get('title') ?? undefined
     },
     openNewTask: preset => {
       set(true, preset)

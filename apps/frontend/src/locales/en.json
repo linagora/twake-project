@@ -946,7 +946,21 @@
       "open": "Open",
       "done": "Done"
     },
-    "anyBoard": "Search every board"
+    "anyBoard": "Search every board",
+    "kind": "Show",
+    "kinds": {
+      "all": "Everything",
+      "tasks": "Tasks",
+      "boards": "Boards"
+    },
+    "includeDone": "Include done",
+    "actions": "Actions",
+    "createTask": "Create task “%{title}”",
+    "goTo": "Go to %{page}",
+    "seeAll": "See all results",
+    "enterHint": "Enter to open",
+    "closeHint": "Esc or %{shortcut} to close",
+    "close": "Close search"
   },
   "picker": {
     "count": "%{smart_count} option |||| %{smart_count} options"

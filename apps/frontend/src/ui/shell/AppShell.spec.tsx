@@ -38,7 +38,7 @@ describe('AppShell', () => {
 
       const bar = within(await screen.findByRole('banner'))
       expect(bar.getByText('Twake Project')).toBeInTheDocument()
-      expect(bar.getByRole('combobox', { name: 'Search' })).toBeInTheDocument()
+      expect(bar.getByRole('button', { name: 'Search' })).toBeInTheDocument()
       expect(bar.queryByRole('button', { name: 'Create task' })).toBe(null)
       expect(
         within(screen.getByRole('complementary')).getByRole('button', {
@@ -252,7 +252,7 @@ describe('AppShell', () => {
     renderRoute('/', { boardsApi: fakeBoardsApi() })
 
     expect(
-      within(await screen.findByRole('banner')).getByRole('combobox', {
+      within(await screen.findByRole('banner')).getByRole('button', {
         name: 'Search'
       })
     ).toBeInTheDocument()
@@ -645,9 +645,9 @@ describe('AppShell', () => {
 
       const bar = within(await screen.findByRole('banner'))
       expect(bar.getByText('Twake Project')).toBeInTheDocument()
-      expect(bar.queryByRole('search')).toBe(null)
+      expect(bar.queryByRole('button', { name: 'Search' })).toBe(null)
       expect(bar.queryByRole('button', { name: 'Main menu' })).toBe(null)
-      const search = screen.getByRole('search')
+      const search = screen.getByRole('button', { name: 'Search' })
       expect(search.parentElement).toContainElement(
         screen.getByRole('button', { name: 'Main menu' })
       )

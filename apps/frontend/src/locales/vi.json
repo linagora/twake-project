@@ -946,7 +946,21 @@
       "open": "Đang mở",
       "done": "Đã xong"
     },
-    "anyBoard": "Tìm trong mọi bảng"
+    "anyBoard": "Tìm trong mọi bảng",
+    "kind": "Hiển thị",
+    "kinds": {
+      "all": "Tất cả",
+      "tasks": "Công việc",
+      "boards": "Bảng"
+    },
+    "includeDone": "Gồm cả đã xong",
+    "actions": "Thao tác",
+    "createTask": "Tạo công việc “%{title}”",
+    "goTo": "Đi tới %{page}",
+    "seeAll": "Xem mọi kết quả",
+    "enterHint": "Enter để mở",
+    "closeHint": "Esc hoặc %{shortcut} để đóng",
+    "close": "Đóng tìm kiếm"
   },
   "picker": {
     "count": "%{smart_count} lựa chọn"

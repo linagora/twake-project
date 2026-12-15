@@ -253,7 +253,14 @@ export function NewTaskDialog({
   const richTextLabels = useRichTextLabels()
   const drive = useDrivePicker()
   const emojiInput = useEmojiInput()
-  const [title, setTitle] = useState(request?.title ?? '')
+  const [title, setTitle] = useState(request?.title ?? preset.title ?? '')
+  // The search palette can name the task while the dialog is open: an empty
+  // title takes the name, a typed one is kept.
+  const [presetTitle, setPresetTitle] = useState(preset.title)
+  if (presetTitle !== preset.title) {
+    setPresetTitle(preset.title)
+    if (!title.trim() && preset.title) setTitle(preset.title)
+  }
   const [untitled, setUntitled] = useState(false)
   const [description, setDescription] = useState(request?.description ?? '')
   // Remounts the description editor, which only reads its initial text.

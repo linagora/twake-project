@@ -52,8 +52,8 @@ export function Highlight({
 }: {
   text: string
   query: string
-  /** `primary` writes the matches in the primary colour, as Twake Drive's search. */
-  tone?: 'mark' | 'primary'
+  /** `bold` writes the matches in bold, as the search palette. */
+  tone?: 'mark' | 'bold'
 }): ReactElement {
   const parts: (string | ReactElement)[] = []
   let shown = 0
@@ -64,8 +64,8 @@ export function Highlight({
         key={start}
         component="mark"
         sx={theme =>
-          tone === 'primary'
-            ? { color: 'primary.main', bgcolor: 'transparent' }
+          tone === 'bold'
+            ? { color: 'inherit', bgcolor: 'transparent', fontWeight: 600 }
             : {
                 color: 'inherit',
                 bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.2),

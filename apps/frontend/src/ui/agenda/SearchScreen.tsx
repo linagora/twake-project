@@ -1,27 +1,29 @@
-import { Magnifier, Mosaic } from '@linagora/twake-icons'
+import { Magnifier } from '@linagora/twake-icons'
 import { Button, Link, Typography } from '@linagora/twake-mui'
 import {
   useEffect,
-  useId,
+  useRef,
   useState,
   type ReactElement,
   type RefObject
 } from 'react'
-import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
+import {
+  Link as RouterLink,
+  useLocation,
+  useNavigate,
+  useSearchParams
+} from 'react-router'
 
 import type { BoardSummary } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
-import { displayName } from '@/domain/person'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { fold, Highlight } from '@/ds/Highlight'
-import { Icon } from '@/ds/Icon'
-import { ResultMenu, type ResultItem } from '@/ds/ResultMenu'
-import { TaskIcon } from '@/ds/TaskIcon'
+import { PhoneSearchHeader, useNarrowScreen } from '@/ds/PhoneShell'
 import { SearchBar } from '@/ds/SearchBar'
 import { TaskGroup, TaskRow } from '@/ds/TaskList'
 import { BoardChip } from '@/ds/BoardChip'
 import { Group } from '@/ui/agenda/AgendaScreen'
-import { ScopeBar, useSearchScope } from '@/ui/agenda/SearchScope'
+import { ScopeBar, searchPath, useSearchScope } from '@/ui/agenda/SearchScope'
 import { useBoardName, useProjectName } from '@/ui/boards/BoardsScreen'
 import { useBoards } from '@/ui/queries/boards'
 import { searchMinLength, useSearch } from '@/ui/queries/search'
@@ -30,9 +32,9 @@ import { useI18n } from '@/ui/i18n/useI18n'
 import { useDocumentTitle } from '@/ui/useDocumentTitle'
 
 // As Twake Drive's search: the results follow the typing once it pauses.
-const RESULTS_DELAY = 250
+export const RESULTS_DELAY = 250
 
-function useDelayed(value: string, delay: number): string {
+export function useDelayed(value: string, delay: number): string {
   const [delayed, setDelayed] = useState(value)
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -46,7 +48,7 @@ function useDelayed(value: string, delay: number): string {
 }
 
 /** The boards, under the names shown, whose name or key prefix `text` finds. */
-function useFoundBoards(text: string): BoardSummary[] {
+export function useFoundBoards(text: string): BoardSummary[] {
   const boards = useBoards()
   const boardName = useBoardName()
   if (text.length < searchMinLength()) return []
@@ -63,198 +65,73 @@ function useFoundBoards(text: string): BoardSummary[] {
   )
 }
 
-function useLiveResults(query: string): {
-  items: ResultItem[]
-  loading: boolean
-  message: string | null
-} {
-  const { t } = useI18n()
-  const projectName = useProjectName()
-  const boardName = useBoardName()
-  const found = useFoundBoards(query)
-  const tasks = useSearch(query)
-  const minLength = searchMinLength()
-  if (query.length < minLength) {
-    return {
-      items: [],
-      loading: false,
-      message: t('search.tooShort', { count: minLength })
-    }
-  }
-  const folded = fold(query)
-  const items: ResultItem[] = [
-    ...found.map(board => ({
-      id: `board-${board.id}`,
-      to: `/boards/${board.id}`,
-      // The icon of each board in the navigation.
-      icon: <Icon icon={Mosaic} size={24} color="currentColor" />,
-      primary: <Highlight text={board.name} query={query} tone="primary" />,
-      secondary: projectName(board.project),
-      detail: !fold(board.name).includes(folded) && (
-        <>
-          {t('search.match.key')}{' '}
-          <Highlight text={board.keyPrefix} query={query} tone="primary" />
-        </>
-      )
-    })),
-    ...(tasks.data ?? []).map(task => ({
-      id: task.id,
-      to: `/boards/${task.boardId}?${new URLSearchParams({
-        task: task.key,
-        ...(task.match?.field === 'comment' && {
-          comment: task.match.commentId
-        })
-      }).toString()}`,
-      icon: <Icon icon={TaskIcon} size={24} color="currentColor" />,
-      primary: <Highlight text={task.title} query={query} tone="primary" />,
-      secondary: (
-        <>
-          {task.match?.field === 'key' ? (
-            <Highlight text={task.key} query={query} tone="primary" />
-          ) : (
-            task.key
-          )}
-          {` · ${boardName({ id: task.boardId, name: task.boardName })}`}
-        </>
-      ),
-      detail: (task.match?.field === 'previousKey' ||
-        task.match?.field === 'description' ||
-        task.match?.field === 'comment') && (
-        <>
-          {task.match.field === 'comment'
-            ? t('search.match.comment', {
-                name: displayName(task.match.author)
-              })
-            : t(`search.match.${task.match.field}`)}{' '}
-          <Highlight text={task.match.text} query={query} tone="primary" />
-        </>
-      )
-    }))
-  ]
-  return {
-    items,
-    loading: tasks.isPending,
-    message: tasks.isError ? t('search.failed') : t('search.noResults')
-  }
-}
-
-export function SearchField({
-  inputRef,
-  className,
-  size = 'medium'
+/** The phone's search field, which searches as one types. */
+export function PhoneSearchBar({
+  inputRef
 }: {
   inputRef: RefObject<HTMLInputElement | null>
-  className?: string
-  size?: 'small' | 'medium'
 }): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
-  const [params] = useSearchParams()
-  const searched = params.get('q')?.trim() ?? ''
-  const [text, setText] = useState(searched)
-  const [shown, setShown] = useState(searched)
-  if (searched !== shown) {
-    setShown(searched)
-    setText(searched)
-  }
-  const [field, setField] = useState<HTMLDivElement | null>(null)
-  const [focused, setFocused] = useState(false)
-  const [selected, setSelected] = useState(0)
-  const listId = useId()
-  const query = useDelayed(text.trim(), RESULTS_DELAY)
-  const results = useLiveResults(query)
-  const open = focused && query !== '' && text.trim() !== ''
-  const { items } = results
-  // Until the results catch up with the typing, Enter searches the text.
-  const current = open && query === text.trim() ? items[selected] : undefined
-
-  // Once a result is chosen, the field empties, as Twake Drive's.
-  const clear = () => {
-    setText('')
-    setSelected(0)
+  const { key } = useLocation()
+  const [params, setParams] = useSearchParams()
+  const [text, setText] = useState(params.get('q') ?? '')
+  const timer = useRef<number>(undefined)
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current)
+    },
+    []
+  )
+  const search = (value: string) => {
+    window.clearTimeout(timer.current)
+    setParams(
+      current => {
+        const next = new URLSearchParams(current)
+        next.set('q', value.trim())
+        return next
+      },
+      { replace: true }
+    )
   }
 
   return (
-    <>
+    <PhoneSearchHeader
+      backLabel={t('search.close')}
+      onBack={() => {
+        // Opened by a link, the search has no page to go back to.
+        if (key === 'default') void navigate('/')
+        else void navigate(-1)
+      }}
+    >
       <SearchBar
-        ref={setField}
         role="search"
-        size={size}
-        className={[className, open && 'SearchBar-open']
-          .filter(Boolean)
-          .join(' ')}
-        // As Twake Drive's search: flat, without a clear button, outlined
-        // while empty only.
+        size="small"
         elevation={0}
-        disabledClear
-        disabledFocus={text !== ''}
         placeholder={t('search.label')}
         value={text}
         onChange={event => {
-          setText(event.target.value)
-          setSelected(0)
+          const value = event.target.value
+          setText(value)
+          window.clearTimeout(timer.current)
+          timer.current = window.setTimeout(() => {
+            search(value)
+          }, RESULTS_DELAY)
         }}
-        onFocus={() => {
-          setFocused(true)
-        }}
-        onBlur={() => {
-          setFocused(false)
-        }}
-        onSubmit={event => {
-          event.preventDefault()
-          if (!text.trim()) return
-          void navigate(
-            `/search?${new URLSearchParams({ q: text.trim() }).toString()}`
-          )
+        onSubmit={() => {
+          search(text)
         }}
         componentsProps={{
           inputBase: {
+            // Opened to type in it.
+            // eslint-disable-next-line jsx-a11y/no-autofocus
+            autoFocus: true,
             inputRef,
-            inputProps: {
-              type: 'search',
-              maxLength: 200,
-              role: 'combobox',
-              'aria-autocomplete': 'list',
-              'aria-expanded': open,
-              'aria-controls': open ? listId : undefined,
-              'aria-activedescendant': current
-                ? `${listId}-${String(selected)}`
-                : undefined
-            },
-            onKeyDown: event => {
-              if (event.key === 'Escape' && text !== '') {
-                event.preventDefault()
-                clear()
-              } else if (open && items.length > 0) {
-                if (event.key === 'ArrowDown') {
-                  event.preventDefault()
-                  setSelected((selected + 1) % items.length)
-                } else if (event.key === 'ArrowUp') {
-                  event.preventDefault()
-                  setSelected((selected - 1 + items.length) % items.length)
-                } else if (event.key === 'Enter' && current) {
-                  event.preventDefault()
-                  clear()
-                  void navigate(current.to)
-                }
-              }
-            }
+            inputProps: { type: 'search', maxLength: 200 }
           }
         }}
       />
-      {open && (
-        <ResultMenu
-          anchor={field}
-          id={listId}
-          items={items}
-          selected={selected}
-          loading={results.loading}
-          message={results.message}
-          link={RouterLink}
-          onChoose={clear}
-        />
-      )}
-    </>
+    </PhoneSearchHeader>
   )
 }
 
@@ -317,21 +194,32 @@ function BoardResults({
 
 export function SearchScreen(): ReactElement {
   const { t } = useI18n()
+  const narrow = useNarrowScreen()
   const [params] = useSearchParams()
   const text = params.get('q')?.trim() ?? ''
   const [scope, setScope] = useSearchScope()
-  const scoped = scope.status !== undefined || scope.board !== undefined
-  const results = useSearch(text, scope)
+  const { kind, ...taskScope } = scope
+  const results = useSearch(kind === 'boards' ? '' : text, taskScope)
   const boards = useBoards()
   const minLength = searchMinLength()
+  const searching = text.length >= minLength
   useDocumentTitle(t('search.label'))
 
-  // The boards found are not tasks: a scope on tasks leaves them out.
-  const foundBoards = useFoundBoards(scoped ? '' : text)
+  // The boards found are not tasks: a scope on tasks leaves them out, unless
+  // only boards are listed, where that scope is hidden.
+  const foundBoards = useFoundBoards(
+    kind === 'tasks' ||
+      (kind !== 'boards' &&
+        (scope.board !== undefined || scope.status === 'done'))
+      ? ''
+      : text
+  )
+  const tasksFound = kind !== 'boards' && results.data
   const found =
-    results.data && !boards.isPending
+    searching && (tasksFound || kind === 'boards') && !boards.isPending
       ? [
-          results.data.length > 0 &&
+          tasksFound &&
+            results.data.length > 0 &&
             t('search.found', { smart_count: results.data.length, text }),
           foundBoards.length > 0 &&
             t('search.boardsFound', { smart_count: foundBoards.length })
@@ -339,43 +227,53 @@ export function SearchScreen(): ReactElement {
           .filter(Boolean)
           .join('. ')
       : ''
+  const status = <span role="status">{found}</span>
 
   const origin = {
     icon: Magnifier,
     label: t('search.label'),
-    to: text ? `/search?q=${encodeURIComponent(text)}` : '/search'
+    to: text ? searchPath(text, scope) : '/search'
   }
 
   return (
     <OriginContext value={origin}>
       <main className="u-ph-2 u-pt-half u-pb-2">
-        <PageCrumbs origin={origin} heading />
+        {narrow ? (
+          <>
+            <h1 className="u-visuallyhidden">{t('search.label')}</h1>
+            <p className="u-visuallyhidden">{status}</p>
+          </>
+        ) : (
+          <PageCrumbs origin={origin} heading subtitle={status} />
+        )}
         {results.isError && (
           <Typography role="alert">{t('search.failed')}</Typography>
         )}
-        {text !== '' && text.length < minLength && (
+        {text !== '' && !searching && (
           <Typography>{t('search.tooShort', { count: minLength })}</Typography>
         )}
-        <p role="status" className="u-visuallyhidden">
-          {found}
-        </p>
-        {text.length >= minLength && (
-          <ScopeBar scope={scope} onChange={setScope} />
-        )}
-        {text.length >= minLength && (
+        {searching && <ScopeBar scope={scope} onChange={setScope} />}
+        {searching && (
           <BoardResults key={text} text={text} found={foundBoards} />
         )}
-        {text.length >= minLength && results.isPending && (
+        {searching && kind !== 'boards' && results.isPending && (
           <ListSkeleton label={t('app.loading')} />
         )}
-        {results.data?.length === 0 && (
+        {tasksFound && results.data.length === 0 && (
           <EmptyState
             icon={Magnifier}
             title={t('search.empty')}
             text={t('search.emptyHint')}
           />
         )}
-        {results.data && results.data.length > 0 && (
+        {kind === 'boards' && searching && foundBoards.length === 0 && (
+          <EmptyState
+            icon={Magnifier}
+            title={t('search.noResults')}
+            text={t('search.emptyHint')}
+          />
+        )}
+        {tasksFound && results.data.length > 0 && (
           <Group
             label={t('search.results', { text })}
             tasks={results.data}

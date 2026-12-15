@@ -1,4 +1,4 @@
-import { Burger } from '@linagora/twake-icons'
+import { Burger, Left } from '@linagora/twake-icons'
 import {
   Box,
   createTheme,
@@ -74,6 +74,44 @@ export const SearchRow = styled('div')(({ theme }) => ({
   padding: theme.spacing(2, 2, 1),
   backgroundColor: theme.vars.palette.background.paper
 }))
+
+/** Below lg, the search in place of the top bar: back, then the field. */
+export function PhoneSearchHeader({
+  backLabel,
+  onBack,
+  children
+}: {
+  backLabel: string
+  onBack: () => void
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Box
+      component="header"
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 0.5,
+        flex: '0 0 auto',
+        height: 56,
+        pl: 0.5,
+        pr: 1.5,
+        bgcolor: 'background.paper',
+        borderBottom: 1,
+        borderColor: 'divider'
+      }}
+    >
+      <IconButton
+        aria-label={backLabel}
+        onClick={onBack}
+        sx={{ width: 44, height: 44, color: 'text.primary' }}
+      >
+        <Icon icon={Left} size={16} color="currentColor" />
+      </IconButton>
+      {children}
+    </Box>
+  )
+}
 
 // As `u-ph-2 u-pt-half u-pb-2`, but on a phone at the breadcrumb's margins.
 export const PageMain = styled('main')(({ theme }) => ({

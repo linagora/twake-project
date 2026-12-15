@@ -946,7 +946,21 @@
       "open": "Открытые",
       "done": "Выполненные"
     },
-    "anyBoard": "Искать на всех досках"
+    "anyBoard": "Искать на всех досках",
+    "kind": "Показать",
+    "kinds": {
+      "all": "Всё",
+      "tasks": "Задачи",
+      "boards": "Доски"
+    },
+    "includeDone": "Включая выполненные",
+    "actions": "Действия",
+    "createTask": "Создать задачу «%{title}»",
+    "goTo": "Перейти: %{page}",
+    "seeAll": "Все результаты",
+    "enterHint": "Enter, чтобы открыть",
+    "closeHint": "Esc или %{shortcut}, чтобы закрыть",
+    "close": "Закрыть поиск"
   },
   "picker": {
     "count": "%{smart_count} вариант |||| %{smart_count} варианта |||| %{smart_count} вариантов"
