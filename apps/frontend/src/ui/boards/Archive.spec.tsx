@@ -32,7 +32,7 @@ async function boardMenu() {
   return within(await screen.findByRole('menu'))
 }
 
-async function openShelf(name: 'Archived tasks' | 'Trash') {
+async function openShelf(name: 'Archived tasks' | 'Bin') {
   fireEvent.click((await boardMenu()).getByRole('menuitem', { name }))
   await screen.findByRole('heading', { name, level: 1 })
   return within(screen.getByRole('main'))
@@ -78,12 +78,12 @@ describe('archive and trash', () => {
     await removeLogo('Delete')
 
     expect(boardsApi.trashTask).toHaveBeenCalledWith(board.id, logo.id)
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     const item = within(
       await shelf.findByRole('listitem', { name: 'DES-1 Logo' })
     )
     expect(
-      shelf.getByText('Tasks in the trash are deleted for good after 30 days.')
+      shelf.getByText('Tasks in the bin are deleted for good after 30 days.')
     ).toBeVisible()
     expect(item.getByText('30 days left')).toBeVisible()
     expect(item.getByText('this minute')).toBeVisible()
@@ -93,7 +93,7 @@ describe('archive and trash', () => {
     const { board, logo, boardsApi } = logoBoard()
 
     await removeLogo('Delete')
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     const item = within(
       await shelf.findByRole('listitem', { name: 'DES-1 Logo' })
     )
@@ -103,7 +103,7 @@ describe('archive and trash', () => {
     )
     fireEvent.click(confirm.getByRole('button', { name: 'Delete for good' }))
 
-    await findEmptyState('The trash is empty')
+    await findEmptyState('The bin is empty')
     expect(boardsApi.deleteForGood).toHaveBeenCalledWith(board.id, logo.id)
   })
 
@@ -111,15 +111,15 @@ describe('archive and trash', () => {
     const { board, boardsApi } = logoBoard()
 
     await removeLogo('Delete')
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     await shelf.findByRole('listitem', { name: 'DES-1 Logo' })
-    fireEvent.click(shelf.getByRole('button', { name: 'Empty trash' }))
+    fireEvent.click(shelf.getByRole('button', { name: 'Empty bin' }))
     let confirm = within(
-      await screen.findByRole('dialog', { name: 'Empty the trash?' })
+      await screen.findByRole('dialog', { name: 'Empty the bin?' })
     )
     expect(
       confirm.getByText(
-        "The task in the trash is deleted for good. It can't be restored."
+        "The task in the bin is deleted for good. It can't be restored."
       )
     ).toBeVisible()
     fireEvent.click(confirm.getByRole('button', { name: 'Cancel' }))
@@ -128,13 +128,13 @@ describe('archive and trash', () => {
     })
     expect(boardsApi.emptyTrash).not.toHaveBeenCalled()
 
-    fireEvent.click(shelf.getByRole('button', { name: 'Empty trash' }))
+    fireEvent.click(shelf.getByRole('button', { name: 'Empty bin' }))
     confirm = within(
-      await screen.findByRole('dialog', { name: 'Empty the trash?' })
+      await screen.findByRole('dialog', { name: 'Empty the bin?' })
     )
-    fireEvent.click(confirm.getByRole('button', { name: 'Empty trash' }))
+    fireEvent.click(confirm.getByRole('button', { name: 'Empty bin' }))
 
-    await findEmptyState('The trash is empty')
+    await findEmptyState('The bin is empty')
     expect(boardsApi.emptyTrash).toHaveBeenCalledWith(board.id)
   })
 
@@ -142,7 +142,7 @@ describe('archive and trash', () => {
     logoBoard({ role: 'editor' })
 
     await removeLogo('Delete')
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     const item = within(
       await shelf.findByRole('listitem', { name: 'DES-1 Logo' })
     )
@@ -150,15 +150,15 @@ describe('archive and trash', () => {
     expect(
       item.queryByRole('button', { name: 'Delete DES-1 for good' })
     ).toBeNull()
-    expect(shelf.queryByRole('button', { name: 'Empty trash' })).toBeNull()
+    expect(shelf.queryByRole('button', { name: 'Empty bin' })).toBeNull()
   })
 
   it('switches between the archived tasks and the trash, and goes back to the board', async () => {
     logoBoard()
 
     await removeLogo('Archive')
-    const shelf = await openShelf('Trash')
-    expect(await findEmptyState('The trash is empty')).toBeVisible()
+    const shelf = await openShelf('Bin')
+    expect(await findEmptyState('The bin is empty')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Archived' }))
     expect(
       await screen.findByRole('heading', { name: 'Archived tasks', level: 1 })
@@ -181,7 +181,7 @@ describe('archive and trash', () => {
     const { board, logo, boardsApi } = logoBoard()
 
     await removeLogo('Delete')
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     fireEvent.click(await shelf.findByRole('button', { name: 'Logo' }))
 
     const panel = within(
@@ -196,18 +196,18 @@ describe('archive and trash', () => {
       'href',
       `/boards/${board.id}`
     )
-    expect(crumbs.getByRole('link', { name: 'Trash' })).toHaveAttribute(
+    expect(crumbs.getByRole('link', { name: 'Bin' })).toHaveAttribute(
       'href',
       `/boards/${board.id}/trash`
     )
     expect(
-      panel.getByText('In the trash, deleted for good in 30 days.')
+      panel.getByText('In the bin, deleted for good in 30 days.')
     ).toBeVisible()
     expect(panel.queryByRole('button', { name: 'Send' })).toBeNull()
     expect(panel.queryByRole('button', { name: 'Add reminder' })).toBeNull()
     fireEvent.click(panel.getByRole('button', { name: 'Restore DES-1' }))
 
-    expect(await findEmptyState('The trash is empty')).toBeVisible()
+    expect(await findEmptyState('The bin is empty')).toBeVisible()
     expect(boardsApi.restoreTask).toHaveBeenCalledWith(board.id, logo.id)
     expect(screen.queryByRole('dialog', { name: 'DES-1 Logo' })).toBeNull()
   })
@@ -246,7 +246,7 @@ describe('archive and trash', () => {
     const { boardsApi } = logoBoard()
 
     await removeLogo('Delete')
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     const getBoard = boardsApi.getBoard.getMockImplementation()
     if (!getBoard) throw new Error('getBoard is not faked')
     boardsApi.getBoard.mockImplementation(async (...args) => {
@@ -267,7 +267,7 @@ describe('archive and trash', () => {
     const { boardsApi, router } = logoBoard()
 
     await removeLogo('Delete')
-    const shelf = await openShelf('Trash')
+    const shelf = await openShelf('Bin')
     const read = boardsApi.getBoardChanges.getMockImplementation()
     if (!read) throw new Error('getBoardChanges is not faked')
     boardsApi.getBoardChanges.mockImplementation(async (...args) => {
@@ -320,17 +320,17 @@ describe('archive and trash', () => {
 
     await removeLogo('Delete')
     const notice = within(
-      await screen.findByRole('status', { name: 'DES-1 moved to the trash' })
+      await screen.findByRole('status', { name: 'DES-1 moved to the bin' })
     )
-    fireEvent.click(notice.getByRole('button', { name: 'View trash' }))
+    fireEvent.click(notice.getByRole('button', { name: 'View bin' }))
 
-    await screen.findByRole('heading', { name: 'Trash', level: 1 })
+    await screen.findByRole('heading', { name: 'Bin', level: 1 })
     const shelf = within(screen.getByRole('main'))
     expect(
       await shelf.findByRole('listitem', { name: 'DES-1 Logo' })
     ).toBeVisible()
     expect(
-      screen.queryByRole('status', { name: 'DES-1 moved to the trash' })
+      screen.queryByRole('status', { name: 'DES-1 moved to the bin' })
     ).toBeNull()
   })
 
@@ -504,7 +504,7 @@ describe('archive and trash', () => {
     logoBoard({ role: 'viewer' })
 
     const menu = await boardMenu()
-    expect(menu.getByRole('menuitem', { name: 'Trash' })).toBeVisible()
+    expect(menu.getByRole('menuitem', { name: 'Bin' })).toBeVisible()
     expect(menu.queryByRole('menuitem', { name: 'Archive board' })).toBeNull()
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' })
 

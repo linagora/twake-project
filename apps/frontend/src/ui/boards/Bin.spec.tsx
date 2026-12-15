@@ -8,12 +8,23 @@ import { renderRoute } from '@/testing/renderWithProviders'
 async function trashedOn(
   boardsApi: ReturnType<typeof fakeBoardsApi>,
   board: ReturnType<typeof aBoard>,
-  title: string
+  ...titles: string[]
 ) {
-  const task = aTask(null, { key: `${board.keyPrefix}-1`, title })
-  board.tasks = [task]
-  await boardsApi.trashTask(board.id, task.id)
-  return task
+  const tasks = titles.map((title, index) =>
+    aTask(null, { key: `${board.keyPrefix}-${String(index + 1)}`, title })
+  )
+  board.tasks = [...tasks]
+  for (const task of tasks) await boardsApi.trashTask(board.id, task.id)
+  return tasks
+}
+
+async function pick(...names: string[]) {
+  for (const name of names) {
+    fireEvent.click(
+      await screen.findByRole('checkbox', { name: `Select ${name}` })
+    )
+  }
+  return within(await screen.findByRole('toolbar', { name: 'Selected items' }))
 }
 
 describe('BinScreen', () => {
@@ -50,14 +61,35 @@ describe('BinScreen', () => {
     expect(screen.queryByText('Notes')).toBeNull()
     expect(screen.queryByText('Draft')).toBeNull()
 
-    fireEvent.click(screen.getByRole('link', { name: 'Design' }))
+    fireEvent.click(
+      within(screen.getByRole('region', { name: 'Design' })).getByRole('link', {
+        name: 'Design'
+      })
+    )
     expect(router.state.location.pathname).toBe(`/boards/${design.id}/trash`)
+  })
+
+  it('says how long each task has left', async () => {
+    const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
+    const boardsApi = fakeBoardsApi([design])
+    const [logo] = await trashedOn(boardsApi, design, 'Logo')
+    const hidden = await boardsApi.hiddenTasks(design.id, 'trash')
+    const at = new Date(Date.now() - 28 * 24 * 3600 * 1000).toISOString()
+    boardsApi.hiddenTasks.mockResolvedValue(
+      hidden.map(task => (task.id === logo?.id ? { ...task, at } : task))
+    )
+    renderRoute('/bin', { boardsApi })
+
+    const row = within(
+      await screen.findByRole('listitem', { name: 'DES-1 Logo' })
+    )
+    expect(row.getByText('2 days left')).toBeVisible()
   })
 
   it('restores a task to its board', async () => {
     const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
     const boardsApi = fakeBoardsApi([design])
-    const logo = await trashedOn(boardsApi, design, 'Logo')
+    const [logo] = await trashedOn(boardsApi, design, 'Logo')
     const { router } = renderRoute('/bin', { boardsApi })
 
     fireEvent.click(
@@ -65,7 +97,7 @@ describe('BinScreen', () => {
     )
 
     await findEmptyState('The bin is empty')
-    expect(boardsApi.restoreTask).toHaveBeenCalledWith(design.id, logo.id)
+    expect(boardsApi.restoreTask).toHaveBeenCalledWith(design.id, logo?.id)
     fireEvent.click(
       within(
         await screen.findByRole('status', {
@@ -82,7 +114,7 @@ describe('BinScreen', () => {
   it('deletes a task for good, once confirmed', async () => {
     const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
     const boardsApi = fakeBoardsApi([design])
-    const logo = await trashedOn(boardsApi, design, 'Logo')
+    const [logo] = await trashedOn(boardsApi, design, 'Logo')
     renderRoute('/bin', { boardsApi })
 
     fireEvent.click(
@@ -95,31 +127,7 @@ describe('BinScreen', () => {
     )
 
     await findEmptyState('The bin is empty')
-    expect(boardsApi.deleteForGood).toHaveBeenCalledWith(design.id, logo.id)
-  })
-
-  it("empties one board's trash, once confirmed", async () => {
-    const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
-    const launch = aBoard({ name: 'Launch', keyPrefix: 'LAU' })
-    const boardsApi = fakeBoardsApi([design, launch])
-    await trashedOn(boardsApi, design, 'Logo')
-    await trashedOn(boardsApi, launch, 'Teaser')
-    renderRoute('/bin', { boardsApi })
-
-    fireEvent.click(
-      await screen.findByRole('button', { name: 'Empty the trash of Design' })
-    )
-    fireEvent.click(
-      within(
-        await screen.findByRole('dialog', { name: 'Empty the trash?' })
-      ).getByRole('button', { name: 'Empty trash' })
-    )
-
-    await waitFor(() => {
-      expect(screen.queryByRole('list', { name: 'Design' })).toBeNull()
-    })
-    expect(boardsApi.emptyTrash).toHaveBeenCalledWith(design.id)
-    expect(screen.getByRole('listitem', { name: 'LAU-1 Teaser' })).toBeVisible()
+    expect(boardsApi.deleteForGood).toHaveBeenCalledWith(design.id, logo?.id)
   })
 
   it('leaves deleting for good to the admins of the board', async () => {
@@ -131,10 +139,14 @@ describe('BinScreen', () => {
     expect(
       await screen.findByRole('button', { name: 'Restore LAU-1' })
     ).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Restore all' })).toBeVisible()
     expect(screen.queryByRole('button', { name: /for good|Empty/ })).toBeNull()
+
+    const bar = await pick('LAU-1')
+    expect(bar.queryByRole('button', { name: 'Delete for good' })).toBeNull()
   })
 
-  it('lists the deleted boards the person administers, and restores one', async () => {
+  it('lists the deleted boards the person administers as rows, and restores one', async () => {
     const old = aBoard({ name: 'Old plans', keyPrefix: 'OLD', archived: true })
     const shared = aBoard({ name: 'Shared', keyPrefix: 'SHA', role: 'editor' })
     const boardsApi = fakeBoardsApi([old, shared])
@@ -147,10 +159,14 @@ describe('BinScreen', () => {
     const deleted = within(
       await screen.findByRole('region', { name: 'Deleted boards' })
     )
-    expect(deleted.getByRole('listitem', { name: 'Old plans' })).toBeVisible()
+    const row = within(deleted.getByRole('listitem', { name: 'Old plans' }))
+    expect(row.getByText(/^Deleted /)).toBeVisible()
+    expect(
+      row.getByRole('checkbox', { name: 'Select Old plans' })
+    ).toBeInTheDocument()
     expect(deleted.queryByRole('listitem', { name: 'Shared' })).toBeNull()
 
-    fireEvent.click(deleted.getByRole('button', { name: 'Restore Old plans' }))
+    fireEvent.click(row.getByRole('button', { name: 'Restore Old plans' }))
 
     await findEmptyState('The bin is empty')
     expect(boardsApi.restoreBoard).toHaveBeenCalledWith(old.id)
@@ -185,7 +201,7 @@ describe('BinScreen', () => {
     expect(boardsApi.deleteBoardForGood).toHaveBeenCalledWith(old.id)
   })
 
-  it('starts its breadcrumb from All boards, with the retention notice under it', async () => {
+  it('starts its breadcrumb from All boards, with the retention under its title', async () => {
     const { router } = renderRoute('/bin', {
       boardsApi: fakeBoardsApi([aBoard({ name: 'Design' })])
     })
@@ -195,84 +211,130 @@ describe('BinScreen', () => {
     )
     expect(crumbs.getByRole('heading', { level: 1, name: 'Bin' })).toBeVisible()
     expect(
-      screen.getByText('Tasks in the trash are deleted for good after 30 days.')
+      screen.getByText('Tasks in the bin are deleted for good after 30 days.')
     ).toBeVisible()
     fireEvent.click(crumbs.getByRole('link', { name: 'All boards' }))
     expect(router.state.location.pathname).toBe('/')
   })
 
-  it('shows the deleted boards as cards, as Archives does', async () => {
+  it('restores everything in the bin, once confirmed', async () => {
     const old = aBoard({ name: 'Old plans', keyPrefix: 'OLD' })
-    const boardsApi = fakeBoardsApi([old])
+    const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
+    const boardsApi = fakeBoardsApi([old, design])
     await boardsApi.deleteBoard(old.id)
-    renderRoute('/bin', { boardsApi })
-
-    const card = within(
-      within(
-        await screen.findByRole('list', { name: 'Deleted boards' })
-      ).getByRole('listitem', { name: 'Old plans' })
-    )
-    expect(
-      card.getByRole('heading', { level: 3, name: 'Old plans' })
-    ).toBeVisible()
-    expect(card.getByText(/^Deleted /)).toBeVisible()
-  })
-
-  it('restores every deleted board, once confirmed', async () => {
-    const old = aBoard({ name: 'Old plans', keyPrefix: 'OLD' })
-    const q3 = aBoard({ name: 'Q3', keyPrefix: 'QTR' })
-    const boardsApi = fakeBoardsApi([old, q3])
-    await boardsApi.deleteBoard(old.id)
-    await boardsApi.deleteBoard(q3.id)
+    const tasks = await trashedOn(boardsApi, design, 'Logo', 'Colors')
     renderRoute('/bin', { boardsApi })
 
     fireEvent.click(await screen.findByRole('button', { name: 'Restore all' }))
     const dialog = within(
-      await screen.findByRole('dialog', { name: 'Restore all boards?' })
+      await screen.findByRole('dialog', {
+        name: 'Restore everything in the bin?'
+      })
     )
     expect(
-      dialog.getByText('The 2 deleted boards go back to Boards.')
+      dialog.getByText('The 3 items go back where they were.')
     ).toBeVisible()
     fireEvent.click(dialog.getByRole('button', { name: 'Restore all' }))
 
     await findEmptyState('The bin is empty')
-    expect(boardsApi.restoreBoard.mock.calls.flat().sort()).toEqual(
-      [old.id, q3.id].sort()
+    expect(boardsApi.restoreBoard).toHaveBeenCalledWith(old.id)
+    expect(boardsApi.changeTasks).toHaveBeenCalledWith(
+      design.id,
+      tasks.map(task => task.id),
+      { kind: 'restore' }
     )
   })
 
-  it('deletes every deleted board for good, once confirmed', async () => {
+  it('empties the bin of what the person administers, once confirmed', async () => {
     const old = aBoard({ name: 'Old plans', keyPrefix: 'OLD' })
-    const q3 = aBoard({ name: 'Q3', keyPrefix: 'QTR' })
-    const boardsApi = fakeBoardsApi([old, q3])
+    const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
+    const launch = aBoard({ name: 'Launch', keyPrefix: 'LAU', role: 'editor' })
+    const boardsApi = fakeBoardsApi([old, design, launch])
     await boardsApi.deleteBoard(old.id)
-    await boardsApi.deleteBoard(q3.id)
+    await trashedOn(boardsApi, design, 'Logo')
+    await trashedOn(boardsApi, launch, 'Teaser')
     renderRoute('/bin', { boardsApi })
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Delete all' }))
-    fireEvent.click(
-      within(
-        await screen.findByRole('dialog', {
-          name: 'Delete all boards for good?'
-        })
-      ).getByRole('button', { name: 'Delete all' })
+    fireEvent.click(await screen.findByRole('button', { name: 'Empty bin' }))
+    const dialog = within(
+      await screen.findByRole('dialog', { name: 'Empty the bin?' })
     )
+    expect(
+      dialog.getByText(
+        "The 2 items are deleted for good, for everyone. They can't be restored."
+      )
+    ).toBeVisible()
+    fireEvent.click(dialog.getByRole('button', { name: 'Empty bin' }))
 
-    await findEmptyState('The bin is empty')
-    expect(boardsApi.deleteBoardForGood.mock.calls.flat().sort()).toEqual(
-      [old.id, q3.id].sort()
-    )
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('region', { name: 'Deleted boards' })
+      ).toBeNull()
+    })
+    expect(boardsApi.deleteBoardForGood).toHaveBeenCalledWith(old.id)
+    expect(boardsApi.emptyTrash).toHaveBeenCalledWith(design.id)
+    expect(boardsApi.emptyTrash).not.toHaveBeenCalledWith(launch.id)
+    expect(
+      await screen.findByRole('listitem', { name: 'LAU-1 Teaser' })
+    ).toBeVisible()
   })
 
-  it('offers no bulk action without a deleted board', async () => {
+  it('restores the picked boards and tasks from the selection bar', async () => {
+    const old = aBoard({ name: 'Old plans', keyPrefix: 'OLD' })
+    const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
+    const boardsApi = fakeBoardsApi([old, design])
+    await boardsApi.deleteBoard(old.id)
+    const [logo] = await trashedOn(boardsApi, design, 'Logo', 'Colors')
+    renderRoute('/bin', { boardsApi })
+
+    const bar = await pick('Old plans', 'DES-1')
+    expect(bar.getByText('2 selected')).toBeVisible()
+    fireEvent.click(bar.getByRole('button', { name: 'Restore' }))
+
+    expect(await screen.findByText('2 items restored')).toBeVisible()
+    expect(boardsApi.restoreBoard).toHaveBeenCalledWith(old.id)
+    expect(boardsApi.changeTasks).toHaveBeenCalledWith(design.id, [logo?.id], {
+      kind: 'restore'
+    })
+    expect(screen.queryByRole('toolbar')).toBeNull()
+    expect(
+      await screen.findByRole('listitem', { name: 'DES-2 Colors' })
+    ).toBeVisible()
+  })
+
+  it('deletes the picked items for good, once confirmed', async () => {
     const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
     const boardsApi = fakeBoardsApi([design])
-    await trashedOn(boardsApi, design, 'Logo')
+    const [logo, colors] = await trashedOn(boardsApi, design, 'Logo', 'Colors')
     renderRoute('/bin', { boardsApi })
 
-    expect(
-      await screen.findByRole('listitem', { name: 'DES-1 Logo' })
-    ).toBeVisible()
-    expect(screen.queryByRole('button', { name: /all$/ })).toBeNull()
+    const bar = await pick('DES-2')
+    fireEvent.click(bar.getByRole('button', { name: 'Delete for good' }))
+    fireEvent.click(
+      within(
+        await screen.findByRole('dialog', { name: 'Delete 1 item for good?' })
+      ).getByRole('button', { name: 'Delete for good' })
+    )
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('listitem', { name: 'DES-2 Colors' })
+      ).toBeNull()
+    })
+    expect(boardsApi.deleteForGood).toHaveBeenCalledWith(design.id, colors?.id)
+    expect(boardsApi.deleteForGood).not.toHaveBeenCalledWith(
+      design.id,
+      logo?.id
+    )
+    expect(boardsApi.emptyTrash).not.toHaveBeenCalled()
+  })
+
+  it('offers no bulk action on an empty bin', async () => {
+    renderRoute('/bin', {
+      boardsApi: fakeBoardsApi([aBoard({ name: 'Design' })])
+    })
+
+    await findEmptyState('The bin is empty')
+    expect(screen.queryByRole('button', { name: /all$|Empty/ })).toBeNull()
   })
 })

@@ -521,7 +521,6 @@ function ShelfTask({
               <Tooltip title={t('archive.deleteForGood')}>
                 <IconButton
                   size="small"
-                  className="u-ml-half"
                   aria-label={t('archive.deleteForGoodTask', { key: task.key })}
                   onClick={() => {
                     purge.reset()

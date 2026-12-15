@@ -140,9 +140,7 @@ describe('changing several tasks at once', () => {
     const dialog = within(
       await screen.findByRole('dialog', { name: 'Delete 2 tasks?' })
     )
-    expect(
-      dialog.getByText('They stay in the trash for 30 days.')
-    ).toBeVisible()
+    expect(dialog.getByText('They stay in the bin for 30 days.')).toBeVisible()
     fireEvent.click(dialog.getByRole('button', { name: 'Delete' }))
 
     expect(await screen.findByText('2 tasks deleted')).toBeVisible()

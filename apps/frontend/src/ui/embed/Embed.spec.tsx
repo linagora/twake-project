@@ -257,7 +257,7 @@ describe('the embedded view', () => {
       boardsApi: projectBoardsApi([board])
     })
 
-    const main = (await findEmptyState('The trash is empty')).closest('main')
+    const main = (await findEmptyState('The bin is empty')).closest('main')
     expect(main).not.toHaveClass('u-p-2')
     expect(main?.parentElement).toHaveStyle({ paddingLeft: '16px' })
   })
