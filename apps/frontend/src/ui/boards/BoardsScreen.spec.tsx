@@ -5,6 +5,7 @@ import { aBoard, aProject, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { findEmptyState } from '@/testing/emptyState'
 import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
+import { localToday } from '@/ui/boards/dueLabel'
 
 const boardNames = (list: HTMLElement) =>
   within(list)
@@ -843,6 +844,98 @@ describe('BoardsScreen', () => {
       expect(boardsApi.setIcon).toHaveBeenCalledWith(board.id, null)
     })
     expect(boardsApi.renameBoard).not.toHaveBeenCalled()
+  })
+
+  describe('Late and Today', () => {
+    const day = (offset: number) => {
+      const date = new Date(`${localToday()}T00:00:00Z`)
+      date.setUTCDate(date.getUTCDate() + offset)
+      return date.toISOString().slice(0, 10)
+    }
+    const boards = () => {
+      const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
+      design.tasks = [
+        aTask(null, {
+          key: 'DES-1',
+          title: 'Logo',
+          dueDate: day(-2),
+          priority: 1
+        }),
+        aTask(null, { key: 'DES-2', title: 'Poster', dueDate: day(0) }),
+        aTask(null, { key: 'DES-3', title: 'Flyer', dueDate: day(3) })
+      ]
+      return [design]
+    }
+
+    it('lists the late and today tasks above the boards, and opens them', async () => {
+      const { router } = renderRoute('/', {
+        boardsApi: fakeBoardsApi(boards())
+      })
+
+      const section = within(
+        await screen.findByRole('region', { name: /^Late 1, Today/ })
+      )
+      const rows = section.getAllByRole('listitem')
+      expect(rows.map(row => row.getAttribute('aria-label'))).toEqual([
+        'DES-1 Logo',
+        'DES-2 Poster'
+      ])
+      const late = within(section.getByRole('listitem', { name: 'DES-1 Logo' }))
+      expect(late.getByText('DES-1')).toBeVisible()
+      expect(late.getByText('Design')).toBeVisible()
+      expect(late.getByRole('img', { name: 'Priority 1' })).toBeVisible()
+      expect(late.getByRole('img', { name: /^Overdue/ })).toBeVisible()
+
+      fireEvent.click(section.getByRole('button', { name: 'Poster' }))
+
+      expect(router.state.location.search).toBe('?task=DES-2')
+    })
+
+    it('folds to its header line, remembered on this device', async () => {
+      const boardsApi = fakeBoardsApi(boards())
+      const first = renderRoute('/', { boardsApi })
+
+      const header = await screen.findByRole('button', {
+        name: /^Late 1, Today/,
+        expanded: true
+      })
+      fireEvent.click(header)
+
+      expect(header).toHaveAttribute('aria-expanded', 'false')
+      expect(screen.queryByRole('button', { name: 'Logo' })).toBeNull()
+      expect(screen.getByText('Logo, and 1 more')).toBeVisible()
+
+      first.unmount()
+      renderRoute('/', { boardsApi })
+      expect(
+        await screen.findByRole('button', {
+          name: /^Late 1, Today/,
+          expanded: false
+        })
+      ).toBeInTheDocument()
+    })
+
+    it('puts each task facts under its title on a phone', async () => {
+      phoneScreen()
+      renderRoute('/', { boardsApi: fakeBoardsApi(boards()) })
+
+      const row = within(
+        await screen.findByRole('listitem', { name: 'DES-1 Logo' })
+      )
+      expect(row.getByText('DES-1 · Design')).toBeVisible()
+      expect(row.getByRole('img', { name: 'Priority 1' })).toBeVisible()
+    })
+
+    it('stays away when nothing is late or due today', async () => {
+      const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
+      design.tasks = [
+        aTask(null, { key: 'DES-3', title: 'Flyer', dueDate: day(3) })
+      ]
+      renderRoute('/', { boardsApi: fakeBoardsApi([design]) })
+
+      await screen.findByRole('list', { name: 'Boards' })
+      expect(screen.queryByRole('region', { name: /Late|Today/ })).toBeNull()
+    })
   })
 
   it('gives a board one does not run a star and no menu', async () => {

@@ -20,6 +20,7 @@ import { LeftNotice } from '@/ui/boards/LeaveBoardDialog'
 import { ArchivesActions } from '@/ui/boards/ArchivesActions'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { BoardCardMenu } from '@/ui/boards/BoardCardMenu'
+import { DueTasks } from '@/ui/boards/DueTasks'
 import {
   FavoriteButton,
   StarFocusContext,
@@ -292,6 +293,7 @@ export function BoardsScreen({
           {t('boards.emptyArchivedHint')}
         </Typography>
       )}
+      {!archives && all.length > 0 && <DueTasks narrow={narrow} />}
       <StarFocusContext value={starFocus}>
         {archives && all.length > 0 && (
           <CardGrid label={origin.label}>

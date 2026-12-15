@@ -212,6 +212,7 @@
     "fold": "Boards einklappen",
     "unfold": "Boards ausklappen",
     "favorites": "Favoriten",
+    "dueMore": "%{title} und %{smart_count} weitere |||| %{title} und %{smart_count} weitere",
     "allBoards": "Alle Boards",
     "createCard": "Board erstellen",
     "createHint": "Planen Sie die Arbeit mit Ihrem Team",

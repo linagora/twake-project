@@ -212,6 +212,7 @@
     "fold": "Comprimi le bacheche",
     "unfold": "Espandi le bacheche",
     "favorites": "Preferiti",
+    "dueMore": "%{title} e %{smart_count} altra |||| %{title} e altre %{smart_count}",
     "allBoards": "Tutte le bacheche",
     "createCard": "Crea una bacheca",
     "createHint": "Pianifica il lavoro con il tuo team",
