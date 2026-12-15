@@ -398,10 +398,10 @@ describe('board layouts', () => {
   })
 
   it.each([
-    ['en', 'Sun'],
+    ['en', 'Mon'],
     ['fr', 'lun.']
   ] as const)(
-    'starts the calendar weeks on the first day of the %s locale',
+    'starts the calendar weeks on Monday in %s',
     async (lang, first) => {
       const board = designBoard({
         layout: 'calendar',

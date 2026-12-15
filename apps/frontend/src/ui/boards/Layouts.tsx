@@ -175,7 +175,7 @@ export function ListLayout({
   )
 }
 
-// The weeks covering a month, from the locale's first day of the week.
+// The weeks covering a month.
 function monthGrid(month: string, firstDay: number): string[] {
   const days: string[] = []
   for (
@@ -264,7 +264,7 @@ export function CalendarLayout({
           new Date(`${addDays(week, 6)}T00:00:00Z`)
         )
       : new Intl.DateTimeFormat(lang, {
-          month: 'long',
+          month: compact ? 'short' : 'long',
           year: 'numeric',
           timeZone: 'UTC'
         }).format(new Date(`${month}-01T00:00:00Z`))
@@ -290,6 +290,7 @@ export function CalendarLayout({
   const calendar = (
     <>
       <CalendarToolbar
+        centred
         title={title}
         previousLabel={t(
           period === 'week' ? 'layout.previousWeek' : 'layout.previousMonth'

@@ -1,4 +1,4 @@
-import { Bottom, CalendarToday, Left, Plus, Right } from '@linagora/twake-icons'
+import { Bottom, Left, Plus, Right } from '@linagora/twake-icons'
 import {
   Box,
   Button,
@@ -43,8 +43,9 @@ function AddButton({
   )
 }
 
-// As in Twake Calendar: the step buttons around Today, then the period. A
-// phone keeps icons only. Could go upstream to twake-ui with Calendar's.
+// As in Twake Calendar: the step buttons around Today, then the period.
+// `centred` centres the period between the buttons and the actions. Could go
+// upstream to twake-ui with Calendar's.
 export function CalendarToolbar({
   title,
   previousLabel,
@@ -53,7 +54,8 @@ export function CalendarToolbar({
   onPrevious,
   onNext,
   onToday,
-  actions
+  actions,
+  centred = false
 }: {
   title: string
   previousLabel: string
@@ -63,6 +65,7 @@ export function CalendarToolbar({
   onNext: () => void
   onToday: () => void
   actions?: ReactNode
+  centred?: boolean
 }): ReactElement {
   const theme = useTheme()
   const compact = useMediaQuery(theme.breakpoints.down('md'))
@@ -74,83 +77,83 @@ export function CalendarToolbar({
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
-        columnGap: 2,
+        columnGap: compact ? 1 : 2,
         rowGap: 1,
         mb: 2
       }}
     >
-      {compact ? (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-          <IconButton aria-label={previousLabel} onClick={onPrevious}>
-            <Icon icon={Left} size={16} />
-          </IconButton>
-          <Tooltip disableInteractive title={todayLabel}>
-            <IconButton
-              color="primary"
-              size="small"
-              aria-label={todayLabel}
-              onClick={onToday}
-              sx={{ border: 1, borderRadius: '12px', width: 38, height: 38 }}
-            >
-              <Icon icon={CalendarToday} size={16} />
-            </IconButton>
-          </Tooltip>
-          <IconButton aria-label={nextLabel} onClick={onNext}>
-            <Icon icon={Right} size={16} />
-          </IconButton>
-        </Box>
-      ) : (
-        <ButtonGroup
-          variant="outlined"
-          sx={theme => ({
-            // Twake Calendar's outlined buttons: grey until hovered
-            // Doubled: ButtonGroup's own border colours are more specific
-            '&& .MuiButtonGroup-grouped': {
-              bgcolor: 'background.paper',
-              // Calendar's grey 900 at 28 %: Twake's theme has no greys
-              borderColor: theme.alpha(theme.vars.palette.text.primary, 0.28),
-              color: theme.alpha(theme.vars.palette.text.primary, 0.9),
-              '&:hover': {
-                bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.04),
-                borderColor: theme.alpha(theme.vars.palette.primary.main, 0.32),
-                color: 'primary.main'
-              }
+      <ButtonGroup
+        variant="outlined"
+        sx={theme => ({
+          // Twake Calendar's outlined buttons: grey until hovered
+          // Doubled: ButtonGroup's own border colours are more specific
+          '&& .MuiButtonGroup-grouped': {
+            bgcolor: 'background.paper',
+            // Calendar's grey 900 at 28 %: Twake's theme has no greys
+            borderColor: theme.alpha(theme.vars.palette.text.primary, 0.28),
+            color: theme.alpha(theme.vars.palette.text.primary, 0.9),
+            '&:hover': {
+              bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.04),
+              borderColor: theme.alpha(theme.vars.palette.primary.main, 0.32),
+              color: 'primary.main'
             },
-            '& button:first-of-type': { borderRadius: '12px 0 0 12px' },
-            '& button:last-of-type': { borderRadius: '0 12px 12px 0' }
-          })}
-        >
-          <Tooltip disableInteractive title={previousLabel}>
-            <Button aria-label={previousLabel} onClick={onPrevious}>
-              <Icon icon={Left} size={14} />
-            </Button>
-          </Tooltip>
-          <Button onClick={onToday}>{todayLabel}</Button>
-          <Tooltip disableInteractive title={nextLabel}>
-            <Button aria-label={nextLabel} onClick={onNext}>
-              <Icon icon={Right} size={14} />
-            </Button>
-          </Tooltip>
-        </ButtonGroup>
-      )}
+            ...(compact && { height: 36, minWidth: 34, px: 0, fontSize: 13 })
+          },
+          ...(compact && { '&& .MuiButtonGroup-middleButton': { px: 1.5 } }),
+          '& button:first-of-type': { borderRadius: '8px 0 0 8px' },
+          '& button:last-of-type': { borderRadius: '0 8px 8px 0' }
+        })}
+      >
+        <Tooltip disableInteractive title={previousLabel}>
+          <Button aria-label={previousLabel} onClick={onPrevious}>
+            <Icon icon={Left} size={compact ? 12 : 14} />
+          </Button>
+        </Tooltip>
+        <Button onClick={onToday}>{todayLabel}</Button>
+        <Tooltip disableInteractive title={nextLabel}>
+          <Button aria-label={nextLabel} onClick={onNext}>
+            <Icon icon={Right} size={compact ? 12 : 14} />
+          </Button>
+        </Tooltip>
+      </ButtonGroup>
       <Typography
         variant="h5"
         component="h2"
         sx={{
           flex: 1,
           minWidth: 0,
-          // A phone gives the title a line of its own, under the buttons
-          ...(compact && { order: 1, flexBasis: '100%' }),
-          fontSize: compact ? 18 : 22,
-          fontWeight: 400,
-          textTransform: 'capitalize'
+          textTransform: 'capitalize',
+          ...(centred
+            ? {
+                textAlign: 'center',
+                // Rather than cut, the period sends the actions to the next line
+                ...(!high && { minWidth: 'max-content' }),
+                fontSize: compact ? 14 : 20,
+                fontWeight: 500
+              }
+            : {
+                // A phone gives the title a line of its own, under the buttons
+                ...(compact && { order: 1, flexBasis: '100%' }),
+                fontSize: compact ? 18 : 22,
+                fontWeight: 400
+              })
         }}
         // High contrast wraps the month rather than cutting it
         noWrap={!high}
       >
         {title}
       </Typography>
-      {actions && <Box sx={{ ml: 'auto' }}>{actions}</Box>}
+      {actions && (
+        <Box
+          sx={{
+            ml: 'auto',
+            // Closer toggles keep a phone's toolbar on one line
+            ...(compact && { '& .MuiToggleButtonGroup-root': { gap: 0.25 } })
+          }}
+        >
+          {actions}
+        </Box>
+      )}
     </Box>
   )
 }
