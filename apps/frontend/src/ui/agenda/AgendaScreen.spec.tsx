@@ -1,7 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { setFirstDay } from '@/ds/firstDay'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { findEmptyState } from '@/testing/emptyState'
 import { renderRoute } from '@/testing/renderWithProviders'
@@ -526,17 +525,19 @@ describe('AgendaScreen', () => {
     })
 
     it('ends this week the day before the chosen first day', async () => {
-      setFirstDay(6)
       const weekday = new Date(`${day(0)}T00:00:00Z`).getUTCDay()
       const { boardsApi } = myBoards(day((6 - weekday + 7) % 7 || 7))
+      await boardsApi.keepGeneralSettings({ firstDay: 6 })
       renderRoute('/mine', { boardsApi })
 
       const stats = within(
         await screen.findByRole('list', { name: 'Your tasks in numbers' })
       )
-      expect(stats.getAllByRole('listitem').at(-1)).toHaveTextContent(
-        'this week1'
-      )
+      await waitFor(() => {
+        expect(stats.getAllByRole('listitem').at(-1)).toHaveTextContent(
+          'this week1'
+        )
+      })
     })
 
     it('groups the tasks by due date, board or priority, and keeps the choice', async () => {

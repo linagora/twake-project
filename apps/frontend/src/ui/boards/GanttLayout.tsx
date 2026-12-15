@@ -20,7 +20,6 @@ import {
   type Span
 } from '@/application/timeline'
 import { CalendarToolbar } from '@/ds/Calendar'
-import { useFirstDay } from '@/ds/firstDay'
 import { GanttFrame, GanttGrid, GanttHeader, GanttSection } from '@/ds/Gantt'
 import { DropGanttSection, SortableList } from '@/ds/Sortable'
 import { ViewToggleGroup } from '@/ds/PageHeader'
@@ -37,6 +36,7 @@ import {
 } from '@/ui/boards/GanttTaskRow'
 import { useGanttDrag } from '@/ui/boards/useGanttDrag'
 import { useI18n } from '@/ui/i18n/useI18n'
+import { useFirstDay } from '@/ui/settings/useGeneralSettings'
 
 export interface GanttColumn {
   key: string

@@ -1,8 +1,11 @@
 import type { NotificationKind } from '@twake-tasks/api-contract'
+import { sql } from 'drizzle-orm'
 import {
+  check,
   integer,
   pgEnum,
   pgTable,
+  smallint,
   text,
   unique,
   uuid
@@ -38,6 +41,19 @@ export const notificationPreferences = pgTable('notification_preferences', {
   // stops any kind. New emails carry a token of unsubscribeTokens.
   unsubscribeToken: uuid('unsubscribe_token').notNull().unique().defaultRandom()
 })
+
+// Each person's own, in every organization, like the notification preferences.
+// No row means the weeks start on Monday.
+export const generalSettings = pgTable(
+  'general_settings',
+  {
+    userId: uuid('user_id').primaryKey(),
+    firstDay: smallint('first_day').$type<0 | 1 | 6>().notNull().default(1)
+  },
+  table => [
+    check('general_settings_first_day', sql`${table.firstDay} in (0, 1, 6)`)
+  ]
+)
 
 // Proves an unsubscribe link came from an email of that kind sent to this
 // person. Dropped when the person turns that kind back on, so a link that

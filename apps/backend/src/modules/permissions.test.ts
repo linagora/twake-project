@@ -599,6 +599,8 @@ const EXAMPLES: Record<string, Example> = {
   'POST /boards/:boardId/sections/:sectionId/move': () => ({ body: {} }),
   'DELETE /boards/:boardId/sections/:sectionId': none,
   'GET /settings': none,
+  'GET /settings/general': none,
+  'PUT /settings/general': () => ({ body: { firstDay: 0 } }),
   'GET /settings/notifications': none,
   'PUT /settings/notifications': () => ({
     body: { mutedInApp: [], mutedEmail: ['changes'], emailFrequency: 'instant' }

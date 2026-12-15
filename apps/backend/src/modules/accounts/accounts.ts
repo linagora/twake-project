@@ -23,7 +23,11 @@ import {
 } from '../boards/index.ts'
 import { commentReactions } from '../collaboration/index.ts'
 import { inviteEmails } from '../projects/index.ts'
-import { notificationPreferences, userSettings } from '../settings/index.ts'
+import {
+  generalSettings,
+  notificationPreferences,
+  userSettings
+} from '../settings/index.ts'
 import { spaces } from '../spaces/index.ts'
 import {
   calendarFeeds,
@@ -141,6 +145,7 @@ async function forget(
     await tx
       .delete(notificationPreferences)
       .where(eq(notificationPreferences.userId, userId))
+    await tx.delete(generalSettings).where(eq(generalSettings.userId, userId))
     await tx.delete(jobs).where(eq(jobs.userId, userId))
   }
 }

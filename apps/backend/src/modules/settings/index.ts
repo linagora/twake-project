@@ -5,4 +5,8 @@ export {
   unsubscribeTokenOf
 } from './notificationPreferences.ts'
 export { registerSettings } from './routes.ts'
-export { notificationPreferences, userSettings } from './schema.ts'
+export {
+  generalSettings,
+  notificationPreferences,
+  userSettings
+} from './schema.ts'

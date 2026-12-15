@@ -9,6 +9,7 @@ import {
   type CommentEdit,
   type DayCount,
   type Description,
+  type GeneralSettings,
   type HistoryEntry,
   type LinkedTask,
   type Links,
@@ -360,6 +361,7 @@ export function fakeBoardsApi(boards: Board[] = []) {
     mutedEmail: [],
     emailFrequency: 'instant'
   }
+  let general: GeneralSettings = { firstDay: 1 }
   // The ids each board's reads served, so that a read of its changes can say
   // which tasks are gone since.
   const seen = new Map<string, Set<string>>()
@@ -867,6 +869,15 @@ export function fakeBoardsApi(boards: Board[] = []) {
         theme: 'auto',
         avatar: null,
         name: null
+      })
+    ),
+    generalSettings: vi.fn<BoardsApi['generalSettings']>(() =>
+      Promise.resolve({ ...general })
+    ),
+    keepGeneralSettings: vi.fn<BoardsApi['keepGeneralSettings']>(kept =>
+      Promise.resolve().then(() => {
+        general = { ...kept }
+        return { ...general }
       })
     ),
     notificationPreferences: vi.fn<BoardsApi['notificationPreferences']>(() =>

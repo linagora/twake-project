@@ -488,3 +488,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: a merged pull request's `closed` run has `main` as its ref, so it joined main's group and cancelled main's End to end and CodeQL runs, while the pull request's own runs kept going.
 - Scope: `e2e.yml`, `codeql.yml`, `frontend-pr.yml`, `backend-pr.yml`.
+
+## 2026-12-15, [Product] The server keeps a person's first day of the week
+
+- Decision: `GET /settings/general` answers `{ firstDay }`, Monday (1), Sunday (0) or Saturday (6) as `Date.getDay` numbers them, and `PUT /settings/general` keeps it. It sits in `general_settings`, one row per person keyed by user id, outside row level security like `notification_preferences`, and with no row the answer is Monday. Deleting the account deletes the row.
+- Decided by: Khaled Ferjani in chat
+- Why: kept in the browser, the choice did not follow the person to another device and was lost when site data was cleared.
+- Scope: the settings module, `generalSettings` in the API contract, `forget` in `accounts.ts`; the frontend entry "The first day of the week follows the person" of the same day.

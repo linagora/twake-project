@@ -36,6 +36,8 @@ Generated from the route tables by `apps/backend/src/modules/permissions.test.ts
 - `GET /api/search`
 - `GET /api/sections`
 - `GET /api/settings`
+- `GET /api/settings/general`
+- `PUT /api/settings/general`
 - `GET /api/settings/notifications`
 - `PUT /api/settings/notifications`
 - `GET /api/templates`

@@ -1,7 +1,6 @@
-import { act, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { setFirstDay } from '@/ds/firstDay'
 import { DayCalendar, PickersProvider } from '@/ds/Pickers'
 
 const firstWeekday = () => screen.getAllByRole('columnheader')[0]
@@ -25,12 +24,12 @@ describe('DayCalendar', () => {
     )
   })
 
-  it('starts its weeks on the day chosen in the settings', () => {
-    renderCalendar('fr')
-
-    act(() => {
-      setFirstDay(6)
-    })
+  it('starts its weeks on the day it is given', () => {
+    render(
+      <PickersProvider lang="fr" firstDay={6}>
+        <DayCalendar value="2026-12-15" onChange={() => undefined} />
+      </PickersProvider>
+    )
 
     expect(firstWeekday()).toHaveAccessibleName('samedi')
   })

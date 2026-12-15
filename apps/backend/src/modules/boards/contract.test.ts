@@ -16,6 +16,7 @@ import {
   fieldUsageResponse,
   filtersResponse,
   followingResponse,
+  generalSettings,
   hiddenTasksResponse,
   historyResponse,
   importResponse,
@@ -484,6 +485,7 @@ describe('the API contract', () => {
 
     contracted(projectsResponse, await api.as(alice).get('/projects'))
     contracted(settingsResponse, await api.as(alice).get('/settings'))
+    contracted(generalSettings, await api.as(alice).get('/settings/general'))
     contracted(
       notificationPreferences,
       await api.as(alice).get('/settings/notifications')
