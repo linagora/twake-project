@@ -481,3 +481,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: the cancelling job waited for a runner in the same queue as the runs it had to cancel, so a merged pull request's checks still ran to the end.
 - Scope: `.github/workflows`; runs on `main` and on tags are not touched.
+
+## 2026-12-15, [Infra] A pull request's runs are grouped by its number
+
+- Decision: the concurrency group of a workflow that runs on pull requests is keyed on the pull request's number, and on the ref for any other event. It completes "Closing a pull request cancels its runs through their concurrency group" (2026-12-14).
+- Decided by: Khaled Ferjani in chat
+- Why: a merged pull request's `closed` run has `main` as its ref, so it joined main's group and cancelled main's End to end and CodeQL runs, while the pull request's own runs kept going.
+- Scope: `e2e.yml`, `codeql.yml`, `frontend-pr.yml`, `backend-pr.yml`.
