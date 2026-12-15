@@ -70,6 +70,22 @@ function sentenceOf(
   return t(`notifications.reason.${reason}`)
 }
 
+export function useFollow(
+  task: Task,
+  boardId: string
+): { known: boolean; followed: boolean; toggle: () => void } {
+  const following = useFollowing(boardId, task.id)
+  const set = useSetFollowing(boardId, task.id)
+  const followed = set.isPending ? set.variables : following.data === true
+  return {
+    known: following.isSuccess,
+    followed,
+    toggle: () => {
+      if (!set.isPending) set.mutate(!followed)
+    }
+  }
+}
+
 export function FollowButton({
   task,
   boardId
@@ -78,9 +94,7 @@ export function FollowButton({
   boardId: string
 }): ReactElement {
   const { t } = useI18n()
-  const following = useFollowing(boardId, task.id)
-  const set = useSetFollowing(boardId, task.id)
-  const followed = set.isPending ? set.variables : following.data === true
+  const { known, followed, toggle } = useFollow(task, boardId)
   const label = followed
     ? t('notifications.followingTask')
     : t('notifications.follow')
@@ -90,18 +104,15 @@ export function FollowButton({
     <IconButton
       size="small"
       aria-pressed={followed}
-      disabled={!following.isSuccess}
-      onClick={() => {
-        if (set.isPending) return
-        set.mutate(!followed)
-      }}
+      disabled={!known}
+      onClick={toggle}
       aria-label={label}
     >
       <Icon icon={followed ? Eye : EyeClosed} />
     </IconButton>
   )
   // A disabled button gets no hover, so no tooltip until it is known.
-  if (!following.isSuccess) return button
+  if (!known) return button
   return (
     <Tooltip
       title={followed ? t('notifications.unfollow') : t('notifications.follow')}

@@ -444,3 +444,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1105](https://github.com/linagora/twake-project/issues/1105)
 - Why: selecting works the same way across Twake apps, and the bar no longer covers the last rows.
 - Scope: desktop and mobile, the board and list layouts of a board. Archives and the Bin keep their own bulk actions.
+
+## 2026-12-15, [UX] A full page task fills the window, and a phone's task header stays light
+
+- Decision: replaces, in "The board page redesign keeps what the page offered" (2026-12-08), the placement of an open task. From `md` up, the peek runs from the top of the window to the bottom, over the top bar, and the full page covers the whole window, top bar and sidebar included, with its content in a centred 800 px column beside the properties. Below `md` the task stays under the top bar, and its header keeps the back arrow, the breadcrumb, Complete (its short label) and the task's menu; Follow and Copy link lead that menu, which a viewer now gets too. Header icons stay twake-icons' outlined ones (eye, link, dots, cross).
+- Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1107](https://github.com/linagora/twake-project/issues/1107)
+- Why: a full page task that keeps the app bar and sidebar is not a focus mode, and a phone header with every action visible runs out of room.
+- Scope: `AppFrame`, `SidePanel`, the task panel on boards, archives and agenda pages. The embedded task (drawer) follows the same header rule by window width.

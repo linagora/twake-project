@@ -1,5 +1,5 @@
 import { Trash } from '@linagora/twake-icons'
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { useContext, type ReactElement } from 'react'
 import { createPortal } from 'react-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -8,11 +8,13 @@ import { AppFrame } from '@/ds/AppFrame'
 import { EmptyState } from '@/ds/EmptyState'
 import { PanelHostContext } from '@/ds/SidePanel'
 import { findEmptyState } from '@/testing/emptyState'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('AppFrame', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
   })
 
   it('renders without leaking style props to the DOM', async () => {
@@ -87,12 +89,12 @@ describe('AppFrame', () => {
     })
   })
 
-  it('opens a task under the top bar, which stays in reach', async () => {
-    function OpenTask(): ReactElement | null {
-      const host = useContext(PanelHostContext)
-      return host && createPortal(<div>Task</div>, host)
-    }
+  function OpenTask(): ReactElement | null {
+    const host = useContext(PanelHostContext)
+    return host && createPortal(<div>Task</div>, host)
+  }
 
+  function renderOpenTask() {
     renderWithProviders(
       <AppFrame
         topBar={<header>Top</header>}
@@ -104,11 +106,36 @@ describe('AppFrame', () => {
         <OpenTask />
       </AppFrame>
     )
+  }
+
+  it('opens a task over the whole window, top bar and sidebar included', async () => {
+    renderOpenTask()
 
     const host = (await screen.findByText('Task')).parentElement
-    expect(host).toHaveStyle({ position: 'absolute', top: '0px' })
+    expect(host).toHaveStyle({ position: 'absolute', top: '0px', left: '0px' })
     expect(host?.parentElement).toHaveStyle({ position: 'relative' })
-    expect(host?.parentElement).not.toContainElement(screen.getByText('Top'))
-    expect(host?.parentElement).toContainElement(screen.getByText('Side'))
+    expect(host?.parentElement).toContainElement(screen.getByText('Top'))
+  })
+
+  it('opens a task under the top bar on a phone', async () => {
+    phoneScreen()
+    // The top bar and the phone's search row under it.
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(112)
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(private readonly measure: () => void) {}
+        observe() {
+          this.measure()
+        }
+        disconnect = vi.fn()
+      }
+    )
+    renderOpenTask()
+
+    const host = (await screen.findByText('Task')).parentElement
+    await waitFor(() => {
+      expect(host).toHaveStyle({ position: 'absolute', top: '112px' })
+    })
   })
 })

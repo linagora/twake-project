@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { ApiError } from '@/application/boards'
 import {
@@ -8,6 +8,7 @@ import {
   fakeBoardsApi,
   boardReadsOf
 } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { typeRichText } from '@/testing/richText'
 
@@ -783,6 +784,61 @@ describe('TaskPanel', () => {
     ).not.toBeInTheDocument()
     expect(panel.queryByRole('textbox', { name: 'Title' })).toBeNull()
     expect(panel.getByRole('heading', { name: 'Logo' })).toBeVisible()
+  })
+
+  describe('on a phone', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    it('keeps back, the key, Complete and the menu in the header', async () => {
+      phoneScreen()
+      const { board, boardsApi } = logoBoard()
+      renderRoute(`/boards/${board.id}`, { boardsApi })
+
+      const panel = await openLogo()
+      expect(
+        panel.getByRole('button', { name: 'Mark as completed' })
+      ).toHaveTextContent('Complete')
+      expect(panel.queryByRole('button', { name: /^Follow/ })).toBeNull()
+      expect(panel.queryByRole('button', { name: 'Copy link' })).toBeNull()
+
+      fireEvent.click(panel.getByRole('button', { name: 'Task options' }))
+      expect(
+        screen.getAllByRole('menuitem').map(item => item.textContent)
+      ).toEqual(['Follow', 'Copy link', 'Duplicate', 'Archive', 'Delete'])
+      const follow = screen.getByRole('menuitem', { name: 'Follow' })
+      await waitFor(() => {
+        expect(follow).not.toHaveAttribute('aria-disabled')
+      })
+      fireEvent.click(follow)
+      await waitFor(() => {
+        expect(boardsApi.setFollowing).toHaveBeenCalledWith(
+          board.id,
+          board.tasks[0]?.id,
+          true
+        )
+      })
+
+      fireEvent.click(panel.getByRole('button', { name: 'Close' }))
+      await waitFor(() => {
+        expect(screen.queryByRole('dialog', { name: 'DES-1 Logo' })).toBeNull()
+      })
+    })
+
+    it('lets a viewer follow the task and copy its link', async () => {
+      phoneScreen()
+      const { board, boardsApi } = logoBoard()
+      board.role = 'viewer'
+      renderRoute(`/boards/${board.id}`, { boardsApi })
+
+      const panel = await openLogo()
+      fireEvent.click(panel.getByRole('button', { name: 'Task options' }))
+
+      expect(
+        screen.getAllByRole('menuitem').map(item => item.textContent)
+      ).toEqual(['Follow', 'Copy link'])
+    })
   })
 
   describe('peek', () => {

@@ -57,8 +57,8 @@ function closeOnEscape(
 }
 
 /**
- * Where a task opens: the frame under the top bar and beside the sidebar,
- * which stay in reach. Without it, as in an embed, the task opens in a drawer.
+ * Where a task opens: over the whole window, or under the top bar on a
+ * phone. Without it, as in an embed, the task opens in a drawer.
  */
 export const PanelHostContext = createContext<HTMLElement | null>(null)
 
@@ -102,6 +102,8 @@ const WIDE = '@container (min-width: 960px)'
 // Wide enough for a column of labels beside the values.
 const ROWS = '@container (min-width: 420px)'
 const ASIDE_WIDTH = 'max(280px, 100% / 3)'
+// 800px of text between the gutters.
+const READING_WIDTH = 848
 
 const PEEK_WIDTH = 'clamp(480px, 36vw, 560px)'
 
@@ -109,12 +111,11 @@ const CONTROLS =
   'button, a, input, textarea, select, label, [role="button"], [contenteditable]'
 
 /**
- * The top bar, and the sidebar beside an expanded task, stay in use: unsaved
+ * The page beside a peek, and a phone's top bar, stay in use: unsaved
  * changes stop a click there, and the task asks before it goes.
- * Beside a peek, the page stays in use too: a click there closes the peek,
- * unless it hits a control (a task there opens in its place), and so does
- * Escape anywhere out of a field. Only the top one of a sub-task's stack
- * listens.
+ * Otherwise, a click beside a peek closes it, unless it hits a control (a
+ * task there opens in its place), and so does Escape anywhere out of a field.
+ * Only the top one of a sub-task's stack listens.
  */
 function usePageBesidePanel(
   host: HTMLElement | null,
@@ -183,10 +184,10 @@ const InPanelContext = createContext(false)
  * properties (one third) from the top. In a narrow panel, the properties sit
  * between the title and the rest of the content.
  *
- * In the frame, it opens in a peek over the right of the window, from the top
- * bar to the bottom, beside the page, which stays in use, or expanded from
- * the sidebar to the right. On a phone, both take the window under the top
- * bar.
+ * In the frame, it opens in a peek over the right of the window, from top to
+ * bottom, beside the page, which stays in use, or expanded over the whole
+ * window, as a page of its own. On a phone, both take the window under the
+ * top bar.
  */
 export function SidePanel(props: Parameters<typeof Panel>[0]): ReactElement {
   const nested = useContext(InPanelContext)
@@ -235,6 +236,8 @@ function Panel({
   usePageBesidePanel(host, peek && !phone, focused, onClose, unsaved)
   const gutter = { minWidth: 0, px: { xs: 2, sm: 3 } }
   const column = { display: 'flex', flexDirection: 'column', gap: 3 }
+  // A full page reads in a centred column, as a document.
+  const centred = { maxWidth: READING_WIDTH, mx: 'auto' }
   // One reading order for both layouts: a wide panel takes the properties
   // out of the flow into a column of their own, from the top.
   const body = (
@@ -299,7 +302,9 @@ function Panel({
           {header}
         </Box>
         <Box sx={{ [WIDE]: { flex: 1, minHeight: 0, overflowY: 'auto' } }}>
-          <Box sx={{ ...gutter, ...column, pt: 2 }}>{lead}</Box>
+          <Box sx={{ ...gutter, ...column, pt: 2, [WIDE]: centred }}>
+            {lead}
+          </Box>
           <Box
             component="aside"
             sx={{
@@ -324,7 +329,14 @@ function Panel({
           >
             {aside}
           </Box>
-          <Box sx={{ ...gutter, ...column, py: 2, [WIDE]: { pt: 1 } }}>
+          <Box
+            sx={{
+              ...gutter,
+              ...column,
+              py: 2,
+              [WIDE]: { ...centred, pt: 1 }
+            }}
+          >
             {children}
           </Box>
         </Box>
@@ -390,18 +402,20 @@ function Panel({
 }
 
 /**
- * A toggle of the panel's header, tinted green while `done`. A phone shows its
- * icon alone, which leaves the breadcrumb beside it room to be read.
+ * A toggle of the panel's header, tinted green while `done`. A phone shows
+ * its `short` label, which leaves the breadcrumb beside it room to be read.
  */
 export function DoneToggle({
   done,
   disabled,
   onClick,
+  short,
   children
 }: {
   done: boolean
   disabled: boolean
   onClick: () => void
+  short: string
   children: string
 }): ReactElement {
   return (
@@ -416,10 +430,6 @@ export function DoneToggle({
       sx={theme => ({
         px: 1.25,
         flexShrink: 0,
-        [theme.breakpoints.down('sm')]: {
-          minWidth: 32,
-          '& .MuiButton-startIcon': { m: 0 }
-        },
         color: done
           ? theme.vars.palette.success.main
           : theme.vars.palette.text.primary,
@@ -433,8 +443,11 @@ export function DoneToggle({
         }
       })}
     >
-      <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+      <Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}>
         {children}
+      </Box>
+      <Box component="span" sx={{ display: { md: 'none' } }}>
+        {short}
       </Box>
     </Button>
   )

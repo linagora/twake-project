@@ -442,6 +442,7 @@
     "noDescription": "Aucune description.",
     "changeFailed": "La modification n'a pas pu être enregistrée.",
     "markCompleted": "Marquer comme terminée",
+    "completeShort": "Terminer",
     "addLabels": "Ajouter des étiquettes",
     "removeLabel": "Retirer l’étiquette %{name}",
     "addAssignees": "Ajouter des responsables",

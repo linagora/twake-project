@@ -442,6 +442,7 @@
     "noDescription": "Chưa có mô tả.",
     "changeFailed": "Không thể lưu thay đổi.",
     "markCompleted": "Đánh dấu hoàn thành",
+    "completeShort": "Hoàn thành",
     "addLabels": "Thêm nhãn",
     "removeLabel": "Bỏ nhãn %{name}",
     "addAssignees": "Thêm người phụ trách",

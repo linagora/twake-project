@@ -442,6 +442,7 @@
     "noDescription": "No description.",
     "changeFailed": "The change could not be saved.",
     "markCompleted": "Mark as completed",
+    "completeShort": "Complete",
     "addLabels": "Add labels",
     "removeLabel": "Remove the label %{name}",
     "addAssignees": "Add assignees",
