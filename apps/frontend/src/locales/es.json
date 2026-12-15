@@ -25,7 +25,12 @@
   },
   "settings": {
     "title": "Ajustes",
-    "sections": "Secciones de ajustes"
+    "sections": "Secciones de ajustes",
+    "general": "General",
+    "calendar": "Calendario",
+    "calendarHint": "Se aplica a todos los calendarios y selectores de fecha, en todos tus proyectos.",
+    "firstDay": "Primer día de la semana",
+    "firstDayHint": "Los calendarios y selectores de fecha empiezan sus semanas en este día."
   },
   "templates": {
     "title": "Plantillas",

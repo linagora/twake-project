@@ -25,7 +25,12 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "sections": "Bereiche der Einstellungen"
+    "sections": "Bereiche der Einstellungen",
+    "general": "Allgemein",
+    "calendar": "Kalender",
+    "calendarHint": "Gilt für alle Kalender und Datumsauswahlen in allen Ihren Projekten.",
+    "firstDay": "Erster Tag der Woche",
+    "firstDayHint": "Kalender und Datumsauswahlen beginnen ihre Wochen an diesem Tag."
   },
   "templates": {
     "title": "Vorlagen",

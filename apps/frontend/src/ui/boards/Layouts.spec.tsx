@@ -2,6 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { addDays } from '@/application/reschedule'
+import { setFirstDay } from '@/ds/firstDay'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { formatDay, localToday } from '@/ui/boards/dueLabel'
@@ -416,6 +417,15 @@ describe('board layouts', () => {
       expect(header?.firstElementChild).toHaveTextContent(first)
     }
   )
+
+  it('starts the calendar weeks on the day chosen in the settings', async () => {
+    setFirstDay(0)
+    const board = designBoard({ layout: 'calendar', defaultLayout: 'calendar' })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const header = (await screen.findByText('Sun')).parentElement
+    expect(header?.firstElementChild).toHaveTextContent('Sun')
+  })
 
   it('opens a task from its day', async () => {
     const board = designBoard({ layout: 'calendar', defaultLayout: 'calendar' })

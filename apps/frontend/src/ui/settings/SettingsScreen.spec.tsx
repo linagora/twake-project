@@ -129,13 +129,16 @@ describe('SettingsScreen', () => {
       await screen.findByRole('tablist', { name: 'Settings sections' })
     )
 
-    expect(tabs.getByRole('tab', { name: 'Notifications' })).toHaveAttribute(
+    expect(tabs.getAllByRole('tab').map(tab => tab.textContent)).toEqual([
+      'General',
+      'Notifications',
+      'Templates'
+    ])
+    expect(tabs.getByRole('tab', { name: 'General' })).toHaveAttribute(
       'aria-selected',
       'true'
     )
-    expect(
-      await screen.findByRole('region', { name: 'Notifications' })
-    ).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Calendar' })).toBeVisible()
     expect(screen.queryByRole('region', { name: 'Templates' })).toBe(null)
 
     fireEvent.click(tabs.getByRole('tab', { name: 'Templates' }))
@@ -143,8 +146,31 @@ describe('SettingsScreen', () => {
     expect(
       await screen.findByRole('region', { name: 'Templates' })
     ).toBeVisible()
-    expect(screen.queryByRole('region', { name: 'Notifications' })).toBe(null)
+    expect(screen.queryByRole('region', { name: 'Calendar' })).toBe(null)
     expect(router.state.location.hash).toBe('#templates')
+  })
+
+  it('starts the weeks on Monday until another first day is picked', async () => {
+    renderRoute('/settings#general', aSetup())
+
+    const firstDay = await screen.findByRole('combobox', {
+      name: 'First day of the week'
+    })
+    expect(firstDay).toHaveTextContent('Monday')
+
+    fireEvent.mouseDown(firstDay)
+    const options = within(await screen.findByRole('listbox'))
+    expect(options.getAllByRole('option').map(o => o.textContent)).toEqual([
+      'Monday',
+      'Sunday',
+      'Saturday'
+    ])
+    fireEvent.click(options.getByRole('option', { name: 'Sunday' }))
+
+    await waitFor(() => {
+      expect(firstDay).toHaveTextContent('Sunday')
+    })
+    expect(localStorage.getItem('twake-tasks:first-day')).toBe('0')
   })
 
   it('offers no title-only suggestions when there is no template', async () => {

@@ -37,6 +37,7 @@ import {
 import { displayName } from '@/domain/person'
 import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
+import { useFirstDay } from '@/ds/firstDay'
 import { Highlight } from '@/ds/Highlight'
 import { Icon } from '@/ds/Icon'
 import { ViewToggleGroup } from '@/ds/PageHeader'
@@ -60,6 +61,7 @@ import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { OriginContext, PageCrumbs, type Origin } from '@/ui/boards/Crumbs'
 import { formatDay, localDay, localToday, shortDay } from '@/ui/boards/dueLabel'
 import { LayoutToggle } from '@/ui/boards/Layouts'
+import { weekStart } from '@/ui/boards/progress'
 import { Assignees, DueChip, PriorityChip } from '@/ui/boards/TaskFacts'
 import {
   UPCOMING_SPANS,
@@ -855,12 +857,6 @@ type Grouping = (typeof GROUPINGS)[number]
 const useGrouping = () =>
   useStoredChoice<Grouping>('twake-tasks:mine-group', GROUPINGS)
 
-function endOfWeek(today: string): string {
-  // Weeks start on Monday, so Sunday ends them.
-  const weekday = new Date(`${today}T00:00:00Z`).getUTCDay()
-  return addDays(today, (7 - weekday) % 7)
-}
-
 function MyTasks({
   today,
   tasks
@@ -872,13 +868,14 @@ function MyTasks({
   const { openNewTask } = useNewTaskParam()
   const [grouping, setGrouping] = useGrouping()
   const [showCompleted, setShowCompleted] = useState(false)
+  const firstDay = useFirstDay()
   const byDue = useByDue()
   const byBoard = useByBoard()
   const byPriority = useByPriority()
   const open = tasks.filter(isOpen)
   const completed = tasks.length - open.length
   const late = open.filter(task => isLate(task, today)).length
-  const weekEnd = endOfWeek(today)
+  const weekEnd = addDays(weekStart(today, firstDay), 6)
   const listed = showCompleted ? tasks : open
   const groups =
     grouping === 'board'

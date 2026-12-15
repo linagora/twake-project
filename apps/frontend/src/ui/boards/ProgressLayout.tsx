@@ -1,12 +1,10 @@
 import { People, Stats } from '@linagora/twake-icons'
 import { Avatar, Typography } from '@linagora/twake-mui'
-import dayjs from 'dayjs'
 import type { ReactElement } from 'react'
-
-import '@/ds/dayjsLocales'
 
 import { LabelChip } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
+import { useFirstDay } from '@/ds/firstDay'
 import { Icon } from '@/ds/Icon'
 import { LoadList, LoadRow } from '@/ds/LoadList'
 import {
@@ -39,7 +37,7 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
   const today = localToday()
   const progress = boardProgress(board, today)
   const completions = useCompletions(board.id)
-  const firstDay = dayjs().locale(lang).localeData().firstDayOfWeek()
+  const firstDay = useFirstDay()
   const byWeek = completions.data
     ? completionsByWeek(completions.data, today, firstDay)
     : null

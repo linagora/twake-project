@@ -5,10 +5,7 @@ import {
   useMediaQuery,
   useTheme
 } from '@linagora/twake-mui'
-import dayjs from 'dayjs'
 import { useState, type ReactElement, type ReactNode } from 'react'
-
-import '@/ds/dayjsLocales'
 
 import {
   CalendarBody,
@@ -21,6 +18,7 @@ import {
   MonthGrid,
   WeekGrid
 } from '@/ds/Calendar'
+import { useFirstDay } from '@/ds/firstDay'
 import { GanttIcon } from '@/ds/GanttIcon'
 import { Icon } from '@/ds/Icon'
 import { ListHeader, ListSection, ListView } from '@/ds/ListView'
@@ -222,7 +220,7 @@ export function CalendarLayout({
   const theme = useTheme()
   const compact = useMediaQuery(theme.breakpoints.down('md'))
   const today = localToday()
-  const firstDay = dayjs().locale(lang).localeData().firstDayOfWeek()
+  const firstDay = useFirstDay()
   // One day the month and the week are both taken from, so switching period
   // stays where the reader was.
   const [shown, setShown] = useState(today)

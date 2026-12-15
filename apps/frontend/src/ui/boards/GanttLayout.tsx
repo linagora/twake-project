@@ -1,5 +1,4 @@
 import { ToggleButton, useMediaQuery, useTheme } from '@linagora/twake-mui'
-import dayjs from 'dayjs'
 import {
   useLayoutEffect,
   useMemo,
@@ -7,8 +6,6 @@ import {
   useState,
   type ReactElement
 } from 'react'
-
-import '@/ds/dayjsLocales'
 
 import type { TaskChanges } from '@/application/boards'
 import { addDays } from '@/application/reschedule'
@@ -23,6 +20,7 @@ import {
   type Span
 } from '@/application/timeline'
 import { CalendarToolbar } from '@/ds/Calendar'
+import { useFirstDay } from '@/ds/firstDay'
 import { GanttFrame, GanttGrid, GanttHeader, GanttSection } from '@/ds/Gantt'
 import { DropGanttSection, SortableList } from '@/ds/Sortable'
 import { ViewToggleGroup } from '@/ds/PageHeader'
@@ -91,7 +89,7 @@ export function GanttLayout({
   const compact = useMediaQuery(theme.breakpoints.down('md'))
   const labelWidth = compact ? 150 : 280
   const today = localToday()
-  const firstDay = dayjs().locale(lang).localeData().firstDayOfWeek()
+  const firstDay = useFirstDay()
   const dayWidth = DAY_WIDTH[scale]
   const [extra, setExtra] = useState({ before: 0, after: 0 })
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set())

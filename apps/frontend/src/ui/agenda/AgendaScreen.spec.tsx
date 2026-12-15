@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
+import { setFirstDay } from '@/ds/firstDay'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { findEmptyState } from '@/testing/emptyState'
 import { renderRoute } from '@/testing/renderWithProviders'
@@ -469,7 +470,7 @@ describe('AgendaScreen', () => {
   describe('My tasks', () => {
     const me = { userId: 'me', email: 'me@example.com', name: null }
 
-    function myBoards() {
+    function myBoards(landingDue?: string) {
       const design = aBoard({ name: 'Design', keyPrefix: 'DES' })
       const web = aBoard({ name: 'Web', keyPrefix: 'WEB' })
       // Weeks start on Monday: the day after today is this week unless today is Sunday.
@@ -500,7 +501,7 @@ describe('AgendaScreen', () => {
         aTask(null, {
           key: 'WEB-1',
           title: 'Landing',
-          dueDate: day(sunday ? 8 : 1),
+          dueDate: landingDue ?? day(sunday ? 8 : 1),
           priority: 1,
           assignees: [me]
         })
@@ -522,6 +523,20 @@ describe('AgendaScreen', () => {
         'today1',
         `this week${sunday ? '1' : '2'}`
       ])
+    })
+
+    it('ends this week the day before the chosen first day', async () => {
+      setFirstDay(6)
+      const weekday = new Date(`${day(0)}T00:00:00Z`).getUTCDay()
+      const { boardsApi } = myBoards(day((6 - weekday + 7) % 7 || 7))
+      renderRoute('/mine', { boardsApi })
+
+      const stats = within(
+        await screen.findByRole('list', { name: 'Your tasks in numbers' })
+      )
+      expect(stats.getAllByRole('listitem').at(-1)).toHaveTextContent(
+        'this week1'
+      )
     })
 
     it('groups the tasks by due date, board or priority, and keeps the choice', async () => {
