@@ -1160,8 +1160,8 @@
     "select": "Select %{key}",
     "selectTask": "Select",
     "bar": "Selected tasks",
-    "selected": "%{smart_count} selected",
     "clear": "Clear selection",
+    "more": "More actions",
     "tooMany": "Select at most %{max} tasks.",
     "moveTo": "Move to",
     "assignTitle": "Assign 1 task |||| Assign %{smart_count} tasks",
@@ -1389,5 +1389,8 @@
     "estimateTotal": "Total estimate: %{amount} day |||| Total estimate: %{amount} days",
     "spentTotal": "Total spent: %{amount} day |||| Total spent: %{amount} days",
     "columnTotal": "%{section}, %{total}"
+  },
+  "ActionsBar": {
+    "selected_light": "%{smart_count} selected"
   }
 }

@@ -159,13 +159,15 @@ export function PhoneFab({
       color="primary"
       aria-label={label}
       onClick={onClick}
-      sx={{
+      sx={theme => ({
         position: 'absolute',
         zIndex: 'auto',
         right: 16,
         bottom: `calc(${PHONE_BOTTOM} + 16px)`,
-        [`#content:has([${SELECTION_BAR}]) &`]: { display: 'none' }
-      }}
+        [theme.breakpoints.down('md')]: {
+          [`#content:has([${SELECTION_BAR}]) &`]: { display: 'none' }
+        }
+      })}
     >
       {children}
     </Fab>

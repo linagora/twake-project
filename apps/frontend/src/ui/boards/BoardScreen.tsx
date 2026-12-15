@@ -1,11 +1,12 @@
 import { Compass } from '@linagora/twake-icons'
 import { Typography } from '@linagora/twake-mui'
-import { Fragment, useEffect, type ReactElement } from 'react'
+import { useEffect, type ReactElement } from 'react'
 import { useParams } from 'react-router'
 
 import { BoardHeroSkeleton } from '@/ds/BoardHero'
 import { ColumnsSkeleton } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
+import { SelectionBarHost } from '@/ds/SelectionBar'
 import { BoardColumns } from '@/ui/boards/BoardColumns'
 import { BoardHeader } from '@/ui/boards/BoardHeader'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
@@ -126,7 +127,7 @@ export function BoardScreen({
           )}
           {loading && <ColumnsSkeleton label={t('app.loading')} />}
           {shown && !waiting && (
-            <Fragment key={shown.id}>
+            <SelectionBarHost key={shown.id}>
               <BoardHeader
                 board={shown}
                 origin={back ? origin : undefined}
@@ -136,7 +137,7 @@ export function BoardScreen({
               <BoardSelection board={shown}>
                 <BoardColumns board={shown} />
               </BoardSelection>
-            </Fragment>
+            </SelectionBarHost>
           )}
         </main>
       </BoardStepsContext>

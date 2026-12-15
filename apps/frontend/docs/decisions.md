@@ -437,3 +437,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1104](https://github.com/linagora/twake-project/issues/1104)
 - Why: with one text colour everywhere, labels, empty values and actions competed for attention, and the screens drifted from Drive and the other Twake apps.
 - Scope: `ds/theme`, `ds/AddButton`, `ds/OutlineIcons`, `ds/SidePanel`, `ds/Columns`, `ds/ListView`, `ds/SearchBar`, the task panel, the create task and template dialogs, the card, board and bulk menus, the field settings and the sidebar. Colours come from the palette, so dark mode follows the twake-mui dark scheme.
+
+## 2026-12-15, [UI] Picked tasks show twake-mui's ActionsBar, as Twake Drive does
+
+- Decision: replaces the floating bar at the bottom of the page. Picking tasks shows twake-mui's `ActionsBar`: the count, the actions and a close button. From `md` up it takes the place of the board header's second row (progress, numbers, filter and views), dark in both schemes; below `md` it docks at the bottom, with its icon and caption actions (Move to, Assign, Labels, Others) and the floating add button hidden. Delete is the last action, in the error colour, after a separator.
+- Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1105](https://github.com/linagora/twake-project/issues/1105)
+- Why: selecting works the same way across Twake apps, and the bar no longer covers the last rows.
+- Scope: desktop and mobile, the board and list layouts of a board. Archives and the Bin keep their own bulk actions.

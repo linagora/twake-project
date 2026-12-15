@@ -1160,8 +1160,8 @@
     "select": "Sélectionner %{key}",
     "selectTask": "Sélectionner",
     "bar": "Tâches sélectionnées",
-    "selected": "%{smart_count} sélectionnée |||| %{smart_count} sélectionnées",
     "clear": "Effacer la sélection",
+    "more": "Plus d'actions",
     "tooMany": "Sélectionnez au plus %{max} tâches.",
     "moveTo": "Déplacer vers",
     "assignTitle": "Assigner 1 tâche |||| Assigner %{smart_count} tâches",
@@ -1389,5 +1389,8 @@
     "estimateTotal": "Estimation totale : %{amount} jour |||| Estimation totale : %{amount} jours",
     "spentTotal": "Temps passé total : %{amount} jour |||| Temps passé total : %{amount} jours",
     "columnTotal": "%{section}, %{total}"
+  },
+  "ActionsBar": {
+    "selected_light": "%{smart_count} sélectionnée |||| %{smart_count} sélectionnées"
   }
 }

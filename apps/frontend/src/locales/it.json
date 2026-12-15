@@ -1160,8 +1160,8 @@
     "select": "Seleziona %{key}",
     "selectTask": "Seleziona",
     "bar": "Attività selezionate",
-    "selected": "%{smart_count} selezionata |||| %{smart_count} selezionate",
     "clear": "Cancella la selezione",
+    "more": "Altre azioni",
     "tooMany": "Seleziona al massimo %{max} attività.",
     "moveTo": "Sposta in",
     "assignTitle": "Assegna 1 attività |||| Assegna %{smart_count} attività",
@@ -1389,5 +1389,8 @@
     "estimateTotal": "Stima totale: %{amount} giorno |||| Stima totale: %{amount} giorni",
     "spentTotal": "Tempo impiegato totale: %{amount} giorno |||| Tempo impiegato totale: %{amount} giorni",
     "columnTotal": "%{section}, %{total}"
+  },
+  "ActionsBar": {
+    "selected_light": "%{smart_count} selezionata |||| %{smart_count} selezionate"
   }
 }

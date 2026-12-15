@@ -1,163 +1,257 @@
-import { Cross } from '@linagora/twake-icons'
 import {
+  ActionsBar,
+  ActionsMenuItem,
   Box,
-  Button,
-  Divider,
-  IconButton,
-  Paper,
+  divider,
+  ListItemIcon,
+  ListItemText,
+  makePalette,
   styled,
-  Tooltip,
-  Typography
+  useBreakpoints,
+  useMediaQuery,
+  type ActionComponentProps,
+  type ActionObject,
+  type Theme
 } from '@linagora/twake-mui'
-import type {
-  ElementType,
-  MouseEventHandler,
-  ReactElement,
-  ReactNode
+import {
+  createContext,
+  forwardRef,
+  use,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ElementType,
+  type ReactElement,
+  type ReactNode
 } from 'react'
+import { createPortal } from 'react-dom'
 
 import { Icon } from '@/ds/Icon'
-import { PHONE_BOTTOM, Toast } from '@/ds/Toast'
+import { Toast } from '@/ds/Toast'
 
 export const SELECTION_BAR = 'data-selection-bar'
 
-const BAR_HEIGHT = '56px'
-// Phones fit the actions on a row of their own, under the count.
-const PHONE_BAR_HEIGHT = '92px'
+/** Marks what the selection bar replaces on wide screens. */
+export const REPLACED_BY_SELECTION = 'data-replaced-by-selection'
 
-/** A toast shown while the bar is, just above it. */
+// twake-mui's ActionsBar on a phone, docked at the bottom.
+const PHONE_BAR_HEIGHT = '4rem'
+
+/** twake-mui's ActionsBar in the page header, with the room under it. */
+export const WIDE_BAR_HEIGHT = '3.25rem'
+
+// Below this width, the labels of every action would not fit beside the count
+// and the sidebar: the last ones go to a menu.
+const ALL_ACTIONS_FROM = 1440
+
+// The bar is dark in both schemes: Delete takes the error colour drawn on dark.
+const darkError = makePalette('dark').error
+const DANGER_ON_BAR =
+  darkError && 'main' in darkError ? darkError.main : 'inherit'
+
+/** A toast shown while the bar is, above it on a phone. */
 export const ToastAboveBar = styled(Toast)(({ theme }) => ({
-  [theme.breakpoints.up('lg')]: {
-    bottom: `calc(${theme.spacing(3)} + ${BAR_HEIGHT})`
-  },
-  [theme.breakpoints.down('lg')]: {
-    bottom: `calc(${PHONE_BOTTOM} + ${theme.spacing(1)} + ${BAR_HEIGHT})`
-  },
-  [theme.breakpoints.down('sm')]: {
-    bottom: `calc(${PHONE_BOTTOM} + ${theme.spacing(1)} + ${PHONE_BAR_HEIGHT})`
+  [theme.breakpoints.down('md')]: {
+    bottom: `calc(${PHONE_BAR_HEIGHT} + ${theme.spacing(1)})`
   }
 }))
 
-/** Pinned at the bottom of the page while tasks are picked, as a toast is. */
+interface Slot {
+  element: HTMLElement | null
+  setElement: (element: HTMLElement | null) => void
+}
+
+const SlotContext = createContext<Slot | null>(null)
+
+/** Lets a page header under it hold the selection bar of its content. */
+export function SelectionBarHost({
+  children
+}: {
+  children: ReactNode
+}): ReactElement {
+  const [element, setElement] = useState<HTMLElement | null>(null)
+  return <SlotContext value={{ element, setElement }}>{children}</SlotContext>
+}
+
+/** Where the bar shows on wide screens, in place of the toolbar. */
+export function SelectionBarSlot(): ReactElement | null {
+  const setElement = use(SlotContext)?.setElement
+  if (!setElement) return null
+  return (
+    <Box
+      ref={setElement}
+      sx={{
+        '&:empty': { display: 'none' },
+        pb: { md: '0.25rem' }
+      }}
+    />
+  )
+}
+
+/** Hides what the bar replaces, on wide screens, while it shows. */
+export function hiddenBySelection(theme: Theme) {
+  return {
+    [theme.breakpoints.up('md')]: {
+      [`&:has([${SELECTION_BAR}]) [${REPLACED_BY_SELECTION}]`]: {
+        display: 'none'
+      }
+    }
+  }
+}
+
+export interface BarAction {
+  name: string
+  label: string
+  icon: ElementType
+  /** Gets the element a menu it opens can hang from. */
+  onClick: (anchor: HTMLElement) => void
+  /** Last, after a separator, in the error colour. */
+  danger?: boolean
+}
+
+// Made once, not per render: a new component type would remount the items.
+function menuAction(danger: boolean) {
+  return forwardRef<HTMLElement, ActionComponentProps>(function MenuAction(
+    { action, ...props },
+    ref
+  ) {
+    return (
+      <ActionsMenuItem
+        {...props}
+        ref={ref}
+        {...(danger && {
+          sx: {
+            color: 'error.main',
+            '& .MuiListItemIcon-root': { color: 'inherit' }
+          }
+        })}
+      >
+        <ListItemIcon>
+          {action.icon !== undefined && <Icon icon={action.icon} />}
+        </ListItemIcon>
+        <ListItemText primary={action.label} />
+      </ActionsMenuItem>
+    )
+  })
+}
+
+const MenuAction = menuAction(false)
+const DangerMenuAction = menuAction(true)
+
+/**
+ * twake-mui's ActionsBar, as Twake Drive's: in the slot of the page header on
+ * wide screens, docked at the bottom on a phone.
+ */
 export function SelectionBar({
   label,
   count,
   clearLabel,
-  onClear,
-  children
+  moreLabel,
+  disabled,
+  actions,
+  onClear
 }: {
   label: string
-  count: ReactNode
+  count: number
   clearLabel: string
+  moreLabel: string
+  disabled: boolean
+  actions: BarAction[]
   onClear: () => void
-  children: ReactNode
 }): ReactElement {
-  return (
-    <Paper
+  const slot = use(SlotContext)?.element ?? null
+  const bar = useRef<HTMLDivElement>(null)
+  const { isMobile } = useBreakpoints()
+  const all =
+    useMediaQuery((theme: Theme) => theme.breakpoints.up(ALL_ACTIONS_FROM)) &&
+    !isMobile
+
+  // twake-mui leaves its icon buttons, clear and more, without a name.
+  useLayoutEffect(() => {
+    const root = bar.current
+    if (!root) return
+    const more = root.querySelector('.MuiToolbar-root > :last-child')
+    for (const button of root.querySelectorAll('button')) {
+      if (button.textContent || button.hasAttribute('aria-label')) continue
+      button.setAttribute(
+        'aria-label',
+        more?.contains(button) ? moreLabel : clearLabel
+      )
+    }
+  })
+
+  const anchorOf = (target: unknown): HTMLElement => {
+    const root = bar.current?.querySelector<HTMLElement>('.MuiAppBar-root')
+    // A menu item's element leaves with its menu.
+    if (target instanceof HTMLElement && root?.contains(target)) return target
+    return root ?? document.body
+  }
+
+  const objects: ActionObject[] = actions.flatMap(action => [
+    ...(action.danger && !all ? [{ divider: divider() }] : []),
+    {
+      [action.name]: {
+        name: action.name,
+        label: action.label,
+        icon: action.icon,
+        disabled: () => disabled,
+        Component: action.danger ? DangerMenuAction : MenuAction,
+        action: (_docs, options) => {
+          action.onClick(anchorOf(options.currentTarget))
+        }
+      }
+    }
+  ])
+
+  const element = (
+    <Box
+      ref={bar}
       role="toolbar"
       aria-label={label}
       {...{ [SELECTION_BAR]: '' }}
-      elevation={6}
       sx={theme => ({
-        position: 'fixed',
-        zIndex: theme.zIndex.appBar,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        bottom: theme.spacing(3),
-        [theme.breakpoints.down('lg')]: {
-          bottom: `calc(${PHONE_BOTTOM} + ${theme.spacing(1)})`
-        },
-        maxWidth: `calc(100vw - ${theme.spacing(2)})`,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 0.5,
-        py: 0.75,
-        pl: 0.75,
-        pr: 1.5,
-        borderRadius: 100,
-        [theme.breakpoints.down('sm')]: {
-          flexWrap: 'wrap',
-          width: `calc(100vw - ${theme.spacing(2)})`,
-          px: 0.75,
-          borderRadius: 4
+        [theme.breakpoints.up('md')]: {
+          '& .MuiAppBar-root': {
+            position: 'relative',
+            top: 'auto',
+            right: 'auto',
+            width: '100%',
+            borderRadius: '16px',
+            // The design keeps it dark in dark mode, not twake-mui's blue.
+            ...theme.applyStyles('dark', {
+              '--AppBar-background': theme.vars.palette.grey.A400,
+              '--AppBar-color': theme.vars.palette.common.white
+            })
+          },
+          // On one row, Delete is last: a separator sets it apart.
+          ...(all && {
+            '& .MuiToolbar-root > :last-child > .MuiButton-root:last-child': {
+              color: DANGER_ON_BAR,
+              ml: 1.5,
+              '&::before': {
+                content: '""',
+                position: 'absolute',
+                left: theme.spacing(-0.75),
+                width: '1px',
+                height: 24,
+                backgroundColor: 'var(--AppBar-color)',
+                opacity: 0.24
+              }
+            }
+          })
         }
       })}
     >
-      <Tooltip title={clearLabel}>
-        <IconButton size="small" aria-label={clearLabel} onClick={onClear}>
-          <Icon icon={Cross} />
-        </IconButton>
-      </Tooltip>
-      <Typography
-        variant="subtitle2"
-        role="status"
-        sx={{ whiteSpace: 'nowrap', pr: 1 }}
-      >
-        {count}
-      </Typography>
-      <Divider
-        orientation="vertical"
-        flexItem
-        sx={{ my: 0.5, mr: 0.5, display: { xs: 'none', sm: 'block' } }}
+      <ActionsBar
+        actions={objects}
+        docs={Array.from({ length: count }, (_, index) => ({
+          _id: String(index)
+        }))}
+        autoClose={false}
+        {...(all && { maxDesktopActions: objects.length })}
+        onClose={onClear}
       />
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 0.5,
-          flex: { xs: '1 1 100%', sm: 'none' },
-          justifyContent: 'space-between'
-        }}
-      >
-        {children}
-      </Box>
-    </Paper>
+    </Box>
   )
-}
-
-/** Below medium screens only the tooltip shows the label. */
-export function BarAction({
-  icon,
-  label,
-  onClick,
-  disabled = false,
-  danger = false,
-  expanded
-}: {
-  icon: ElementType
-  label: string
-  onClick: MouseEventHandler<HTMLElement>
-  disabled?: boolean
-  danger?: boolean
-  /** For an action that opens a menu. */
-  expanded?: boolean
-}): ReactElement {
-  return (
-    <Tooltip title={label}>
-      <span>
-        <Button
-          variant="text"
-          size="small"
-          color={danger ? 'error' : 'inherit'}
-          disabled={disabled}
-          aria-label={label}
-          {...(expanded !== undefined && {
-            'aria-haspopup': 'menu' as const,
-            'aria-expanded': expanded
-          })}
-          onClick={onClick}
-          sx={{ minWidth: 0, whiteSpace: 'nowrap', px: { xs: 1, md: 1.25 } }}
-        >
-          <Icon icon={icon} />
-          <Box
-            component="span"
-            aria-hidden
-            sx={{ ml: 1, display: { xs: 'none', md: 'inline' } }}
-          >
-            {label}
-          </Box>
-        </Button>
-      </span>
-    </Tooltip>
-  )
+  return slot ? createPortal(element, slot) : element
 }
