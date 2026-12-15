@@ -306,7 +306,7 @@ describe('TaskCard', () => {
 
     it.each([
       ['Archive', 'archiveTask', 'DES-1 archived'],
-      ['Delete', 'trashTask', 'DES-1 moved to the trash']
+      ['Delete', 'trashTask', 'DES-1 moved to the bin']
     ] as const)(
       '%s removes the card, with an undo',
       async (item, call, notice) => {

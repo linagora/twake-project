@@ -1,36 +1,41 @@
 import { Restore, Trash } from '@linagora/twake-icons'
-import {
-  Alert,
-  Button,
-  IconButton,
-  Link,
-  Tooltip,
-  Typography
-} from '@linagora/twake-mui'
-import { useState, type ReactElement } from 'react'
+import { Alert, Button, IconButton, Link, Tooltip } from '@linagora/twake-mui'
+import { useId, useState, type ReactElement } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router'
 
 import type { HiddenTask } from '@/application/boards'
+import { BoardIcon } from '@/ds/BoardIcon'
 import { LabelChip } from '@/ds/Columns'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { ShelfHeader, ShelfList, ShelfRow, ShelfWhen } from '@/ds/ShelfList'
+import { PageMain } from '@/ds/PhoneShell'
+import {
+  ShelfHeader,
+  ShelfHeading,
+  ShelfList,
+  ShelfRow,
+  ShelfSelect,
+  ShelfWhen
+} from '@/ds/ShelfList'
 import { Toast } from '@/ds/Toast'
 import { isAdmin, isEditable, type BoardSummary } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
 import { ago, daysLeft } from '@/ui/boards/Archive'
-import { BinActions } from '@/ui/boards/ArchivesActions'
+import { useBoardBackground } from '@/ui/boards/Backgrounds'
+import { BinActions, PickedItems } from '@/ui/boards/BinActions'
 import { BinnedBoards } from '@/ui/boards/BinnedBoards'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { PageCrumbs, useBoardsOrigin } from '@/ui/boards/Crumbs'
 import { momentFormat } from '@/ui/boards/dueLabel'
+import { useBoardSelection, type Selection } from '@/ui/boards/Selection'
 import { Assignees, PriorityChip } from '@/ui/boards/TaskFacts'
 import {
   useBinnedBoards,
   useBoardChange,
   useBoards,
-  useTrashes
+  useTrashes,
+  type BinItems
 } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useDocumentTitle } from '@/ui/useDocumentTitle'
@@ -41,7 +46,30 @@ interface Restored {
   failed: boolean
 }
 
-/** The trash of every board the person can restore tasks on. */
+interface BoardBin {
+  board: BoardSummary
+  tasks: HiddenTask[]
+}
+
+// Without `pick`, each board's whole trash, tasks trashed since it loaded too;
+// with it, only the tasks picked, even when they are all the ones shown.
+function itemsOf(
+  boards: string[],
+  trashes: BoardBin[],
+  pick?: (task: HiddenTask) => boolean
+): BinItems {
+  return {
+    boards,
+    tasks: trashes.flatMap(({ board, tasks }) => {
+      const taskIds = (pick ? tasks.filter(pick) : tasks).map(task => task.id)
+      return taskIds.length > 0
+        ? [{ boardId: board.id, taskIds, all: pick === undefined }]
+        : []
+    })
+  }
+}
+
+/** The deleted boards, and the trash of every board the person can restore tasks on. */
 export function BinScreen(): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
@@ -53,30 +81,40 @@ export function BinScreen(): ReactElement {
   const restorable = listBoards((boards.data ?? []).filter(isEditable))
   const trashes = useTrashes(restorable.map(board => board.id))
   const [restored, setRestored] = useState<Restored | null>(null)
-  const filled = restorable.flatMap((board, index) => {
+  const filled: BoardBin[] = restorable.flatMap((board, index) => {
     const tasks = trashes[index]?.data ?? []
     return tasks.length > 0 ? [{ board, tasks }] : []
   })
   const binned = useBinnedBoards()
   const binnedBoards = binned.data ?? []
+  const binnedIds = binnedBoards.map(board => board.id)
+  const selection = useBoardSelection([
+    binnedIds,
+    ...filled.map(({ tasks }) => tasks.map(task => task.id))
+  ])
   const pending =
     boards.isPending ||
     binned.isPending ||
     trashes.some(trash => trash.isPending)
   const failed =
     boards.isError || binned.isError || trashes.some(trash => trash.isError)
+  // Only a board's admins delete its tasks for good.
+  const purgeable = filled.filter(({ board }) => isAdmin(board.role))
 
   return (
-    <main className="u-ph-2 u-pt-half u-pb-2">
+    <PageMain>
       <PageCrumbs
         origin={boardsOrigin}
         current={title}
         heading
-        actions={<BinActions ids={binnedBoards.map(board => board.id)} />}
+        subtitle={t('archive.retention')}
+        actions={
+          <BinActions
+            everything={itemsOf(binnedIds, filled)}
+            purgeable={itemsOf(binnedIds, purgeable)}
+          />
+        }
       />
-      <Typography color="textSecondary" className="u-mt-half u-mb-1">
-        {t('archive.retention')}
-      </Typography>
       {failed && (
         <Alert severity="error" className="u-mb-1">
           {t('archive.loadFailed')}
@@ -94,13 +132,25 @@ export function BinScreen(): ReactElement {
             text={t('bin.emptyHint')}
           />
         )}
-      <BinnedBoards boards={binnedBoards} />
+      <PickedItems
+        selection={selection}
+        picked={itemsOf(binnedIds.filter(selection.has), filled, task =>
+          selection.has(task.id)
+        )}
+        purgeable={selection.ids.every(
+          id =>
+            binnedIds.includes(id) ||
+            purgeable.some(({ tasks }) => tasks.some(task => task.id === id))
+        )}
+      />
+      <BinnedBoards boards={binnedBoards} selection={selection} />
       {filled.map(({ board, tasks }) => (
         <BoardTrash
           key={board.id}
           board={board}
           name={boardName(board)}
           tasks={tasks}
+          selection={selection}
           onRestored={(task, failed) => {
             setRestored({ boardId: board.id, task, failed })
           }}
@@ -148,7 +198,7 @@ export function BinScreen(): ReactElement {
           )}
         </Toast>
       )}
-    </main>
+    </PageMain>
   )
 }
 
@@ -156,70 +206,34 @@ function BoardTrash({
   board,
   name,
   tasks,
+  selection,
   onRestored
 }: {
   board: BoardSummary
   name: string
   tasks: HiddenTask[]
+  selection: Selection
   onRestored: (task: HiddenTask, failed: boolean) => void
 }): ReactElement {
   const { t } = useI18n()
-  // As on the board's own trash: only its admins delete for good.
+  const headingId = useId()
+  const cover = useBoardBackground(board)
   const purgeable = isAdmin(board.role)
-  const [emptying, setEmptying] = useState(false)
-  const empty = useBoardChange(board.id, api => api.emptyTrash(board.id))
   return (
-    <section className="u-mb-2">
-      <div className="u-flex u-flex-items-center u-mb-half">
-        <Typography variant="subtitle1" component="h2">
-          <Link
-            component={RouterLink}
-            to={`/boards/${board.id}/trash`}
-            color="inherit"
-            underline="hover"
-          >
-            {name}
-          </Link>
-        </Typography>
-        {purgeable && (
-          <Button
-            variant="text"
-            size="small"
-            color="error"
-            className="u-ml-auto"
-            aria-label={t('bin.emptyBoardTrash', { name })}
-            onClick={() => {
-              empty.reset()
-              setEmptying(true)
-            }}
-          >
-            {t('archive.emptyTrashAction')}
-          </Button>
-        )}
-      </div>
-      {emptying && (
-        <ConfirmDialog
-          labels={{
-            title: t('archive.emptyTrashTitle'),
-            text: t('archive.emptyTrashText', { smart_count: tasks.length }),
-            cancel: t('archive.cancel'),
-            confirm: t('archive.emptyTrashAction')
-          }}
-          pending={empty.isPending}
-          error={empty.isError && t('archive.purgeFailed')}
-          onCancel={() => {
-            setEmptying(false)
-          }}
-          onConfirm={() => {
-            empty.mutate(undefined, {
-              onSuccess: () => {
-                setEmptying(false)
-              }
-            })
-          }}
-        />
-      )}
+    <section aria-labelledby={headingId} className="u-mb-2">
+      <ShelfHeading id={headingId}>
+        <BoardIcon name={name} icon={board.icon} cover={cover} size={20} />
+        <Link
+          component={RouterLink}
+          to={`/boards/${board.id}/trash`}
+          color="inherit"
+          underline="hover"
+        >
+          {name}
+        </Link>
+      </ShelfHeading>
       <ShelfHeader
+        selectable
         columns={[
           t('layout.task'),
           t('task.assignees'),
@@ -235,6 +249,7 @@ function BoardTrash({
             boardId={board.id}
             task={task}
             purgeable={purgeable}
+            selection={selection}
             onRestored={failed => {
               onRestored(task, failed)
             }}
@@ -249,11 +264,13 @@ function BinTask({
   boardId,
   task,
   purgeable,
+  selection,
   onRestored
 }: {
   boardId: string
   task: HiddenTask
   purgeable: boolean
+  selection: Selection
   onRestored: (failed: boolean) => void
 }): ReactElement {
   const { t, lang } = useI18n()
@@ -271,6 +288,16 @@ function BinTask({
     <>
       <ShelfRow
         label={`${task.key} ${task.title}`}
+        selected={selection.has(task.id)}
+        select={
+          <ShelfSelect
+            label={t('bulk.select', { key: task.key })}
+            checked={selection.has(task.id)}
+            onToggle={() => {
+              selection.toggle(task.id)
+            }}
+          />
+        }
         taskKey={task.key}
         title={
           <Link
@@ -306,7 +333,7 @@ function BinTask({
         action={
           <>
             <Button
-              variant="secondary"
+              variant="text"
               size="small"
               startIcon={<Icon icon={Restore} />}
               disabled={restore.isPending}
@@ -329,7 +356,6 @@ function BinTask({
               <Tooltip title={t('archive.deleteForGood')}>
                 <IconButton
                   size="small"
-                  className="u-ml-half"
                   aria-label={t('archive.deleteForGoodTask', { key: task.key })}
                   onClick={() => {
                     purge.reset()

@@ -128,7 +128,7 @@ describe('a link to a task', () => {
 
   it.each([
     ['archived', 'archiveTask', 'This task is archived.'],
-    ['trash', 'trashTask', 'In the trash, deleted for good in 30 days.']
+    ['trash', 'trashTask', 'In the bin, deleted for good in 30 days.']
   ] as const)(
     'opens a task in the %s on that page',
     async (shelf, remove, notice) => {

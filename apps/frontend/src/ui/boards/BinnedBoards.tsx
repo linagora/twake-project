@@ -1,24 +1,26 @@
-import { Trash } from '@linagora/twake-icons'
-import {
-  Alert,
-  Button,
-  IconButton,
-  Tooltip,
-  Typography
-} from '@linagora/twake-mui'
+import { Restore, Trash } from '@linagora/twake-icons'
+import { Alert, Button, IconButton, Tooltip } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement } from 'react'
 import { useNavigate } from 'react-router'
 
 import { BoardIcon } from '@/ds/BoardIcon'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { Icon } from '@/ds/Icon'
-import { BoardCard, CardGrid } from '@/ds/TileGrid'
+import {
+  ShelfBoardRow,
+  ShelfHeading,
+  ShelfList,
+  ShelfSelect,
+  ShelfWhen
+} from '@/ds/ShelfList'
 import { Toast } from '@/ds/Toast'
 import type { BinnedBoard } from '@/domain/board'
 import { ago } from '@/ui/boards/Archive'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { useProjectName } from '@/ui/boards/BoardsScreen'
-import { useDeleteBoardsForGood, useRestoreBoards } from '@/ui/queries/boards'
+import { momentFormat } from '@/ui/boards/dueLabel'
+import type { Selection } from '@/ui/boards/Selection'
+import { useBinChange } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 interface Restored {
@@ -28,9 +30,11 @@ interface Restored {
 
 /** The deleted boards, which stay in the Bin until an admin deletes them for good. */
 export function BinnedBoards({
-  boards
+  boards,
+  selection
 }: {
   boards: BinnedBoard[]
+  selection: Selection
 }): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
@@ -41,25 +45,19 @@ export function BinnedBoards({
     <>
       {boards.length > 0 && (
         <section aria-labelledby={headingId} className="u-mb-2">
-          <Typography
-            id={headingId}
-            variant="subtitle1"
-            component="h2"
-            className="u-mb-half"
-          >
-            {t('bin.deletedBoards')}
-          </Typography>
-          <CardGrid label={t('bin.deletedBoards')}>
+          <ShelfHeading id={headingId}>{t('bin.deletedBoards')}</ShelfHeading>
+          <ShelfList label={t('bin.deletedBoards')}>
             {boards.map(board => (
-              <BinnedBoardCard
+              <BinnedBoardRow
                 key={board.id}
                 board={board}
+                selection={selection}
                 onRestored={failed => {
                   setRestored({ board, failed })
                 }}
               />
             ))}
-          </CardGrid>
+          </ShelfList>
         </section>
       )}
       {restored && (
@@ -106,40 +104,64 @@ export function BinnedBoards({
   )
 }
 
-function BinnedBoardCard({
+function BinnedBoardRow({
   board,
+  selection,
   onRestored
 }: {
   board: BinnedBoard
+  selection: Selection
   onRestored: (failed: boolean) => void
 }): ReactElement {
   const { t, lang } = useI18n()
   const projectName = useProjectName()(board.project)
   // A picture an admin sent is served only while the board is out of the Bin.
   const cover = useBoardBackground(board, board.background !== 'custom')
-  const restore = useRestoreBoards()
-  const purge = useDeleteBoardsForGood()
+  const restore = useBinChange('restore')
+  const purge = useBinChange('purge')
   const [purging, setPurging] = useState(false)
+  const only = { boards: [board.id], tasks: [] }
 
   return (
-    <BoardCard
-      heading="h3"
-      icon={<BoardIcon name={board.name} icon={board.icon} cover={cover} />}
+    <ShelfBoardRow
       label={board.name}
+      selected={selection.has(board.id)}
+      select={
+        <ShelfSelect
+          label={t('bin.select', { name: board.name })}
+          checked={selection.has(board.id)}
+          onToggle={() => {
+            selection.toggle(board.id)
+          }}
+        />
+      }
+      icon={
+        <BoardIcon
+          name={board.name}
+          icon={board.icon}
+          cover={cover}
+          size={32}
+        />
+      }
       title={board.name}
       subtitle={projectName === board.name ? undefined : projectName}
-      meta={t('bin.deletedAgo', { ago: ago(board.deletedAt, lang) })}
-      starred={false}
-      footerAction={
+      when={
+        <ShelfWhen
+          date={momentFormat(lang).format(new Date(board.deletedAt))}
+          ago={t('bin.deletedAgo', { ago: ago(board.deletedAt, lang) })}
+        />
+      }
+      action={
         <>
           <Button
             variant="text"
             size="small"
+            startIcon={<Icon icon={Restore} />}
             disabled={restore.isPending || restore.isSuccess}
             aria-label={t('bin.restoreBoard', { name: board.name })}
             onClick={() => {
-              // Not mutate's callbacks, which the card's unmounting drops.
-              restore.mutateAsync([board.id]).then(
+              // Not mutate's callbacks, which the row's unmounting drops.
+              restore.mutateAsync(only).then(
                 () => {
                   onRestored(false)
                 },
@@ -178,7 +200,7 @@ function BinnedBoardCard({
                 setPurging(false)
               }}
               onConfirm={() => {
-                purge.mutate([board.id])
+                purge.mutate(only)
               }}
             />
           )}

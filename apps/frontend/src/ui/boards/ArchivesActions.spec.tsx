@@ -1,9 +1,14 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { aBoard, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { findEmptyState } from '@/testing/emptyState'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 const archivedBoards = () => [
   aBoard({ name: 'Old plans', keyPrefix: 'OLD', archived: true }),
@@ -64,22 +69,24 @@ describe('Archives', () => {
     const boardsApi = fakeBoardsApi(boards)
     renderRoute('/archives', { boardsApi })
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Delete all' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Move all to bin' })
+    )
     const dialog = within(
       await screen.findByRole('dialog', {
-        name: 'Delete all archived boards?'
+        name: 'Move all archived boards to the bin?'
       })
     )
     fireEvent.click(dialog.getByRole('button', { name: 'Cancel' }))
     expect(boardsApi.deleteBoard).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Delete all' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Move all to bin' }))
     fireEvent.click(
       within(
         await screen.findByRole('dialog', {
-          name: 'Delete all archived boards?'
+          name: 'Move all archived boards to the bin?'
         })
-      ).getByRole('button', { name: 'Delete all' })
+      ).getByRole('button', { name: 'Move all to bin' })
     )
 
     await waitFor(() => {
@@ -88,11 +95,85 @@ describe('Archives', () => {
     expect(boardsApi.deleteBoard).toHaveBeenCalledWith(boards[0]?.id)
     expect(boardsApi.deleteBoard).toHaveBeenCalledWith(boards[1]?.id)
     await waitFor(() => {
-      expect(screen.queryByRole('button', { name: 'Delete all' })).toBeNull()
+      expect(
+        screen.queryByRole('button', { name: 'Move all to bin' })
+      ).toBeNull()
     })
   })
 
-  it('restores or deletes one board from its menu', async () => {
+  it('lists the boards as rows, the ones the person administers to pick', async () => {
+    renderRoute('/archives', { boardsApi: fakeBoardsApi(archivedBoards()) })
+
+    const archived = within(
+      await screen.findByRole('list', { name: 'Archives' })
+    )
+    const row = within(archived.getByRole('listitem', { name: 'Old plans' }))
+    expect(row.getByRole('link', { name: 'Old plans' })).toBeVisible()
+    expect(row.getByText('No open tasks')).toBeVisible()
+    expect(
+      row.getByRole('checkbox', { name: 'Select Old plans' })
+    ).toBeInTheDocument()
+    expect(
+      within(archived.getByRole('listitem', { name: 'Shared' })).queryByRole(
+        'checkbox'
+      )
+    ).toBeNull()
+  })
+
+  it('restores the picked boards from the selection bar', async () => {
+    const boards = archivedBoards()
+    const boardsApi = fakeBoardsApi(boards)
+    renderRoute('/archives', { boardsApi })
+
+    fireEvent.click(
+      await screen.findByRole('checkbox', { name: 'Select Old plans' })
+    )
+    const bar = within(
+      await screen.findByRole('toolbar', { name: 'Selected boards' })
+    )
+    expect(bar.getByRole('status')).toHaveTextContent('1 selected')
+    fireEvent.click(bar.getByRole('button', { name: 'Restore' }))
+
+    expect(await screen.findByText('1 board is back in Boards')).toBeVisible()
+    expect(boardsApi.setBoardArchived).toHaveBeenCalledWith(
+      boards[0]?.id,
+      false
+    )
+    expect(boardsApi.setBoardArchived).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('toolbar')).toBeNull()
+  })
+
+  it('moves the picked boards to the bin, once confirmed', async () => {
+    const boards = archivedBoards()
+    const boardsApi = fakeBoardsApi(boards)
+    renderRoute('/archives', { boardsApi })
+
+    fireEvent.click(
+      await screen.findByRole('checkbox', { name: 'Select Old plans' })
+    )
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select Q3' }))
+    fireEvent.click(
+      within(
+        await screen.findByRole('toolbar', { name: 'Selected boards' })
+      ).getByRole('button', { name: 'Move to bin' })
+    )
+    fireEvent.click(
+      within(
+        await screen.findByRole('dialog', {
+          name: 'Move 2 boards to the bin?'
+        })
+      ).getByRole('button', { name: 'Move to bin' })
+    )
+
+    await waitFor(() => {
+      expect(boardsApi.deleteBoard).toHaveBeenCalledTimes(2)
+    })
+    expect(boardsApi.deleteBoard).toHaveBeenCalledWith(boards[0]?.id)
+    expect(boardsApi.deleteBoard).toHaveBeenCalledWith(boards[1]?.id)
+  })
+
+  it('restores or deletes one board from its menu, on a phone', async () => {
+    phoneScreen()
     const boards = archivedBoards()
     const boardsApi = fakeBoardsApi(boards)
     renderRoute('/archives', { boardsApi })

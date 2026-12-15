@@ -201,7 +201,7 @@ describe('a board open in two places', () => {
     await act(() => router.navigate(`/boards/${board.id}?task=DES-1`))
     await screen.findByRole('dialog', { name: 'DES-1 Logo' })
     await act(() => router.navigate(`/boards/${board.id}/trash`))
-    await screen.findByRole('heading', { name: 'Trash' })
+    await screen.findByRole('heading', { name: 'Bin' })
     await act(() => router.navigate(`/boards/${board.id}`))
     await screen.findByRole('heading', { name: 'Design' })
     await settle()
@@ -228,7 +228,7 @@ describe('a board open in two places', () => {
 
   it.each([
     ['the board', '', 'dialog', 'DES-1 Logo'],
-    ['its trash', '/trash', 'heading', 'Trash']
+    ['its bin', '/trash', 'heading', 'Bin']
   ] as const)(
     'leaves nothing of a board the viewer was removed from on %s',
     async (_, page, role, name) => {

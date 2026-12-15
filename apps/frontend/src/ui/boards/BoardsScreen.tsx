@@ -1,4 +1,11 @@
-import { Alert, Button, Link, Tooltip, Typography } from '@linagora/twake-mui'
+import {
+  Alert,
+  Button,
+  Link,
+  Tooltip,
+  Typography,
+  useBreakpoints
+} from '@linagora/twake-mui'
 import { Archive, Mosaic, Plus } from '@linagora/twake-icons'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router'
@@ -17,6 +24,7 @@ import {
 } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
 import { LeftNotice } from '@/ui/boards/LeaveBoardDialog'
+import { ArchivedBoards } from '@/ui/boards/ArchivedBoards'
 import { ArchivesActions } from '@/ui/boards/ArchivesActions'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { BoardCardMenu } from '@/ui/boards/BoardCardMenu'
@@ -205,6 +213,7 @@ export function BoardsScreen({
   const others = all.filter(board => !board.favorite)
   const isNewlyShared = newlyShared()
   const narrow = useNarrowScreen()
+  const { isMobile } = useBreakpoints()
   const startCreating = (): void => {
     setCreating(true)
   }
@@ -245,7 +254,11 @@ export function BoardsScreen({
         }
         current={archives ? origin.label : undefined}
         heading
-        subtitle={!narrow && !archives && t('boards.subtitle')}
+        subtitle={
+          archives
+            ? shown.length > 0 && t('boards.emptyArchivedHint')
+            : !narrow && t('boards.subtitle')
+        }
         actions={
           archives ? (
             <ArchivesActions archived={shown} />
@@ -288,14 +301,12 @@ export function BoardsScreen({
             text={t('boards.emptyArchivedHint')}
           />
         ))}
-      {archives && shown.length > 0 && (
-        <Typography color="textSecondary" className="u-mt-half u-mb-1">
-          {t('boards.emptyArchivedHint')}
-        </Typography>
-      )}
       {!archives && all.length > 0 && <DueTasks narrow={narrow} />}
+      {archives && all.length > 0 && !isMobile && (
+        <ArchivedBoards label={origin.label} boards={all} />
+      )}
       <StarFocusContext value={starFocus}>
-        {archives && all.length > 0 && (
+        {archives && all.length > 0 && isMobile && (
           <CardGrid label={origin.label}>
             {all.map(board => item(board, 'h2'))}
           </CardGrid>

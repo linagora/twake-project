@@ -1,36 +1,81 @@
-import { Box, Tooltip, Typography } from '@linagora/twake-mui'
+import { Box, Checkbox, Tooltip, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
-// Wide screens line every row up in columns; phones put the facts on a
-// second line under the title, with the action beside both.
-const shelfGrid = {
-  display: 'grid',
-  alignItems: 'center',
-  columnGap: 2,
-  gridTemplateColumns: {
-    xs: 'minmax(0, 1fr) auto',
-    // Room for Restore and Delete for good side by side.
-    md: '5rem minmax(0, 1fr) 6rem 4rem 10rem 11rem 9.5rem'
-  },
-  px: 1.5
-} as const
+// Room for Restore and Delete for good side by side.
+const WHEN_AND_ACTION = '11rem 9.5rem'
+const SELECT = '1.5rem'
+
+// Wide screens line every row up in columns; phones show each row as a card,
+// its title, then its facts, then when and the action under a line.
+function shelfGrid(selectable: boolean) {
+  return {
+    display: 'grid',
+    alignItems: 'center',
+    columnGap: 2,
+    gridTemplateColumns: {
+      xs: 'minmax(0, 1fr) auto',
+      md: `${selectable ? `${SELECT} ` : ''}5rem minmax(0, 1fr) 6rem 4rem 10rem ${WHEN_AND_ACTION}`
+    },
+    px: { xs: 2, md: 1.5 }
+  } as const
+}
+
+const rowLook = (selected: boolean) =>
+  ({
+    position: 'relative',
+    listStyle: 'none',
+    borderStyle: 'solid',
+    borderWidth: { xs: '1px', md: '0 0 1px' },
+    borderColor: 'divider',
+    borderRadius: { xs: '12px', md: 0 },
+    bgcolor: selected ? 'action.selected' : undefined,
+    transition: 'background-color 120ms',
+    '&:hover, &:focus-within': {
+      bgcolor: selected ? 'action.selected' : 'action.hover'
+    },
+    // The link of the title covers the row; these stay above it.
+    '& .ShelfRow-above': { position: 'relative', zIndex: 1 }
+  }) as const
+
+export function ShelfHeading({
+  id,
+  children
+}: {
+  id: string
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Typography
+      id={id}
+      variant="subtitle2"
+      component="h2"
+      color="textSecondary"
+      sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 40 }}
+    >
+      {children}
+    </Typography>
+  )
+}
 
 export function ShelfHeader({
-  columns
+  columns,
+  selectable = false
 }: {
   columns: [string, string, string, string, string]
+  selectable?: boolean
 }): ReactElement {
   return (
     <Box
       aria-hidden
       sx={{
-        ...shelfGrid,
+        ...shelfGrid(selectable),
         display: { xs: 'none', md: 'grid' },
         py: 1,
         borderBottom: 1,
         borderColor: 'divider'
       }}
     >
+      {selectable && <span />}
       {columns.map((column, index) => (
         <Typography
           key={index}
@@ -53,14 +98,51 @@ export function ShelfList({
   children: ReactNode
 }): ReactElement {
   return (
-    <Box component="ul" aria-label={label} sx={{ m: 0, p: 0 }}>
+    <Box
+      component="ul"
+      aria-label={label}
+      sx={{
+        m: 0,
+        p: 0,
+        display: { xs: 'flex', md: 'block' },
+        flexDirection: 'column',
+        gap: 1.5
+      }}
+    >
       {children}
+    </Box>
+  )
+}
+
+/** The check box of a row, on wide screens. */
+export function ShelfSelect({
+  label,
+  checked,
+  onToggle
+}: {
+  label: string
+  checked: boolean
+  onToggle: () => void
+}): ReactElement {
+  return (
+    <Box
+      className="ShelfRow-above"
+      sx={{ display: { xs: 'none', md: 'flex' }, ml: -1 }}
+    >
+      <Checkbox
+        size="small"
+        checked={checked}
+        slotProps={{ input: { 'aria-label': label } }}
+        onChange={onToggle}
+      />
     </Box>
   )
 }
 
 export function ShelfRow({
   label,
+  select,
+  selected = false,
   taskKey,
   title,
   people,
@@ -70,6 +152,8 @@ export function ShelfRow({
   action
 }: {
   label: string
+  select?: ReactNode
+  selected?: boolean
   taskKey: string
   title: ReactNode
   people: ReactNode
@@ -83,16 +167,11 @@ export function ShelfRow({
       component="li"
       aria-label={label}
       sx={{
-        ...shelfGrid,
-        position: 'relative',
-        listStyle: 'none',
+        ...shelfGrid(select !== undefined),
+        ...rowLook(selected),
         minHeight: 52,
-        py: { xs: 1, md: 0.75 },
-        rowGap: 0.5,
-        borderBottom: 1,
-        borderColor: 'divider',
-        transition: 'background-color 120ms',
-        '&:hover, &:focus-within': { bgcolor: 'action.hover' },
+        py: { xs: 1.5, md: 0.75 },
+        rowGap: 1,
         '& .ShelfRow-title button': {
           display: { xs: '-webkit-box', md: 'block' },
           WebkitLineClamp: 2,
@@ -110,13 +189,14 @@ export function ShelfRow({
           position: 'absolute',
           inset: 0
         },
-        '& .ShelfRow-title button:focus-visible': { outline: 'none' },
-        '& .ShelfRow-action': { position: 'relative', zIndex: 1 }
+        '& .ShelfRow-title button:focus-visible': { outline: 'none' }
       }}
     >
+      {select}
       <Box
         sx={{
           display: { xs: 'flex', md: 'contents' },
+          gridColumn: { xs: '1 / -1', md: 'auto' },
           alignItems: 'baseline',
           gap: 1,
           minWidth: 0
@@ -137,30 +217,96 @@ export function ShelfRow({
       <Box
         sx={{
           display: { xs: 'flex', md: 'contents' },
-          gridColumn: { xs: '1', md: 'auto' },
-          gridRow: { xs: '2', md: 'auto' },
+          gridColumn: { xs: '1 / -1', md: 'auto' },
           flexWrap: 'wrap',
           alignItems: 'center',
           gap: 1,
-          '& > *': { minWidth: 0 }
+          '& > *': { minWidth: 0 },
+          '&:not(:has(> :not(:empty)))': {
+            display: { xs: 'none', md: 'contents' }
+          }
         }}
       >
         <Cell>{people}</Cell>
         <Cell>{priority}</Cell>
         <Cell wrap>{labels}</Cell>
-        <Cell>{when}</Cell>
       </Box>
+      <PhoneLine />
+      <Cell>{when}</Cell>
+      <RowAction>{action}</RowAction>
+    </Box>
+  )
+}
+
+/** A board of a shelf: its icon, name and project, then its facts. */
+export function ShelfBoardRow({
+  label,
+  select,
+  selected = false,
+  icon,
+  title,
+  subtitle,
+  when,
+  action
+}: {
+  label: string
+  select?: ReactNode
+  selected?: boolean
+  icon: ReactNode
+  title: ReactNode
+  subtitle?: string | undefined
+  when: ReactNode
+  action?: ReactNode
+}): ReactElement {
+  return (
+    <Box
+      component="li"
+      aria-label={label}
+      sx={{
+        ...rowLook(selected),
+        display: 'grid',
+        alignItems: 'center',
+        columnGap: 2,
+        rowGap: 1,
+        gridTemplateColumns: {
+          xs: 'auto minmax(0, 1fr) auto',
+          md: `${select === undefined ? '' : `${SELECT} `}auto minmax(0, 1fr) ${action === undefined ? '11rem' : WHEN_AND_ACTION}`
+        },
+        minHeight: 56,
+        px: { xs: 2, md: 1.5 },
+        py: { xs: 1.5, md: 0.75 },
+        '& .ShelfRow-title a::after': {
+          content: '""',
+          position: 'absolute',
+          inset: 0
+        }
+      }}
+    >
+      {select}
+      {icon}
       <Box
-        className="ShelfRow-action"
-        sx={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          gridColumn: { xs: '2', md: 'auto' },
-          gridRow: { xs: '1 / span 2', md: 'auto' }
-        }}
+        className="ShelfRow-title"
+        sx={{ minWidth: 0, gridColumn: { xs: 'span 2', md: 'auto' } }}
       >
-        {action}
+        <Typography variant="body2" noWrap>
+          {title}
+        </Typography>
+        {subtitle && (
+          <Typography
+            variant="caption"
+            component="p"
+            color="textSecondary"
+            noWrap
+          >
+            {subtitle}
+          </Typography>
+        )}
       </Box>
+      {action !== undefined && <PhoneLine />}
+      <Box sx={{ gridColumn: { xs: 'span 2', md: 'auto' }, minWidth: 0 }}>
+        {when}
+      </Box>
+      {action !== undefined && <RowAction>{action}</RowAction>}
     </Box>
   )
 }
@@ -178,7 +324,7 @@ export function ShelfWhen({
 }): ReactElement {
   return (
     <Tooltip title={date}>
-      <Box sx={{ minWidth: 0, position: 'relative', zIndex: 1 }}>
+      <Box className="ShelfRow-above" sx={{ minWidth: 0 }}>
         <Typography variant="body2" noWrap>
           {ago}
         </Typography>
@@ -198,6 +344,37 @@ export function ShelfWhen({
   )
 }
 
+// On a phone, the line of the card above when and the action.
+function PhoneLine(): ReactElement {
+  return (
+    <Box
+      aria-hidden
+      sx={{
+        display: { xs: 'block', md: 'none' },
+        gridColumn: '1 / -1',
+        borderTop: 1,
+        borderColor: 'divider'
+      }}
+    />
+  )
+}
+
+function RowAction({ children }: { children: ReactNode }): ReactElement {
+  return (
+    <Box
+      className="ShelfRow-above"
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        gap: 0.5
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
+
 function Cell({
   wrap = false,
   children
@@ -211,6 +388,7 @@ function Cell({
         display: 'flex',
         alignItems: 'center',
         gap: 0.5,
+        minWidth: 0,
         flexWrap: wrap ? 'wrap' : 'nowrap',
         '&:empty': { display: { xs: 'none', md: 'flex' } }
       }}

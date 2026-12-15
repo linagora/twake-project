@@ -24,6 +24,7 @@ import {
   type Shelf,
   type TaskChanges
 } from '@/application/boards'
+import { BULK_LIMIT } from '@/application/bulkChange'
 import {
   type BinnedBoard,
   type Board,
@@ -541,33 +542,58 @@ export function useBinnedBoards(): UseQueryResult<BinnedBoard[]> {
   })
 }
 
-/** Takes the boards out of the Bin, each on its own. */
-export function useRestoreBoards(): UseMutationResult<void, Error, string[]> {
+/** Deleted boards, and trashed tasks by board; `all` when that is its whole trash. */
+export interface BinItems {
+  boards: string[]
+  tasks: { boardId: string; taskIds: string[]; all: boolean }[]
+}
+
+/** Takes the items out of the Bin, or deletes them for good. */
+export function useBinChange(
+  kind: 'restore' | 'purge'
+): UseMutationResult<void, Error, BinItems> {
   const api = useBoardsApi()
   const queryClient = useQueryClient()
+  const restoreTasks = async (boardId: string, taskIds: string[]) => {
+    for (let at = 0; at < taskIds.length; at += BULK_LIMIT) {
+      const { failed } = await api.changeTasks(
+        boardId,
+        taskIds.slice(at, at + BULK_LIMIT),
+        { kind: 'restore' }
+      )
+      if (failed.length > 0) throw new Error('Some tasks were not restored')
+    }
+  }
+  // One at a time: purging a task also purges its sub-tasks, so one picked
+  // with its parent may already be gone.
+  const purgeTasks = async (boardId: string, taskIds: string[]) => {
+    for (const taskId of taskIds) {
+      await api.deleteForGood(boardId, taskId).catch((error: unknown) => {
+        if (!(error instanceof ApiError && error.status === 404)) throw error
+      })
+    }
+  }
   return useMutation({
-    mutationFn: boardIds =>
-      allDone(boardIds.map(boardId => api.restoreBoard(boardId))),
+    mutationFn: ({ boards, tasks }) =>
+      allDone([
+        ...boards.map(boardId =>
+          kind === 'restore'
+            ? api.restoreBoard(boardId)
+            : api.deleteBoardForGood(boardId)
+        ),
+        ...tasks.flatMap(({ boardId, taskIds, all }) =>
+          kind === 'restore'
+            ? [restoreTasks(boardId, taskIds)]
+            : all
+              ? [api.emptyTrash(boardId)]
+              : [purgeTasks(boardId, taskIds)]
+        )
+      ]),
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: keys.boards() }),
         queryClient.invalidateQueries({ queryKey: keys.binnedBoards() })
       ])
-  })
-}
-
-export function useDeleteBoardsForGood(): UseMutationResult<
-  void,
-  Error,
-  string[]
-> {
-  const api = useBoardsApi()
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: boardIds =>
-      allDone(boardIds.map(boardId => api.deleteBoardForGood(boardId))),
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: keys.binnedBoards() })
   })
 }
 

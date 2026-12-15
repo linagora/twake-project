@@ -18,23 +18,34 @@ export const ICON = {
 export function BoardIcon({
   name,
   icon = null,
-  cover
+  cover,
+  size = ICON.width
 }: {
   name: string
   icon?: string | null
   cover: string | null
+  size?: number
 }): ReactElement {
   const { high } = useContrast()
+  const box =
+    size === ICON.width
+      ? ICON
+      : {
+          ...ICON,
+          width: size,
+          height: size,
+          borderRadius: `${String(size / 4)}px`
+        }
   if (icon) {
     return (
       <Box
         data-testid="board-icon"
         aria-hidden
         sx={{
-          ...ICON,
+          ...box,
           display: 'grid',
           placeItems: 'center',
-          fontSize: 20,
+          fontSize: Math.round(size * 0.55),
           bgcolor: 'action.hover'
         }}
       >
@@ -47,7 +58,7 @@ export function BoardIcon({
       <Box
         data-testid="board-icon"
         aria-hidden
-        sx={{ ...ICON, ...backdropOf(cover) }}
+        sx={{ ...box, ...backdropOf(cover) }}
       />
     )
   }
@@ -63,9 +74,14 @@ export function BoardIcon({
       data-testid="board-icon"
       aria-hidden
       variant="rounded"
-      size={36}
+      size={size}
       color={high ? HIGH_CONTRAST_AVATAR : (nameToColor(name) ?? 'none')}
-      sx={{ ...ICON, fontSize: 13, fontWeight: 600 }}
+      sx={{
+        ...box,
+        // 13px at full size, and still legible beside a heading.
+        fontSize: Math.max(9, Math.round(size * 0.36)),
+        fontWeight: 600
+      }}
     >
       {initials}
     </Avatar>

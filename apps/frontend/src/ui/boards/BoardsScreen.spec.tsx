@@ -107,7 +107,8 @@ describe('BoardsScreen', () => {
     expect(screen.queryByRole('link', { name: 'Archives' })).toBeNull()
   })
 
-  it('unarchives an admin board from Archives, which offers to open it', async () => {
+  it('unarchives an admin board from Archives on a phone, which offers to open it', async () => {
+    phoneScreen()
     const old = aBoard({ name: 'Old plans', keyPrefix: 'OLD', archived: true })
     const boardsApi = fakeBoardsApi([
       old,
