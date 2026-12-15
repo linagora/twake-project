@@ -479,3 +479,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1111](https://github.com/linagora/twake-project/issues/1111); keeping the folded state on the device by agent, to be confirmed by Khaled Ferjani
 - Why: late and due today tasks are spread across boards, and the home shows them in one place.
 - Scope: `ds/DueList`, `BoardsScreen`. It reads the Today agenda, so it lists the same tasks as the Today page. The phone design's "N tasks need you today" subtitle is not part of it.
+
+## 2026-12-15, [UI] The board's covers sit four to a row under short hints
+
+- Decision: in the board's settings, General, the end date reads "Shows board progress in the header." and the icon "Replaces the board's initials." The covers sit four to a row, 4:3, 12px apart, the Color and "From my computer" tiles with a 20px palette and upload icon. A settings row's icon takes the primary text colour; its value takes it too once set, the secondary one while empty ("None"), and its pencil the secondary one.
+- Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1112](https://github.com/linagora/twake-project/issues/1112). Agent choice, to be confirmed: below `sm` the covers sit three to a row, as four cut their names short on a phone.
+- Why: the long hints and the three wide tiles made the dialog harder to scan.
+- Scope: `ds/Pictures`, `ds/SettingsTable` `SettingsValue`, `ManageBoardDialog`, `BackgroundPicker` (the cover dialog of the boards list too).

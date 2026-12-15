@@ -1,6 +1,7 @@
-import { Box, Typography } from '@linagora/twake-mui'
-import type { ReactElement, ReactNode } from 'react'
+import { Box, Button, Typography } from '@linagora/twake-mui'
+import type { MouseEvent, ReactElement, ReactNode } from 'react'
 
+import { EditIcon } from '@/ds/EditIcon'
 import { Icon, type IconProps } from '@/ds/Icon'
 
 const row = {
@@ -31,7 +32,7 @@ export function SettingsRow({
   return (
     <Box sx={{ ...row, flexWrap: 'wrap' }}>
       {icon && (
-        <Box sx={{ display: 'flex', color: 'text.secondary' }}>
+        <Box sx={{ display: 'flex', color: 'text.primary' }}>
           <Icon icon={icon} size={20} />
         </Box>
       )}
@@ -53,5 +54,35 @@ export function SettingsRow({
         children
       )}
     </Box>
+  )
+}
+
+/** A row's value, opening its picker; `empty` greys it, as "None". */
+export function SettingsValue({
+  label,
+  empty = false,
+  onClick,
+  children
+}: {
+  label: string
+  empty?: boolean
+  onClick: (event: MouseEvent<HTMLElement>) => void
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Button
+      variant="text"
+      size="small"
+      aria-haspopup="dialog"
+      aria-label={label}
+      endIcon={<Icon icon={EditIcon} size={14} />}
+      onClick={onClick}
+      sx={{
+        color: empty ? 'text.secondary' : 'text.primary',
+        '& .MuiButton-endIcon': { color: 'text.secondary' }
+      }}
+    >
+      {children}
+    </Button>
   )
 }

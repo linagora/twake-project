@@ -4,7 +4,6 @@ import {
   Number as NumberIcon
 } from '@linagora/twake-icons'
 import {
-  Button,
   Dialog,
   DialogContent,
   IconButton,
@@ -18,11 +17,10 @@ import { useId, useState, type ReactElement } from 'react'
 
 import { AddReactionIcon } from '@/ds/AddReactionIcon'
 import { DialogHeader } from '@/ds/DialogHeader'
-import { EditIcon } from '@/ds/EditIcon'
 import { EmojiPicker } from '@/ds/EmojiPicker'
 import { Icon } from '@/ds/Icon'
 import { DayPopover } from '@/ds/Pickers'
-import { SettingsRow } from '@/ds/SettingsTable'
+import { SettingsRow, SettingsValue } from '@/ds/SettingsTable'
 import type { Board } from '@/domain/board'
 import { COLUMN_AGGREGATES, type ColumnAggregate } from '@/domain/fields'
 import { BackgroundPicker } from '@/ui/boards/Backgrounds'
@@ -127,18 +125,15 @@ function EndDateSetting({ board }: { board: Board }): ReactElement {
         label={t('manage.endDate')}
         hint={t('manage.endDateHint')}
       >
-        <Button
-          variant="text"
-          size="small"
-          aria-haspopup="dialog"
-          aria-label={t('manage.pickEndDate', { day: shown })}
-          endIcon={<Icon icon={EditIcon} size={14} />}
+        <SettingsValue
+          label={t('manage.pickEndDate', { day: shown })}
+          empty={!board.endDate}
           onClick={event => {
             setAnchor(event.currentTarget)
           }}
         >
           {shown}
-        </Button>
+        </SettingsValue>
       </SettingsRow>
       <DayPopover
         label={t('manage.endDate')}
@@ -176,18 +171,14 @@ function IconSetting({ board }: { board: Board }): ReactElement {
         label={t('manage.icon')}
         hint={t('manage.iconHint')}
       >
-        <Button
-          variant="text"
-          size="small"
-          aria-haspopup="dialog"
-          aria-label={t('manage.pickIcon', { icon: shown })}
-          endIcon={<Icon icon={EditIcon} size={14} />}
+        <SettingsValue
+          label={t('manage.pickIcon', { icon: shown })}
           onClick={event => {
             setAnchor(event.currentTarget)
           }}
         >
           {shown}
-        </Button>
+        </SettingsValue>
         {board.icon && (
           <IconButton
             size="small"

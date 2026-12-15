@@ -20,9 +20,12 @@ export function PictureGrid({
         m: 0,
         p: 0,
         display: 'grid',
-        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-        columnGap: 1.5,
-        rowGap: 2
+        // Three on a phone: four columns cut the tile names short.
+        gridTemplateColumns: {
+          xs: 'repeat(3, minmax(0, 1fr))',
+          sm: 'repeat(4, minmax(0, 1fr))'
+        },
+        gap: 1.5
       }}
     >
       {children}
@@ -68,7 +71,7 @@ export function PictureTile({
         <Box
           data-preview=""
           sx={{
-            aspectRatio: '3 / 2',
+            aspectRatio: '4 / 3',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

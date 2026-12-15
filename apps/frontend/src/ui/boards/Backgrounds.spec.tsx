@@ -71,6 +71,17 @@ describe('board backgrounds', () => {
     })
   })
 
+  it('explains the end date and the icon in a few words', async () => {
+    const board = aBoard()
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const picker = await openPicker()
+    expect(
+      picker.getByText('Shows board progress in the header.')
+    ).toBeVisible()
+    expect(picker.getByText("Replaces the board's initials.")).toBeVisible()
+  })
+
   it('sends a picture from the computer, shrunk, then shows it', async () => {
     const board = aBoard()
     const boardsApi = fakeBoardsApi([board])
