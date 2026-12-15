@@ -486,3 +486,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1112](https://github.com/linagora/twake-project/issues/1112). Agent choice, to be confirmed: below `sm` the covers sit three to a row, as four cut their names short on a phone.
 - Why: the long hints and the three wide tiles made the dialog harder to scan.
 - Scope: `ds/Pictures`, `ds/SettingsTable` `SettingsValue`, `ManageBoardDialog`, `BackgroundPicker` (the cover dialog of the boards list too).
+
+## 2026-12-15, [Tech] The selection bar tells screen readers what its buttons open and how many tasks are picked
+
+- Decision: adds to "Picked tasks show twake-mui's ActionsBar, as Twake Drive does" (2026-12-15). A bar button that opens a popup says so with `aria-haspopup` (`menu` for Move to, Priority and the more button, Others on a phone, `dialog` for Assign, Labels and Due date) and `aria-expanded` while it is open. A hidden status region repeats the bar's count ("3 selected") so it is read out as it changes. The fix lives in our `SelectionBar`, not in twake-mui, which keeps the more menu's state to itself: the bar follows the clicks and keys that open and close it.
+- Decided by: agent (issue [#1105](https://github.com/linagora/twake-project/issues/1105)), to be confirmed by Khaled Ferjani
+- Why: a screen reader user heard neither the count change nor that a button opens a menu.
+- Scope: `ds/SelectionBar`, `BulkActions`. Actions inside the more menu do not carry `aria-haspopup`.
