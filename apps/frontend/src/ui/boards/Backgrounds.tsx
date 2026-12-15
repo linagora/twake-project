@@ -137,7 +137,7 @@ export function BackgroundPicker({ board }: { board: Shown }): ReactElement {
         <PictureTile
           label={t('background.color')}
           src={color}
-          face={color ? undefined : <Icon icon={Palette} />}
+          face={color ? undefined : <Icon icon={Palette} size={20} />}
           action={!color}
           selected={color !== null}
           onClick={event => {
@@ -166,7 +166,7 @@ export function BackgroundPicker({ board }: { board: Shown }): ReactElement {
         <PictureTile
           label={t('background.import')}
           src={null}
-          face={<Icon icon={Upload} />}
+          face={<Icon icon={Upload} size={20} />}
           action
           selected={false}
           onClick={() => {
