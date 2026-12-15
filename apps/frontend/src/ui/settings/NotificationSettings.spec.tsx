@@ -9,7 +9,7 @@ const section = async () =>
 
 describe('notification settings', () => {
   it('starts with every notification on, emailed immediately', async () => {
-    renderRoute('/settings')
+    renderRoute('/settings#notifications')
     const settings = await section()
 
     for (const name of [
@@ -28,7 +28,7 @@ describe('notification settings', () => {
   })
 
   it('centers the switches under their column', async () => {
-    renderRoute('/settings')
+    renderRoute('/settings#notifications')
     const settings = await section()
     const row = (
       await settings.findByRole('switch', {
@@ -67,7 +67,7 @@ describe('notification settings', () => {
   })
 
   it('turns off the email too when a kind is off in the app', async () => {
-    renderRoute('/settings')
+    renderRoute('/settings#notifications')
     const settings = await section()
     const inApp = await settings.findByRole('switch', {
       name: 'My reminders, in the app'
@@ -95,7 +95,7 @@ describe('notification settings', () => {
 
   it('switches to one daily summary', async () => {
     const boardsApi = fakeBoardsApi()
-    renderRoute('/settings', { boardsApi })
+    renderRoute('/settings#notifications', { boardsApi })
     const settings = await section()
 
     fireEvent.mouseDown(await settings.findByRole('combobox'))
@@ -115,7 +115,7 @@ describe('notification settings', () => {
     boardsApi.keepNotificationPreferences.mockRejectedValueOnce(
       new Error('offline')
     )
-    renderRoute('/settings', { boardsApi })
+    renderRoute('/settings#notifications', { boardsApi })
     const settings = await section()
     const email = await settings.findByRole('switch', {
       name: 'Changes to followed tasks, by email'

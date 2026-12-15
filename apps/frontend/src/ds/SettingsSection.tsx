@@ -12,6 +12,7 @@ import {
 } from '@linagora/twake-mui'
 import { useId, type ReactElement, type ReactNode } from 'react'
 
+import { CRUMB_BAR } from '@/ds/CrumbBar'
 import { Icon, type IconProps } from '@/ds/Icon'
 
 // primary.light is a pale blue in both schemes, too bright behind a dark page.
@@ -55,12 +56,25 @@ export function SettingsSection({
           <Typography id={headingId} variant="h5" component="h2">
             {title}
           </Typography>
-          <Typography variant="body1" color="textSecondary" component="p">
+          <Typography variant="body2" color="textSecondary" component="p">
             {hint}
           </Typography>
         </Box>
         {aside}
       </Box>
+      {children}
+    </Box>
+  )
+}
+
+/** The settings page, flush with its title in the strip above. */
+export function SettingsPage({
+  children
+}: {
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Box component="main" sx={{ px: CRUMB_BAR.px, pt: 1, pb: 4 }}>
       {children}
     </Box>
   )
@@ -91,7 +105,7 @@ export function SettingsTabs<T extends string>({
         onChange(next)
       }}
       sx={{
-        display: 'inline-flex',
+        display: { xs: 'flex', sm: 'inline-flex' },
         maxWidth: '100%',
         mb: 3,
         // twake-mui squeezes the tabs to equal widths on a phone, which
@@ -129,7 +143,11 @@ export function SettingsTabs<T extends string>({
   )
 }
 
-const SWITCH_CELL = { width: { xs: 64, sm: 140 }, px: 1 } as const
+const SWITCH_CELL = {
+  width: { xs: 56, sm: 140 },
+  pl: 1,
+  pr: { xs: 0, sm: 1 }
+} as const
 
 /** Events in rows, each with a switch per column. */
 export function SwitchTable({
@@ -154,9 +172,21 @@ export function SwitchTable({
           overflowWrap: 'anywhere'
         },
         '& td': { borderBottom: 0, py: 1.5 },
-        '& th': { typography: 'subtitle2', color: 'text.secondary', py: 2 },
-        '& th:first-of-type': { color: 'text.primary' },
-        '& tbody tr:first-of-type td': { pt: 3 }
+        '& th': {
+          typography: { xs: 'caption', sm: 'subtitle2' },
+          fontWeight: 500,
+          color: 'text.secondary',
+          py: { xs: 1, sm: 2 }
+        },
+        '& th:first-of-type': { color: { sm: 'text.primary' } },
+        '& tbody tr:first-of-type td': { pt: { sm: 3 } },
+        // On a phone the events sit flush with the section's title, a divider
+        // between each.
+        '& th:first-of-type, & td:first-of-type': { pl: { xs: 0, sm: 2 } },
+        '& tbody tr + tr td': {
+          borderTop: { xs: 1, sm: 0 },
+          borderColor: 'divider'
+        }
       }}
     >
       <TableHead>
@@ -199,7 +229,7 @@ export function SwitchRow({
             <Icon icon={icon} size={20} />
           </Box>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="body1" color="textPrimary">
+            <Typography variant="body2" color="textPrimary">
               {label}
             </Typography>
             <Typography variant="caption" color="textSecondary" component="p">
@@ -221,12 +251,15 @@ export function SwitchRow({
 export function SettingsLine({
   title,
   hint,
-  control
+  control,
+  divided = false
 }: {
   title: string
   hint: string
   /** The control, given the id of the title that names it. */
   control: (titleId: string) => ReactNode
+  /** Between dividers, right under the section's title. */
+  divided?: boolean
 }): ReactElement {
   const titleId = useId()
   return (
@@ -237,13 +270,19 @@ export function SettingsLine({
         alignItems: 'center',
         columnGap: 3,
         rowGap: 1.5,
-        mt: 3,
+        ...(divided
+          ? { py: 2, borderTop: 1, borderBottom: 1, borderColor: 'divider' }
+          : { mt: 3 }),
         // A select keeps its width whichever choice it shows.
-        '& .MuiInputBase-root': { minWidth: 230, borderRadius: '16px' }
+        '& .MuiInputBase-root': { width: { xs: '100%', sm: 280 } }
       }}
     >
       <Box sx={{ flex: '1 1 16rem', minWidth: 0 }}>
-        <Typography id={titleId} variant="h5" component="h3">
+        <Typography
+          id={titleId}
+          variant={divided ? 'subtitle2' : 'h5'}
+          component="h3"
+        >
           {title}
         </Typography>
         <Typography variant="caption" color="textSecondary" component="p">

@@ -180,6 +180,7 @@ export function NotificationSettings(): ReactElement {
             hint={t('notificationSettings.frequencyHint')}
             control={titleId => (
               <Select
+                size="small"
                 value={kept.emailFrequency}
                 labelId={titleId}
                 onChange={event => {

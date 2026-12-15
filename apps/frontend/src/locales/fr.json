@@ -25,7 +25,12 @@
   },
   "settings": {
     "title": "Paramètres",
-    "sections": "Sections des paramètres"
+    "sections": "Sections des paramètres",
+    "general": "Général",
+    "calendar": "Calendrier",
+    "calendarHint": "S’applique à tous les calendriers et sélecteurs de date, dans tous vos projets.",
+    "firstDay": "Premier jour de la semaine",
+    "firstDayHint": "Les calendriers et sélecteurs de date commencent leurs semaines ce jour-là."
   },
   "templates": {
     "title": "Modèles",

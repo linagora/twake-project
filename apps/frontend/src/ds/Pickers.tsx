@@ -19,6 +19,7 @@ import {
 import dayjs, { type Dayjs } from 'dayjs'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
+import { useFirstDay, type FirstDay } from '@/ds/firstDay'
 import { Icon, type IconProps } from '@/ds/Icon'
 import { popoverOrigins } from '@/ds/Picker'
 
@@ -40,6 +41,17 @@ const DAY = 'YYYY-MM-DD'
 const MINUTE = 'YYYY-MM-DDTHH:mm'
 const TIME = 'HH:mm'
 
+// The pickers start their weeks where the dayjs locale does: a copy of the
+// language's locale carries the chosen first day.
+function weekLocale(lang: string, firstDay: FirstDay): string {
+  const name = `${lang}-w${String(firstDay)}`
+  if (!(name in dayjs.Ls)) {
+    const base = dayjs.Ls[lang] ?? dayjs.Ls.en
+    dayjs.locale(name, { ...base, name, weekStart: firstDay }, true)
+  }
+  return name
+}
+
 export function PickersProvider({
   lang,
   children
@@ -47,10 +59,11 @@ export function PickersProvider({
   lang: string
   children: ReactNode
 }): ReactElement {
+  const firstDay = useFirstDay()
   return (
     <LocalizationProvider
       dateAdapter={AdapterDayjs}
-      adapterLocale={lang}
+      adapterLocale={weekLocale(lang, firstDay)}
       // The locale packs type each text as `string | undefined`, which
       // exactOptionalPropertyTypes refuses for an optional key.
       localeText={

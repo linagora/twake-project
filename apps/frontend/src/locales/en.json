@@ -25,7 +25,12 @@
   },
   "settings": {
     "title": "Settings",
-    "sections": "Settings sections"
+    "sections": "Settings sections",
+    "general": "General",
+    "calendar": "Calendar",
+    "calendarHint": "Applies to every calendar and date picker, in all your projects.",
+    "firstDay": "First day of the week",
+    "firstDayHint": "Calendars and date pickers start their weeks on this day."
   },
   "templates": {
     "title": "Templates",

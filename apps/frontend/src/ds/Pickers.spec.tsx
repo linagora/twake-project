@@ -1,14 +1,37 @@
-import { screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { act, render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 
-import { DayCalendar } from '@/ds/Pickers'
-import { renderWithProviders } from '@/testing/renderWithProviders'
+import { setFirstDay } from '@/ds/firstDay'
+import { DayCalendar, PickersProvider } from '@/ds/Pickers'
+
+const firstWeekday = () => screen.getAllByRole('columnheader')[0]
+
+function renderCalendar(lang: string) {
+  render(
+    <PickersProvider lang={lang}>
+      <DayCalendar value="2026-12-15" onChange={() => undefined} />
+    </PickersProvider>
+  )
+}
 
 describe('DayCalendar', () => {
-  it('starts the week on Monday', async () => {
-    renderWithProviders(<DayCalendar value="2026-12-15" onChange={vi.fn()} />)
+  it.each(['en', 'fr'])('starts its weeks on Monday in %s', lang => {
+    renderCalendar(lang)
 
-    const [first] = await screen.findAllByRole('columnheader')
-    expect(first).toHaveAccessibleName('Monday')
+    expect(firstWeekday()).toHaveAccessibleName(
+      new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(
+        new Date(2026, 11, 14)
+      )
+    )
+  })
+
+  it('starts its weeks on the day chosen in the settings', () => {
+    renderCalendar('fr')
+
+    act(() => {
+      setFirstDay(6)
+    })
+
+    expect(firstWeekday()).toHaveAccessibleName('samedi')
   })
 })

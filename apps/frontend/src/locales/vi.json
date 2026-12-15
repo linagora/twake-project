@@ -25,7 +25,12 @@
   },
   "settings": {
     "title": "Cài đặt",
-    "sections": "Các mục cài đặt"
+    "sections": "Các mục cài đặt",
+    "general": "Chung",
+    "calendar": "Lịch",
+    "calendarHint": "Áp dụng cho mọi lịch và bộ chọn ngày, trong tất cả dự án của bạn.",
+    "firstDay": "Ngày đầu tuần",
+    "firstDayHint": "Lịch và bộ chọn ngày bắt đầu tuần vào ngày này."
   },
   "templates": {
     "title": "Mẫu",

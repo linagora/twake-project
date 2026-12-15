@@ -25,7 +25,11 @@ import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
 import { TonalButton } from '@/ds/NotificationList'
-import { SettingsSection, SettingsTabs } from '@/ds/SettingsSection'
+import {
+  SettingsPage,
+  SettingsSection,
+  SettingsTabs
+} from '@/ds/SettingsSection'
 import { RowButton } from '@/ds/TaskList'
 import { CardGroup, NewCard, TemplateCard } from '@/ds/TemplateCards'
 import type { Project } from '@/application/boards'
@@ -35,12 +39,14 @@ import { useProjectName } from '@/ui/boards/BoardsScreen'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useProjects } from '@/ui/queries/boards'
 import { useDeleteTemplate, useTemplates } from '@/ui/queries/templates'
+import { GeneralSettings } from '@/ui/settings/GeneralSettings'
 import { NotificationSettings } from '@/ui/settings/NotificationSettings'
 import { scheduleSummary } from '@/ui/settings/scheduleSummary'
 import { TemplateDialog } from '@/ui/settings/TemplateDialog'
 import { useDocumentTitle } from '@/ui/useDocumentTitle'
 
 const TABS = [
+  ['general', Setting, 'settings.general'],
   ['notifications', Bell, 'notificationSettings.title'],
   ['templates', Mosaic, 'templates.title']
 ] as const
@@ -49,7 +55,7 @@ type TabId = (typeof TABS)[number][0]
 
 // The hash names the tab, so the links of the emails open the right one.
 const tabOf = (hash: string): TabId =>
-  TABS.find(([id]) => `#${id}` === hash)?.[0] ?? 'notifications'
+  TABS.find(([id]) => `#${id}` === hash)?.[0] ?? 'general'
 
 export function SettingsScreen(): ReactElement {
   const { t } = useI18n()
@@ -60,7 +66,7 @@ export function SettingsScreen(): ReactElement {
   useDocumentTitle(t('settings.title'))
 
   return (
-    <main className="u-ph-2 u-pt-half u-pb-2">
+    <SettingsPage>
       <PageCrumbs
         origin={{ icon: Setting, label: t('settings.title'), to: '/settings' }}
         heading
@@ -80,10 +86,11 @@ export function SettingsScreen(): ReactElement {
         id={`${tabsId}-panel`}
         aria-labelledby={`${tabsId}-${tab}`}
       >
+        {tab === 'general' && <GeneralSettings />}
         {tab === 'notifications' && <NotificationSettings />}
         {tab === 'templates' && <TemplateSettings />}
       </div>
-    </main>
+    </SettingsPage>
   )
 }
 
