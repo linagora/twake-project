@@ -131,7 +131,7 @@ describe('Archives', () => {
     const bar = within(
       await screen.findByRole('toolbar', { name: 'Selected boards' })
     )
-    expect(bar.getByText('1 selected')).toBeVisible()
+    expect(bar.getByRole('status')).toHaveTextContent('1 selected')
     fireEvent.click(bar.getByRole('button', { name: 'Restore' }))
 
     expect(await screen.findByText('1 board is back in Boards')).toBeVisible()

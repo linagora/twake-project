@@ -288,7 +288,7 @@ describe('BinScreen', () => {
     renderRoute('/bin', { boardsApi })
 
     const bar = await pick('Old plans', 'DES-1')
-    expect(bar.getByText('2 selected')).toBeVisible()
+    expect(bar.getByRole('status')).toHaveTextContent('2 selected')
     fireEvent.click(bar.getByRole('button', { name: 'Restore' }))
 
     expect(await screen.findByText('2 items restored')).toBeVisible()

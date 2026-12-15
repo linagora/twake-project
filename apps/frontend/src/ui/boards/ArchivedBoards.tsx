@@ -43,6 +43,7 @@ export function ArchivedBoards({
           <SelectionBar
             label={t('archive.selection')}
             count={count}
+            countLabel={t('ActionsBar.selected_light', { smart_count: count })}
             clearLabel={t('bulk.clear')}
             moreLabel={t('bulk.more')}
             disabled={restore.isPending || remove.isPending}
@@ -69,12 +70,14 @@ export function ArchivedBoards({
                 icon: Trash,
                 label: t('archive.moveToBin'),
                 danger: true,
+                popup: 'dialog',
                 onClick: () => {
                   remove.reset()
                   setAsking(true)
                 }
               }
             ]}
+            opened={asking ? 'bin' : null}
             onClear={selection.clear}
           />
         </div>

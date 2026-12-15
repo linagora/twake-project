@@ -119,6 +119,7 @@ export function PickedItems({
           <SelectionBar
             label={t('bin.selection')}
             count={count}
+            countLabel={t('ActionsBar.selected_light', { smart_count: count })}
             clearLabel={t('bulk.clear')}
             moreLabel={t('bulk.more')}
             disabled={restore.isPending || purge.isPending}
@@ -147,6 +148,7 @@ export function PickedItems({
                       icon: Trash,
                       label: t('archive.deleteForGood'),
                       danger: true,
+                      popup: 'dialog' as const,
                       onClick: () => {
                         purge.reset()
                         setAsking(true)
@@ -155,6 +157,7 @@ export function PickedItems({
                   ]
                 : [])
             ]}
+            opened={asking ? 'purge' : null}
             onClear={selection.clear}
           />
         </div>
