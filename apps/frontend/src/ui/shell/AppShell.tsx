@@ -41,7 +41,8 @@ import {
   Link as RouterLink,
   useLocation,
   useMatch,
-  useNavigate
+  useNavigate,
+  useSearchParams
 } from 'react-router'
 
 import {
@@ -58,6 +59,7 @@ import {
   TopBarSearch
 } from '@/ds/AppFrame'
 import { AddButton } from '@/ds/AddButton'
+import { SearchButton } from '@/ds/SearchBar'
 import { useContrast } from '@/ds/contrast'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
@@ -70,7 +72,8 @@ import {
 } from '@/ds/PhoneShell'
 import { FoldingNavItem, SubNavItem } from '@/ds/SidebarNavItems'
 import { displayName } from '@/domain/person'
-import { SearchField } from '@/ui/agenda/SearchScreen'
+import { SearchPalette, shortcutLabel } from '@/ui/agenda/SearchPalette'
+import { PhoneSearchBar } from '@/ui/agenda/SearchScreen'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { NewBoardDialog } from '@/ui/boards/NewBoardDialog'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
@@ -102,10 +105,17 @@ export function AppShell(): ReactElement {
   const showHelp = (): void => {
     setHelp(true)
   }
-  const search = useRef<HTMLInputElement>(null)
+  const [searching, setSearching] = useState(false)
   const { t } = useI18n()
   const navigate = useNavigate()
   const narrow = useNarrowScreen()
+  // A phone has no room for the palette: its search is the page.
+  const phoneField = useRef<HTMLInputElement>(null)
+  const openSearch = (): void => {
+    if (!narrow) setSearching(true)
+    else if (pathname === '/search') phoneField.current?.focus()
+    else void navigate('/search')
+  }
   const [creatingBoard, setCreatingBoard] = useState(false)
   const lit = useLitEntry()
   // The phone menu is open on the page it was opened on: the next one, or
@@ -118,14 +128,21 @@ export function AppShell(): ReactElement {
   useShortcuts({
     newTask: startNewTask,
     search: () => {
-      search.current?.focus()
+      if (searching) setSearching(false)
+      else openSearch()
     },
     help: showHelp
   })
 
   return (
     <AppFrame
-      topBar={<Header searchRef={search} onHelp={showHelp} />}
+      topBar={
+        <Header
+          phoneField={phoneField}
+          onSearch={openSearch}
+          onHelp={showHelp}
+        />
+      }
       fab={
         // The boards page's one action is a new board.
         <PhoneFab
@@ -177,6 +194,16 @@ export function AppShell(): ReactElement {
         <AppFeedback />
         <NewTaskFromUrl inBoardId={inBoardId} />
       </NewTaskHighlightProvider>
+      {searching && (
+        <SearchPalette
+          onNewTask={title => {
+            openNewTask({ ...(agenda && agendaPreset(agenda)), title })
+          }}
+          onClose={() => {
+            setSearching(false)
+          }}
+        />
+      )}
       {help && (
         <ShortcutsHelp
           onClose={() => {
@@ -200,22 +227,32 @@ export function AppShell(): ReactElement {
 }
 
 function Header({
-  searchRef,
+  phoneField,
+  onSearch,
   onHelp
 }: {
-  searchRef: RefObject<HTMLInputElement | null>
+  phoneField: RefObject<HTMLInputElement | null>
+  onSearch: () => void
   onHelp: () => void
 }): ReactElement {
   const { t } = useI18n()
   const { sdk } = useSession()
   const narrow = useNarrowScreen()
+  const onResults = useMatch('/search') !== null
+  const [params] = useSearchParams()
 
-  // Small, as Twake Drive's search in its bar. Phones open the menu beside
-  // it, on a row of their own under the bar.
+  if (narrow && onResults) return <PhoneSearchBar inputRef={phoneField} />
+
+  // Phones open the menu beside it, on a row of their own under the bar.
   const search = (
     <TopBarSearch>
       <MenuButton />
-      <SearchField inputRef={searchRef} size="small" />
+      <SearchButton
+        label={t('search.label')}
+        text={onResults ? (params.get('q') ?? '') : ''}
+        shortcut={shortcutLabel()}
+        onOpen={onSearch}
+      />
     </TopBarSearch>
   )
 

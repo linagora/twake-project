@@ -19,6 +19,7 @@ import {
 } from 'react'
 import { useNavigate } from 'react-router'
 
+import { isPaletteKey, shortcutLabel } from '@/ui/agenda/SearchPalette'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 const GO = {
@@ -72,6 +73,13 @@ export function useShortcuts(actions: {
   const going = useRef(false)
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
+    // A shortcut with Ctrl cannot be typed by mistake: it works in a field,
+    // and with the single key shortcuts off.
+    if (isPaletteKey(event)) {
+      event.preventDefault()
+      actions.search()
+      return
+    }
     if (event.ctrlKey || event.metaKey || event.altKey) return
     if (typing(event) || !shortcutsOn()) return
     if (going.current) {
@@ -123,6 +131,7 @@ export function ShortcutsHelp({
   }
   const rows = [
     ['q', t('newTask.title')],
+    [shortcutLabel(), t('search.label')],
     ['/', t('search.label')],
     ['f', t('boardFilter.shortcut')],
     ...Object.entries(GO).map(([key, { label }]) => [

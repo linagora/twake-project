@@ -19,9 +19,11 @@ test('fits a phone screen, without scrolling sideways', async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole('main')).toBeVisible()
     expect(await overflow(page), path).toBe(0)
-    await expect(page.getByRole('combobox', { name: 'Search' })).toBeVisible()
-    const search = await page.getByRole('search').boundingBox()
-    expect(search?.width, 'search field').toBeGreaterThan(150)
+    const search = page.getByRole('button', { name: 'Search', exact: true })
+    await expect(search).toBeVisible()
+    expect((await search.boundingBox())?.width, 'search field').toBeGreaterThan(
+      150
+    )
   }
 })
 

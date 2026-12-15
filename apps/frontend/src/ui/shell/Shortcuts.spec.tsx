@@ -10,7 +10,9 @@ const press = (key: string, target: Element = document.body) => {
 
 async function home() {
   renderRoute('/', { boardsApi: fakeBoardsApi([aBoard()]) })
-  return screen.findByRole('search')
+  return within(await screen.findByRole('banner')).findByRole('button', {
+    name: 'Search'
+  })
 }
 
 describe('keyboard shortcuts', () => {
@@ -24,12 +26,14 @@ describe('keyboard shortcuts', () => {
     ).toBeVisible()
   })
 
-  it('focuses search with /', async () => {
+  it('opens the search with /', async () => {
     await home()
 
     press('/')
 
-    expect(screen.getByLabelText('Search')).toHaveFocus()
+    expect(
+      await screen.findByRole('combobox', { name: 'Search' })
+    ).toHaveFocus()
   })
 
   it('goes to a view with g then its letter', async () => {
@@ -45,7 +49,10 @@ describe('keyboard shortcuts', () => {
 
   it('leaves keys alone while typing', async () => {
     await home()
-    const field = screen.getByLabelText('Search')
+    const field = document.body.appendChild(document.createElement('input'))
+    onTestFinished(() => {
+      field.remove()
+    })
 
     press('q', field)
 
@@ -96,7 +103,7 @@ describe('keyboard shortcuts', () => {
     const { unmount } = renderRoute('/', {
       boardsApi: fakeBoardsApi([aBoard()])
     })
-    await screen.findByRole('search')
+    await screen.findByRole('banner')
     press('?')
     fireEvent.click(
       await screen.findByRole('switch', { name: 'Single-key shortcuts' })
@@ -115,10 +122,14 @@ describe('keyboard shortcuts', () => {
     press('t')
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Search')).not.toHaveFocus()
     expect(
       screen.queryByRole('heading', { level: 1, name: 'Today' })
     ).not.toBeInTheDocument()
+
+    fireEvent.keyDown(document.body, { key: 'k', ctrlKey: true })
+    expect(
+      await screen.findByRole('dialog', { name: 'Search' })
+    ).toBeInTheDocument()
   })
 
   it('works again once turned back on', async () => {

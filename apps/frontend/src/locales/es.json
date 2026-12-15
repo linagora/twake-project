@@ -946,7 +946,21 @@
       "open": "Abiertas",
       "done": "Terminadas"
     },
-    "anyBoard": "Buscar en todos los tableros"
+    "anyBoard": "Buscar en todos los tableros",
+    "kind": "Mostrar",
+    "kinds": {
+      "all": "Todo",
+      "tasks": "Tareas",
+      "boards": "Tableros"
+    },
+    "includeDone": "Incluir completadas",
+    "actions": "Acciones",
+    "createTask": "Crear la tarea «%{title}»",
+    "goTo": "Ir a %{page}",
+    "seeAll": "Ver todos los resultados",
+    "enterHint": "Intro para abrir",
+    "closeHint": "Esc o %{shortcut} para cerrar",
+    "close": "Cerrar la búsqueda"
   },
   "picker": {
     "count": "%{smart_count} opción |||| %{smart_count} opciones"

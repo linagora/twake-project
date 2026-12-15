@@ -6,7 +6,9 @@ export async function signIn(page: Page, person: Person, path = '/') {
   await page.goto(path)
   await page.getByRole('button', { name: `Sign in as ${person}` }).click()
   // The search, not the nav: phones keep the nav in a closed menu.
-  await expect(page.getByRole('combobox', { name: 'Search' })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Search', exact: true })
+  ).toBeVisible()
 }
 
 /** A browser of its own, so each person has their own SSO session. */

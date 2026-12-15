@@ -946,7 +946,21 @@
       "open": "Aperte",
       "done": "Completate"
     },
-    "anyBoard": "Cerca in tutte le bacheche"
+    "anyBoard": "Cerca in tutte le bacheche",
+    "kind": "Mostra",
+    "kinds": {
+      "all": "Tutto",
+      "tasks": "Attività",
+      "boards": "Bacheche"
+    },
+    "includeDone": "Includi completate",
+    "actions": "Azioni",
+    "createTask": "Crea l’attività «%{title}»",
+    "goTo": "Vai a %{page}",
+    "seeAll": "Vedi tutti i risultati",
+    "enterHint": "Invio per aprire",
+    "closeHint": "Esc o %{shortcut} per chiudere",
+    "close": "Chiudi la ricerca"
   },
   "picker": {
     "count": "%{smart_count} opzione |||| %{smart_count} opzioni"

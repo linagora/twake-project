@@ -946,7 +946,21 @@
       "open": "Offen",
       "done": "Erledigt"
     },
-    "anyBoard": "In allen Boards suchen"
+    "anyBoard": "In allen Boards suchen",
+    "kind": "Anzeigen",
+    "kinds": {
+      "all": "Alles",
+      "tasks": "Aufgaben",
+      "boards": "Boards"
+    },
+    "includeDone": "Erledigte einbeziehen",
+    "actions": "Aktionen",
+    "createTask": "Aufgabe „%{title}“ erstellen",
+    "goTo": "Gehe zu %{page}",
+    "seeAll": "Alle Ergebnisse anzeigen",
+    "enterHint": "Enter zum Öffnen",
+    "closeHint": "Esc oder %{shortcut} zum Schließen",
+    "close": "Suche schließen"
   },
   "picker": {
     "count": "%{smart_count} Option |||| %{smart_count} Optionen"
