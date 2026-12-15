@@ -9,8 +9,13 @@ export const settingsResponse = z.object({
 })
 
 /** The first day of the week as `Date.getDay` numbers it. */
-export const generalSettings = z.strictObject({
-  firstDay: z.literal([1, 0, 6])
+const firstDay = z.literal([1, 0, 6])
+
+export const generalSettings = z.strictObject({ firstDay })
+
+/** `null` until the person picks a first day. */
+export const generalSettingsResponse = z.strictObject({
+  firstDay: firstDay.nullable()
 })
 
 export const notificationKind = z.enum([

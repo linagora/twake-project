@@ -261,7 +261,7 @@ export function httpBoardsApi(
     generalSettings: () =>
       parsed(
         'general settings',
-        wire.generalSettings,
+        wire.generalSettingsResponse,
         'GET',
         '/settings/general'
       ),

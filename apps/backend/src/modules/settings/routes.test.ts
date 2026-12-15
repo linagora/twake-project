@@ -56,8 +56,8 @@ describe('/settings/general', () => {
   const generalOf = async (user: TestUser) =>
     (await api.as(user).get('/settings/general')).json<unknown>()
 
-  it('starts the weeks on Monday for someone who never chose', async () => {
-    expect(await generalOf(aUser())).toEqual({ firstDay: 1 })
+  it('says when the person never chose a first day', async () => {
+    expect(await generalOf(aUser())).toEqual({ firstDay: null })
   })
 
   it('keeps the first day of the week for every device of the person', async () => {
@@ -67,7 +67,7 @@ describe('/settings/general', () => {
 
     expect(kept.json()).toEqual({ firstDay: 6 })
     expect(await generalOf(user)).toEqual({ firstDay: 6 })
-    expect(await generalOf(aUser())).toEqual({ firstDay: 1 })
+    expect(await generalOf(aUser())).toEqual({ firstDay: null })
   })
 
   it('refuses a day the settings do not offer', async () => {

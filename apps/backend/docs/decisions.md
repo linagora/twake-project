@@ -495,3 +495,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat
 - Why: kept in the browser, the choice did not follow the person to another device and was lost when site data was cleared.
 - Scope: the settings module, `generalSettings` in the API contract, `forget` in `accounts.ts`; the frontend entry "The first day of the week follows the person" of the same day.
+
+## 2026-12-15, [Product] The server says when no first day was picked
+
+- Decision: replaces, in "The server keeps a person's first day of the week" (2026-12-15), "with no row the answer is Monday". With no row, `GET /settings/general` answers `{ firstDay: null }`, so the frontend can tell a saved day from none; the frontend still shows Monday then.
+- Decided by: Khaled Ferjani in chat, issue [#1130](https://github.com/linagora/twake-project/issues/1130)
+- Why: the frontend sends a day a browser kept only when the person has none saved, and a Monday answer hid whether one was.
+- Scope: the settings module, `generalSettingsResponse` in the API contract; the frontend entry "A browser's old first day never replaces the server's" of the same day.

@@ -433,7 +433,10 @@ export interface GeneralSettings {
 /** Rejects with an ApiError when the backend refuses the request. */
 export interface BoardsApi {
   settings: () => Promise<UserSettings>
-  generalSettings: () => Promise<GeneralSettings>
+  /** `firstDay` is `null` until the person picks one. */
+  generalSettings: () => Promise<{
+    firstDay: GeneralSettings['firstDay'] | null
+  }>
   keepGeneralSettings: (settings: GeneralSettings) => Promise<GeneralSettings>
   notificationPreferences: () => Promise<NotificationPreferences>
   keepNotificationPreferences: (
