@@ -520,7 +520,10 @@ export function PropertySelect({
       onChange={event => {
         onChange(event.target.value)
       }}
-      sx={propertySelectSx}
+      sx={theme => ({
+        ...propertySelectSx(theme),
+        ...(value === '' && { color: 'text.secondary' })
+      })}
     >
       {options.map(option => (
         <MenuItem key={option.value} value={option.value}>
@@ -623,7 +626,7 @@ export function Property({
           display: 'flex',
           alignItems: 'center',
           gap: 1,
-          color: 'text.secondary',
+          color: 'text.primary',
           '& svg': { width: 16, height: 16, flexShrink: 0 },
           [ROWS]: { minHeight: 40 }
         }}
@@ -634,7 +637,10 @@ export function Property({
           variant="caption"
           color="inherit"
           noWrap
-          sx={theme => ({ [ROWS]: theme.typography.body2 })}
+          sx={theme => ({
+            fontWeight: 500,
+            [ROWS]: { ...theme.typography.body2, fontWeight: 500 }
+          })}
         >
           {label}
         </Typography>

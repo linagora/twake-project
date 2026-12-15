@@ -1,13 +1,8 @@
-import { Bottom, Plus, Right } from '@linagora/twake-icons'
-import {
-  Box,
-  ButtonBase,
-  IconButton,
-  Tooltip,
-  Typography
-} from '@linagora/twake-mui'
+import { Bottom, Right } from '@linagora/twake-icons'
+import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 
+import { AddButton } from '@/ds/AddButton'
 import { Icon } from '@/ds/Icon'
 
 // A table wide enough lines the facts up in columns after the title; a
@@ -90,18 +85,7 @@ export function TaskTableGroup({
             </Box>
           </ButtonBase>
         </Typography>
-        {add && (
-          <Tooltip disableInteractive title={add.label}>
-            <IconButton
-              size="small"
-              color="primary"
-              aria-label={add.label}
-              onClick={add.onClick}
-            >
-              <Icon icon={Plus} size={16} />
-            </IconButton>
-          </Tooltip>
-        )}
+        {add && <AddButton label={add.label} onClick={add.onClick} />}
       </Box>
       {/* Folded rows stay mounted: the open task's panel is drawn from its row. */}
       <Box

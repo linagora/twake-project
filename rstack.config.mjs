@@ -50,6 +50,13 @@ const NO_FILLED_PEN = {
   message: 'Use @/ds/EditIcon, the outlined pencil of the design.'
 }
 
+const NO_FILLED_ICONS = {
+  name: '@linagora/twake-icons',
+  importNames: ['Folder', 'Gear', 'Hourglass', 'PersonAdd', 'Settings'],
+  message:
+    'The design draws outlined icons: FolderOutlined, Setting, ClockOutline, or @/ds/OutlineIcons.'
+}
+
 const FRAMEWORKS = [
   'react',
   'react-dom',
@@ -90,8 +97,8 @@ const restrictImports = (layer, { wire = false } = {}) => {
   }
   const paths =
     layer === 'ds'
-      ? [NO_RAW_ICON, NO_FILLED_PEN]
-      : [NO_STYLED, NO_RAW_ICON, NO_FILLED_PEN]
+      ? [NO_RAW_ICON, NO_FILLED_PEN, NO_FILLED_ICONS]
+      : [NO_STYLED, NO_RAW_ICON, NO_FILLED_PEN, NO_FILLED_ICONS]
   return ['error', { paths, patterns }]
 }
 
@@ -294,7 +301,10 @@ const frontendConfig = ({ jsxA11yPlugin }) => [
     rules: {
       'no-restricted-imports': [
         'error',
-        { paths: [NO_RAW_ICON, NO_FILLED_PEN], patterns: [WIRE] }
+        {
+          paths: [NO_RAW_ICON, NO_FILLED_PEN, NO_FILLED_ICONS],
+          patterns: [WIRE]
+        }
       ]
     }
   },

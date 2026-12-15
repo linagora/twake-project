@@ -114,7 +114,7 @@ export function Dates({
             setAnchor(event.currentTarget)
           }}
         >
-          <Icon icon={EditIcon} size={14} />
+          <Icon icon={EditIcon} size={16} />
         </IconButton>
       )}
       {anchor && (

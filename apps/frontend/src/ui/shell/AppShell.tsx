@@ -57,6 +57,7 @@ import {
   TopBar,
   TopBarSearch
 } from '@/ds/AppFrame'
+import { AddButton } from '@/ds/AddButton'
 import { useContrast } from '@/ds/contrast'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
@@ -151,13 +152,7 @@ export function AppShell(): ReactElement {
             <DrawerTitle
               title={t('boards.title')}
               action={
-                <IconButton
-                  color="primary"
-                  aria-label={t('newTask.open')}
-                  onClick={startNewTask}
-                >
-                  <Icon icon={Plus} size={20} />
-                </IconButton>
+                <AddButton label={t('newTask.open')} onClick={startNewTask} />
               }
             />
           ) : (
@@ -565,17 +560,12 @@ function BoardsNav({
     <>
       <FoldingNavItem
         secondaryAction={
-          <Tooltip disableInteractive title={t('newBoard.title')}>
-            <IconButton
-              size="xsmall"
-              aria-label={t('newBoard.title')}
-              onClick={() => {
-                setCreating(true)
-              }}
-            >
-              <Icon icon={Plus} size={14} />
-            </IconButton>
-          </Tooltip>
+          <AddButton
+            label={t('newBoard.title')}
+            onClick={() => {
+              setCreating(true)
+            }}
+          />
         }
       >
         <SidebarLink to="/" active={boardsLit && (folded || !boardLit)}>

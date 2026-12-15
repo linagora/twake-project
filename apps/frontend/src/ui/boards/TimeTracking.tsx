@@ -1,4 +1,4 @@
-import { Hourglass } from '@linagora/twake-icons'
+import { ClockOutline } from '@linagora/twake-icons'
 import {
   IconButton,
   InputAdornment,
@@ -50,7 +50,10 @@ export function TimeTracking({
       t('timeTracking.estimateDays', { amount: days(task.estimate) })
   ].filter(Boolean)
   return (
-    <Property icon={<Icon icon={Hourglass} />} label={t('timeTracking.label')}>
+    <Property
+      icon={<Icon icon={ClockOutline} />}
+      label={t('timeTracking.label')}
+    >
       <Row>
         <Typography
           variant="body2"
@@ -67,7 +70,7 @@ export function TimeTracking({
               setAnchor(event.currentTarget)
             }}
           >
-            <Icon icon={EditIcon} size={14} />
+            <Icon icon={EditIcon} size={16} />
           </IconButton>
         )}
       </Row>
@@ -199,7 +202,7 @@ export function TimeChip({ task }: { task: Task }): ReactElement | null {
       : t('timeTracking.days', { smart_count: value, amount: days(value) })
   return (
     <MetaChip
-      icon={<Icon icon={Hourglass} />}
+      icon={<Icon icon={ClockOutline} />}
       label={t('timeTracking.chipLabel', {
         spent: spoken(task.spent),
         estimate: spoken(task.estimate)

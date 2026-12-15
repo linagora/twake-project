@@ -150,7 +150,10 @@ function FieldRow({
             />
           </>
         ) : (
-          <PropertyText variant="body2">
+          <PropertyText
+            variant="body2"
+            color={day ? undefined : 'textSecondary'}
+          >
             {day ? shortDay(day, lang) : none}
           </PropertyText>
         ))}
@@ -173,7 +176,9 @@ function FieldRow({
         ) : option ? (
           <LabelChip name={option.name} color={option.color} />
         ) : (
-          <PropertyText variant="body2">{none}</PropertyText>
+          <PropertyText variant="body2" color="textSecondary">
+            {none}
+          </PropertyText>
         ))}
       {field.type === 'multiselect' && (
         <MultiselectValue
@@ -192,7 +197,10 @@ function FieldRow({
             onChange={onChange}
           />
         ) : (
-          <PropertyText variant="body2">
+          <PropertyText
+            variant="body2"
+            color={typeof value === 'number' ? undefined : 'textSecondary'}
+          >
             {typeof value === 'number' ? number(field, value) : none}
           </PropertyText>
         ))}

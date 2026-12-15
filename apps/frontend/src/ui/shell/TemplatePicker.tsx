@@ -1,4 +1,4 @@
-import { Bottom, Copy, Gear } from '@linagora/twake-icons'
+import { Bottom, Copy, Setting } from '@linagora/twake-icons'
 import {
   Divider,
   ListItemIcon,
@@ -81,7 +81,7 @@ export function TemplatePicker({
             onClick={close}
           >
             <ListItemIcon>
-              <Icon icon={Gear} />
+              <Icon icon={Setting} />
             </ListItemIcon>
             <ListItemText>{t('newTask.manageTemplates')}</ListItemText>
           </MenuItem>

@@ -47,7 +47,9 @@ export function MultiselectValue({
         <LabelChip key={each.id} name={each.name} color={each.color} />
       ))}
       {picked.length === 0 && (
-        <PropertyText variant="body2">{none}</PropertyText>
+        <PropertyText variant="body2" color="textSecondary">
+          {none}
+        </PropertyText>
       )}
       {editable && (
         <Tooltip title={field.name}>
@@ -63,7 +65,7 @@ export function MultiselectValue({
               setAnchor(event.currentTarget)
             }}
           >
-            <Icon icon={EditIcon} size={14} />
+            <Icon icon={EditIcon} size={16} />
           </IconButton>
         </Tooltip>
       )}

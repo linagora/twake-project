@@ -1,9 +1,9 @@
 import {
   Bell,
   Dots,
-  Gear,
   Mosaic,
   Plus,
+  Setting,
   Trash,
   WarningCircle
 } from '@linagora/twake-icons'
@@ -62,7 +62,7 @@ export function SettingsScreen(): ReactElement {
   return (
     <main className="u-ph-2 u-pt-half u-pb-2">
       <PageCrumbs
-        origin={{ icon: Gear, label: t('settings.title'), to: '/settings' }}
+        origin={{ icon: Setting, label: t('settings.title'), to: '/settings' }}
         heading
       />
       <SettingsTabs

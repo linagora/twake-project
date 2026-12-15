@@ -1,4 +1,4 @@
-import { Bell, CrossSmall, Plus } from '@linagora/twake-icons'
+import { Bell, CrossSmall } from '@linagora/twake-icons'
 import {
   Button,
   Chip,
@@ -9,6 +9,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { ApiError, type NewReminder, type Reminder } from '@/application/boards'
+import { AddButton } from '@/ds/AddButton'
 import { Row } from '@/ds/Columns'
 import { Icon } from '@/ds/Icon'
 import { EditorActions, EditorPopover, MomentField } from '@/ds/Pickers'
@@ -161,15 +162,12 @@ export function ReminderControls({
           </Typography>
         )}
         {addable && (
-          <IconButton
-            size="small"
-            aria-label={t('reminders.add')}
+          <AddButton
+            label={t('reminders.add')}
             onClick={event => {
               setAnchor(event.currentTarget)
             }}
-          >
-            <Icon icon={Plus} size={14} />
-          </IconButton>
+          />
         )}
       </Row>
       <EditorPopover

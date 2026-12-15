@@ -1,7 +1,8 @@
-import { Label, People, Plus } from '@linagora/twake-icons'
-import { IconButton, Tooltip, Typography } from '@linagora/twake-mui'
+import { Label, Profile } from '@linagora/twake-icons'
+import { Typography } from '@linagora/twake-mui'
 import { useState, type ReactElement } from 'react'
 
+import { AddButton } from '@/ds/AddButton'
 import { LabelChip, PersonChip } from '@/ds/Columns'
 import { Icon } from '@/ds/Icon'
 import { Property } from '@/ds/SidePanel'
@@ -35,7 +36,7 @@ export function AssigneesRow({
   )
 
   return (
-    <Property icon={<Icon icon={People} />} label={t('task.assignees')}>
+    <Property icon={<Icon icon={Profile} />} label={t('task.assignees')}>
       {task.assignees.map(person => (
         <PersonChip
           key={person.userId}
@@ -73,17 +74,12 @@ export function AssigneesRow({
         />
       )}
       {editable && board && (
-        <Tooltip title={t('task.addAssignees')}>
-          <IconButton
-            size="small"
-            aria-label={t('task.addAssignees')}
-            onClick={event => {
-              setAssigning(event.currentTarget)
-            }}
-          >
-            <Icon icon={Plus} size={14} />
-          </IconButton>
-        </Tooltip>
+        <AddButton
+          label={t('task.addAssignees')}
+          onClick={event => {
+            setAssigning(event.currentTarget)
+          }}
+        />
       )}
       {assigning && board && (
         <AssignPicker
@@ -145,17 +141,12 @@ export function LabelsRow({
         </Typography>
       )}
       {editable && board && (
-        <Tooltip title={t('task.addLabels')}>
-          <IconButton
-            size="small"
-            aria-label={t('task.addLabels')}
-            onClick={event => {
-              setLabeling(event.currentTarget)
-            }}
-          >
-            <Icon icon={Plus} size={14} />
-          </IconButton>
-        </Tooltip>
+        <AddButton
+          label={t('task.addLabels')}
+          onClick={event => {
+            setLabeling(event.currentTarget)
+          }}
+        />
       )}
       {labeling && board && (
         <LabelsPicker

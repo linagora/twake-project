@@ -430,3 +430,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: issue [#1071](https://github.com/linagora/twake-tasks/issues/1071), from its design images; image upload put on hold by Khaled Ferjani
 - Why: the create task dialog had neither button, and the buttons named their action to screen readers only.
 - Scope: `ds/RichTextToolbar`, `NewTaskDialog`. The template dialog keeps its toolbar without Drive and emoji. The create task form another app opens through an intent offers emoji but not Drive, whose own intent has not been tried from inside one.
+
+## 2026-12-15, [UI] Text and icons take the twake-mui tokens of the redesign
+
+- Decision: a property row's label and icon are in `text.primary` at weight 500; an empty value ("None", an empty select) and the row's add or edit button are in `text.secondary`. Every small "+" beside a title or a value is `ds/AddButton`: a grey 16px glyph in a 32px button, which a touch screen widens to 44px. Select chevrons and the search magnifier are in `text.secondary`. A selected card or list row takes `action.selected`, the primary tint staying for a highlighted one. Menus and property rows draw outlined icons: twake-icons' outlined variant when it has one (`FolderOutlined`, `Setting`, `ClockOutline`, `Profile`, `Link`), else Material's outlined path in `ds/OutlineIcons` (person add, checked box); lint refuses the filled `Folder`, `Gear`, `Hourglass`, `PersonAdd` and `Settings`.
+- Decided by: Swann Maillard, approved redesign of 2026-12-15, issue [#1104](https://github.com/linagora/twake-project/issues/1104)
+- Why: with one text colour everywhere, labels, empty values and actions competed for attention, and the screens drifted from Drive and the other Twake apps.
+- Scope: `ds/theme`, `ds/AddButton`, `ds/OutlineIcons`, `ds/SidePanel`, `ds/Columns`, `ds/ListView`, `ds/SearchBar`, the task panel, the create task and template dialogs, the card, board and bulk menus, the field settings and the sidebar. Colours come from the palette, so dark mode follows the twake-mui dark scheme.

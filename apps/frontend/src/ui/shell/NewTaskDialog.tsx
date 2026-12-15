@@ -6,9 +6,7 @@ import {
   Flag,
   FolderOutlined,
   Label,
-  Mosaic,
-  People,
-  Plus
+  Profile
 } from '@linagora/twake-icons'
 import {
   Alert,
@@ -34,6 +32,8 @@ import {
   type StartedTask
 } from '@/application/newTask'
 import type { SavedTask } from '@/application/taskIntent'
+import { AddButton } from '@/ds/AddButton'
+import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { LabelChip, PersonChip } from '@/ds/Columns'
 import {
   BodyDivider,
@@ -523,7 +523,7 @@ export function NewTaskDialog({
               {targets && chosen && (
                 <ToolbarSelect
                   label={t('newTask.board')}
-                  icon={<Icon icon={Mosaic} size={16} />}
+                  icon={<Icon icon={BoardNavIcon} size={16} />}
                   value={chosen.id}
                   options={targets.map(each => ({
                     value: each.id,
@@ -669,7 +669,7 @@ export function NewTaskDialog({
                 </Property>
               )}
               <Property
-                icon={<Icon icon={People} />}
+                icon={<Icon icon={Profile} />}
                 label={t('task.assignees')}
               >
                 {assignees.map(person => (
@@ -692,14 +692,11 @@ export function NewTaskDialog({
                   </Typography>
                 )}
                 {board && (
-                  <IconButton
-                    size="small"
-                    aria-label={t('task.addAssignees')}
+                  <AddButton
+                    label={t('task.addAssignees')}
                     aria-haspopup="dialog"
                     onClick={open('members')}
-                  >
-                    <Icon icon={Plus} size={14} />
-                  </IconButton>
+                  />
                 )}
               </Property>
               <Property icon={<Icon icon={Label} />} label={t('task.labels')}>
@@ -716,14 +713,11 @@ export function NewTaskDialog({
                   </Typography>
                 )}
                 {board && (
-                  <IconButton
-                    size="small"
-                    aria-label={t('task.addLabels')}
+                  <AddButton
+                    label={t('task.addLabels')}
                     aria-haspopup="dialog"
                     onClick={open('labels')}
-                  >
-                    <Icon icon={Plus} size={14} />
-                  </IconButton>
+                  />
                 )}
               </Property>
               <Property
@@ -744,7 +738,7 @@ export function NewTaskDialog({
                   aria-haspopup="dialog"
                   onClick={open('due')}
                 >
-                  <Icon icon={EditIcon} size={14} />
+                  <Icon icon={EditIcon} size={16} />
                 </IconButton>
               </Property>
               <Property icon={<Icon icon={Bell} />} label={t('task.reminders')}>
@@ -808,7 +802,7 @@ export function NewTaskDialog({
                   aria-haspopup="menu"
                   onClick={open('priority')}
                 >
-                  <Icon icon={EditIcon} size={14} />
+                  <Icon icon={EditIcon} size={16} />
                 </IconButton>
               </Property>
             </Properties>
