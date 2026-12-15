@@ -3,13 +3,13 @@ import {
   CalendarToday,
   Copy,
   Flag,
-  Folder,
-  Mosaic
+  FolderOutlined
 } from '@linagora/twake-icons'
 import { Link, Typography } from '@linagora/twake-mui'
 import { useId, useRef, useState, type ReactElement } from 'react'
 import { Link as RouterLink, useMatch, useParams } from 'react-router'
 
+import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
 import {
   Properties,
@@ -196,7 +196,7 @@ function BoardRow({ board }: { board: Board }): ReactElement {
   const onBoard = useMatch(to) !== null
 
   return (
-    <Property icon={<Icon icon={Mosaic} />} label={t('task.board')}>
+    <Property icon={<Icon icon={BoardNavIcon} />} label={t('task.board')}>
       <PropertyText variant="body2">
         {onBoard ? (
           name
@@ -248,7 +248,7 @@ function SectionRow({
   return (
     <Property
       id={labelId}
-      icon={<Icon icon={Folder} />}
+      icon={<Icon icon={FolderOutlined} />}
       label={t('task.section')}
     >
       {editable ? (
@@ -272,7 +272,10 @@ function SectionRow({
           }}
         />
       ) : (
-        <PropertyText variant="body2">
+        <PropertyText
+          variant="body2"
+          color={current ? undefined : 'textSecondary'}
+        >
           {current?.name ?? t('board.noSection')}
         </PropertyText>
       )}
@@ -317,7 +320,12 @@ function PriorityRow({
           }}
         />
       ) : (
-        <Typography variant="body2">{name(task.priority)}</Typography>
+        <Typography
+          variant="body2"
+          color={task.priority === null ? 'textSecondary' : undefined}
+        >
+          {name(task.priority)}
+        </Typography>
       )}
     </Property>
   )

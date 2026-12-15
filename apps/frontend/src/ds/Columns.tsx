@@ -272,7 +272,10 @@ export function Card({
           outline: `2px solid ${theme.vars.palette.primary.main}`,
           outlineOffset: 2
         },
-        ...((highlighted || selected) && {
+        ...(selected && {
+          backgroundImage: `linear-gradient(${theme.vars.palette.action.selected}, ${theme.vars.palette.action.selected})`
+        }),
+        ...(highlighted && {
           bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.08),
           borderColor: 'primary.main',
           '&:hover': { boxShadow: 2 }

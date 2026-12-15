@@ -36,6 +36,20 @@ describe('Column', () => {
     expect(style.getPropertyValue('content-visibility')).toBe('auto')
     expect(style.getPropertyValue('contain-intrinsic-size')).toBe('auto 96px')
   })
+
+  it('greys a selected card with the selected action colour', async () => {
+    renderWithProviders(
+      <Card label="Ship it" selected>
+        <CardTitle>Ship it</CardTitle>
+      </Card>
+    )
+
+    const style = getComputedStyle(
+      await screen.findByRole('article', { name: 'Ship it' })
+    )
+    expect(style.backgroundImage).toContain('action-selected')
+    expect(style.borderColor).not.toContain('primary')
+  })
 })
 
 describe('AvatarStack', () => {

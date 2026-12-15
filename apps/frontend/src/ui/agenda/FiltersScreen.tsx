@@ -4,12 +4,11 @@ import {
   CheckCircle,
   Filter,
   Flag,
-  Folder,
+  FolderOutlined,
   Label,
   Magnifier,
-  Mosaic,
-  People,
   Plus,
+  Profile,
   Star,
   StarOutline,
   Target,
@@ -48,6 +47,7 @@ import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { FilterCard, FilterCards } from '@/ds/FilterCard'
+import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
 import { LabeledField } from '@/ds/LabeledField'
 import { MultiSelect } from '@/ds/MultiSelect'
@@ -590,7 +590,7 @@ export function FilterForm({
               )}
               <Property
                 id={row('assignee')}
-                icon={<Icon icon={People} />}
+                icon={<Icon icon={Profile} />}
                 label={t('filters.assignee')}
               >
                 <AssigneeField
@@ -644,7 +644,7 @@ export function FilterForm({
               </Property>
               <Property
                 id={row('board')}
-                icon={<Icon icon={Mosaic} />}
+                icon={<Icon icon={BoardNavIcon} />}
                 label={t('filters.board')}
               >
                 <AnyOf
@@ -656,7 +656,7 @@ export function FilterForm({
               </Property>
               <Property
                 id={row('section')}
-                icon={<Icon icon={Folder} />}
+                icon={<Icon icon={FolderOutlined} />}
                 label={t('filters.section')}
               >
                 <AnyOf

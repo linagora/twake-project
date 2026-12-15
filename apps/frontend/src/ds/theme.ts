@@ -55,13 +55,25 @@ const ringOnButtons: NonNullable<ThemeOptions['components']>['MuiButtonBase'] =
     }
   }
 
+// A select's chevron in the secondary text colour. Set from the root: an
+// `icon` override would replace the whole of twake-mui's, which places it.
+const secondaryChevron: NonNullable<ThemeOptions['components']>['MuiSelect'] = {
+  styleOverrides: {
+    root: ({ theme }) => ({
+      '& .MuiSelect-icon:not(.Mui-disabled), & .MuiNativeSelect-icon:not(.Mui-disabled)':
+        { color: theme.vars.palette.text.secondary }
+    })
+  }
+}
+
 const components: ThemeOptions['components'] = {
   MuiCssBaseline: { styleOverrides: baseline },
   MuiButtonBase: ringOnButtons,
   MuiButton: noFocusRipple,
   MuiIconButton: noFocusRipple,
   MuiToggleButton: noFocusRipple,
-  MuiCheckbox: noFocusRipple
+  MuiCheckbox: noFocusRipple,
+  MuiSelect: secondaryChevron
 }
 
 // One focus ring for every control in place of MUI's faint focus ripple, and

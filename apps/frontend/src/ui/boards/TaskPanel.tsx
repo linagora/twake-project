@@ -465,7 +465,7 @@ function Description({
                 setDraftVersion(description.data.version)
               }}
             >
-              <Icon icon={EditIcon} size={14} />
+              <Icon icon={EditIcon} size={16} />
             </IconButton>
           </Tooltip>
         )

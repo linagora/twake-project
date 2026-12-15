@@ -106,7 +106,8 @@ export const ToolbarMenuButton = styled(Button)(({ theme }) => ({
   color: theme.vars.palette.text.primary,
   fontSize: theme.typography.pxToRem(16),
   fontWeight: 400,
-  '&:hover': { borderColor: theme.vars.palette.text.primary }
+  '&:hover': { borderColor: theme.vars.palette.text.primary },
+  '& .MuiButton-endIcon': { color: theme.vars.palette.text.secondary }
 }))
 
 /** The content of a dialog that ends clear of a divider under it. */

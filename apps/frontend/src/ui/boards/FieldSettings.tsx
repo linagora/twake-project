@@ -4,17 +4,15 @@ import {
   Calendar,
   CalendarToday,
   CheckList,
-  CheckSquare,
+  ClockOutline,
   Flag,
-  Hourglass,
   Label,
   Link,
-  Lock,
   Number as NumberIcon,
-  People,
   Peoples,
   Percent,
   Plus,
+  Profile,
   Task,
   Text,
   Trash
@@ -33,6 +31,7 @@ import { useId, useState, type ElementType, type ReactElement } from 'react'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
+import { CheckBoxIcon } from '@/ds/OutlineIcons'
 import { SettingsRow } from '@/ds/SettingsTable'
 import type { Board } from '@/domain/board'
 import {
@@ -52,17 +51,17 @@ import { useBoardChange } from '@/ui/queries/boards'
 import { useFieldSettings, useFieldUsage } from '@/ui/queries/fields'
 
 const BUILT_IN_ICONS: Record<BuiltInField, ElementType> = {
-  assignees: People,
+  assignees: Profile,
   labels: Label,
   priority: Flag,
   dates: CalendarToday,
-  timeTracking: Hourglass,
-  dependencies: Lock,
+  timeTracking: ClockOutline,
+  dependencies: Link,
   reminders: Bell
 }
 
 export const TYPE_ICONS: Record<CustomFieldType, ElementType> = {
-  checkbox: CheckSquare,
+  checkbox: CheckBoxIcon,
   date: Calendar,
   select: BottomSelect,
   multiselect: CheckList,

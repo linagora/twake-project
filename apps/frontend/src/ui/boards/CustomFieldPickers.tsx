@@ -8,6 +8,7 @@ import {
 } from '@linagora/twake-mui'
 import { useState, type ReactElement } from 'react'
 
+import { AddButton } from '@/ds/AddButton'
 import { PersonChip } from '@/ds/Columns'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
@@ -73,21 +74,18 @@ export function PeopleValue({
         />
       ))}
       {people.length === 0 && (
-        <PropertyText variant="body2">{t('fields.none')}</PropertyText>
+        <PropertyText variant="body2" color="textSecondary">
+          {t('fields.none')}
+        </PropertyText>
       )}
       {editable && (
-        <Tooltip title={t('fields.addPeople', { name: field.name })}>
-          <IconButton
-            size="small"
-            aria-label={t('fields.addPeople', { name: field.name })}
-            aria-haspopup="dialog"
-            onClick={event => {
-              setAnchor(event.currentTarget)
-            }}
-          >
-            <Icon icon={Plus} size={14} />
-          </IconButton>
-        </Tooltip>
+        <AddButton
+          label={t('fields.addPeople', { name: field.name })}
+          aria-haspopup="dialog"
+          onClick={event => {
+            setAnchor(event.currentTarget)
+          }}
+        />
       )}
       {anchor && (
         <PeoplePicker
@@ -234,7 +232,7 @@ export function TaskValue({
           setAnchor(event.currentTarget)
         }}
       >
-        <Icon icon={otherId ? EditIcon : Plus} size={14} />
+        <Icon icon={otherId ? EditIcon : Plus} size={16} />
       </IconButton>
     </Tooltip>
   )
@@ -242,7 +240,9 @@ export function TaskValue({
     <>
       {link === null ? (
         <>
-          <PropertyText variant="body2">{t('fields.none')}</PropertyText>
+          <PropertyText variant="body2" color="textSecondary">
+            {t('fields.none')}
+          </PropertyText>
           {choose}
         </>
       ) : references.isPending ? (

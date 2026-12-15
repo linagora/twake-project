@@ -1,4 +1,4 @@
-import { Flag, Folder, Label, People } from '@linagora/twake-icons'
+import { Flag, FolderOutlined, Label, Profile } from '@linagora/twake-icons'
 import {
   Button,
   Dialog,
@@ -192,7 +192,7 @@ export function TemplateDialog({
             <Properties ownWidth>
               <Property
                 id={whereId}
-                icon={<Icon icon={Folder} />}
+                icon={<Icon icon={FolderOutlined} />}
                 label={t('templates.where')}
               >
                 {template || projects.length === 1 ? (
@@ -240,7 +240,7 @@ export function TemplateDialog({
                 />
               </Property>
               <Property
-                icon={<Icon icon={People} />}
+                icon={<Icon icon={Profile} />}
                 label={t('task.assignees')}
               >
                 {assignees.map(person => (
@@ -272,7 +272,7 @@ export function TemplateDialog({
                       })
                     }}
                   >
-                    <Icon icon={EditIcon} size={14} />
+                    <Icon icon={EditIcon} size={16} />
                   </IconButton>
                 )}
               </Property>
@@ -301,7 +301,7 @@ export function TemplateDialog({
                       })
                     }}
                   >
-                    <Icon icon={EditIcon} size={14} />
+                    <Icon icon={EditIcon} size={16} />
                   </IconButton>
                 )}
               </Property>

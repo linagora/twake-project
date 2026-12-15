@@ -117,7 +117,12 @@ export function TextValue({
   const text = typeof value === 'string' ? value : null
   if (!editable) {
     return (
-      <PropertyText variant="body2">{text ?? t('fields.none')}</PropertyText>
+      <PropertyText
+        variant="body2"
+        color={text === null ? 'textSecondary' : undefined}
+      >
+        {text ?? t('fields.none')}
+      </PropertyText>
     )
   }
   return (
@@ -175,7 +180,10 @@ export function PercentValue({
           onChange={onChange}
         />
       ) : (
-        <PropertyText variant="body2">
+        <PropertyText
+          variant="body2"
+          color={number === null ? 'textSecondary' : undefined}
+        >
           {number === null ? t('fields.none') : percent(number)}
         </PropertyText>
       )}
@@ -252,7 +260,9 @@ export function UrlValue({
         </Link>
       </PropertyText>
     ) : (
-      <PropertyText variant="body2">{t('fields.none')}</PropertyText>
+      <PropertyText variant="body2" color="textSecondary">
+        {t('fields.none')}
+      </PropertyText>
     )
   }
   return (

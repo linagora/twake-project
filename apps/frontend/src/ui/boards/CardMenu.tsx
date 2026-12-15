@@ -2,13 +2,11 @@ import { Alert, Divider } from '@linagora/twake-mui'
 import {
   Archive,
   CalendarToday,
-  CheckSquare,
   Copy,
   FolderMoveto,
   Label as LabelIcon,
   Link as LinkIcon,
-  Moveto,
-  PersonAdd,
+  Right,
   Trash
 } from '@linagora/twake-icons'
 import { useState, type ReactElement } from 'react'
@@ -16,6 +14,7 @@ import { useState, type ReactElement } from 'react'
 import type { KeySelect } from '@/ds/Columns'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
+import { CheckBoxIcon, PersonAddIcon } from '@/ds/OutlineIcons'
 import { Toast } from '@/ds/Toast'
 import type { Label, Person, Section, Task } from '@/domain/board'
 import { useRemoveTask } from '@/ui/boards/Archive'
@@ -101,7 +100,7 @@ export function CardMenu({
         }}
       >
         <IconMenuItem
-          icon={PersonAdd}
+          icon={PersonAddIcon}
           onClick={choose(() => {
             setAssigning(menuAnchor)
           })}
@@ -127,7 +126,7 @@ export function CardMenu({
         {(destinations.length > 0 || transferable) && <Divider />}
         {destinations.map(destination => (
           <IconMenuItem
-            icon={Moveto}
+            icon={Right}
             key={destination.id}
             onClick={choose(() => {
               onMove?.(task.id, destination.id)
@@ -161,7 +160,7 @@ export function CardMenu({
         </IconMenuItem>
         {select && !select.checked && (
           <IconMenuItem
-            icon={CheckSquare}
+            icon={CheckBoxIcon}
             onClick={choose(() => {
               select.onToggle(false)
             })}

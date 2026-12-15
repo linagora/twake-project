@@ -5,7 +5,7 @@ import { NavItem, styled } from '@linagora/twake-mui'
 // link's 8px padding, NavText's 1px margin and its own 5px. The link ends at
 // the name, so its ::after spans the row under the buttons to make it clickable.
 export const FoldingNavItem = styled(NavItem)({
-  '&&': { gap: 0, paddingRight: 36 },
+  '&&': { gap: 0, paddingRight: 44 },
   '& > div > a': {
     width: 'auto',
     flex: '0 1 auto',

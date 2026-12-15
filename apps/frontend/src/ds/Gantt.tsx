@@ -1,13 +1,8 @@
-import { Bottom, Plus, Right } from '@linagora/twake-icons'
-import {
-  Box,
-  ButtonBase,
-  IconButton,
-  Tooltip,
-  Typography
-} from '@linagora/twake-mui'
+import { Bottom, Right } from '@linagora/twake-icons'
+import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode, Ref, RefObject, UIEvent } from 'react'
 
+import { AddButton } from '@/ds/AddButton'
 import { Icon } from '@/ds/Icon'
 import { ROOM_TO_BOTTOM, useRoomToBottom } from '@/ds/useRoomToBottom'
 
@@ -309,17 +304,7 @@ export function GanttSection({
               {count}
             </Typography>
           </ButtonBase>
-          {add && (
-            <Tooltip disableInteractive title={add.label}>
-              <IconButton
-                size="small"
-                aria-label={add.label}
-                onClick={add.onAdd}
-              >
-                <Icon icon={Plus} size={14} />
-              </IconButton>
-            </Tooltip>
-          )}
+          {add && <AddButton label={add.label} onClick={add.onAdd} />}
         </Box>
       </Box>
       {expanded && (

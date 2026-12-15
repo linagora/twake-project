@@ -1,6 +1,5 @@
-import { Plus, Relationship } from '@linagora/twake-icons'
+import { Link as LinkIcon } from '@linagora/twake-icons'
 import {
-  IconButton,
   Link,
   ListItemText,
   MenuItem,
@@ -11,6 +10,7 @@ import { useContext, useState, type ReactElement } from 'react'
 import { Link as RouterLink, useParams } from 'react-router'
 
 import { ApiError, type LinkedTask, type LinkKind } from '@/application/boards'
+import { AddButton } from '@/ds/AddButton'
 import { Row } from '@/ds/Columns'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
@@ -62,10 +62,7 @@ export function Dependencies({
   )
 
   return (
-    <Property
-      icon={<Icon icon={Relationship} />}
-      label={t('task.dependencies')}
-    >
+    <Property icon={<Icon icon={LinkIcon} />} label={t('task.dependencies')}>
       <TaskLinks label={t('task.dependencies')}>
         {kinds.map(kind => (
           <TaskLinkGroup
@@ -116,19 +113,14 @@ export function Dependencies({
             </Typography>
           )}
           {editable && (
-            <Tooltip title={t('dependencies.add')}>
-              <IconButton
-                size="small"
-                aria-label={t('dependencies.add')}
-                aria-haspopup="menu"
-                aria-expanded={menu !== null}
-                onClick={event => {
-                  setMenu(event.currentTarget)
-                }}
-              >
-                <Icon icon={Plus} size={14} />
-              </IconButton>
-            </Tooltip>
+            <AddButton
+              label={t('dependencies.add')}
+              aria-haspopup="menu"
+              aria-expanded={menu !== null}
+              onClick={event => {
+                setMenu(event.currentTarget)
+              }}
+            />
           )}
         </Row>
         <Menu

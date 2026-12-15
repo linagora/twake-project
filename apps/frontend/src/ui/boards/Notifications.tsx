@@ -6,8 +6,8 @@ import {
   Cross,
   Eye,
   EyeClosed,
-  Gear,
-  People
+  People,
+  Setting
 } from '@linagora/twake-icons'
 import { IconButton, Link, Tooltip, Typography } from '@linagora/twake-mui'
 import { useEffect, useReducer, useState, type ReactElement } from 'react'
@@ -188,7 +188,7 @@ export function NotificationsScreen(): ReactElement {
                 to="/settings#notifications"
                 aria-label={t('notificationSettings.open')}
               >
-                <Icon icon={Gear} />
+                <Icon icon={Setting} />
               </IconButton>
             </Tooltip>
           </>

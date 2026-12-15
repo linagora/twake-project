@@ -4,12 +4,12 @@ import {
   Copy,
   Dots,
   Download,
-  Files,
   FolderMoveto,
+  List,
   Logout,
+  MosaicMin,
   Restore,
-  Settings,
-  Stack,
+  Setting,
   Trash,
   Upload
 } from '@linagora/twake-icons'
@@ -147,7 +147,7 @@ export function BoardMenu({
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         {isManageable(board) &&
-          item(Settings, t('manage.button'), () => {
+          item(Setting, t('manage.button'), () => {
             setNext('manage')
           })}
         {isManageable(board) &&
@@ -155,7 +155,7 @@ export function BoardMenu({
           item(Check, t('layout.useAsDefault'), () => {
             setLayout.mutate({ layout: board.layout, everyone: true })
           })}
-        {item(Stack, t('archive.archivedTasks'), () => {
+        {item(List, t('archive.archivedTasks'), () => {
           onOpenShelf('archived')
         })}
         {item(Trash, t('archive.trash'), () => {
@@ -176,7 +176,7 @@ export function BoardMenu({
           })}
         {renamable &&
           item(
-            Files,
+            MosaicMin,
             t(board.boardTemplate ? 'boardTemplate.stop' : 'boardTemplate.use'),
             () => {
               const on = !board.boardTemplate

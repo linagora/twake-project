@@ -226,7 +226,10 @@ export function ListRow({
           outlineOffset: -2
         },
         ...(drag === 'placeholder' && { opacity: 0.5 }),
-        ...((highlighted || select?.checked) && {
+        ...(select?.checked && {
+          '&, &:hover, &:focus-within': { bgcolor: 'action.selected' }
+        }),
+        ...(highlighted && {
           bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.08),
           '&:hover, &:focus-within': {
             bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.12)

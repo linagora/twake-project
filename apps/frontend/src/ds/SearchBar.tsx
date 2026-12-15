@@ -29,10 +29,8 @@ export const SearchBar = styled(MagnifierSearchBar)(({ theme }) => ({
       borderColor: theme.vars.palette.primary.main
     }
   },
-  // A small, faded magnifier, as Twake Drive's search.
   '& .SearchBar-icon': {
-    color: theme.vars.palette.text.primary,
-    opacity: 0.42,
+    color: theme.vars.palette.text.secondary,
     margin: theme.spacing(0, 0.5, 0, 1),
     '& svg': { width: 16, height: 16 }
   },
