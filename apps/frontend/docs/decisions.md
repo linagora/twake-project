@@ -535,3 +535,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: the phone header held five buttons and five layout icons on one line, more than a phone's width.
 - Scope: `BoardHeader`, `PhoneBoardHeader` (its own star and search are gone), `BoardMenu`, `HeroBoardNumbers` `PhoneNumbers`, `ds/HeroNumbers` `PhoneProgressCard`, `ds/PageHeader` `ViewMenuButton`, `LayoutSwitch`.
+
+## 2026-12-16, [UI] A phone's task page docks its comment box
+
+- Decision: below md, a task opened in its board leads with its board and key ("‹ Launch plan › LCH-1"), not the page it came from, and its Complete button is outlined. The comment box is docked at the bottom of the screen as one line, a formatting button and "Write a comment…"; tapping either opens the full editor in the dock, which closes again once the comment is sent. The page keeps room under its end for the dock, open or not.
+- Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
+- Why: the full editor at the end of the page was out of reach while reading the task, and the breadcrumb did not fit a phone's width.
+- Scope: `TaskPanel`, `TaskBreadcrumb`, `Comments`, `ds/DockedComposer`, `ds/SidePanel` `DoneToggle`.

@@ -150,7 +150,7 @@ export function TaskPanel({
               >
                 <Icon icon={Left} />
               </IconButton>
-              <TaskBreadcrumb task={task} board={board} />
+              <TaskBreadcrumb task={task} board={board} short />
               <Grow />
               {complete}
               <TaskMenu
