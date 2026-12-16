@@ -249,6 +249,7 @@ function Header({
         text={onResults ? (params.get('q') ?? '') : ''}
         shortcut={shortcutLabel()}
         onOpen={onSearch}
+        onPaper={Boolean(sdk)}
       />
     </TopBarSearch>
   )

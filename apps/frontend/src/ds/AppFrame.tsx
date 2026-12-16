@@ -211,7 +211,10 @@ export const EmbedFrame = styled('div')(({ theme }) => ({
   boxSizing: 'border-box',
   padding: 16,
   minHeight: '100dvh',
-  backgroundColor: theme.vars.palette.background.paper
+  backgroundColor: theme.vars.palette.background.paper,
+  // The page scrolls a list, a Gantt its own box: keeping the gutter, the
+  // board does not move sideways from one layout to the other.
+  'html:has(&)': { scrollbarGutter: 'stable' }
 }))
 
 export function CountBadge({

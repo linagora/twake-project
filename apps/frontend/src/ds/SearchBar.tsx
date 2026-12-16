@@ -61,13 +61,16 @@ export function SearchButton({
   label,
   text,
   shortcut,
-  onOpen
+  onOpen,
+  onPaper = false
 }: {
   label: string
   /** The words searched, in place of the placeholder. */
   text: string
   shortcut: string
   onOpen: () => void
+  /** On a bar of the paper's color, as the platform bar, in both themes. */
+  onPaper?: boolean
 }): ReactElement {
   return (
     <ButtonBase
@@ -83,7 +86,9 @@ export function SearchButton({
         justifyContent: 'flex-start',
         borderRadius: 100,
         // Below lg it sits on the page's sheet rather than on the grey bar.
-        bgcolor: { xs: 'background.default', lg: 'background.paper' },
+        bgcolor: onPaper
+          ? 'background.default'
+          : { xs: 'background.default', lg: 'background.paper' },
         color: text ? 'text.primary' : 'text.secondary',
         typography: 'body1',
         fontSize: 14
