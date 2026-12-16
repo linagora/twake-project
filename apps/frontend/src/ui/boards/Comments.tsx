@@ -1,6 +1,6 @@
 import { Trash } from '@linagora/twake-icons'
 import { Button, Typography } from '@linagora/twake-mui'
-import { useMemo, useState, type ReactElement } from 'react'
+import { useEffect, useMemo, useState, type ReactElement } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { ApiError } from '@/application/boards'
@@ -62,7 +62,23 @@ export function Comments({
   const react = useReact(boardId, task.id, me)
   const [body, setBody] = useState('')
   const [draft, setDraft] = useState(0)
-  const [composing, setComposing] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const opened = params.get('task') === task.key
+  // A notification's Reply opens the task with its comment box open.
+  const replying = opened && params.has('reply')
+  const [composing, setComposing] = useState(replying)
+  // Consumed once, or a reload or a parent's breadcrumb would open it again.
+  useEffect(() => {
+    if (!replying) return
+    setParams(
+      current => {
+        const next = new URLSearchParams(current)
+        next.delete('reply')
+        return next
+      },
+      { replace: true }
+    )
+  }, [replying, setParams])
   const edit = useEditComment(boardId, task.id)
   const [editing, setEditing] = useState<{
     id: string
@@ -72,8 +88,7 @@ export function Comments({
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [historyId, setHistoryId] = useState<string | null>(null)
   const historyOf = comments.data?.find(comment => comment.id === historyId)
-  const [params] = useSearchParams()
-  const linked = params.get('task') === task.key ? params.get('comment') : null
+  const linked = opened ? params.get('comment') : null
   useUnsaved(
     body.trim() !== '' || (editing !== null && editing.body !== editing.initial)
   )

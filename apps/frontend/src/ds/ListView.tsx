@@ -136,25 +136,48 @@ export function ListSection({
         })
       })}
     >
-      <Typography variant="subtitle1" component="h2" sx={{ mb: 0.5 }}>
+      <Typography
+        component="h2"
+        sx={{ display: 'flex', alignItems: 'center', minHeight: 44 }}
+      >
         <ButtonBase
           aria-expanded={expanded}
           onClick={onToggle}
           sx={{
-            gap: 1,
+            gap: 0.75,
             px: 1,
             py: 0.5,
             borderRadius: 1,
             font: 'inherit',
-            fontWeight: 600,
+            fontSize: 16,
+            fontWeight: 500,
             '&:hover': { bgcolor: 'action.hover' }
           }}
         >
-          <Icon icon={expanded ? Bottom : Right} size={12} />
+          <Box
+            component="span"
+            sx={{ display: 'flex', color: 'text.secondary' }}
+          >
+            <Icon icon={expanded ? Bottom : Right} size={12} />
+          </Box>
           {label}{' '}
-          <Typography component="span" variant="caption" color="textSecondary">
+          <Box
+            component="span"
+            sx={{
+              display: 'grid',
+              placeItems: 'center',
+              minWidth: 16,
+              height: 16,
+              px: 0.5,
+              boxSizing: 'border-box',
+              borderRadius: 999,
+              bgcolor: 'action.selected',
+              fontSize: 11,
+              fontWeight: 400
+            }}
+          >
             {count}
-          </Typography>
+          </Box>
         </ButtonBase>
       </Typography>
       {expanded && (

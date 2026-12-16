@@ -710,6 +710,21 @@ describe('TaskPanel', () => {
     })
   })
 
+  it('opens with its comment box focused for a reply, once', async () => {
+    const { board, boardsApi } = logoBoard()
+    const { router } = renderRoute(`/boards/${board.id}?task=DES-1&reply`, {
+      boardsApi
+    })
+
+    const panel = within(
+      await screen.findByRole('dialog', { name: 'DES-1 Logo' })
+    )
+    await waitFor(() => {
+      expect(panel.getByRole('textbox', { name: 'Comment' })).toHaveFocus()
+    })
+    expect(router.state.location.search).toBe('?task=DES-1')
+  })
+
   it('asks before Escape closes over an unsaved comment', async () => {
     const { board, boardsApi } = logoBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi })

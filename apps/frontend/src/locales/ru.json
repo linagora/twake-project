@@ -989,6 +989,15 @@
     "emptyHint": "Подпишитесь на задачу, чтобы видеть здесь её изменения.",
     "loadFailed": "Не удалось загрузить уведомления.",
     "markAllRead": "Отметить все как прочитанные",
+    "filters": "Показать",
+    "filter": {
+      "all": "Все",
+      "mentions": "Упоминания",
+      "assigned": "Назначенные мне",
+      "unread": "Непрочитанные"
+    },
+    "reply": "Ответить",
+    "openTask": "Открыть задачу",
     "follow": "Следить",
     "followingTask": "Вы следите",
     "unfollow": "Не следить",
@@ -1002,7 +1011,8 @@
     "sentence": {
       "assigned": "%{actor} назначил(а) вас",
       "unassigned": "%{actor} снял(а) вас",
-      "mentioned": "%{actor} упомянул(а) вас"
+      "mentioned": "%{actor} упомянул(а) вас",
+      "commented": "%{actor} оставил(а) комментарий"
     },
     "justNow": "Только что",
     "minutesAgo": "%{smart_count} мин назад",
