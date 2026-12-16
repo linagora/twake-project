@@ -50,7 +50,6 @@ export function TaskTableGroup({
           alignItems: 'center',
           minHeight: 44,
           px: 1.5,
-          // A folded card ends at its header.
           borderBottom: expanded ? 1 : 0,
           borderColor: 'divider',
           [COLUMNS]: { px: 0, borderBottom: 1 }
@@ -233,7 +232,6 @@ export function TaskTableRow({
           '& .TaskTableRow-cells > *': { order: 0 },
           '& .TaskTableRow-key': { display: 'block' },
           '& .TaskTableRow-board': { display: 'flex' },
-          // The people come before the actions, at the end.
           '& .TaskTableRow-people': { gridColumn: 'auto', order: 0 },
           '& .TaskTableRow-actions': { order: 1 }
         },
