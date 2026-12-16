@@ -612,3 +612,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the task panel differed from its mockup.
 - Scope: `ds/SidePanel` `TitleInput`, `TitleText`, `Properties`, `Property`, `ActivityTabs`, `ProgressLine`; `TaskPanel`; `TaskProperties`.
+
+## 2026-12-16, [UI] A task's field chips, dates and done sub-tasks follow the design
+
+- Decision: the chips of a task's fields (people, labels, priority) are 26 px high with 13 px text and a 12 px cross. Each date is a chip of its own, the due date red when late and amber today. A done sub-task is struck through in grey. The panel's header is 56 px high.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the task panel differed from its mockup.
+- Scope: `ds/Columns` `FieldChip`, `MetaChip` `field`, `LabelChip` and `PersonChip` with a cross, `Checklist`, `Row`; `ds/SidePanel` header; `Dates`; `PriorityChip`. Replaces the dates joined by dots on one line.

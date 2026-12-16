@@ -19,9 +19,12 @@ const PRIORITY_TONE = {
 } as const
 
 export function PriorityChip({
-  priority
+  priority,
+  field = false
 }: {
   priority: Priority
+  /** In a task's field row, a size up. */
+  field?: boolean
 }): ReactElement {
   const { t } = useI18n()
   return (
@@ -29,6 +32,7 @@ export function PriorityChip({
       icon={<Icon icon={Flag} />}
       tone={PRIORITY_TONE[priority]}
       strong
+      field={field}
       label={t('board.priorityLabel', { level: priority })}
     >
       {t('board.priority', { level: priority })}

@@ -569,14 +569,51 @@ export function labelTone(name: string, color: string | null): Tone {
   return 'violet'
 }
 
+// A chip in a task's field row, as on the designs.
+const FIELD_PILL = {
+  height: 26,
+  gap: '4px',
+  borderRadius: '13px',
+  fontSize: 13
+} as const
+
+/** A fact of a task's field row, such as one of its dates, in its tone. */
+export function FieldChip({
+  tone = 'plain',
+  children
+}: {
+  tone?: Tone
+  children: ReactNode
+}): ReactElement {
+  const { high } = useContrast()
+  return (
+    <Box
+      component="span"
+      sx={theme => ({
+        ...FIELD_PILL,
+        display: 'inline-flex',
+        alignItems: 'center',
+        px: '10px',
+        boxSizing: 'border-box',
+        whiteSpace: 'nowrap',
+        ...(high ? contrasted(theme, tone) : tinted(theme, tone))
+      })}
+    >
+      {children}
+    </Box>
+  )
+}
+
 // A compact icon and text pill for a card's facts (due date, counts). A
 // `strong` one, the priority, is medium; a `date` is wider, as on the designs.
+// A `field` one sits in a task's field row, a size up.
 export function MetaChip({
   icon,
   tone = 'neutral',
   label,
   strong = false,
   date = false,
+  field = false,
   children
 }: {
   icon: ReactNode
@@ -584,6 +621,7 @@ export function MetaChip({
   label: string
   strong?: boolean
   date?: boolean
+  field?: boolean
   children?: ReactNode
 }): ReactElement {
   const { high } = useContrast()
@@ -610,7 +648,8 @@ export function MetaChip({
           width: strong ? 12 : 14,
           height: strong ? 12 : 14,
           flexShrink: 0
-        }
+        },
+        ...(field && { ...FIELD_PILL, px: 1, fontWeight: 400 })
       })}
     >
       {icon}
@@ -679,7 +718,13 @@ export function LabelChip({
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
-        ...(remove && { pr: 0.25, gap: 0.25 })
+        // A removable one sits in a field row, a size up, as on the designs.
+        ...(remove && {
+          ...FIELD_PILL,
+          pl: '10px',
+          pr: '6px',
+          fontWeight: 400
+        })
       })}
     >
       {/* An inline-flex box puts no ellipsis on its own text. */}
@@ -739,7 +784,16 @@ export function Checklist({
     <Box
       component="ul"
       aria-label={label}
-      sx={{ listStyle: 'none', m: 0, pl: 1 }}
+      sx={{
+        listStyle: 'none',
+        m: 0,
+        pl: 1,
+        // A done item is struck through and greyed, as on the designs.
+        '& > li:has(> .Mui-checked) > button': {
+          color: 'text.secondary',
+          textDecoration: 'line-through'
+        }
+      }}
     >
       {children}
     </Box>
@@ -748,7 +802,11 @@ export function Checklist({
 
 export function Row({ children }: { children: ReactNode }): ReactElement {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>{children}</Box>
+    <Box
+      sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}
+    >
+      {children}
+    </Box>
   )
 }
 
@@ -780,7 +838,7 @@ function ChipRemove({
         '&:hover, &:focus-visible': { opacity: 1, bgcolor: 'action.selected' }
       }}
     >
-      <Icon icon={Cross} size={8} />
+      <Icon icon={Cross} size={12} />
     </ButtonBase>
   )
 }
@@ -798,17 +856,15 @@ export function PersonChip({
     <Box
       component="span"
       sx={{
+        ...FIELD_PILL,
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 0.75,
-        height: 28,
         maxWidth: '100%',
-        pl: 0.25,
-        pr: remove ? 0.5 : 1.25,
-        borderRadius: 14,
+        pl: '2px',
+        pr: remove ? '6px' : '10px',
         bgcolor: 'action.hover',
-        typography: 'body2',
-        whiteSpace: 'nowrap'
+        whiteSpace: 'nowrap',
+        '& > .MuiAvatar-root': { width: 22, height: 22, fontSize: 9 }
       }}
     >
       {avatar}
@@ -820,7 +876,7 @@ export function PersonChip({
           {name}
         </Box>
       </Tooltip>
-      {remove && <ChipRemove {...remove} size={18} />}
+      {remove && <ChipRemove {...remove} size={16} />}
     </Box>
   )
 }
