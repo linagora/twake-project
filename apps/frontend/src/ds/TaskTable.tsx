@@ -1,5 +1,5 @@
-import { Bottom, CheckCircle, Right } from '@linagora/twake-icons'
-import { Box, ButtonBase, Checkbox, Typography } from '@linagora/twake-mui'
+import { Bottom, CalendarToday, Right } from '@linagora/twake-icons'
+import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 
 import { AddButton } from '@/ds/AddButton'
@@ -8,6 +8,7 @@ import { Icon } from '@/ds/Icon'
 // A table wide enough lines the facts up in columns after the title; a
 // narrower one puts them on a second line under it.
 const COLUMNS = '@container table (min-width: 52rem)'
+const STACKED = '@container table (width < 52rem)'
 
 export function TaskTable({ children }: { children: ReactNode }): ReactElement {
   return <Box sx={{ container: 'table / inline-size' }}>{children}</Box>
@@ -88,27 +89,42 @@ export function TaskTableGroup({
             >
               <Icon icon={expanded ? Bottom : Right} size={12} />
             </Box>
+            {tone === 'error' && (
+              <Box
+                component="span"
+                className="TaskTableGroup-late"
+                sx={{ display: 'flex', [COLUMNS]: { display: 'none' } }}
+              >
+                <Icon icon={CalendarToday} size={14} />
+              </Box>
+            )}
             <span id={`${id}-label`}>{label}</span>
             <Box
               component="span"
               id={`${id}-count`}
-              sx={theme => ({
+              sx={{
                 display: 'inline-grid',
                 placeItems: 'center',
-                minWidth: 16,
-                height: 16,
-                px: 0.5,
+                minWidth: 20,
+                height: 20,
+                px: 0.625,
                 boxSizing: 'border-box',
-                borderRadius: 8,
-                fontSize: 11,
+                borderRadius: 10,
+                fontSize: 12,
                 fontWeight: 400,
                 lineHeight: 1,
-                color: tone === 'error' ? 'error.main' : 'text.secondary',
-                bgcolor:
-                  tone === 'error'
-                    ? `rgba(${theme.vars.palette.error.mainChannel} / 0.1)`
-                    : 'action.selected'
-              })}
+                color: 'text.primary',
+                bgcolor: 'action.selected',
+                [COLUMNS]: {
+                  minWidth: 16,
+                  height: 16,
+                  px: 0.5,
+                  borderRadius: 8,
+                  fontSize: 11,
+                  color: tone === 'error' ? 'error.main' : 'text.secondary',
+                  bgcolor: tone === 'error' ? 'transparent' : 'action.selected'
+                }
+              }}
             >
               {count}
             </Box>
@@ -343,7 +359,13 @@ export function TaskTableRow({
           {cell(due)}
           <Box
             className="TaskTableRow-actions"
-            sx={{ display: 'flex', justifyContent: 'flex-end', ml: 'auto' }}
+            sx={{
+              display: 'flex',
+              justifyContent: 'flex-end',
+              ml: 'auto',
+              // A narrow table has no room for them: the task's panel has them.
+              [STACKED]: { display: 'none' }
+            }}
           >
             {actions}
           </Box>
@@ -351,45 +373,6 @@ export function TaskTableRow({
       </Box>
       {cell(people, 'TaskTableRow-people')}
     </Box>
-  )
-}
-
-/** The round box that completes a task from its row. */
-export function CompleteCircle({
-  label,
-  checked,
-  disabled,
-  onChange
-}: {
-  label: string
-  checked: boolean
-  disabled: boolean
-  onChange: (checked: boolean) => void
-}): ReactElement {
-  return (
-    <Checkbox
-      size="small"
-      checked={checked}
-      disabled={disabled}
-      icon={
-        <Box
-          component="span"
-          sx={{
-            width: 18,
-            height: 18,
-            borderRadius: '50%',
-            border: 1.5,
-            borderColor: 'text.secondary'
-          }}
-        />
-      }
-      checkedIcon={<Icon icon={CheckCircle} size={20} />}
-      slotProps={{ input: { 'aria-label': label } }}
-      onChange={event => {
-        onChange(event.target.checked)
-      }}
-      sx={{ m: -1 }}
-    />
   )
 }
 
