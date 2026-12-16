@@ -24,7 +24,7 @@ import {
 
 import { addDays } from '@/application/reschedule'
 import { CalendarTray, DayButton, DayCell, type ChipDrag } from '@/ds/Calendar'
-import { ListDragPreview } from '@/ds/ListView'
+import { ListDragPreview } from '@/ds/ListDragPreview'
 import type { Task } from '@/domain/board'
 import { atPointer } from '@/ui/boards/BoardDrag'
 import { localToday } from '@/ui/boards/dueLabel'

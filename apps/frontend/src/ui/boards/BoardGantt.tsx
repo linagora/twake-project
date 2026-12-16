@@ -3,7 +3,7 @@ import type { ComponentProps, ReactElement } from 'react'
 
 import type { TaskChanges } from '@/application/boards'
 import type { Span } from '@/application/timeline'
-import { ListDragPreview } from '@/ds/ListView'
+import { ListDragPreview } from '@/ds/ListDragPreview'
 import { isFolded, type Board, type Task } from '@/domain/board'
 import { BoardDrag } from '@/ui/boards/BoardDrag'
 import type { useShownTasks } from '@/ui/boards/BoardFilter'

@@ -773,3 +773,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the board progress mockup shows them so.
 - Scope: `ds/Progress`, `ds/LoadList`, `ProgressLayout`, the locales.
+
+## 2026-12-17, [UI] A narrow list follows the phone design
+
+- Decision: a list too narrow for columns has no heading row, unless it is sorted: the row then shows the sort and undoes it, since a sort also turns dragging off. Its rows line up their keys, put the priority, due date and labels on a line under the title, and the assignees at the end of the row.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone board list mockup shows the rows so, with no heading row and no sort.
+- Scope: `ds/ListView`, `ds/ListDragPreview`.
