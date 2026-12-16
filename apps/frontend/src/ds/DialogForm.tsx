@@ -12,6 +12,8 @@ import {
 } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode, SubmitEvent } from 'react'
 
+import { DIALOG_FIELD } from '@/ds/LabeledField'
+
 /**
  * A row of controls in place of a dialog's title, over a divider: what the
  * dialog acts on (pickers), then, pushed to the end, its other controls.
@@ -84,7 +86,7 @@ export function ToolbarSelect({
       onChange={event => {
         onChange(event.target.value)
       }}
-      sx={{ maxWidth: '100%', minWidth: 0 }}
+      sx={{ maxWidth: '100%', minWidth: 0, ...DIALOG_FIELD }}
     >
       {options.map(option => (
         <MenuItem key={option.value} value={option.value}>
@@ -97,7 +99,7 @@ export function ToolbarSelect({
 
 /** A menu button drawn as the `ToolbarSelect`s beside it. */
 export const ToolbarMenuButton = styled(Button)(({ theme }) => ({
-  height: 48,
+  height: 44,
   minWidth: 0,
   maxWidth: '100%',
   padding: theme.spacing(0, 1.75),

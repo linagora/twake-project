@@ -22,12 +22,12 @@ export function AvatarButton({
       sx={{
         position: 'relative',
         flexShrink: 0,
-        width: 96,
-        height: 96,
+        width: 72,
+        height: 72,
         borderRadius: '50%',
         bgcolor: 'action.hover',
         color: 'text.secondary',
-        fontSize: 44
+        fontSize: 32
       }}
     >
       {children}
@@ -35,12 +35,12 @@ export function AvatarButton({
         aria-hidden
         sx={{
           position: 'absolute',
-          right: -4,
-          bottom: -4,
+          right: -2,
+          bottom: -2,
           display: 'grid',
           placeItems: 'center',
-          width: 32,
-          height: 32,
+          width: 26,
+          height: 26,
           borderRadius: '50%',
           border: 2,
           borderColor: 'background.paper',
@@ -48,7 +48,7 @@ export function AvatarButton({
           color: 'primary.contrastText'
         }}
       >
-        <Icon icon={EditIcon} size={14} />
+        <Icon icon={EditIcon} size={12} />
       </Box>
     </ButtonBase>
   )

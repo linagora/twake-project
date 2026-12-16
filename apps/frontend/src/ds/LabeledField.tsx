@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from 'react'
 /** The fields of a dialog form, one under the other. */
 export function FormRows({ children }: { children: ReactNode }): ReactElement {
   return (
-    <Stack spacing={3} sx={{ pt: 1 }}>
+    <Stack spacing={2.5} sx={{ pt: 1 }}>
       {children}
     </Stack>
   )
@@ -46,18 +46,22 @@ export function LabeledField({
   children: ReactNode
 }): ReactElement {
   return (
-    <Box>
+    <Box sx={DIALOG_FIELD}>
       <Typography
         component="label"
         htmlFor={id}
-        variant="body1"
-        sx={{ display: 'block', fontWeight: 500, mb: 1 }}
+        variant="body2"
+        sx={{ display: 'block', fontWeight: 500, mb: 0.75 }}
       >
         {label}
       </Typography>
       {children}
       {hint && (
-        <FormHelperText id={hintId(id)} error={error}>
+        <FormHelperText
+          id={hintId(id)}
+          error={error}
+          sx={{ fontStyle: 'normal', fontSize: 12, mt: 0.75 }}
+        >
           {hint}
         </FormHelperText>
       )}
@@ -67,3 +71,8 @@ export function LabeledField({
 }
 
 export const hintId = (id: string): string => `${id}-hint`
+
+// A dialog's one-line fields are 44 px high, below the theme's 48 and 56.
+export const DIALOG_FIELD = {
+  '& .MuiOutlinedInput-input:not(textarea)': { py: '10.5px' }
+} as const
