@@ -80,7 +80,14 @@ export function CalendarToolbar({
         alignItems: 'center',
         columnGap: compact ? 1 : 2,
         rowGap: 1,
-        mb: 2
+        mb: 2,
+        // A phone keeps its toolbar on one row, as its design.
+        ...(compact &&
+          centred && {
+            display: 'grid',
+            gridTemplateColumns: 'auto minmax(0, 1fr) auto',
+            mb: 1
+          })
       }}
     >
       <ButtonGroup
@@ -127,8 +134,10 @@ export function CalendarToolbar({
           ...(centred
             ? {
                 textAlign: 'center',
-                // Rather than cut, the period sends the actions to the next line
-                ...(!high && { minWidth: 'max-content' }),
+                // Rather than cut, the period sends the actions to the next
+                // line; on a phone's one row it wraps on itself.
+                ...(!high && !compact && { minWidth: 'max-content' }),
+                ...(compact && { lineHeight: 1.25, overflowWrap: 'anywhere' }),
                 fontSize: compact ? 14 : 20,
                 fontWeight: 500
               }
@@ -140,7 +149,7 @@ export function CalendarToolbar({
               })
         }}
         // High contrast wraps the month rather than cutting it
-        noWrap={!high}
+        noWrap={!high && !(compact && centred)}
       >
         {title}
       </Typography>
@@ -148,8 +157,21 @@ export function CalendarToolbar({
         <Box
           sx={{
             ml: 'auto',
-            // Closer toggles keep a phone's toolbar on one line
-            ...(compact && { '& .MuiToggleButtonGroup-root': { gap: 0.25 } })
+            // Bare toggles, the one shown greyed, keep a phone's toolbar on
+            // one line, as its design.
+            ...(compact && {
+              '& .MuiToggleButtonGroup-root': {
+                gap: 0.25,
+                p: 0,
+                bgcolor: 'transparent'
+              },
+              '&&& .MuiToggleButton-root': { px: 1.5, borderRadius: '8px' },
+              '&&& .MuiToggleButton-root.Mui-selected': {
+                color: 'text.primary',
+                bgcolor: 'action.selected',
+                boxShadow: 'none'
+              }
+            })
           }}
         >
           {actions}
@@ -197,14 +219,20 @@ const gridLines = {
 // The weekday names repeat what each day's label already says.
 export function MonthGrid({
   weekdays,
+  bare = false,
   children
 }: {
   weekdays: string[]
+  /** A phone's month: days without lines, as its design. */
+  bare?: boolean
   children: ReactNode
 }): ReactElement {
   return (
     <Box
-      sx={{ ...gridLines, gridTemplateColumns: 'repeat(7, minmax(0, 1fr))' }}
+      sx={{
+        ...(bare ? { display: 'grid' } : gridLines),
+        gridTemplateColumns: 'repeat(7, minmax(0, 1fr))'
+      }}
     >
       {weekdays.map(weekday => (
         <Typography
@@ -212,7 +240,12 @@ export function MonthGrid({
           aria-hidden
           variant="caption"
           color="textSecondary"
-          sx={{ bgcolor: 'background.paper', textAlign: 'center', py: 1 }}
+          sx={{
+            bgcolor: 'background.paper',
+            textAlign: 'center',
+            py: bare ? 0.5 : 1,
+            fontSize: 12
+          }}
         >
           {weekday}
         </Typography>
@@ -387,12 +420,14 @@ export function DayButton({
   outside: boolean
   today: boolean
   selected: boolean
-  marks: number
+  /** A dot a task, up to three, in the tone of its due state. */
+  marks: DayMark[]
   onSelect: () => void
   ref?: Ref<HTMLButtonElement>
   /** A task is being dragged over it. */
   highlighted?: boolean
 }): ReactElement {
+  const { high } = useContrast()
   return (
     <ButtonBase
       ref={ref}
@@ -401,32 +436,60 @@ export function DayButton({
       aria-pressed={selected}
       onClick={onSelect}
       sx={theme => ({
-        ...dayTone(outside),
-        minHeight: '3.25rem',
+        color: outside ? 'text.disabled' : 'text.primary',
+        minHeight: 48,
         flexDirection: 'column',
         justifyContent: 'flex-start',
-        pt: 0.5,
-        gap: 0.25,
+        gap: '2px',
+        fontSize: 14,
         ...(highlighted && dropTarget(theme))
       })}
     >
-      <DayNumber number={number} today={today} selected={selected} />
-      <Box sx={{ display: 'flex', gap: '3px', height: 5 }}>
-        {Array.from({ length: Math.min(marks, 3) }, (_, index) => (
+      <Box
+        component="span"
+        sx={{
+          width: 32,
+          height: 32,
+          display: 'grid',
+          placeItems: 'center',
+          borderRadius: '50%',
+          ...(today && {
+            bgcolor: 'primary.main',
+            color: 'primary.contrastText',
+            fontWeight: 500
+          }),
+          ...(selected && !today && { boxShadow: 'inset 0 0 0 1.5px' })
+        }}
+      >
+        {number}
+      </Box>
+      <Box sx={{ display: 'flex', gap: '3px', height: 6 }}>
+        {marks.slice(0, 3).map((mark, index) => (
           <Box
             key={index}
-            sx={{
-              width: 5,
-              height: 5,
+            sx={theme => ({
+              width: 6,
+              height: 6,
               borderRadius: '50%',
-              bgcolor: 'primary.main'
-            }}
+              bgcolor:
+                mark === 'done'
+                  ? 'text.disabled'
+                  : toned(theme, MARK_TONES[mark], high).color
+            })}
           />
         ))}
       </Box>
     </ButtonBase>
   )
 }
+
+/** A task's due state, as a day's dot shows it. */
+export type DayMark = 'done' | 'late' | 'today' | 'open'
+const MARK_TONES = {
+  late: 'error',
+  today: 'warning',
+  open: 'info'
+} as const satisfies Record<Exclude<DayMark, 'done'>, Tone>
 
 /** What makes a chip draggable, spread on it. */
 export type ChipDrag = HTMLAttributes<HTMLElement> & {
@@ -587,6 +650,14 @@ export function CalendarTray({
         border: 1,
         borderColor: 'divider',
         borderRadius: '12px',
+        // A phone lists it as a row under the day, as its design.
+        [theme.breakpoints.down('sm')]: {
+          p: 0,
+          border: 0,
+          borderTop: 1,
+          borderColor: 'divider',
+          borderRadius: 0
+        },
         ...(highlighted && dropTarget(theme))
       })}
     >
@@ -656,20 +727,30 @@ export function CalendarTray({
 
 export function DayAgenda({
   label,
+  note,
   empty,
   add,
   children
 }: {
   label: string
+  /** Beside the day, as "Today · 1 task". */
+  note: string
   empty: string
   add?: CalendarAdd | undefined
   children: ReactNode[]
 }): ReactElement {
   return (
-    <Box component="section" aria-label={label} sx={{ mt: 2 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 1 }}>
-        <Typography variant="subtitle2" component="h3">
+    <Box
+      component="section"
+      aria-label={label}
+      sx={{ mt: 1, pt: 1, borderTop: 1, borderColor: 'divider' }}
+    >
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 500 }}>
           {label}
+        </Typography>
+        <Typography color="textSecondary" sx={{ fontSize: 13, flex: 1 }}>
+          {note}
         </Typography>
         {add && <AddButton add={add} />}
       </Box>

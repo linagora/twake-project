@@ -787,3 +787,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone board Kanban and list mockups draw them so.
 - Scope: `ds/Columns`.
+
+## 2026-12-17, [UI] A phone's calendar follows the phone design
+
+- Decision: on a phone the month has no grid lines, short weekday names and a dot a task in its due tone (late red, today amber, open blue, done grey). The toolbar keeps one row with the full month, wrapped rather than cut, and bare Month and Week toggles. The picked day is titled in full with "Today" and its count of tasks. No date is a row under it, not a card.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone board calendar mockup draws it so.
+- Scope: `ds/Calendar`, `ui/boards/Layouts`.

@@ -1,9 +1,10 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { addDays } from '@/application/reschedule'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { renderRoute } from '@/testing/renderWithProviders'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { formatDay, localToday } from '@/ui/boards/dueLabel'
 
 function designBoard(overrides: Parameters<typeof aBoard>[0] = {}) {
@@ -538,6 +539,18 @@ describe('board layouts', () => {
       )
       expect(days()).toHaveLength(7)
     })
+  })
+
+  it('names the picked day of a phone with its tasks', async () => {
+    phoneScreen()
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const board = designBoard({ layout: 'calendar', defaultLayout: 'calendar' })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    expect(await screen.findByText('Today · 1 task')).toBeVisible()
+    expect(screen.getByText('Mon')).toBeVisible()
   })
 
   describe('rescheduling from the keyboard', () => {

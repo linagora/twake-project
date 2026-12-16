@@ -863,7 +863,8 @@
     "due": "Hạn",
     "today": "Hôm nay",
     "todayDate": "%{date}, hôm nay",
-    "nothingDue": "Không có việc nào đến hạn hôm đó."
+    "nothingDue": "Không có việc nào đến hạn hôm đó.",
+    "dayTasks": "%{smart_count} việc"
   },
   "gantt": {
     "scale": "Tỷ lệ",

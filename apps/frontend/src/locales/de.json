@@ -863,7 +863,8 @@
     "due": "Fällig",
     "today": "Heute",
     "todayDate": "%{date}, heute",
-    "nothingDue": "An diesem Tag ist nichts fällig."
+    "nothingDue": "An diesem Tag ist nichts fällig.",
+    "dayTasks": "%{smart_count} Aufgabe |||| %{smart_count} Aufgaben"
   },
   "gantt": {
     "scale": "Maßstab",
