@@ -1,87 +1,86 @@
-import { cleanup, screen, waitFor } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 
 import { fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { fakeReporting } from '@/testing/fakeReporting'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 
-describe('AppFeedback', () => {
-  it('shows the button in the shell, attached with the labels of the language', async () => {
+async function openAccountMenu() {
+  const header = within(await screen.findByRole('banner'))
+  fireEvent.click(header.getByRole('button', { name: 'Alice Martin' }))
+}
+
+describe('Feedback', () => {
+  it('opens the form from the account menu, with the labels of the language', async () => {
     const reporting = fakeReporting()
     renderRoute('/', { reporting, lang: 'fr', boardsApi: fakeBoardsApi() })
 
-    expect(
-      await screen.findByTestId('twake-feedback-button')
-    ).toBeInTheDocument()
-    await waitFor(() => {
-      expect(reporting.attach).toHaveBeenLastCalledWith(
-        screen.getByTestId('twake-feedback-button'),
-        expect.objectContaining<Record<string, string>>({
-          formTitle: 'Donner un avis'
-        })
-      )
-    })
+    await openAccountMenu()
+    fireEvent.click(
+      await screen.findByRole('menuitem', { name: 'Donnez-nous votre avis' })
+    )
+
+    expect(reporting.open).toHaveBeenCalledWith(
+      expect.objectContaining<Record<string, string>>({
+        formTitle: 'Donner un avis'
+      })
+    )
+    expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('does not attach again when the page changes', async () => {
-    const reporting = fakeReporting()
-    const { router } = renderRoute('/', { reporting })
-    await screen.findByTestId('twake-feedback-button')
-    await waitFor(() => {
-      expect(reporting.attach).toHaveBeenCalled()
-    })
-    const attaches = reporting.attach.mock.calls.length
+  it('floats no button over the page', async () => {
+    renderRoute('/', { reporting: fakeReporting() })
+    await screen.findByRole('banner')
 
-    await router.navigate('/today')
-    await screen.findByRole('heading', { name: 'Today' })
-
-    expect(reporting.attach).toHaveBeenCalledTimes(attaches)
+    expect(screen.queryByTestId('twake-feedback-button')).toBeNull()
   })
 
-  it('detaches the form when the shell goes away', async () => {
+  it('opens the form from the menu of a phone', async () => {
+    phoneScreen()
     const reporting = fakeReporting()
     renderRoute('/', { reporting })
-    await screen.findByTestId('twake-feedback-button')
-    await waitFor(() => {
-      expect(reporting.attach).toHaveBeenCalled()
-    })
 
-    cleanup()
-
-    // StrictMode attaches twice: every attach has been detached.
-    expect(reporting.detach).toHaveBeenCalledTimes(
-      reporting.attach.mock.calls.length
+    fireEvent.click(await screen.findByRole('button', { name: 'Main menu' }))
+    const menu = within(
+      await screen.findByRole('dialog', { name: 'Main menu' })
     )
+    fireEvent.click(menu.getByRole('button', { name: 'Give us feedback' }))
+
+    expect(reporting.open).toHaveBeenCalled()
+    vi.unstubAllGlobals()
   })
 
   it('gives the color scheme of the app to the form', async () => {
     const reporting = fakeReporting()
     renderRoute('/', { reporting })
-    await screen.findByTestId('twake-feedback-button')
+    await screen.findByRole('banner')
 
     expect(reporting.setColorScheme).toHaveBeenCalledWith(
       expect.stringMatching(/^(light|dark|system)$/)
     )
   })
 
-  it('shows no button when feedback is off', async () => {
-    const reporting = fakeReporting({ feedback: false })
-    renderRoute('/', { reporting })
-    await screen.findByRole('banner')
+  it('offers no feedback when it is off', async () => {
+    renderRoute('/', { reporting: fakeReporting({ feedback: false }) })
 
-    expect(screen.queryByTestId('twake-feedback-button')).toBeNull()
-    expect(reporting.attach).not.toHaveBeenCalled()
+    await openAccountMenu()
+    await screen.findByRole('menuitem', { name: 'Sign out' })
+
+    expect(
+      screen.queryByRole('menuitem', { name: 'Give us feedback' })
+    ).toBeNull()
   })
 
   it.each(['/embed/projects/board-1', '/embed/projects/board-1/boards/b1'])(
-    'never shows the button on the embedded view %s',
+    'offers no feedback on the embedded view %s',
     async path => {
       const reporting = fakeReporting()
       renderRoute(path, { reporting })
       await screen.findByRole('main')
 
-      expect(screen.queryByTestId('twake-feedback-button')).toBeNull()
-      expect(reporting.attach).not.toHaveBeenCalled()
+      expect(screen.queryByText('Give us feedback')).toBeNull()
+      expect(reporting.setColorScheme).not.toHaveBeenCalled()
     }
   )
 })

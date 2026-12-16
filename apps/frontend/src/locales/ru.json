@@ -158,7 +158,8 @@
     "name": "Twake Project",
     "loading": "Загрузка",
     "mainMenu": "Главное меню",
-    "skipToContent": "Перейти к содержимому"
+    "skipToContent": "Перейти к содержимому",
+    "giveFeedback": "Оставить отзыв"
   },
   "account": {
     "highContrast": "Высокая контрастность"

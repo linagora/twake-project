@@ -158,7 +158,8 @@
     "name": "Twake Project",
     "loading": "Loading",
     "mainMenu": "Main menu",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "giveFeedback": "Give us feedback"
   },
   "account": {
     "highContrast": "High contrast"

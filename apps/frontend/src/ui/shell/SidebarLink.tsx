@@ -1,4 +1,4 @@
-import { NavLink } from '@linagora/twake-mui'
+import { ButtonBase, NavLink } from '@linagora/twake-mui'
 import type { MouseEvent, ReactElement, ReactNode } from 'react'
 import { Link as RouterLink, NavLink as RouterNavLink } from 'react-router'
 
@@ -46,6 +46,25 @@ export function SidebarLink({
           </RouterLink>
         )}
       </CutTooltip>
+    </SidebarEntry>
+  )
+}
+
+/** An entry that acts rather than leads to a page, drawn as the others. */
+export function SidebarAction({
+  onClick,
+  children
+}: {
+  onClick: () => void
+  children: ReactNode
+}): ReactElement {
+  return (
+    <SidebarEntry>
+      <ButtonBase onClick={onClick}>
+        <NavLink role="presentation" tabIndex={-1}>
+          {children}
+        </NavLink>
+      </ButtonBase>
     </SidebarEntry>
   )
 }
