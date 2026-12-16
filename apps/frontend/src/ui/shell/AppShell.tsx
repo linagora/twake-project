@@ -142,16 +142,21 @@ export function AppShell(): ReactElement {
         />
       }
       fab={
-        // The boards page's one action is a new board.
-        <PhoneFab
-          label={t(pathname === '/boards' ? 'newBoard.title' : 'newTask.open')}
-          onClick={() => {
-            if (pathname === '/boards') setCreatingBoard(true)
-            else startNewTask()
-          }}
-        >
-          <Icon icon={Plus} size={20} />
-        </PhoneFab>
+        // Search keeps the whole screen for its results.
+        pathname !== '/search' && (
+          // The boards page's one action is a new board.
+          <PhoneFab
+            label={t(
+              pathname === '/boards' ? 'newBoard.title' : 'newTask.open'
+            )}
+            onClick={() => {
+              if (pathname === '/boards') setCreatingBoard(true)
+              else startNewTask()
+            }}
+          >
+            <Icon icon={Plus} size={20} />
+          </PhoneFab>
+        )
       }
       skipLabel={t('app.skipToContent')}
       menu={{

@@ -632,6 +632,9 @@ describe('search on a phone', () => {
       boardsApi: boards().boardsApi
     })
 
+    expect(
+      await screen.findAllByRole('button', { name: 'Create task' })
+    ).not.toHaveLength(0)
     fireEvent.click(await screen.findByRole('button', { name: 'Search' }))
 
     await waitFor(() => {
@@ -643,6 +646,7 @@ describe('search on a phone', () => {
     expect(field).toHaveFocus()
     expect(screen.queryByText('Twake Project')).toBe(null)
     expect(screen.queryByRole('button', { name: 'Main menu' })).toBe(null)
+    expect(screen.queryByRole('button', { name: 'Create task' })).toBe(null)
 
     fireEvent.change(field, { target: { value: 'logo' } })
     expect(

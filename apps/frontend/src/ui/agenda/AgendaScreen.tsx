@@ -170,8 +170,10 @@ const AgendaRow = memo(function AgendaRow({
           {task.labels.map(label => (
             <LabelChip key={label.id} name={label.name} color={label.color} />
           ))}
-          {task.assignees.length > 0 && <Assignees people={task.assignees} />}
         </>
+      }
+      trailing={
+        task.assignees.length > 0 && <Assignees people={task.assignees} />
       }
     />
   )
