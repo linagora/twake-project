@@ -647,3 +647,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Notifications page differed from its mockup.
 - Scope: `ds/NotificationList`, `ds/ListView` `ListSection`, `Notifications`, `Comments`.
+
+## 2026-12-16, [UI] Filters follow the design, pages line up under their title
+
+- Decision: Saved filters is titled 16 px medium. A card's hidden edit and delete take no room, so a star alone sits at its corner. A card's chips read who, priority, due, label, words, board, section, then status, on the light chip of the design. A page's content is 24 px in from its edge, as its title.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Filters page differed from its mockup, and every page's content sat 8 px right of its title.
+- Scope: `ds/FilterCard`, `ds/PhoneShell` `PageMain`, `FiltersScreen`.

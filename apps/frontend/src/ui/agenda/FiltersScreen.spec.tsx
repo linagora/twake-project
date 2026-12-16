@@ -407,11 +407,11 @@ describe('FiltersScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create filter' }))
 
     expect(await chipsOf('Shipped')).toEqual([
+      'Created by: Me',
       'Contains: “invoice”',
       'Section: In progress',
       'Status: Done',
-      'Completed: Last 7 days',
-      'Created by: Me'
+      'Completed: Last 7 days'
     ])
     expect(boardsApi.createFilter).toHaveBeenCalledWith({
       name: 'Shipped',
@@ -553,8 +553,8 @@ describe('FiltersScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create filter' }))
 
     expect(await chipsOf('Launch fires')).toEqual([
-      'Board: Website relaunch',
-      'Priority: P1'
+      'Priority: P1',
+      'Board: Website relaunch'
     ])
     expect(boardsApi.createFilter).toHaveBeenCalledWith({
       name: 'Launch fires',

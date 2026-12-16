@@ -225,23 +225,6 @@ function useCriteriaChips(): (
     createdBy
   }) =>
     [
-      text && {
-        name: t('filters.text'),
-        value: t('filters.quoted', { text })
-      },
-      board && {
-        name: t('filters.board'),
-        value: anyOf(lang, [...new Set(board.map(boards.labelOf))])
-      },
-      section && { name: t('filters.section'), value: anyOf(lang, section) },
-      status && {
-        name: t('filters.status'),
-        value: t(`filters.statuses.${status}`)
-      },
-      completed && {
-        name: t('filters.completed'),
-        value: t(`filters.completedWithin.${completed}`)
-      },
       assignee && {
         name: t('filters.assignee'),
         value: anyOf(lang, assignee.map(assigneeName))
@@ -264,6 +247,23 @@ function useCriteriaChips(): (
           lang,
           due.map(value => t(`filters.dues.${value}`))
         )
+      },
+      text && {
+        name: t('filters.text'),
+        value: t('filters.quoted', { text })
+      },
+      board && {
+        name: t('filters.board'),
+        value: anyOf(lang, [...new Set(board.map(boards.labelOf))])
+      },
+      section && { name: t('filters.section'), value: anyOf(lang, section) },
+      status && {
+        name: t('filters.status'),
+        value: t(`filters.statuses.${status}`)
+      },
+      completed && {
+        name: t('filters.completed'),
+        value: t(`filters.completedWithin.${completed}`)
       }
     ].flatMap(part => (part ? [part] : []))
 }
