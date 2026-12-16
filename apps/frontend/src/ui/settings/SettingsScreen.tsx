@@ -2,6 +2,7 @@ import {
   Bell,
   Dots,
   Mosaic,
+  MosaicMin,
   Plus,
   Setting,
   Trash,
@@ -48,7 +49,7 @@ import { useDocumentTitle } from '@/ui/useDocumentTitle'
 const TABS = [
   ['general', Setting, 'settings.general'],
   ['notifications', Bell, 'notificationSettings.title'],
-  ['templates', Mosaic, 'templates.title']
+  ['templates', MosaicMin, 'templates.title']
 ] as const
 
 type TabId = (typeof TABS)[number][0]

@@ -40,7 +40,7 @@ export function SettingsSection({
     <Box
       component="section"
       aria-labelledby={headingId}
-      sx={{ maxWidth: 720, minWidth: 0 }}
+      sx={{ maxWidth: 760, minWidth: 0 }}
     >
       <Box
         sx={{
@@ -53,10 +53,19 @@ export function SettingsSection({
         }}
       >
         <Box sx={{ flex: '1 1 16rem', minWidth: 0 }}>
-          <Typography id={headingId} variant="h5" component="h2">
+          <Typography
+            id={headingId}
+            component="h2"
+            sx={{ fontSize: 16, fontWeight: 500 }}
+          >
             {title}
           </Typography>
-          <Typography variant="body2" color="textSecondary" component="p">
+          <Typography
+            variant="body2"
+            color="textSecondary"
+            component="p"
+            sx={{ mt: 0.5 }}
+          >
             {hint}
           </Typography>
         </Box>
@@ -108,27 +117,33 @@ export function SettingsTabs<T extends string>({
         display: { xs: 'flex', sm: 'inline-flex' },
         maxWidth: '100%',
         mb: 3,
+        p: 0.5,
+        minHeight: 44,
+        '& .MuiTabs-flexContainer': { gap: 0.5 },
         // twake-mui squeezes the tabs to equal widths on a phone, which
         // crushes the icon of the longer label. A row too wide for the
         // screen shortens its labels rather than scroll, as scrolling clips
         // the shadow of the chosen tab.
-        '& .MuiTab-root': {
-          minHeight: 40,
-          px: { xs: 1, sm: 2 },
-          flexBasis: 'auto'
+        '&& .MuiTab-root': {
+          minWidth: 0,
+          minHeight: 36,
+          height: 36,
+          px: { xs: 1, sm: 2.25 },
+          flexBasis: 'auto',
+          gap: 1,
+          color: 'text.primary',
+          fontSize: 14,
+          fontWeight: 500
         },
-        '& .MuiTab-icon': { flexShrink: 0 },
-        '&& .MuiTab-root.Mui-selected': {
-          color: 'primary.main',
-          typography: 'subtitle2'
-        }
+        '& .MuiTab-icon': { flexShrink: 0, m: 0 },
+        '&& .MuiTab-root.Mui-selected': { color: 'primary.main' }
       }}
     >
       {tabs.map(tab => (
         <Tab
           key={tab.id}
           value={tab.id}
-          icon={<Icon icon={tab.icon} size={18} />}
+          icon={<Icon icon={tab.icon} size={16} />}
           iconPosition="start"
           label={
             <Typography component="span" variant="inherit" noWrap>
@@ -280,12 +295,12 @@ export function SettingsLine({
       <Box sx={{ flex: '1 1 16rem', minWidth: 0 }}>
         <Typography
           id={titleId}
-          variant={divided ? 'subtitle2' : 'h5'}
           component="h3"
+          sx={{ fontSize: divided ? 14 : 16, fontWeight: 500 }}
         >
           {title}
         </Typography>
-        <Typography variant="caption" color="textSecondary" component="p">
+        <Typography color="textSecondary" component="p" sx={{ fontSize: 13 }}>
           {hint}
         </Typography>
       </Box>
