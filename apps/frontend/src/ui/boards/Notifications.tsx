@@ -50,7 +50,7 @@ const REASON_ICONS = {
 } as const satisfies Record<Notification['reason'], unknown>
 
 // The wording of the task's History, so both read the same.
-function sentenceOf(
+export function sentenceOf(
   notification: Notification,
   t: I18nApi['t'],
   lang: string,

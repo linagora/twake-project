@@ -1425,5 +1425,16 @@
   },
   "ActionsBar": {
     "selected_light": "%{smart_count} selezionata |||| %{smart_count} selezionate"
+  },
+  "home": {
+    "title": "Home",
+    "greeting": "Ciao, %{name}",
+    "greetingAnonymous": "Ciao",
+    "counts": "Le tue attività in breve",
+    "dueToday": "In scadenza oggi",
+    "assigned": "Assegnate a te",
+    "waiting": "In attesa di altri",
+    "upNext": "Le prossime per te",
+    "activity": "Attività recente"
   }
 }

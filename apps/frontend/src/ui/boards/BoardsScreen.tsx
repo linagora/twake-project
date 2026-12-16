@@ -91,7 +91,7 @@ export function useBoardSubtitle(
         : undefined
 }
 
-function BoardItem({
+export function BoardItem({
   board,
   fresh,
   heading,

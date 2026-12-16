@@ -1425,5 +1425,16 @@
   },
   "ActionsBar": {
     "selected_light": "Đã chọn %{smart_count}"
+  },
+  "home": {
+    "title": "Trang chủ",
+    "greeting": "Xin chào, %{name}",
+    "greetingAnonymous": "Xin chào",
+    "counts": "Tổng quan công việc của bạn",
+    "dueToday": "Đến hạn hôm nay",
+    "assigned": "Giao cho bạn",
+    "waiting": "Đang chờ người khác",
+    "upNext": "Việc tiếp theo của bạn",
+    "activity": "Hoạt động gần đây"
   }
 }
