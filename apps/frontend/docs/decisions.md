@@ -745,3 +745,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: twake-mui draws 6 px corners, 32 px sides and a 22 px title, unlike every dialog mockup.
 - Scope: `ds/theme`, `ds/DialogHeader`, `ds/ClosableTitle`.
+
+## 2026-12-16, [UI] The list view follows the design
+
+- Decision: a list row shows its sub-task progress and comment count after the title, says "Unassigned" when nobody has the task, and starts its avatars at the left of their column. Its columns take the design's widths, and an open group has a divider under its 56 px header.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board list mockup shows these facts and this layout.
+- Scope: `ds/ListView`, `TaskListRow`, the locales.

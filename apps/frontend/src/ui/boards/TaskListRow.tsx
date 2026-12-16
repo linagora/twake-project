@@ -1,10 +1,12 @@
+import { CheckList, Comment } from '@linagora/twake-icons'
 import { Link } from '@linagora/twake-mui'
 import type { ComponentProps, ReactElement } from 'react'
 
-import { LabelChip } from '@/ds/Columns'
+import { LabelChip, MetaChip } from '@/ds/Columns'
+import { Icon } from '@/ds/Icon'
 import { ListRow } from '@/ds/ListView'
 import { SortableListRow } from '@/ds/Sortable'
-import { isDone, type Section, type Task } from '@/domain/board'
+import { isDone, type Board, type Task } from '@/domain/board'
 import { shows, type FieldDisplays } from '@/domain/fields'
 import { useKeySelect, usePickByClick } from '@/ui/boards/Selection'
 import {
@@ -14,6 +16,7 @@ import {
   PriorityChip
 } from '@/ui/boards/TaskFacts'
 import { useI18n } from '@/ui/i18n/useI18n'
+import { useSubtasks } from '@/ui/queries/boards'
 import { useNewTaskHighlight } from '@/ui/shell/NewTaskHighlight'
 
 // Sortable where the list can be reordered, as the cards of a board.
@@ -35,16 +38,14 @@ function Row({
 }
 
 export function TaskListRow({
+  board,
   task,
-  sections,
-  fields,
   onOpen,
   sortable = false
 }: {
+  /** A field the board hides leaves its cell empty. */
+  board: Board
   task: Task
-  sections: Section[]
-  /** A field hidden by the board leaves its cell empty. */
-  fields: FieldDisplays
   onOpen: (key: string) => void
   /** Dragged to another place of the list, as a card on a board. */
   sortable?: boolean
@@ -53,8 +54,12 @@ export function TaskListRow({
   const newTask = useNewTaskHighlight(task.key)
   const select = useKeySelect(task)
   const pickByClick = usePickByClick(task)
-  const done = isDone(task, sections)
-  const shown = (field: keyof FieldDisplays) => shows(fields[field], 'detail')
+  const done = isDone(task, board.sections)
+  const shown = (field: keyof FieldDisplays) =>
+    shows(board.fields[field], 'detail')
+  const subtasks = useSubtasks(board.id, task.id)
+  const subtasksDone = subtasks.filter(each => each.completedAt !== null).length
+  const blocked = shown('dependencies') && !done && task.blockers.length > 0
 
   return (
     <Row
@@ -67,9 +72,31 @@ export function TaskListRow({
       select={select}
       done={done}
       badge={
-        shown('dependencies') &&
-        !done &&
-        task.blockers.length > 0 && <BlockedChip task={task} />
+        (blocked || subtasks.length > 0 || task.commentCount > 0) && (
+          <>
+            {blocked && <BlockedChip task={task} />}
+            {subtasks.length > 0 && (
+              <MetaChip
+                icon={<Icon icon={CheckList} />}
+                tone={subtasksDone === subtasks.length ? 'success' : 'neutral'}
+                label={t('board.subtaskProgress', {
+                  done: subtasksDone,
+                  total: subtasks.length
+                })}
+              >
+                {`${String(subtasksDone)}/${String(subtasks.length)}`}
+              </MetaChip>
+            )}
+            {task.commentCount > 0 && (
+              <MetaChip
+                icon={<Icon icon={Comment} />}
+                label={t('board.comments', { smart_count: task.commentCount })}
+              >
+                {task.commentCount}
+              </MetaChip>
+            )}
+          </>
+        )
       }
       title={
         <Link
@@ -88,9 +115,11 @@ export function TaskListRow({
         </Link>
       }
       people={
-        shown('assignees') &&
-        task.assignees.length > 0 && <Assignees people={task.assignees} />
+        shown('assignees') && task.assignees.length > 0 ? (
+          <Assignees people={task.assignees} />
+        ) : undefined
       }
+      nobody={shown('assignees') ? t('board.unassigned') : undefined}
       due={shown('dates') && <DueChip task={task} />}
       priority={
         shown('priority') &&

@@ -9,9 +9,9 @@ import { Icon } from '@/ds/Icon'
 // A list wide enough lines every row up in columns, the title keeping at
 // least 10rem; a narrower one puts the facts on a second line under the
 // title. The list's own width decides, since the sidebar narrows it.
-const COLUMNS = '@container list (min-width: 56rem)'
+const COLUMNS = '@container list (min-width: 58rem)'
 const columnGrid = {
-  gridTemplateColumns: '5rem minmax(0, 1fr) 6rem 7.5rem 7rem 11rem'
+  gridTemplateColumns: '5rem minmax(0, 1fr) 7.5rem 8rem 6.5rem 14.5rem'
 }
 const rowGrid = {
   display: 'grid',
@@ -138,7 +138,12 @@ export function ListSection({
     >
       <Typography
         component="h2"
-        sx={{ display: 'flex', alignItems: 'center', minHeight: 44 }}
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          minHeight: 56,
+          ...(expanded && { borderBottom: 1, borderColor: 'divider' })
+        }}
       >
         <ButtonBase
           aria-expanded={expanded}
@@ -199,6 +204,7 @@ export function ListRow({
   badge,
   done,
   people,
+  nobody,
   due,
   priority,
   labels,
@@ -217,6 +223,8 @@ export function ListRow({
   badge?: ReactNode
   done: boolean
   people: ReactNode
+  /** Said in the people column when nobody has the task; a phone leaves it out. */
+  nobody?: string | undefined
   due: ReactNode
   priority: ReactNode
   labels: FittingChip[]
@@ -287,7 +295,16 @@ export function ListRow({
           {title}
         </Box>
         {badge && (
-          <Box sx={{ position: 'relative', flex: 'none', display: 'flex' }}>
+          <Box
+            sx={{
+              position: 'relative',
+              flex: '0 1 auto',
+              minWidth: 0,
+              overflow: 'hidden',
+              display: 'flex',
+              gap: 1
+            }}
+          >
             {badge}
           </Box>
         )}
@@ -304,7 +321,18 @@ export function ListRow({
           [COLUMNS]: { display: 'contents' }
         }}
       >
-        <Cell>{people}</Cell>
+        <Cell>
+          {people ??
+            (nobody && (
+              <Typography
+                variant="body2"
+                color="textSecondary"
+                sx={{ display: 'none', [COLUMNS]: { display: 'block' } }}
+              >
+                {nobody}
+              </Typography>
+            ))}
+        </Cell>
         <Cell>{due}</Cell>
         <Cell>{priority}</Cell>
         <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
@@ -324,6 +352,8 @@ function Cell({ children }: { children: ReactNode }): ReactElement {
         display: 'flex',
         alignItems: 'center',
         gap: 0.5,
+        // At the start of its column, as the designs line up the avatars.
+        '&& > *': { ml: 0 },
         '&:empty': { display: 'none' },
         [COLUMNS]: { '&:empty': { display: 'flex' } }
       }}

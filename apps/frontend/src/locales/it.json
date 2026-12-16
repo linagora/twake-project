@@ -366,6 +366,7 @@
     "subtaskProgress": "Sotto-attività, %{done} di %{total} completate",
     "moreAssignees": "%{smart_count} altro assegnatario |||| altri %{smart_count} assegnatari",
     "moreLabels": "%{smart_count} altra etichetta: %{names} |||| altre %{smart_count} etichette: %{names}",
+    "unassigned": "Non assegnata",
     "options": "Opzioni per %{key}",
     "moveTo": "Sposta in %{section}",
     "assign": "Assegna",
