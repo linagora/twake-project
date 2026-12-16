@@ -159,6 +159,13 @@ export function GanttBar({
           '&:focus-visible': {
             outline: `2px solid ${theme.vars.palette.primary.main}`,
             outlineOffset: 2
+          },
+          // A phone draws the bar alone, its task named in the column.
+          [theme.breakpoints.down('sm')]: {
+            top: 10,
+            bottom: 10,
+            px: 0,
+            '& > .GanttBar-content': { display: 'none' }
           }
         }
       }}
@@ -166,6 +173,7 @@ export function GanttBar({
       {onStartPointerDown && handle('start', onStartPointerDown)}
       <Box
         component="span"
+        className="GanttBar-content"
         sx={{
           display: 'flex',
           alignItems: 'center',

@@ -64,7 +64,24 @@ export function GanttRow({
         }}
       >
         {grip}
-        {label}
+        <Box
+          sx={theme => ({
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            flex: 1,
+            minWidth: 0,
+            // A phone sets the key above the title, as its design.
+            [theme.breakpoints.down('sm')]: {
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: 0,
+              '& .MuiLink-root': { fontSize: 13, maxWidth: '100%' }
+            }
+          })}
+        >
+          {label}
+        </Box>
       </Box>
       <Box
         data-gantt-track=""
