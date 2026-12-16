@@ -17,14 +17,12 @@ export function TaskTableGroup({
   label,
   count,
   tone,
-  icon,
   add,
   children
 }: {
   label: string
   count: number
   tone?: 'error' | undefined
-  icon?: ReactNode
   /** The "+" at the end of the group's header. */
   add?: { label: string; onClick: () => void } | undefined
   children: ReactNode
@@ -90,7 +88,6 @@ export function TaskTableGroup({
             >
               <Icon icon={expanded ? Bottom : Right} size={12} />
             </Box>
-            {icon}
             <span id={`${id}-label`}>{label}</span>
             <Box
               component="span"
@@ -236,11 +233,11 @@ export function TaskTableRow({
           whiteSpace: 'normal',
           textDecoration: 'inherit'
         },
-        // The columns of the designs; the actions show over the end of the
-        // title's, before the key.
+        // The due date's column fits a date with its year; the actions sit
+        // over the end of the title's column.
         [COLUMNS]: {
           gridTemplateColumns:
-            'minmax(0, 1fr) 56px 112px 48px 44px 96px minmax(48px, auto)',
+            'minmax(0, 1fr) 56px 112px 48px 44px 112px minmax(48px, auto)',
           alignItems: 'center',
           columnGap: 2.5,
           minHeight: 44,
@@ -253,8 +250,7 @@ export function TaskTableRow({
           '& .TaskTableRow-title': {
             display: 'flex',
             gridColumn: 1,
-            gridRow: 1,
-            typography: 'body2'
+            gridRow: 1
           },
           '& .TaskTableRow-title button': {
             whiteSpace: 'nowrap',
@@ -277,6 +273,15 @@ export function TaskTableRow({
             gridRow: 1,
             justifySelf: 'end',
             order: 0
+          },
+          // Room for the shown actions, so the title ellipsises before them
+          // instead of running under.
+          '&:has(.TaskTableRow-actions:not(:empty)):is(:hover, :focus-within) .TaskTableRow-title':
+            { pr: 11 },
+          '@media (hover: none)': {
+            '&:has(.TaskTableRow-actions:not(:empty)) .TaskTableRow-title': {
+              pr: 11
+            }
           }
         },
         '& .TaskTableRow-title button::after': {
