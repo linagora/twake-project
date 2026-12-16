@@ -640,3 +640,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the designs open the app on Home.
 - Scope: the routes, `AppShell`, `Shortcuts`, `Crumbs`, `BoardScreen`, `Archive`, `Problems`, `LeaveBoardDialog`, `HomeScreen`. Supersedes the line of the entry above that keeps All boards at `/`.
+
+## 2026-12-16, [UI] Notifications follow the design
+
+- Decision: chips above the list show all notifications, mentions, assignments or unread ones. A row names who acted in bold, with no reason badge on the avatar; a comment on a followed task reads "commented". On hover or focus, a row offers Open task, and Reply when it quotes a comment, which opens the task with its comment box open; on touch screens they always show. Group headers of lists are 16 px medium with their count in a pill.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Notifications page differed from its mockup.
+- Scope: `ds/NotificationList`, `ds/ListView` `ListSection`, `Notifications`, `Comments`.

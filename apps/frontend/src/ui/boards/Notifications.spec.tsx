@@ -326,32 +326,54 @@ describe('notifications', () => {
     expect(within(row).queryByRole('img', { name: 'Reminder' })).toBeNull()
   })
 
-  it.each([
-    { reason: 'assigned', badge: 'You were assigned' },
-    { reason: 'mentioned', badge: 'You were mentioned' },
-    { reason: 'following', badge: 'Changed while you follow it' }
-  ] as const)(
-    'badges the avatar with why the reader hears of it ($reason)',
-    async ({ reason, badge }) => {
-      const { boardsApi } = anInbox({
-        reason,
-        actor: alice,
-        change: {
-          actor: alice,
-          field: 'priority',
-          from: null,
-          to: 1,
-          name: null,
-          at: '2026-10-05T10:00:00Z'
-        }
-      })
-      renderRoute('/notifications', { boardsApi })
+  it('says who commented on a followed task, and replies to it in the task', async () => {
+    const { boardsApi } = anInbox({
+      actor: alice,
+      change: null,
+      commentExcerpt: 'Done on my side.'
+    })
+    renderRoute('/notifications', { boardsApi })
 
-      expect(
-        within(await rowOf()).getByRole('img', { name: badge })
-      ).toBeInTheDocument()
+    const row = within(await rowOf())
+    expect(row.getByText('Alice Martin')).toHaveProperty('tagName', 'STRONG')
+    expect(row.getByText(/commented$/)).toBeInTheDocument()
+    expect(row.getByRole('link', { name: 'Reply' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/\?task=[^&]+&reply$/)
+    )
+    expect(row.getByRole('link', { name: 'Open task' })).toBeInTheDocument()
+  })
+
+  it('narrows the list to mentions, assignments or unread ones', async () => {
+    const { boardsApi } = anInbox(
+      { id: 'n1', reason: 'mentioned', actor: alice },
+      {
+        id: 'n2',
+        reason: 'assigned',
+        actor: alice,
+        readAt: '2026-10-05T13:00:00Z'
+      }
+    )
+    renderRoute('/notifications', { boardsApi })
+
+    const chips = within(await screen.findByRole('group', { name: 'Show' }))
+    expect(chips.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+    const page = within(screen.getByRole('main'))
+    expect(await page.findAllByRole('listitem')).toHaveLength(2)
+    for (const [chip, sentence] of [
+      ['Mentions', 'Alice Martin mentioned you'],
+      ['Assigned to me', 'Alice Martin assigned you'],
+      ['Unread', 'Alice Martin mentioned you']
+    ] as const) {
+      fireEvent.click(chips.getByRole('button', { name: chip }))
+      const rows = page.getAllByRole('listitem')
+      expect(rows).toHaveLength(1)
+      expect(rows[0]).toHaveTextContent(sentence)
     }
-  )
+  })
 
   it('says how many are unread and lists them first in their day', async () => {
     const { boardsApi } = anInbox(
