@@ -682,3 +682,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the quick actions took a line of their own on a phone and left an empty band under the chips.
 - Scope: `ds/TaskTable`, `ds/CompleteCircle`, `AgendaScreen`.
+
+## 2026-12-16, [UI] Settings tabs fit a phone
+
+- Decision: settings tabs keep their letters unspaced, and on a phone take 6 px of side padding and 6 px between icon and label.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: on a 390 px phone the labels were cut to "Gen…" and "Notificati…" where the mockup shows them whole.
+- Scope: `ds/SettingsSection`.
