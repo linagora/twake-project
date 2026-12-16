@@ -280,7 +280,7 @@ describe('AppShell', () => {
       )
     ).toEqual([['/archives'], ['/settings'], ['/bin']])
     expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual([
-      'Boards',
+      'All boards',
       'Today',
       'Future',
       'My tasks',
@@ -291,12 +291,12 @@ describe('AppShell', () => {
       'aria-current',
       'page'
     )
-    expect(nav.getByRole('link', { name: 'Boards' })).not.toHaveAttribute(
+    expect(nav.getByRole('link', { name: 'All boards' })).not.toHaveAttribute(
       'aria-current'
     )
   })
 
-  it('lights Archives, not Boards, on an archived board', async () => {
+  it('lights Archives, not All boards, on an archived board', async () => {
     const old = aBoard({ name: 'Old plans', archived: true })
     renderRoute(`/boards/${old.id}`, { boardsApi: fakeBoardsApi([old]) })
 
@@ -309,26 +309,9 @@ describe('AppShell', () => {
     expect(
       within(screen.getByRole('list', { name: 'Main menu' })).getByRole(
         'link',
-        { name: 'Boards' }
+        { name: 'All boards' }
       )
     ).not.toHaveAttribute('aria-current')
-  })
-
-  it('lists the favourite boards in the sidebar', async () => {
-    const boardsApi = fakeBoardsApi([
-      { ...aBoard(), id: 'board-1', name: 'Design' },
-      { ...aBoard(), id: 'board-2', name: 'Launch' }
-    ])
-    await boardsApi.setFavorite('board-2', true)
-    renderRoute('/today', { boardsApi })
-
-    const favourites = within(
-      await screen.findByRole('list', { name: 'Favorites' })
-    )
-    expect(
-      await favourites.findByRole('link', { name: 'Launch' })
-    ).toHaveAttribute('href', '/boards/board-2')
-    expect(favourites.queryByRole('link', { name: 'Design' })).toBeNull()
   })
 
   it('lists the last five boards opened in the sidebar, the latest first', async () => {
@@ -358,136 +341,23 @@ describe('AppShell', () => {
     ])
   })
 
-  it('lights a board under Boards, or Boards while folded, but for one opened from its favourite', async () => {
-    const boardsApi = fakeBoardsApi([
-      { ...aBoard(), id: 'board-2', name: 'Launch' }
-    ])
-    await boardsApi.setFavorite('board-2', true)
-    renderRoute('/boards/board-2', { boardsApi })
-
-    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    const favourites = within(
-      await screen.findByRole('list', { name: 'Favorites' })
-    )
-    const favourite = await favourites.findByRole('link', { name: 'Launch' })
-    const boards = nav.getByRole('link', { name: 'Boards' })
-    expect(boards).toHaveAttribute('aria-current', 'page')
-    fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
-    const listed = await nav.findByRole('link', { name: 'Launch' })
-    expect(listed).toHaveAttribute('aria-current', 'page')
-    expect(boards).not.toHaveAttribute('aria-current')
-    expect(favourite).not.toHaveAttribute('aria-current')
-
-    fireEvent.click(favourite)
-    await waitFor(() => {
-      expect(favourite).toHaveAttribute('aria-current', 'page')
-    })
-    expect(listed).not.toHaveAttribute('aria-current')
-
-    fireEvent.click(nav.getByRole('link', { name: 'Today' }))
-    await waitFor(() => {
-      expect(favourite).not.toHaveAttribute('aria-current')
-    })
-  })
-
-  it.each(['/', '/today'])(
-    'lights a favourite opened from %s, not Boards',
-    async path => {
-      const boardsApi = fakeBoardsApi([
-        { ...aBoard(), id: 'board-2', name: 'Launch' }
-      ])
-      await boardsApi.setFavorite('board-2', true)
-      renderRoute(path, { boardsApi })
-
-      // The sidebar's, not the Favorites of the boards page.
-      const favourite = await within(
-        await within(await screen.findByRole('complementary')).findByRole(
-          'list',
-          { name: 'Favorites' }
-        )
-      ).findByRole('link', { name: 'Launch' })
-      fireEvent.click(favourite)
-
-      await waitFor(() => {
-        expect(favourite).toHaveAttribute('aria-current', 'page')
-      })
-      expect(
-        within(screen.getByRole('list', { name: 'Main menu' })).getByRole(
-          'link',
-          { name: 'Boards' }
-        )
-      ).not.toHaveAttribute('aria-current')
-    }
-  )
-
-  it('does not light a favourite opened in a new tab once its board opens from Boards', async () => {
-    const boardsApi = fakeBoardsApi([
-      { ...aBoard(), id: 'board-2', name: 'Launch' }
-    ])
-    await boardsApi.setFavorite('board-2', true)
-    renderRoute('/', { boardsApi })
-
-    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    const favourite = await within(
-      await within(screen.getByRole('complementary')).findByRole('list', {
-        name: 'Favorites'
-      })
-    ).findByRole('link', { name: 'Launch' })
-    fireEvent.click(favourite, { ctrlKey: true })
-    fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
-    const listed = await nav.findByRole('link', { name: 'Launch' })
-    fireEvent.click(listed)
-
-    await waitFor(() => {
-      expect(listed).toHaveAttribute('aria-current', 'page')
-    })
-    expect(favourite).not.toHaveAttribute('aria-current')
-  })
-
-  it('names its boards entry Boards and sets each board one step in from it', async () => {
+  it('lights an open board under Recent, not All boards', async () => {
     const boardsApi = fakeBoardsApi([
       { ...aBoard(), id: 'board-1', name: 'Launch' }
     ])
-    renderRoute('/today', { boardsApi })
-
-    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    expect(nav.getByRole('link', { name: 'Boards' })).toBeInTheDocument()
-    fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
-    const listed = await nav.findByRole('link', { name: 'Launch' })
-
-    expect(listed.closest('li')).toHaveStyle({ paddingLeft: '16px' })
-  })
-
-  it('lists the active boards under Boards, by name, and marks the current one', async () => {
-    const boardsApi = fakeBoardsApi([
-      { ...aBoard(), id: 'board-1', name: 'Launch' },
-      { ...aBoard(), id: 'board-2', name: 'Design' },
-      { ...aBoard(), id: 'board-3', name: 'Old', archived: true }
-    ])
     renderRoute('/boards/board-1', { boardsApi })
 
-    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
-    expect(await nav.findByRole('link', { name: 'Design' })).toBeVisible()
-    expect(
-      nav.getAllByRole('link').map(link => link.getAttribute('href'))
-    ).toEqual([
-      '/',
-      '/boards/board-2',
-      '/boards/board-1',
-      '/today',
-      '/upcoming',
-      '/mine',
-      '/filters',
-      '/notifications'
-    ])
-    expect(nav.getByRole('link', { name: 'Launch' })).toHaveAttribute(
+    const recent = within(await screen.findByRole('list', { name: 'Recent' }))
+    expect(await recent.findByRole('link', { name: 'Launch' })).toHaveAttribute(
       'aria-current',
       'page'
     )
-    expect(nav.getByRole('link', { name: 'Boards' })).not.toHaveAttribute(
-      'aria-current'
-    )
+    expect(
+      within(screen.getByRole('list', { name: 'Main menu' })).getByRole(
+        'link',
+        { name: 'All boards' }
+      )
+    ).not.toHaveAttribute('aria-current')
   })
 
   it.each([
@@ -506,11 +376,10 @@ describe('AppShell', () => {
     async (_, reach) => {
       const name = 'ux-audit-6 Website relaunch, content and design review'
       const boardsApi = fakeBoardsApi([{ ...aBoard(), id: 'board-1', name }])
-      renderRoute('/today', { boardsApi })
+      renderRoute('/boards/board-1', { boardsApi })
 
-      const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-      fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
-      const link = await nav.findByRole('link', { name })
+      const recent = within(await screen.findByRole('list', { name: 'Recent' }))
+      const link = await recent.findByRole('link', { name })
       const text = within(link).getByText(name)
       Object.defineProperty(text, 'scrollWidth', { value: 400 })
       Object.defineProperty(text, 'clientWidth', { value: 200 })
@@ -520,62 +389,26 @@ describe('AppShell', () => {
     }
   )
 
-  it('keeps the boards under Boards folded until unfolded, and remembers it', async () => {
-    const boardsApi = fakeBoardsApi([{ ...aBoard(), name: 'Design' }])
-    const first = renderRoute('/today', { boardsApi })
-
-    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    const unfold = await nav.findByRole('button', { name: 'Unfold boards' })
-    expect(unfold).toHaveAttribute('aria-expanded', 'false')
-    expect(nav.queryByRole('link', { name: 'Design' })).toBe(null)
-    fireEvent.click(unfold)
-    expect(await nav.findByRole('link', { name: 'Design' })).toBeVisible()
-
-    first.unmount()
-    renderRoute('/today', { boardsApi })
-    const again = within(await screen.findByRole('list', { name: 'Main menu' }))
-    expect(await again.findByRole('link', { name: 'Design' })).toBeVisible()
-    fireEvent.click(again.getByRole('button', { name: 'Fold boards' }))
-    expect(again.queryByRole('link', { name: 'Design' })).toBe(null)
-  })
-
-  it('lists the favourite filters under Filters, lit while open, until folded', async () => {
+  it('lights Filters on a saved filter', async () => {
     const boardsApi = fakeBoardsApi()
     const { id } = await boardsApi.createFilter({
       name: 'Urgent',
       criteria: { priority: [1] }
     })
-    await boardsApi.createFilter({ name: 'Everything', criteria: {} })
-    await boardsApi.setFilterFavorite(id, true)
-    const first = renderRoute(`/filters/${id}`, { boardsApi })
+    renderRoute(`/filters/${id}`, { boardsApi })
 
     const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    const pinned = await nav.findByRole('link', { name: 'Urgent' })
-    expect(pinned).toHaveAttribute('href', `/filters/${id}`)
-    expect(pinned).toHaveAttribute('aria-current', 'page')
-    const filters = nav.getByRole('link', { name: 'Filters' })
-    expect(filters).not.toHaveAttribute('aria-current')
-    expect(nav.queryByRole('link', { name: 'Everything' })).toBeNull()
-
-    fireEvent.click(nav.getByRole('button', { name: 'Fold filters' }))
-    expect(nav.queryByRole('link', { name: 'Urgent' })).toBeNull()
-    expect(filters).toHaveAttribute('aria-current', 'page')
-
-    first.unmount()
-    renderRoute('/today', { boardsApi })
-    const again = within(await screen.findByRole('list', { name: 'Main menu' }))
-    fireEvent.click(
-      await again.findByRole('button', { name: 'Unfold filters' })
+    expect(nav.getByRole('link', { name: 'Filters' })).toHaveAttribute(
+      'aria-current',
+      'page'
     )
-    expect(await again.findByRole('link', { name: 'Urgent' })).toBeVisible()
   })
 
-  it('makes a board from the + beside Boards, then opens it', async () => {
+  it('makes a board from the + beside All boards, then opens it', async () => {
     const boardsApi = fakeBoardsApi()
     renderRoute('/today', { boardsApi })
 
     const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
-    fireEvent.click(nav.getByRole('button', { name: 'Unfold boards' }))
     fireEvent.click(nav.getByRole('button', { name: 'New board' }))
     const dialog = within(await screen.findByRole('dialog'))
     fireEvent.change(dialog.getByLabelText(/^Board name/), {
@@ -593,10 +426,11 @@ describe('AppShell', () => {
       preset: 'kanban'
     })
     await waitFor(() => {
-      expect(nav.getByRole('link', { name: 'Roadmap' })).toHaveAttribute(
-        'aria-current',
-        'page'
-      )
+      expect(
+        within(screen.getByRole('list', { name: 'Recent' })).getByRole('link', {
+          name: 'Roadmap'
+        })
+      ).toHaveAttribute('aria-current', 'page')
     })
   })
 
@@ -614,7 +448,7 @@ describe('AppShell', () => {
     })
     await act(() => Promise.resolve())
     const active = nav.getByRole('link', { name: 'Notifications, 1 unread' })
-    // The count stays readable on its red badge while the link is active.
+    // The count stays readable on its pill while the link is active.
     expect(within(active).getByText('1')).not.toHaveStyle({
       color: 'var(--twake-palette-primary-main)'
     })

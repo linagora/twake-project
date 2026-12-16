@@ -1,7 +1,6 @@
 import {
   Archive,
   Bell,
-  Bottom,
   CalendarPermissions,
   CalendarToday,
   Comment,
@@ -11,7 +10,6 @@ import {
   Logout,
   Plus,
   Profile,
-  Right,
   Setting,
   Trash
 } from '@linagora/twake-icons'
@@ -27,7 +25,6 @@ import {
   NavItem,
   NavText,
   Popover,
-  Tooltip,
   Typography
 } from '@linagora/twake-mui'
 import {
@@ -49,7 +46,7 @@ import {
 import {
   AccountCard,
   AppFrame,
-  CountBadge,
+  CountPill,
   OneLineNavText,
   SidebarButton,
   SidebarNav,
@@ -68,7 +65,7 @@ import {
   PhoneFab,
   useNarrowScreen
 } from '@/ds/PhoneShell'
-import { FoldingNavItem, SubNavItem } from '@/ds/SidebarNavItems'
+import { FoldingNavItem } from '@/ds/SidebarNavItems'
 import { displayName } from '@/domain/person'
 import { SearchPalette, shortcutLabel } from '@/ui/agenda/SearchPalette'
 import { PhoneSearchBar } from '@/ui/agenda/SearchScreen'
@@ -77,7 +74,6 @@ import { NewBoardDialog } from '@/ui/boards/NewBoardDialog'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
 import { useRecentBoards } from '@/ui/boards/recentBoards'
 import { useBoards } from '@/ui/queries/boards'
-import { useFilters } from '@/ui/queries/filters'
 import { useUnreadNotifications } from '@/ui/queries/notifications'
 import { useFeedback } from '@/ui/shell/AppFeedback'
 import { PlatformBar } from '@/ui/shell/PlatformBar'
@@ -181,9 +177,8 @@ export function AppShell(): ReactElement {
               {t('newTask.create')}
             </SidebarButton>
           )}
-          <AppNav boardsLit={lit.boards} boardLit={lit.board} />
-          <Recent />
-          <Favorites lit={lit.favorite} onOpen={lit.openFavorite} />
+          <AppNav boardsLit={lit.boards} />
+          <Recent lit={lit.board} />
           <ShelfLinks
             archivesLit={lit.archives}
             feedback={
@@ -413,58 +408,36 @@ function AccountMenu({ onHelp }: { onHelp: () => void }): ReactElement {
 }
 
 /**
- * The entry lit in the sidebar: a board keeps Boards lit, as the page it is
- * opened from, or its own entry under Boards, but for a favorite clicked in
- * the sidebar, which stays lit while its board is open.
+ * The entry lit in the sidebar: an open board lights its entry under Recent,
+ * or Archives when archived, as on the designs.
  */
 function useLitEntry(): {
   boards: boolean
   archives: boolean
   board: string | null
-  favorite: string | null
-  openFavorite: (boardId: string) => void
 } {
   const { pathname } = useLocation()
   const boardId = useMatch('/boards/:boardId/*')?.params.boardId ?? null
-  const [favorite, setFavorite] = useState<string | null>(null)
-  const [seen, setSeen] = useState(pathname)
-  const inBoard = (boardId: string) =>
-    pathname === `/boards/${boardId}` ||
-    pathname.startsWith(`/boards/${boardId}/`)
-  // Left the board: the next time it opens, it is from wherever it is. The
-  // click renders before its navigation lands, so only a new page counts.
-  if (seen !== pathname) {
-    setSeen(pathname)
-    if (favorite !== null && !inBoard(favorite)) setFavorite(null)
-  }
-  const onFavorite = favorite !== null && inBoard(favorite)
-  // An archived board is reached from Archives, which it lights instead.
   const boards = useBoards().data ?? []
-  const onArchived = boards.some(board => board.archived && inBoard(board.id))
-  const onBoard = pathname.startsWith('/boards/') && !onFavorite
+  const onArchived = boards.some(
+    board => board.archived && board.id === boardId
+  )
 
   return {
-    boards: pathname === '/' || (onBoard && !onArchived),
-    archives: pathname === '/archives' || (onBoard && onArchived),
-    board: onBoard && !onArchived ? boardId : null,
-    favorite: onFavorite ? favorite : null,
-    openFavorite: setFavorite
+    boards: pathname === '/',
+    archives: pathname === '/archives' || onArchived,
+    board: onArchived ? null : boardId
   }
 }
 
-function AppNav({
-  boardsLit,
-  boardLit
-}: {
-  boardsLit: boolean
-  boardLit: string | null
-}): ReactElement {
+function AppNav({ boardsLit }: { boardsLit: boolean }): ReactElement {
   const { t } = useI18n()
+  const { pathname } = useLocation()
   const unread = useUnreadNotifications().data ?? 0
 
   return (
     <SidebarNav aria-label={t('app.mainMenu')}>
-      <BoardsNav boardsLit={boardsLit} boardLit={boardLit} />
+      <BoardsNav boardsLit={boardsLit} />
       <AppNavLink to="/today" icon={CalendarToday} label={t('agenda.today')} />
       <AppNavLink
         to="/upcoming"
@@ -472,7 +445,12 @@ function AppNav({
         label={t('agenda.upcoming')}
       />
       <AppNavLink to="/mine" icon={Profile} label={t('agenda.mine')} />
-      <FiltersNav />
+      <AppNavLink
+        to="/filters"
+        active={pathname.startsWith('/filters')}
+        icon={Filter}
+        label={t('filters.title')}
+      />
       <AppNavLink
         to="/notifications"
         icon={Bell}
@@ -506,10 +484,9 @@ function AppNavLink({
         active={active}
         label={count > 0 ? countLabel : undefined}
       >
-        <CountBadge count={count}>
-          <NavIcon icon={icon} />
-        </CountBadge>
-        <NavText>{label}</NavText>
+        <NavIcon icon={icon} />
+        <OneLineNavText>{label}</OneLineNavText>
+        <CountPill count={count} />
       </SidebarLink>
     </NavItem>
   )
@@ -564,69 +541,11 @@ function ShelfLinks({
   )
 }
 
-// Remembered on this device only, like a filter's layout.
-function useFolded(key: string, foldedFirst: boolean) {
-  const [folded, setFolded] = useState(() => {
-    try {
-      const saved = localStorage.getItem(key)
-      return saved === null ? foldedFirst : saved !== 'false'
-    } catch {
-      return foldedFirst
-    }
-  })
-  const toggle = () => {
-    setFolded(!folded)
-    try {
-      localStorage.setItem(key, String(!folded))
-    } catch {
-      // Private browsing: the choice lasts until the page closes.
-    }
-  }
-  return [folded, toggle] as const
-}
-
-function FoldButton({
-  folded,
-  label,
-  onClick
-}: {
-  folded: boolean
-  label: string
-  onClick: () => void
-}): ReactElement {
-  return (
-    <Tooltip disableInteractive title={label}>
-      <IconButton
-        size="xsmall"
-        aria-label={label}
-        aria-expanded={!folded}
-        onClick={onClick}
-      >
-        <Icon icon={folded ? Right : Bottom} size={12} />
-      </IconButton>
-    </Tooltip>
-  )
-}
-
-// Boards, then each active board under it, as the address books of Twake
-// Contacts; its arrow folds them away and its + makes a board. Folded, Boards
-// stays lit on a board.
-function BoardsNav({
-  boardsLit,
-  boardLit
-}: {
-  boardsLit: boolean
-  boardLit: string | null
-}): ReactElement {
+// All boards, with its + that makes a board.
+function BoardsNav({ boardsLit }: { boardsLit: boolean }): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
   const [creating, setCreating] = useState(false)
-  const [folded, toggleFolded] = useFolded('sidebar-boards-folded', true)
-  const boardName = useBoardName()
-  const boards = (useBoards().data ?? [])
-    .filter(board => !board.archived)
-    .map(board => ({ ...board, name: boardName(board) }))
-    .sort((a, b) => a.name.localeCompare(b.name))
 
   return (
     <>
@@ -641,28 +560,11 @@ function BoardsNav({
           />
         }
       >
-        <SidebarLink to="/" active={boardsLit && (folded || !boardLit)}>
+        <SidebarLink to="/" active={boardsLit}>
           <NavIcon icon={BoardNavIcon} />
-          <OneLineNavText>{t('boards.title')}</OneLineNavText>
+          <OneLineNavText>{t('boards.allBoards')}</OneLineNavText>
         </SidebarLink>
-        <FoldButton
-          folded={folded}
-          label={t(folded ? 'boards.unfold' : 'boards.fold')}
-          onClick={toggleFolded}
-        />
       </FoldingNavItem>
-      {!folded &&
-        boards.map(board => (
-          <SubNavItem key={board.id} variant="secondary">
-            <SidebarLink
-              to={`/boards/${board.id}`}
-              active={board.id === boardLit}
-            >
-              <NavIcon icon={BoardNavIcon} />
-              <OneLineNavText>{board.name}</OneLineNavText>
-            </SidebarLink>
-          </SubNavItem>
-        ))}
       {creating && (
         <NewBoardDialog
           onClose={() => {
@@ -678,49 +580,7 @@ function BoardsNav({
   )
 }
 
-function FiltersNav(): ReactElement {
-  const { t } = useI18n()
-  const { pathname } = useLocation()
-  const openId = useMatch('/filters/:filterId')?.params.filterId
-  const [folded, toggleFolded] = useFolded('sidebar-filters-folded', false)
-  const favorites = (useFilters().data ?? []).filter(filter => filter.favorite)
-  const listed = folded ? [] : favorites
-  const onFilters = pathname === '/filters' || pathname.startsWith('/filters/')
-
-  return (
-    <>
-      <FoldingNavItem>
-        <SidebarLink
-          to="/filters"
-          active={onFilters && !listed.some(filter => filter.id === openId)}
-        >
-          <NavIcon icon={Filter} />
-          <OneLineNavText>{t('filters.title')}</OneLineNavText>
-        </SidebarLink>
-        {favorites.length > 0 && (
-          <FoldButton
-            folded={folded}
-            label={t(folded ? 'filters.unfold' : 'filters.fold')}
-            onClick={toggleFolded}
-          />
-        )}
-      </FoldingNavItem>
-      {listed.map(filter => (
-        <SubNavItem key={filter.id} variant="secondary">
-          <SidebarLink
-            to={`/filters/${filter.id}`}
-            active={filter.id === openId}
-          >
-            <NavIcon icon={Filter} />
-            <OneLineNavText>{filter.name}</OneLineNavText>
-          </SidebarLink>
-        </SubNavItem>
-      ))}
-    </>
-  )
-}
-
-function Recent(): ReactElement | null {
+function Recent({ lit }: { lit: string | null }): ReactElement | null {
   const { t } = useI18n()
   const boardName = useBoardName()
   const boards = useBoards().data ?? []
@@ -734,50 +594,9 @@ function Recent(): ReactElement | null {
     <SidebarSection label={t('boards.recent')}>
       {recent.map(board => (
         <NavItem key={board.id}>
-          <SidebarLink to={`/boards/${board.id}`} active={false}>
+          <SidebarLink to={`/boards/${board.id}`} active={board.id === lit}>
             <NavIcon icon={BoardNavIcon} />
-            <NavText>{boardName(board)}</NavText>
-          </SidebarLink>
-        </NavItem>
-      ))}
-    </SidebarSection>
-  )
-}
-
-function Favorites({
-  lit,
-  onOpen
-}: {
-  lit: string | null
-  onOpen: (boardId: string) => void
-}): ReactElement | null {
-  const { t } = useI18n()
-  const boardName = useBoardName()
-  const favorites = (useBoards().data ?? []).filter(
-    board => board.favorite && !board.archived
-  )
-  if (favorites.length === 0) return null
-
-  return (
-    <SidebarSection label={t('boards.favorites')}>
-      {favorites.map(board => (
-        <NavItem key={board.id}>
-          <SidebarLink
-            to={`/boards/${board.id}`}
-            active={lit === board.id}
-            onClick={event => {
-              // A modified click opens a new tab and leaves this page as is.
-              if (
-                !event.ctrlKey &&
-                !event.metaKey &&
-                !event.shiftKey &&
-                !event.altKey
-              )
-                onOpen(board.id)
-            }}
-          >
-            <NavIcon icon={BoardNavIcon} />
-            <NavText>{boardName(board)}</NavText>
+            <OneLineNavText>{boardName(board)}</OneLineNavText>
           </SidebarLink>
         </NavItem>
       ))}
