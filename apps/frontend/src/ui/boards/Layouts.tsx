@@ -1,10 +1,4 @@
-import { CalendarToday, ListMin, MosaicMin, Stats } from '@linagora/twake-icons'
-import {
-  ToggleButton,
-  Tooltip,
-  useMediaQuery,
-  useTheme
-} from '@linagora/twake-mui'
+import { ToggleButton, useMediaQuery, useTheme } from '@linagora/twake-mui'
 import { useState, type ReactElement, type ReactNode } from 'react'
 
 import {
@@ -18,13 +12,11 @@ import {
   MonthGrid,
   WeekGrid
 } from '@/ds/Calendar'
-import { GanttIcon } from '@/ds/GanttIcon'
-import { Icon } from '@/ds/Icon'
 import { ListHeader, ListSection, ListView } from '@/ds/ListView'
 import { DropListSection, SortableList } from '@/ds/Sortable'
 import { ViewToggleGroup } from '@/ds/PageHeader'
 import { addDays } from '@/application/reschedule'
-import { LAYOUTS, type Board, type Layout, type Task } from '@/domain/board'
+import type { Task } from '@/domain/board'
 import {
   CalendarDrag,
   DropDayButton,
@@ -35,61 +27,8 @@ import { formatDay, localToday } from '@/ui/boards/dueLabel'
 import { weekStart } from '@/ui/boards/progress'
 import type { CalendarPeriod } from '@/ui/boards/calendarPeriod'
 import type { ListSort, SortKey } from '@/ui/boards/listSort'
-import { useSetLayout } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useFirstDay } from '@/ui/settings/useGeneralSettings'
-
-const LAYOUT_ICONS = {
-  board: MosaicMin,
-  list: ListMin,
-  gantt: GanttIcon,
-  calendar: CalendarToday,
-  progress: Stats
-} as const
-
-export function LayoutSwitch({ board }: { board: Board }): ReactElement {
-  const setLayout = useSetLayout(board.id)
-  return (
-    <LayoutToggle
-      layouts={LAYOUTS}
-      value={board.layout}
-      onChange={layout => {
-        setLayout.mutate({ layout, everyone: false })
-      }}
-    />
-  )
-}
-
-export function LayoutToggle<L extends Layout>({
-  layouts,
-  value,
-  onChange
-}: {
-  layouts: readonly L[]
-  value: L
-  onChange: (layout: L) => void
-}): ReactElement {
-  const { t } = useI18n()
-  return (
-    <ViewToggleGroup
-      exclusive
-      size="small"
-      value={value}
-      aria-label={t('layout.title')}
-      onChange={(_event, layout: L | null) => {
-        if (layout) onChange(layout)
-      }}
-    >
-      {layouts.map(layout => (
-        <Tooltip key={layout} disableInteractive title={t(`layout.${layout}`)}>
-          <ToggleButton value={layout} aria-label={t(`layout.${layout}`)}>
-            <Icon icon={LAYOUT_ICONS[layout]} size={16} />
-          </ToggleButton>
-        </Tooltip>
-      ))}
-    </ViewToggleGroup>
-  )
-}
 
 export function ListLayout({
   columns,
