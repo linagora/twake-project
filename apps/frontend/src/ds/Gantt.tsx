@@ -15,8 +15,11 @@ export interface GanttStretch {
   left: number
   width: number
   label?: string
-  /** Today's day or week, marked in the header. */
-  today?: boolean
+  /**
+   * Today's week, month or year, marked in the header; `date` when the
+   * stretch is today alone, which the header circles.
+   */
+  today?: boolean | 'date' | undefined
 }
 
 /**
@@ -110,7 +113,7 @@ export function GanttHeader({
   ticks: GanttStretch[]
 }): ReactElement {
   const row = (stretches: GanttStretch[], small: boolean) => (
-    <Box sx={{ position: 'relative', height: 24 }}>
+    <Box sx={{ position: 'relative', height: 28 }}>
       {stretches.map(stretch => (
         <Box
           key={stretch.key}
@@ -123,19 +126,49 @@ export function GanttHeader({
             display: 'flex',
             alignItems: 'center',
             justifyContent: small ? 'center' : 'flex-start',
-            px: small ? 0 : 1,
             borderLeft: 1,
             borderColor: 'divider',
-            overflow: 'hidden',
+            // A clip, not a hidden overflow, which would stop the sticky label.
+            overflow: 'clip',
             whiteSpace: 'nowrap',
             typography: 'caption',
+            fontSize: 12,
             textTransform: small ? 'none' : 'capitalize',
             fontWeight: small ? 400 : 500,
-            color: stretch.today ? 'primary.main' : 'text.secondary',
-            ...(stretch.today && { fontWeight: 700 })
+            color: small ? 'text.secondary' : 'text.primary'
           }}
         >
-          {stretch.label}
+          <Box
+            component="span"
+            sx={
+              small
+                ? {
+                    display: 'grid',
+                    placeItems: 'center',
+                    minWidth: 22,
+                    height: 22,
+                    px: 0.5,
+                    boxSizing: 'border-box',
+                    borderRadius: 999,
+                    ...(stretch.today && {
+                      color: 'primary.main',
+                      fontWeight: 600
+                    }),
+                    ...(stretch.today === 'date' && {
+                      bgcolor: 'primary.main',
+                      color: 'primary.contrastText'
+                    })
+                  }
+                : {
+                    // The month stays named while its days pass under the names.
+                    position: 'sticky',
+                    left: labelWidth,
+                    px: 1
+                  }
+            }
+          >
+            {stretch.label}
+          </Box>
         </Box>
       ))}
     </Box>

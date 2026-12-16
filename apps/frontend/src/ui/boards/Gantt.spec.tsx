@@ -82,6 +82,20 @@ describe('the Gantt layout', () => {
     expect(within(row).getByRole('img', { name: /^Deadline / })).toBeVisible()
   })
 
+  it("circles today's date in the header, as its design", async () => {
+    const board = roadmap()
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+    await bar(/^RM-1 Discovery/)
+
+    const day = String(Number(today.slice(8)))
+    const circled = screen
+      .getAllByText(day, { selector: 'span' })
+      .filter(span =>
+        getComputedStyle(span).backgroundColor.includes('primary-main')
+      )
+    expect(circled).toHaveLength(1)
+  })
+
   it('lets editors pick a row up by its grip, from the keyboard too', async () => {
     const board = roadmap()
     renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
