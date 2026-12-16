@@ -654,3 +654,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Filters page differed from its mockup, and every page's content sat 8 px right of its title.
 - Scope: `ds/FilterCard`, `ds/PhoneShell` `PageMain`, `FiltersScreen`.
+
+## 2026-12-16, [UI] Settings follow the design
+
+- Decision: the settings tabs are 36 px pills in a 4 px padded row, every label 14 px medium, the chosen one blue; Templates has the small mosaic icon. Section titles are 16 px medium, a setting's title 14 px medium over a 13 px hint, and sections are 760 px wide.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Settings page differed from its mockup.
+- Scope: `ds/SettingsSection`, `SettingsScreen`.

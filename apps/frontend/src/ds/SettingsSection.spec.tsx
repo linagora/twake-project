@@ -30,14 +30,14 @@ describe('SettingsTabs', () => {
     expect(scroller && getComputedStyle(scroller).overflow).toBe('visible')
   })
 
-  it('writes the chosen tab in semibold', async () => {
+  it('writes every tab in medium, 36 px high', async () => {
     renderTabs()
 
-    expect(
-      await screen.findByRole('tab', { name: 'Notifications' })
-    ).toHaveStyle({ fontWeight: '600' })
-    expect(screen.getByRole('tab', { name: 'Templates' })).not.toHaveStyle({
-      fontWeight: '600'
-    })
+    for (const name of ['Notifications', 'Templates']) {
+      expect(await screen.findByRole('tab', { name })).toHaveStyle({
+        fontWeight: '500',
+        height: '36px'
+      })
+    }
   })
 })
