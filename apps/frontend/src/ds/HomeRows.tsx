@@ -29,13 +29,15 @@ export function HomeTaskRow({
         position: 'relative',
         display: 'grid',
         gridTemplateColumns: {
-          xs: 'minmax(0, 1fr) auto',
+          xs: 'minmax(0, 1fr)',
           md: 'minmax(0, 1fr) 56px 118px 44px minmax(80px, auto)'
         },
         alignItems: 'center',
         columnGap: 3,
+        rowGap: 0.75,
         minHeight: 40,
         px: 2,
+        py: { xs: 1.25, md: 0 },
         borderTop: 1,
         borderColor: LINE,
         '&:hover': { bgcolor: 'action.hover' },
@@ -53,7 +55,8 @@ export function HomeTaskRow({
           position: 'absolute',
           inset: 0
         },
-        '& .HomeTaskRow-wide': { display: { xs: 'none', md: 'flex' } }
+        '& .HomeTaskRow-wide': { display: { xs: 'none', md: 'flex' } },
+        '& .HomeTaskRow-facts': { display: { xs: 'flex', md: 'none' } }
       }}
     >
       <Box className="HomeTaskRow-title" sx={{ minWidth: 0 }}>
@@ -69,7 +72,22 @@ export function HomeTaskRow({
         <BoardChip name={board} />
       </Box>
       <Box className="HomeTaskRow-wide">{priority}</Box>
-      <Box sx={{ display: 'flex' }}>{due}</Box>
+      <Box className="HomeTaskRow-wide">{due}</Box>
+      {/* A phone puts the facts on a line under the title. */}
+      <Box
+        className="HomeTaskRow-facts"
+        sx={{ alignItems: 'center', gap: 1, minWidth: 0 }}
+      >
+        {priority}
+        {due}
+        <Box
+          component="span"
+          className="u-ellipsis"
+          sx={{ fontSize: 12, color: 'text.secondary' }}
+        >
+          {`${taskKey} · ${board}`}
+        </Box>
+      </Box>
     </Box>
   )
 }
@@ -77,15 +95,19 @@ export function HomeTaskRow({
 /** What someone did on a task: who and what, the task, then where and when. */
 export function ActivityRow({
   avatar,
+  who,
   sentence,
   task,
   meta
 }: {
   avatar: ReactNode
-  sentence: ReactNode
+  /** The start of the sentence that names who acted, set in bold. */
+  who?: string | undefined
+  sentence: string
   task: ReactNode
   meta: ReactNode
 }): ReactElement {
+  const named = who !== undefined && sentence.startsWith(who)
   return (
     <Box
       component="li"
@@ -105,7 +127,16 @@ export function ActivityRow({
       {avatar}
       <Box sx={{ flex: 1, minWidth: 0, '& > span': { display: 'block' } }}>
         <Box component="span" sx={{ fontSize: 14 }} className="u-ellipsis">
-          {sentence}
+          {named ? (
+            <>
+              <Box component="strong" sx={{ fontWeight: 500 }}>
+                {who}
+              </Box>
+              {sentence.slice(who.length)}
+            </>
+          ) : (
+            sentence
+          )}
         </Box>
         <Box component="span" sx={{ fontSize: 14 }} className="u-ellipsis">
           {task}

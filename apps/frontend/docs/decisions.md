@@ -661,3 +661,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Settings page differed from its mockup.
 - Scope: `ds/SettingsSection`, `SettingsScreen`.
+
+## 2026-12-16, [UI] Home on a phone follows the design
+
+- Decision: on a phone, Home has no Create button (the floating button creates), its counts are 76 px tiles 8 px apart with 22 px numbers, and each task of Up next puts its priority, due date, key and board on a line under its title. Recent activity names who acted in bold, on every screen.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: Home on a phone differed from its mockup.
+- Scope: `ds/Home`, `ds/HomeRows`, `HomeScreen`.

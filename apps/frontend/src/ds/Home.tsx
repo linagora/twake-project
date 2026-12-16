@@ -33,7 +33,8 @@ export function HomeHeader({
           {greeting}
         </Typography>
       </Box>
-      {action}
+      {/* A phone creates from its floating button. */}
+      <Box sx={{ display: { xs: 'none', md: 'block' } }}>{action}</Box>
     </Box>
   )
 }
@@ -66,7 +67,7 @@ export function CountLinks({
           xs: 'repeat(2, minmax(0, 1fr))',
           md: 'repeat(4, minmax(0, 1fr))'
         },
-        gap: 1.5
+        gap: { xs: 1, md: 1.5 }
       }}
     >
       {counts.map(count => (
@@ -76,10 +77,10 @@ export function CountLinks({
             to={count.to}
             underline="none"
             sx={{
-              height: 88,
+              height: { xs: 76, md: 88 },
               boxSizing: 'border-box',
               px: 2,
-              py: 1.75,
+              py: { xs: 1.5, md: 1.75 },
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -99,8 +100,8 @@ export function CountLinks({
             <Box
               component="span"
               sx={{
-                fontSize: 24,
-                lineHeight: '32px',
+                fontSize: { xs: 22, md: 24 },
+                lineHeight: { xs: '28px', md: '32px' },
                 fontWeight: 500,
                 fontVariantNumeric: 'tabular-nums',
                 color: count.tone === 'error' ? 'error.main' : 'text.primary'
