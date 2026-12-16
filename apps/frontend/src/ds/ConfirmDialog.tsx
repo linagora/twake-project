@@ -11,6 +11,32 @@ import { useId, type ReactElement } from 'react'
 
 import { Icon, type IconProps } from '@/ds/Icon'
 
+/** Slot props for a `size="small"` dialog, sized as the design draws it. */
+export const SMALL_DIALOG = {
+  paper: {
+    sx: {
+      width: 440,
+      '&.small': {
+        maxWidth: 'calc(100% - 32px)',
+        p: 0,
+        borderRadius: '12px'
+      },
+      '& .MuiDialogTitle-root': {
+        p: '16px 24px 8px',
+        fontSize: 20,
+        lineHeight: '28px',
+        fontWeight: 600
+      },
+      '&& .MuiDialogContent-root': { p: '4px 24px 8px' },
+      '& .MuiDialogContent-root .MuiTypography-root': {
+        fontSize: 14,
+        lineHeight: '22px'
+      },
+      '&& .MuiDialogActions-root': { m: 0, p: '16px 24px 24px', gap: 1 }
+    }
+  }
+} as const
+
 /**
  * Asks before something that cannot be undone, or, in the `primary` tone,
  * before a change to many things at once.
@@ -39,34 +65,7 @@ export function ConfirmDialog({
       onClose={onCancel}
       aria-labelledby={titleId}
       size="small"
-      slotProps={{
-        paper: {
-          sx: {
-            width: 440,
-            '&.small': {
-              maxWidth: 'calc(100% - 32px)',
-              p: 0,
-              borderRadius: '12px'
-            },
-            '& .MuiDialogTitle-root': {
-              p: '16px 24px 8px',
-              fontSize: 20,
-              lineHeight: '28px',
-              fontWeight: 600
-            },
-            '&& .MuiDialogContent-root': { p: '4px 24px 8px' },
-            '& .MuiDialogContent-root .MuiTypography-root': {
-              fontSize: 14,
-              lineHeight: '22px'
-            },
-            '&& .MuiDialogActions-root': {
-              m: 0,
-              p: '16px 24px 24px',
-              gap: 1
-            }
-          }
-        }
-      }}
+      slotProps={SMALL_DIALOG}
     >
       {icon && (
         <Box aria-hidden className="u-flex u-flex-justify-center u-pt-2">

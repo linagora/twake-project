@@ -706,7 +706,7 @@
   "shortcuts": {
     "title": "Scorciatoie da tastiera",
     "hint": "Le scorciatoie funzionano quando non stai scrivendo in un campo.",
-    "then": "g poi %{key}",
+    "then": "poi",
     "close": "Chiudi",
     "toggle": "Scorciatoie a un tasto",
     "toggleHint": "Disattivale se usi il riconoscimento vocale o premi tasti per errore."
