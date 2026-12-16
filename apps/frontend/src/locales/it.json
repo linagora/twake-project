@@ -858,6 +858,7 @@
     "noDate": "Nessuna data",
     "addOn": "Aggiungi un'attività in scadenza il %{date}",
     "addUndated": "Aggiungi un'attività senza data",
+    "allDated": "Ogni attività di questa bacheca ha una data.",
     "task": "Attività",
     "due": "Scadenza",
     "today": "Oggi",

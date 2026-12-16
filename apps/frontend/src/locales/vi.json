@@ -858,6 +858,7 @@
     "noDate": "Không có ngày",
     "addOn": "Thêm công việc hạn %{date}",
     "addUndated": "Thêm công việc không có ngày",
+    "allDated": "Mọi công việc trên bảng này đều có ngày.",
     "task": "Công việc",
     "due": "Hạn",
     "today": "Hôm nay",

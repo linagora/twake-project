@@ -523,6 +523,10 @@ const contrasted = (theme: Theme, tone: Tone) => {
     : { color: theme.vars.palette.text.secondary, bgcolor: 'transparent' }
 }
 
+/** A chip's tint in its tone, or the theme's own colours under high contrast. */
+export const toned = (theme: Theme, tone: Tone, high: boolean) =>
+  high ? contrasted(theme, tone) : tinted(theme, tone)
+
 // The label tones of the designs, which a label without a colour of its own
 // takes by its name, keyed as twake-mui keys an avatar's colour.
 const LABEL_TONES: readonly Tone[] = [

@@ -858,6 +858,7 @@
     "noDate": "Sin fecha",
     "addOn": "Añadir una tarea para el %{date}",
     "addUndated": "Añadir una tarea sin fecha",
+    "allDated": "Todas las tareas de este tablero tienen fecha.",
     "task": "Tarea",
     "due": "Vencimiento",
     "today": "Hoy",
