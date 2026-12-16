@@ -96,12 +96,19 @@ export function BlockedChip({ task }: { task: Task }): ReactElement {
   )
 }
 
-export function Assignees({ people }: { people: Person[] }): ReactElement {
+export function Assignees({
+  people,
+  compact = false
+}: {
+  people: Person[]
+  /** Kept small on a phone too, as in a timeline bar. */
+  compact?: boolean
+}): ReactElement {
   const { t } = useI18n()
   const shown = people.length > 3 ? 2 : 3
   const hidden = people.length - shown
   return (
-    <AvatarStack>
+    <AvatarStack compact={compact}>
       {people.slice(0, shown).map(person => (
         <PersonAvatar
           key={person.userId}

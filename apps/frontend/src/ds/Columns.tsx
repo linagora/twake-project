@@ -400,12 +400,17 @@ export function CardTitle({
   return (
     <Box
       sx={{
-        lineHeight: '20px',
+        lineHeight: { xs: '21px', sm: '20px' },
+        fontSize: { xs: 15, sm: 14 },
         display: '-webkit-box',
         WebkitLineClamp: 3,
         WebkitBoxOrient: 'vertical',
         overflow: 'hidden',
-        '& > *': { fontWeight: 'inherit', lineHeight: 'inherit' },
+        '& > *': {
+          fontWeight: 'inherit',
+          lineHeight: 'inherit',
+          fontSize: 'inherit'
+        },
         // Stretches the title button or link over the whole card, so a click anywhere on it opens the task.
         '& > :is(button, a)': {
           position: 'static',
@@ -671,6 +676,15 @@ export function MetaChip({
           height: strong ? 12 : 14,
           flexShrink: 0
         },
+        // The phone designs write a size up, and an ordinary date bare.
+        [theme.breakpoints.down('sm')]: {
+          fontSize: 13,
+          ...(date &&
+            tone === 'plain' && {
+              bgcolor: 'transparent',
+              color: 'text.secondary'
+            })
+        },
         ...(field && { ...FIELD_PILL, px: 1, fontWeight: 400 })
       })}
     >
@@ -730,8 +744,9 @@ export function LabelChip({
           : tinted(theme, labelTone(name, color))),
         display: 'inline-flex',
         alignItems: 'center',
-        height: 20,
-        px: 1,
+        height: { xs: 24, sm: 20 },
+        // Breakpoint rules outrank plain ones, so a removable one gets none.
+        px: remove ? undefined : { xs: '10px', sm: 1 },
         borderRadius: 10,
         fontSize: 12,
         fontWeight: 500,
@@ -763,9 +778,12 @@ export function LabelChip({
 
 export function AvatarStack({
   size = 24,
+  compact = false,
   children
 }: {
   size?: number
+  /** Keeps 24 px on a phone too, as in a timeline bar no higher than that. */
+  compact?: boolean
   children: ReactNode
 }): ReactElement {
   return (
@@ -787,7 +805,15 @@ export function AvatarStack({
           bgcolor: 'background.paper',
           backgroundImage: `linear-gradient(${theme.vars.palette.action.selected}, ${theme.vars.palette.action.selected})`
         },
-        '& > * + *': { ml: '-6px' }
+        '& > * + *': { ml: '-6px' },
+        // A task's people, a size up for a finger, as the phone designs.
+        ...(size === 24 &&
+          !compact && {
+            [theme.breakpoints.down('sm')]: {
+              '&& > .MuiAvatar-root': { width: 32, height: 32, fontSize: 12 },
+              '& > * + *': { ml: '-8px' }
+            }
+          })
       })}
     >
       {children}
