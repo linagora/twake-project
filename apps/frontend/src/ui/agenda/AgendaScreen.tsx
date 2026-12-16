@@ -3,9 +3,11 @@ import {
   CalendarToday,
   CheckCircle,
   CheckList,
+  CheckSquare,
   Filter,
   Plus,
-  Profile
+  Profile,
+  WarningCircle
 } from '@linagora/twake-icons'
 import {
   Button,
@@ -753,9 +755,6 @@ function TaskTableList({
             label={group.label}
             count={group.tasks.length}
             tone={group.tone}
-            icon={
-              group.tone === 'error' && <Icon icon={CalendarToday} size={14} />
-            }
             add={
               day !== undefined && onAdd
                 ? {
@@ -891,18 +890,25 @@ function MyTasks({
       <StatCards
         label={t('agenda.stats')}
         stats={[
-          { label: t('agenda.statOpen'), value: open.length - late },
+          {
+            label: t('agenda.statOpen'),
+            icon: <Icon icon={CheckSquare} />,
+            value: open.length - late
+          },
           {
             label: t('agenda.statLate'),
+            icon: <Icon icon={WarningCircle} />,
             value: late,
             tone: late > 0 ? 'error' : undefined
           },
           {
             label: t('agenda.statToday'),
+            icon: <Icon icon={CalendarToday} />,
             value: open.filter(task => task.dueDate === today).length
           },
           {
             label: t('agenda.statWeek'),
+            icon: <Icon icon={CalendarPermissions} />,
             value: open.filter(
               task =>
                 task.dueDate !== null &&
