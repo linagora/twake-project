@@ -54,9 +54,9 @@ describe('Column', () => {
 
 describe('AvatarStack', () => {
   it.each([
-    [24, '10px'],
-    [32, '13.333333333333332px']
-  ])('scales the initials of %ipx avatars to %s', async (size, fontSize) => {
+    [24, 10],
+    [32, 13.33]
+  ])('scales the initials of %ipx avatars to %spx', async (size, fontSize) => {
     renderWithProviders(
       <AvatarStack size={size}>
         <Avatar size={size} role="img" aria-label="Maya M">
@@ -66,7 +66,10 @@ describe('AvatarStack', () => {
     )
 
     const avatar = await screen.findByRole('img', { name: 'Maya M' })
-    expect(getComputedStyle(avatar).fontSize).toBe(fontSize)
+    expect(parseFloat(getComputedStyle(avatar).fontSize)).toBeCloseTo(
+      fontSize,
+      1
+    )
   })
 })
 

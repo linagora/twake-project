@@ -7,9 +7,9 @@ import {
   TextField,
   Typography
 } from '@linagora/twake-mui'
-import { Fragment, useState, type ReactElement } from 'react'
+import { useState, type ReactElement } from 'react'
 
-import { Row } from '@/ds/Columns'
+import { FieldChip, Row, type Tone } from '@/ds/Columns'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { DayField, EditorActions, EditorPopover, FieldRow } from '@/ds/Pickers'
@@ -23,7 +23,8 @@ import {
   dueLabel,
   formatDay,
   localZone,
-  recurrenceLabel
+  recurrenceLabel,
+  urgency
 } from '@/ui/boards/dueLabel'
 import {
   dueChanges,
@@ -60,16 +61,31 @@ function draftOf(task: Task): Draft {
 function Summary({ task }: { task: Task }): ReactElement {
   const { t, lang } = useI18n()
   const due = dueLabel(task, lang)
-  const facts = [
-    task.startDate &&
-      t('dates.startOn', { date: formatDay(task.startDate, lang) }),
-    due && t('board.due', { date: due }),
-    task.deadline &&
-      t('dates.deadlineOn', { date: formatDay(task.deadline, lang) }),
-    task.duration &&
-      t(`dates.${task.duration.unit}`, { amount: task.duration.amount }),
-    task.recurrence && recurrenceLabel(t, task.recurrence)
-  ].filter(Boolean)
+  const dueTone = urgency(task)
+  const facts = (
+    [
+      [
+        task.startDate &&
+          t('dates.startOn', { date: formatDay(task.startDate, lang) }),
+        'plain'
+      ],
+      [
+        due && t('board.due', { date: due }),
+        dueTone === 'neutral' ? 'plain' : dueTone
+      ],
+      [
+        task.deadline &&
+          t('dates.deadlineOn', { date: formatDay(task.deadline, lang) }),
+        'plain'
+      ],
+      [
+        task.duration &&
+          t(`dates.${task.duration.unit}`, { amount: task.duration.amount }),
+        'plain'
+      ],
+      [task.recurrence && recurrenceLabel(t, task.recurrence), 'plain']
+    ] as [string | null | false, Tone][]
+  ).filter((fact): fact is [string, Tone] => Boolean(fact[0]))
 
   if (facts.length === 0) {
     return (
@@ -78,16 +94,14 @@ function Summary({ task }: { task: Task }): ReactElement {
       </Typography>
     )
   }
-  // A line breaks between the facts before it breaks inside one.
   return (
-    <Typography variant="body2">
-      {facts.map((fact, index) => (
-        <Fragment key={index}>
-          {index > 0 && '\u{a0}· '}
-          <span className="u-dib">{fact}</span>
-        </Fragment>
+    <>
+      {facts.map(([fact, tone]) => (
+        <FieldChip key={fact} tone={tone}>
+          {fact}
+        </FieldChip>
       ))}
-    </Typography>
+    </>
   )
 }
 

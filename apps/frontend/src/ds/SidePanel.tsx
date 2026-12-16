@@ -268,6 +268,8 @@ function Panel({
         <Box
           sx={{
             ...CRUMB_BAR,
+            minHeight: 56,
+            px: 1.5,
             borderBottom: 1,
             borderColor: 'divider',
             position: 'sticky',

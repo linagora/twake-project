@@ -297,7 +297,11 @@ function PriorityRow({
   const labelId = useId()
   const edit = useTaskEdit(boardId, task.id)
   const name = (level: Task['priority']) =>
-    level === null ? t('task.noPriority') : <PriorityChip priority={level} />
+    level === null ? (
+      t('task.noPriority')
+    ) : (
+      <PriorityChip priority={level} field />
+    )
 
   return (
     <Property
