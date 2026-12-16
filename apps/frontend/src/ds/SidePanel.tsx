@@ -440,6 +440,13 @@ export function DoneToggle({
           bgcolor: done
             ? theme.alpha(theme.vars.palette.success.main, 0.2)
             : theme.vars.palette.action.selected
+        },
+        // A phone's header outlines it, as the design.
+        [theme.breakpoints.down('md')]: {
+          height: 32,
+          borderRadius: 100,
+          border: `1px solid ${theme.vars.palette.divider}`,
+          ...(!done && { bgcolor: 'transparent' })
         }
       })}
     >

@@ -18,10 +18,13 @@ import { useI18n } from '@/ui/i18n/useI18n'
  */
 export function TaskBreadcrumb({
   task,
-  board
+  board,
+  short = false
 }: {
   task: Task
   board: Board | undefined
+  /** A phone's: from the board on, where the board is known. */
+  short?: boolean
 }): ReactElement {
   const { t } = useI18n()
   const { search } = useLocation()
@@ -57,7 +60,7 @@ export function TaskBreadcrumb({
   return (
     <Crumbs
       label={t('task.breadcrumb')}
-      origin={inPeek ? undefined : origin}
+      origin={inPeek || (short && boardSteps) ? undefined : origin}
       steps={inPeek || !boardSteps ? parents : [...boardSteps, ...parents]}
       current={task.key}
     />
