@@ -591,6 +591,13 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win over the library's defaults
 - Why: the board's cards differed from their mockups in colour, size and weight.
 
+## 2026-12-16, [UX] The sidebar lists All boards and the recent boards, as on the designs
+
+- Decision: the sidebar's boards entry is All boards, with its + and no list of boards under it; Filters has no saved filters under it; there is no Favorites section. An open board lights its entry under Recent. The unread notifications show as a blue count at the end of their entry. Favorite boards and filters stay on the All boards and Filters pages.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the sidebar differed from its mockup.
+- Scope: `AppShell` sidebar, `ds/AppFrame` `CountPill`. Replaces the folding boards and filters entries and the sidebar's Favorites.
+
 ## 2026-12-16, [UI] A board's breadcrumb starts from its project, and its views are a segmented switch
 
 - Decision: a board opened from All boards titles itself with its project's tile and name, a link back to the boards, then its own name at 22 px. The view switch is a grey pill track with the current view raised on white, 40 by 32 px buttons. A board reached from the Archives still starts from the Archives.

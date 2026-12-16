@@ -1,5 +1,4 @@
 import {
-  Badge,
   Box,
   Button,
   Content,
@@ -217,25 +216,33 @@ export const EmbedFrame = styled('div')(({ theme }) => ({
   'html:has(&)': { scrollbarGutter: 'stable' }
 }))
 
-export function CountBadge({
-  count,
-  children
-}: {
-  count: number
-  children: ReactNode
-}): ReactElement {
-  if (count === 0) return <>{children}</>
-  // Clear of the 12px right margin of the nav icon. The doubled `&` outranks
-  // the active nav link's rule that paints every span in the primary color.
+// A blue pill at the end of a sidebar entry, as on the designs. The tripled
+// `&` outranks the active nav link's rule that paints every span in the
+// primary color.
+export function CountPill({ count }: { count: number }): ReactElement | null {
+  if (count === 0) return null
   return (
-    <Badge
-      color="error"
-      badgeContent={count}
-      max={99}
-      sx={{ '&& .MuiBadge-badge': { right: 12, color: 'error.contrastText' } }}
+    <Box
+      component="span"
+      aria-hidden
+      sx={{
+        '&&&': { color: 'primary.contrastText' },
+        ml: 'auto',
+        flexShrink: 0,
+        minWidth: 18,
+        height: 18,
+        px: '5px',
+        boxSizing: 'border-box',
+        borderRadius: 100,
+        bgcolor: 'primary.main',
+        fontSize: 11,
+        fontWeight: 600,
+        lineHeight: '18px',
+        textAlign: 'center'
+      }}
     >
-      {children}
-    </Badge>
+      {count > 99 ? '99+' : count}
+    </Box>
   )
 }
 
