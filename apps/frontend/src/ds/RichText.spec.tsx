@@ -69,6 +69,21 @@ describe('mentions in rich text', () => {
     ).toHaveTextContent(TEXT)
   })
 
+  it('leaves its whole 28 px to a tool icon, no padding to shrink it', async () => {
+    renderWithProviders(
+      <RichTextEditor
+        label="Description"
+        initial=""
+        labels={LABELS}
+        onChange={vi.fn()}
+      />
+    )
+
+    expect(
+      await screen.findByRole('button', { name: LABELS.bulletList })
+    ).toHaveStyle({ width: '28px', padding: '0px' })
+  })
+
   it('reads a mention saved with an escaped underscore', async () => {
     renderWithProviders(
       <RichText

@@ -669,7 +669,7 @@ export function NewTaskDialog({
               initial={description}
               placeholder={t('newTask.descriptionPlaceholder')}
               labels={richTextLabels}
-              minHeight={120}
+              minHeight={80}
               bare
               // Drive's own intent is untested from inside another app's intent
               linkPicker={request ? undefined : drive.linkPicker}

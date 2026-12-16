@@ -35,8 +35,10 @@ export function DialogToolbar({
           flex: 'none',
           alignItems: 'center',
           flexWrap: 'wrap',
-          px: { xs: 2, md: 4 },
-          py: 2
+          pl: { xs: 2, md: 3 },
+          pr: 2,
+          pt: 2,
+          pb: 1.75
         }}
       >
         {start}
@@ -118,12 +120,16 @@ export function DialogBody({
 }: {
   children: ReactNode
 }): ReactElement {
-  return <DialogContent sx={{ pb: 2 }}>{children}</DialogContent>
+  return (
+    <DialogContent sx={{ px: { xs: 2, md: 3 }, pt: 2, pb: 1.5 }}>
+      {children}
+    </DialogContent>
+  )
 }
 
 /** A divider across the whole width of a `DialogBody`, past its padding. */
 export function BodyDivider(): ReactElement {
-  return <Divider sx={{ mx: { xs: -2, md: -4 } }} />
+  return <Divider sx={{ mx: { xs: -2, md: -3 } }} />
 }
 
 /**
@@ -141,7 +147,12 @@ export function SplitActions({
     <>
       <Divider />
       <DialogActions
-        sx={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}
+        sx={{
+          mx: { xs: 2, md: 3 },
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 1
+        }}
       >
         <div>{start}</div>
         <Stack direction="row" spacing={1}>
@@ -189,5 +200,9 @@ export function DialogNotice({
 }: {
   children: ReactNode
 }): ReactElement {
-  return <DialogContent sx={{ flex: 'none', py: 1 }}>{children}</DialogContent>
+  return (
+    <DialogContent sx={{ flex: 'none', px: { xs: 2, md: 3 }, py: 1 }}>
+      {children}
+    </DialogContent>
+  )
 }
