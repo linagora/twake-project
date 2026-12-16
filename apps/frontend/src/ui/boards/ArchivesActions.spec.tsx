@@ -30,7 +30,7 @@ describe('Archives', () => {
       crumbs.getByRole('heading', { level: 1, name: 'Archives' })
     ).toBeVisible()
     fireEvent.click(crumbs.getByRole('link', { name: 'All boards' }))
-    expect(router.state.location.pathname).toBe('/')
+    expect(router.state.location.pathname).toBe('/boards')
   })
 
   it('restores every archived board the person administers, once confirmed', async () => {

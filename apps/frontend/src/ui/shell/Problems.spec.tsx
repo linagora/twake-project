@@ -26,7 +26,7 @@ describe('problem pages', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(
       screen.getByRole('link', { name: 'Back to boards' })
-    ).toHaveAttribute('href', '/')
+    ).toHaveAttribute('href', '/boards')
   })
 
   it('offers a reload when a screen breaks', async () => {

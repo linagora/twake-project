@@ -214,7 +214,7 @@ describe('FiltersScreen', () => {
   })
 
   it('gives the focus to New filter when the form a board opened is cancelled', async () => {
-    const { router } = renderRoute('/', { boardsApi: boards() })
+    const { router } = renderRoute('/boards', { boardsApi: boards() })
     await act(() =>
       router.navigate('/filters', { state: { criteria: { priority: [1] } } })
     )
@@ -650,15 +650,14 @@ describe('FiltersScreen', () => {
     expect(boardsApi.setFilterFavorite).toHaveBeenLastCalledWith(id, false)
   })
 
-  it('takes a pinned filter out of the sidebar while its deletion can be undone', async () => {
+  it('takes a filter off the page while its deletion can be undone', async () => {
     const boardsApi = boards()
-    const { id } = await boardsApi.createFilter({
+    await boardsApi.createFilter({
       name: 'Urgent',
       criteria: { priority: [1] }
     })
-    await boardsApi.setFilterFavorite(id, true)
     renderRoute('/filters', { boardsApi })
-    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
+    const nav = within(await screen.findByRole('main'))
     await nav.findByRole('link', { name: 'Urgent' })
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Urgent' }))

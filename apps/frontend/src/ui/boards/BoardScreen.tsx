@@ -53,8 +53,8 @@ export function BoardScreen({
   const project = known && projectName(known.project)
   const boardsOrigin = {
     ...useBoardsOrigin(),
-    to: '../..',
-    relative: true,
+    // An embed's board goes back to its project's page.
+    ...(projectId !== undefined && { to: '../..', relative: true }),
     ...(project && {
       label: project,
       badge: <BoardIcon name={project} cover={null} size={24} />

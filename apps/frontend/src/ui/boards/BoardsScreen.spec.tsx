@@ -18,7 +18,7 @@ afterEach(() => {
 
 describe('BoardsScreen', () => {
   it('titles the page with its breadcrumb, with no title repeating it', async () => {
-    renderRoute('/', { boardsApi: fakeBoardsApi() })
+    renderRoute('/boards', { boardsApi: fakeBoardsApi() })
 
     const crumbs = within(
       await screen.findByRole('navigation', { name: 'Where the page is' })
@@ -35,7 +35,9 @@ describe('BoardsScreen', () => {
   })
 
   it('creates a board from the button beside the title', async () => {
-    renderRoute('/', { boardsApi: fakeBoardsApi([aBoard({ name: 'Design' })]) })
+    renderRoute('/boards', {
+      boardsApi: fakeBoardsApi([aBoard({ name: 'Design' })])
+    })
 
     fireEvent.click(await screen.findByRole('button', { name: 'Create' }))
 
@@ -51,7 +53,7 @@ describe('BoardsScreen', () => {
       aBoard({ name: 'Front UI', keyPrefix: 'FUI', project }),
       aBoard({ name: 'Old plans', keyPrefix: 'OLD', archived: true, project })
     ])
-    const { router } = renderRoute('/', { boardsApi })
+    const { router } = renderRoute('/boards', { boardsApi })
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'All boards' })
@@ -84,7 +86,7 @@ describe('BoardsScreen', () => {
 
   it('titles the page Boards on a phone, with the others under All boards and no header actions', async () => {
     phoneScreen()
-    renderRoute('/', {
+    renderRoute('/boards', {
       boardsApi: fakeBoardsApi([
         aBoard({ name: 'Design' }),
         aBoard({ name: 'Front UI', keyPrefix: 'FUI' })
@@ -151,7 +153,7 @@ describe('BoardsScreen', () => {
     const personal = aProject({ name: 'Personal', personal: true })
     const acme = aProject({ name: 'Acme', managed: true })
     const marketing = aProject({ name: 'Marketing' })
-    renderRoute('/', {
+    renderRoute('/boards', {
       boardsApi: fakeBoardsApi([
         aBoard({ name: 'Ops', keyPrefix: 'OPS', project: acme }),
         aBoard({ name: 'Launch', keyPrefix: 'LAU', project: marketing }),
@@ -183,7 +185,7 @@ describe('BoardsScreen', () => {
   })
 
   it('names a space under a board named as its project, and nothing else', async () => {
-    renderRoute('/', {
+    renderRoute('/boards', {
       boardsApi: fakeBoardsApi([
         aBoard({
           name: 'Acme',
@@ -212,7 +214,7 @@ describe('BoardsScreen', () => {
       email: `${name.toLowerCase()}@example.com`,
       name
     })
-    renderRoute('/', {
+    renderRoute('/boards', {
       boardsApi: fakeBoardsApi([
         aBoard({
           name: 'Ops',
@@ -242,7 +244,7 @@ describe('BoardsScreen', () => {
   })
 
   it('offers to create the first board', async () => {
-    renderRoute('/', { boardsApi: fakeBoardsApi() })
+    renderRoute('/boards', { boardsApi: fakeBoardsApi() })
 
     const empty = await findEmptyState('Create your first board')
     expect(empty).toHaveTextContent(
@@ -258,7 +260,7 @@ describe('BoardsScreen', () => {
   it('shows placeholders while the boards load', async () => {
     const boardsApi = fakeBoardsApi()
     boardsApi.listBoards.mockReturnValue(new Promise(() => undefined))
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     expect(
       await screen.findByRole('progressbar', { name: 'Loading' })
@@ -294,7 +296,7 @@ describe('BoardsScreen', () => {
     })
     const launch = aBoard({ name: 'Launch', keyPrefix: 'LAU' })
     launch.tasks = [aTask(null, { key: 'LAU-1', title: 'Teaser' })]
-    renderRoute('/', { boardsApi: fakeBoardsApi([design, ops, launch]) })
+    renderRoute('/boards', { boardsApi: fakeBoardsApi([design, ops, launch]) })
 
     const designCard = within(
       await screen.findByRole('listitem', { name: 'Design' })
@@ -323,7 +325,7 @@ describe('BoardsScreen', () => {
       aBoard({ name: 'Design', project }),
       aBoard({ name: 'Front UI', keyPrefix: 'FUI', project })
     ])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     expect(
       await screen.findByRole('list', { name: 'Boards' })
@@ -369,7 +371,7 @@ describe('BoardsScreen', () => {
 
   it('shows the whole name of a board when hovered', async () => {
     const name = 'ux-audit-6 Website relaunch, content and design'
-    renderRoute('/', { boardsApi: fakeBoardsApi([aBoard({ name })]) })
+    renderRoute('/boards', { boardsApi: fakeBoardsApi([aBoard({ name })]) })
 
     fireEvent.mouseOver(await screen.findByRole('link', { name }))
 
@@ -383,7 +385,7 @@ describe('BoardsScreen', () => {
       sharedBy: { name: 'Alice Martin', email: 'alice@example.com' },
       joinedAt: new Date(Date.now() - 60_000).toISOString()
     })
-    const { router } = renderRoute('/', { boardsApi })
+    const { router } = renderRoute('/boards', { boardsApi })
 
     const card = await screen.findByRole('listitem', { name: 'Design' })
     expect(within(card).getByText('New')).toBeVisible()
@@ -392,7 +394,7 @@ describe('BoardsScreen', () => {
 
     fireEvent.click(within(card).getByRole('link', { name: 'Design' }))
     await screen.findByRole('heading', { level: 1, name: 'Design' })
-    await router.navigate('/')
+    await router.navigate('/boards')
 
     const seen = await screen.findByRole('listitem', { name: 'Design' })
     expect(seen).toHaveTextContent('No open tasks')
@@ -406,7 +408,7 @@ describe('BoardsScreen', () => {
       sharedBy: { name: null, email: 'alice@example.com' },
       joinedAt: new Date(Date.now() - 8 * 24 * 3600_000).toISOString()
     })
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     const card = await screen.findByRole('listitem', { name: 'Design' })
 
@@ -421,7 +423,7 @@ describe('BoardsScreen', () => {
       sharedBy: { name: null, email: 'alice@example.com' },
       joinedAt: new Date().toISOString()
     })
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     expect(
       await screen.findByRole('listitem', { name: 'Design' })
@@ -430,7 +432,7 @@ describe('BoardsScreen', () => {
 
   it('opens a board from the list', async () => {
     const design = aBoard({ name: 'Design' })
-    const { router } = renderRoute('/', {
+    const { router } = renderRoute('/boards', {
       boardsApi: fakeBoardsApi([design])
     })
 
@@ -447,7 +449,7 @@ describe('BoardsScreen', () => {
 
   it('creates a board and opens it', async () => {
     const boardsApi = fakeBoardsApi()
-    const { router } = renderRoute('/', { boardsApi })
+    const { router } = renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -484,7 +486,7 @@ describe('BoardsScreen', () => {
     const boardsApi = fakeBoardsApi([
       aBoard({ name: 'Event', keyPrefix: 'EVT', boardTemplate: true })
     ])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -538,7 +540,7 @@ describe('BoardsScreen', () => {
   })
 
   it('shows the icon of a board on its card in place of its initials', async () => {
-    renderRoute('/', {
+    renderRoute('/boards', {
       boardsApi: fakeBoardsApi([
         aBoard({ name: 'Launch', icon: '🚀' }),
         aBoard({ name: 'Design', keyPrefix: 'DSG' })
@@ -553,7 +555,7 @@ describe('BoardsScreen', () => {
 
   it('closes the new board dialog on Cancel', async () => {
     const boardsApi = fakeBoardsApi()
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -569,7 +571,7 @@ describe('BoardsScreen', () => {
 
   it('creates a board in the language of the interface', async () => {
     const boardsApi = fakeBoardsApi()
-    renderRoute('/', { boardsApi, lang: 'fr' })
+    renderRoute('/boards', { boardsApi, lang: 'fr' })
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Créer un tableau' })
@@ -600,7 +602,7 @@ describe('BoardsScreen', () => {
       inbox: true,
       project: aProject({ personal: true })
     })
-    const { router } = renderRoute('/', {
+    const { router } = renderRoute('/boards', {
       boardsApi: fakeBoardsApi([inbox, aBoard({ name: 'Design' })]),
       lang: 'fr'
     })
@@ -626,7 +628,7 @@ describe('BoardsScreen', () => {
 
   it('suggests a key prefix from the name until one is typed', async () => {
     const boardsApi = fakeBoardsApi()
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -664,7 +666,7 @@ describe('BoardsScreen', () => {
 
   it('says when the key prefix is taken', async () => {
     const boardsApi = fakeBoardsApi([aBoard({ keyPrefix: 'DES' })])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -698,7 +700,7 @@ describe('BoardsScreen', () => {
 
   it('offers a free key prefix in place of a typed one that is taken', async () => {
     const boardsApi = fakeBoardsApi([aBoard({ keyPrefix: 'DES' })])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -738,7 +740,7 @@ describe('BoardsScreen', () => {
       aBoard({ keyPrefix: 'DES' }),
       aBoard({ keyPrefix: 'DES2' })
     ])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -774,7 +776,7 @@ describe('BoardsScreen', () => {
   })
 
   it('keeps Create disabled until the name has a character', async () => {
-    renderRoute('/')
+    renderRoute('/boards')
 
     fireEvent.click(
       await screen.findByRole('button', { name: /^Create a board/ })
@@ -795,7 +797,7 @@ describe('BoardsScreen', () => {
   it('edits the name and the icon of a board from the menu of its card', async () => {
     const board = aBoard({ name: 'Design', icon: '😀' })
     const boardsApi = fakeBoardsApi([board])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Options for Design' })
@@ -826,7 +828,7 @@ describe('BoardsScreen', () => {
   it('removes the icon of a board from the menu of its card', async () => {
     const board = aBoard({ name: 'Design', icon: '😀' })
     const boardsApi = fakeBoardsApi([board])
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Options for Design' })
@@ -869,7 +871,7 @@ describe('BoardsScreen', () => {
     }
 
     it('lists the late and today tasks above the boards, and opens them', async () => {
-      const { router } = renderRoute('/', {
+      const { router } = renderRoute('/boards', {
         boardsApi: fakeBoardsApi(boards())
       })
 
@@ -894,7 +896,7 @@ describe('BoardsScreen', () => {
 
     it('folds to its header line, remembered on this device', async () => {
       const boardsApi = fakeBoardsApi(boards())
-      const first = renderRoute('/', { boardsApi })
+      const first = renderRoute('/boards', { boardsApi })
 
       const header = await screen.findByRole('button', {
         name: /^Late 1, Today/,
@@ -907,7 +909,7 @@ describe('BoardsScreen', () => {
       expect(screen.getByText('Logo, and 1 more')).toBeVisible()
 
       first.unmount()
-      renderRoute('/', { boardsApi })
+      renderRoute('/boards', { boardsApi })
       expect(
         await screen.findByRole('button', {
           name: /^Late 1, Today/,
@@ -918,7 +920,7 @@ describe('BoardsScreen', () => {
 
     it('puts each task facts under its title on a phone', async () => {
       phoneScreen()
-      renderRoute('/', { boardsApi: fakeBoardsApi(boards()) })
+      renderRoute('/boards', { boardsApi: fakeBoardsApi(boards()) })
 
       const row = within(
         await screen.findByRole('listitem', { name: 'DES-1 Logo' })
@@ -932,7 +934,7 @@ describe('BoardsScreen', () => {
       design.tasks = [
         aTask(null, { key: 'DES-3', title: 'Flyer', dueDate: day(3) })
       ]
-      renderRoute('/', { boardsApi: fakeBoardsApi([design]) })
+      renderRoute('/boards', { boardsApi: fakeBoardsApi([design]) })
 
       await screen.findByRole('list', { name: 'Boards' })
       expect(screen.queryByRole('region', { name: /Late|Today/ })).toBeNull()
@@ -940,7 +942,7 @@ describe('BoardsScreen', () => {
   })
 
   it('gives a board one does not run a star and no menu', async () => {
-    renderRoute('/', {
+    renderRoute('/boards', {
       boardsApi: fakeBoardsApi([aBoard({ name: 'Design', role: 'editor' })])
     })
 

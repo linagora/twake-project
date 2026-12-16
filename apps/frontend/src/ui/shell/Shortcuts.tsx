@@ -23,7 +23,8 @@ import { isPaletteKey, shortcutLabel } from '@/ui/agenda/SearchPalette'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 const GO = {
-  b: { path: '/', label: 'boards.allBoards' },
+  h: { path: '/', label: 'home.title' },
+  b: { path: '/boards', label: 'boards.allBoards' },
   t: { path: '/today', label: 'agenda.today' },
   u: { path: '/upcoming', label: 'agenda.upcoming' },
   m: { path: '/mine', label: 'agenda.mine' },

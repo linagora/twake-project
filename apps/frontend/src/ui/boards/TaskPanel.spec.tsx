@@ -1024,7 +1024,7 @@ describe('TaskPanel', () => {
       await waitFor(() => {
         expect(
           crumbs.getAllByRole('link').map(link => link.getAttribute('href'))
-        ).toEqual(['/', `/boards/${board.id}`])
+        ).toEqual(['/boards', `/boards/${board.id}`])
       })
       expect(crumbs.getAllByRole('link')[0]).toContainElement(
         crumbs.getByTestId('board-icon')

@@ -633,3 +633,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the designs open the app on Home.
 - Scope: `ds/Home`, `HomeScreen`, the sidebar's `AppNav`, the routes. All boards stays at `/`; moving it is not part of this decision.
+
+## 2026-12-16, [UX] The app opens on Home, All boards moves to /boards
+
+- Decision: Home is at `/`, where the app opens and the app name leads; `/home` redirects there. All boards is at `/boards`: its sidebar entry, the `g b` shortcut, the boards crumb of every page, Not found's way back and leaving a board lead there. `g h` opens Home. In an embed, a board and its shelves still go back to the project's page.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the designs open the app on Home.
+- Scope: the routes, `AppShell`, `Shortcuts`, `Crumbs`, `BoardScreen`, `Archive`, `Problems`, `LeaveBoardDialog`, `HomeScreen`. Supersedes the line of the entry above that keeps All boards at `/`.

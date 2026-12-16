@@ -290,7 +290,7 @@ describe('the board hero', () => {
     const crumbs = within(
       hero.getByRole('navigation', { name: 'Where the page is' })
     )
-    expect(crumbs.getByRole('link', { name: 'All boards' })).toBeInTheDocument()
+    expect(crumbs.getByRole('link', { name: 'Marketing' })).toBeInTheDocument()
     expect(
       crumbs.getByRole('heading', { level: 1, name: 'Launch' })
     ).toHaveAttribute('aria-current', 'page')
@@ -322,8 +322,8 @@ describe('the board hero', () => {
       ).toHaveFocus()
     })
 
-    fireEvent.click(hero.getByRole('link', { name: 'All boards' }))
-    expect(router.state.location.pathname).toBe('/')
+    fireEvent.click(hero.getByRole('link', { name: 'Marketing' }))
+    expect(router.state.location.pathname).toBe('/boards')
   })
 
   it('tells a viewer their role on a phone, and lists the members', async () => {
@@ -370,7 +370,7 @@ describe('the board hero', () => {
     const boardsApi = fakeBoardsApi([board])
     boardsApi.getBoard.mockImplementation(() => new Promise(() => undefined))
     // Opened from the boards, whose list knows its name.
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
     fireEvent.click(await screen.findByRole('link', { name: 'Launch' }))
 
     const hero = within(await screen.findByTestId('board-hero'))
@@ -380,7 +380,10 @@ describe('the board hero', () => {
     expect(
       await crumbs.findByRole('heading', { level: 1, name: 'Launch' })
     ).toBeInTheDocument()
-    expect(crumbs.getByRole('link', { name: 'All boards' })).toBeInTheDocument()
+    expect(crumbs.getByRole('link', { name: 'Design' })).toHaveAttribute(
+      'href',
+      '/boards'
+    )
     expect(hero.getByTestId('board-icon')).toBeInTheDocument()
   })
 

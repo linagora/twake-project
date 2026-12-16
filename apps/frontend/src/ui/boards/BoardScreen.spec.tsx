@@ -90,7 +90,7 @@ describe('BoardScreen', () => {
     const board = designBoard()
     const boardsApi = fakeBoardsApi([board])
     boardsApi.getBoard.mockReturnValue(new Promise(() => undefined))
-    renderRoute('/', { boardsApi })
+    renderRoute('/boards', { boardsApi })
 
     fireEvent.click(await screen.findByRole('link', { name: /Design/ }))
 
@@ -105,7 +105,7 @@ describe('BoardScreen', () => {
     const project = within(breadcrumb).getByRole('link', {
       name: board.project.name
     })
-    expect(project).toHaveAttribute('href', '/')
+    expect(project).toHaveAttribute('href', '/boards')
     expect(within(project).getByTestId('board-icon')).toBeInTheDocument()
   })
 
@@ -730,7 +730,7 @@ describe('BoardScreen', () => {
       )
       expect(crumbs.getByRole('link', { name: 'Design' })).toHaveAttribute(
         'href',
-        '/'
+        '/boards'
       )
     })
   })
@@ -751,7 +751,7 @@ describe('BoardScreen', () => {
       within(
         screen.getByRole('navigation', { name: 'Where the page is' })
       ).getByRole('link', { name: 'All boards' })
-    ).toHaveAttribute('href', '/')
+    ).toHaveAttribute('href', '/boards')
   })
 
   describe('member stack', () => {
@@ -906,16 +906,13 @@ describe('BoardScreen', () => {
       await boardsApi.setFavorite(board.id, true)
       renderRoute(`/boards/${board.id}`, { boardsApi })
 
-      // The board is in the sidebar three times: under Boards, in the recent
-      // boards and in the favorites.
       const sidebarLinks = (name: string) =>
         within(screen.getByRole('complementary')).queryAllByRole('link', {
           name
         })
       await heading('Design')
-      fireEvent.click(screen.getByRole('button', { name: 'Unfold boards' }))
       await waitFor(() => {
-        expect(sidebarLinks('Design')).toHaveLength(3)
+        expect(sidebarLinks('Design')).toHaveLength(1)
       })
       fireEvent.click(screen.getByRole('button', { name: 'Board options' }))
       fireEvent.click(screen.getByRole('menuitem', { name: 'Rename board' }))
@@ -928,7 +925,7 @@ describe('BoardScreen', () => {
       expect(boardsApi.renameBoard).toHaveBeenCalledWith(board.id, 'Product')
       expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
       await waitFor(() => {
-        expect(sidebarLinks('Product')).toHaveLength(3)
+        expect(sidebarLinks('Product')).toHaveLength(1)
       })
       expect(sidebarLinks('Design')).toHaveLength(0)
     })

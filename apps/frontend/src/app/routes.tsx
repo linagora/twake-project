@@ -1,4 +1,4 @@
-import type { RouteObject } from 'react-router'
+import { Navigate, type RouteObject } from 'react-router'
 
 import { AgendaScreen, FilterScreen } from '@/ui/agenda/AgendaScreen'
 import { FiltersScreen } from '@/ui/agenda/FiltersScreen'
@@ -26,8 +26,9 @@ export const routes: RouteObject[] = [
       {
         errorElement: <CrashScreen />,
         children: [
-          { path: '/', element: <BoardsScreen /> },
-          { path: '/home', element: <HomeScreen /> },
+          { path: '/', element: <HomeScreen /> },
+          { path: '/home', element: <Navigate to="/" replace /> },
+          { path: '/boards', element: <BoardsScreen /> },
           { path: '/archives', element: <BoardsScreen shelf="archived" /> },
           { path: '/bin', element: <BinScreen /> },
           { path: '/boards/:boardId', element: <BoardScreen /> },

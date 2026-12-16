@@ -94,9 +94,7 @@ export function AppShell(): ReactElement {
   const { pathname, key } = useLocation()
   // Home lists the person's own tasks, as My tasks does.
   const agenda =
-    pathname === '/home'
-      ? 'mine'
-      : AGENDAS.find(view => pathname === `/${view}`)
+    pathname === '/' ? 'mine' : AGENDAS.find(view => pathname === `/${view}`)
   const startNewTask = (): void => {
     openNewTask(agenda && agendaPreset(agenda))
   }
@@ -146,9 +144,9 @@ export function AppShell(): ReactElement {
       fab={
         // The boards page's one action is a new board.
         <PhoneFab
-          label={t(pathname === '/' ? 'newBoard.title' : 'newTask.open')}
+          label={t(pathname === '/boards' ? 'newBoard.title' : 'newTask.open')}
           onClick={() => {
-            if (pathname === '/') setCreatingBoard(true)
+            if (pathname === '/boards') setCreatingBoard(true)
             else startNewTask()
           }}
         >
@@ -429,7 +427,7 @@ function useLitEntry(): {
   )
 
   return {
-    boards: pathname === '/',
+    boards: pathname === '/boards',
     archives: pathname === '/archives' || onArchived,
     board: onArchived ? null : boardId
   }
@@ -442,7 +440,7 @@ function AppNav({ boardsLit }: { boardsLit: boolean }): ReactElement {
 
   return (
     <SidebarNav aria-label={t('app.mainMenu')}>
-      <AppNavLink to="/home" icon={Home} label={t('home.title')} />
+      <AppNavLink to="/" icon={Home} label={t('home.title')} />
       <BoardsNav boardsLit={boardsLit} />
       <AppNavLink to="/today" icon={CalendarToday} label={t('agenda.today')} />
       <AppNavLink
@@ -566,7 +564,7 @@ function BoardsNav({ boardsLit }: { boardsLit: boolean }): ReactElement {
           />
         }
       >
-        <SidebarLink to="/" active={boardsLit}>
+        <SidebarLink to="/boards" active={boardsLit}>
           <NavIcon icon={BoardNavIcon} />
           <OneLineNavText>{t('boards.allBoards')}</OneLineNavText>
         </SidebarLink>

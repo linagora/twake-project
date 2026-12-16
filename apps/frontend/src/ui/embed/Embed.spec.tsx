@@ -105,8 +105,8 @@ describe('the embedded view', () => {
     })
 
     expect(
-      await screen.findByRole('link', { name: 'All boards' })
-    ).toBeInTheDocument()
+      await screen.findByRole('link', { name: 'Roadmap' })
+    ).toHaveAttribute('href', `/embed/projects/${roadmap.id}`)
   })
 
   it("refuses a board of another project, with a way back to the project's boards", async () => {
@@ -263,7 +263,7 @@ describe('the embedded view', () => {
   })
 
   it('opens a board inside the project embed and comes back', async () => {
-    const board = aBoard({ name: 'Roadmap', project: roadmap })
+    const board = aBoard({ name: 'Plan', project: roadmap })
     const { router } = renderRoute(`/embed/projects/${roadmap.id}`, {
       boardsApi: projectBoardsApi([
         board,
@@ -271,12 +271,12 @@ describe('the embedded view', () => {
       ])
     })
 
-    fireEvent.click(await screen.findByRole('link', { name: 'Roadmap' }))
+    fireEvent.click(await screen.findByRole('link', { name: 'Plan' }))
     expect(router.state.location.pathname).toBe(
       `/embed/projects/${roadmap.id}/boards/${board.id}`
     )
 
-    fireEvent.click(await screen.findByRole('link', { name: 'All boards' }))
+    fireEvent.click(await screen.findByRole('link', { name: 'Roadmap' }))
     expect(router.state.location.pathname).toBe(`/embed/projects/${roadmap.id}`)
   })
 

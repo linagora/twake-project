@@ -81,7 +81,7 @@ export function LeaveBoardDialog({
       onConfirm={() => {
         leave.mutate(self.userId, {
           onSuccess: () => {
-            void navigate('/', {
+            void navigate('/boards', {
               state: { left: board.name } satisfies LeftBoard
             })
           }

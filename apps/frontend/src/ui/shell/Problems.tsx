@@ -21,7 +21,7 @@ export function NotFoundScreen({
   const { t } = useI18n()
   const origin = useBoardsOrigin()
   useDocumentTitle(t('problems.notFound'))
-  const { to, label } = back ?? { to: '/', label: t('board.back') }
+  const { to, label } = back ?? { to: '/boards', label: t('board.back') }
   return (
     <PageMain>
       <PageCrumbs origin={origin} current={t('problems.notFound')} />
