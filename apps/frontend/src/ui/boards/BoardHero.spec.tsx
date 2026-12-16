@@ -274,7 +274,7 @@ describe('the board hero', () => {
     expect(within(hero).getByRole('button', { name: 'Filter' })).toBeDisabled()
   })
 
-  it('shows back, the board, its star, search and share on one line on a phone', async () => {
+  it('shows back, the board, share and its menu on a phone, the star and search in the menu', async () => {
     phoneScreen()
     const board = launchBoard()
     board.project = aProject({ name: 'Marketing' })
@@ -297,28 +297,25 @@ describe('the board hero', () => {
     const labels = hero
       .getAllByRole('button')
       .map(button => button.getAttribute('aria-label') ?? button.textContent)
-    expect(labels.slice(labels.indexOf('Add Launch to favorites'))).toEqual([
-      'Add Launch to favorites',
-      'Search the board',
+    expect(labels.slice(labels.indexOf('Share'))).toEqual([
       'Share',
       'Board options',
       '2 members',
-      'Kanban',
-      'List',
-      'Gantt',
-      'Calendar',
-      'Progress',
+      'Layout: Kanban',
       'Filter'
     ])
 
+    fireEvent.click(hero.getByRole('button', { name: 'Board options' }))
     fireEvent.click(
-      hero.getByRole('button', { name: 'Add Launch to favorites' })
+      await screen.findByRole('menuitem', { name: 'Add Launch to favorites' })
     )
+    fireEvent.click(hero.getByRole('button', { name: 'Board options' }))
     expect(
-      await hero.findByRole('button', { name: 'Remove Launch from favorites' })
+      await screen.findByRole('menuitem', {
+        name: 'Remove Launch from favorites'
+      })
     ).toBeInTheDocument()
-
-    fireEvent.click(hero.getByRole('button', { name: 'Search the board' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Search the board' }))
     await waitFor(() => {
       expect(
         screen.getByRole('textbox', { name: 'Filter by title or key' })
@@ -353,19 +350,18 @@ describe('the board hero', () => {
     ).toBeVisible()
   })
 
-  it('holds the place of the star on a phone until the boards list loads', async () => {
+  it('picks the layout from a menu on a phone', async () => {
     phoneScreen()
     const board = launchBoard()
-    const boardsApi = fakeBoardsApi([board])
-    boardsApi.listBoards.mockImplementation(() => new Promise(() => undefined))
-    renderRoute(`/boards/${board.id}`, { boardsApi })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
 
-    const search = await screen.findByRole('button', {
-      name: 'Search the board'
-    })
-    expect(search.parentElement?.previousElementSibling).toBe(
-      screen.getByTestId('board-star-placeholder')
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Layout: Kanban' })
     )
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'List' }))
+    expect(
+      await screen.findByRole('button', { name: 'Layout: List' })
+    ).toBeInTheDocument()
   })
 
   it('holds the place of the phone header while the board loads', async () => {

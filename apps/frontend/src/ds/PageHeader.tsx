@@ -8,7 +8,52 @@ import {
   type ButtonProps,
   type Theme
 } from '@linagora/twake-mui'
+import { Bottom } from '@linagora/twake-icons'
 import type { ReactElement, ReactNode } from 'react'
+
+import { Icon } from '@/ds/Icon'
+
+/** A phone's view picker: the view's icon and name, opening a menu. */
+export function ViewMenuButton({
+  icon,
+  label,
+  open,
+  onOpen,
+  children
+}: {
+  icon: ReactNode
+  /** What it picks, such as Layout. */
+  label: string
+  open: boolean
+  onOpen: (anchor: HTMLElement) => void
+  children: string
+}): ReactElement {
+  return (
+    <ButtonBase
+      aria-label={`${label}: ${children}`}
+      aria-haspopup="menu"
+      aria-expanded={open}
+      onClick={event => {
+        onOpen(event.currentTarget)
+      }}
+      sx={{
+        height: 36,
+        px: 1.25,
+        gap: 1,
+        borderRadius: 2,
+        bgcolor: 'background.default',
+        color: 'text.primary',
+        typography: 'body2'
+      }}
+    >
+      {icon}
+      {children}
+      <Box component="span" sx={{ display: 'flex', color: 'text.secondary' }}>
+        <Icon icon={Bottom} size={10} />
+      </Box>
+    </ButtonBase>
+  )
+}
 
 // The toggle shown told by a line and a weight, not by its ground alone
 const markedInHighContrast = (theme: Theme) => ({

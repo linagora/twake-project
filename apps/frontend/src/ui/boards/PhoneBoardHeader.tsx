@@ -1,7 +1,6 @@
-import { Left, Magnifier } from '@linagora/twake-icons'
+import { Left } from '@linagora/twake-icons'
 import {
   IconButton,
-  Skeleton,
   Tooltip,
   useMediaQuery,
   useTheme
@@ -16,8 +15,6 @@ import type { Board, BoardSummary } from '@/domain/board'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { useBoardName, useBoardSubtitle } from '@/ui/boards/BoardsScreen'
 import type { Origin } from '@/ui/boards/Crumbs'
-import { FavoriteButton } from '@/ui/boards/FavoriteButton'
-import { useBoards } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 type TitledBoard = Board | BoardSummary
@@ -104,50 +101,5 @@ function KnownTitle({
       subtitle={useBoardSubtitle(board)}
       heading={heading}
     />
-  )
-}
-
-/** The star and the search, before Share. */
-export function PhoneBoardActions({
-  board,
-  searchable,
-  onSearch
-}: {
-  board: Board
-  searchable: boolean
-  onSearch: () => void
-}): ReactElement {
-  const { t } = useI18n()
-  const name = useBoardName()(board)
-  // Only the boards list knows the star: its place is held until it loads.
-  const boards = useBoards()
-  const summary = boards.data?.find(each => each.id === board.id)
-  return (
-    <>
-      {summary ? (
-        <FavoriteButton board={summary} name={name} />
-      ) : (
-        boards.isPending && (
-          <Skeleton
-            data-testid="board-star-placeholder"
-            variant="circular"
-            width={30}
-            height={30}
-          />
-        )
-      )}
-      <Tooltip title={t('board.search')}>
-        <span>
-          <IconButton
-            size="small"
-            aria-label={t('board.search')}
-            disabled={!searchable}
-            onClick={onSearch}
-          >
-            <Icon icon={Magnifier} />
-          </IconButton>
-        </span>
-      </Tooltip>
-    </>
   )
 }

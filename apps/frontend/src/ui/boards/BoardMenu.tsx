@@ -7,9 +7,12 @@ import {
   FolderMoveto,
   List,
   Logout,
+  Magnifier,
   MosaicMin,
   Restore,
   Setting,
+  Star,
+  StarOutline,
   Trash,
   Upload
 } from '@linagora/twake-icons'
@@ -39,9 +42,12 @@ import { ImportDialog } from '@/ui/boards/ImportDialog'
 import { LeaveBoardDialog } from '@/ui/boards/LeaveBoardDialog'
 import { ManageBoardDialog } from '@/ui/boards/ManageBoard'
 import { NewBoardDialog } from '@/ui/boards/NewBoardDialog'
+import { useBoardName } from '@/ui/boards/BoardsScreen'
 import {
+  useBoards,
   useSetBoardArchived,
   useSetBoardTemplate,
+  useSetFavorite,
   useSetLayout
 } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -52,7 +58,9 @@ export function BoardMenu({
   cover,
   onOpenShelf,
   onMove,
-  onRename
+  onRename,
+  phone = false,
+  onSearch
 }: {
   board: Board
   /** Off in an embed, whose settings then have no cover to choose. */
@@ -60,8 +68,15 @@ export function BoardMenu({
   onOpenShelf: (shelf: Shelf) => void
   onMove?: (() => void) | undefined
   onRename?: (() => void) | undefined
+  /** A phone's header leaves the star and the search to the menu. */
+  phone?: boolean
+  /** Where the board can be searched, on a phone. */
+  onSearch?: (() => void) | undefined
 }): ReactElement {
   const { t } = useI18n()
+  const summary = useBoards().data?.find(each => each.id === board.id)
+  const setFavorite = useSetFavorite()
+  const name = useBoardName()(board)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   // The editor and the dialog open once the menu is gone, which gives the focus
   // back to its button first: the editor would lose the focus and close at once
@@ -73,6 +88,7 @@ export function BoardMenu({
     | 'copy'
     | 'leave'
     | 'manage'
+    | 'search'
     | null
   >(null)
   const [managing, setManaging] = useState(false)
@@ -140,12 +156,33 @@ export function BoardMenu({
               if (next === 'copy') setCopying(true)
               if (next === 'leave') setLeaving(true)
               if (next === 'manage') setManaging(true)
+              if (next === 'search') onSearch?.()
             }
           }
         }}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
+        {phone &&
+          summary &&
+          item(
+            summary.favorite ? Star : StarOutline,
+            t(summary.favorite ? 'boards.unstar' : 'boards.star', { name }),
+            () => {
+              setFavorite.mutate({
+                boardId: board.id,
+                favorite: !summary.favorite
+              })
+            }
+          )}
+        {phone &&
+          onSearch &&
+          item(Magnifier, t('board.search'), () => {
+            setNext('search')
+          })}
+        {phone && (summary !== undefined || onSearch !== undefined) && (
+          <Divider />
+        )}
         {isManageable(board) &&
           item(Setting, t('manage.button'), () => {
             setNext('manage')

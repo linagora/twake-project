@@ -6,6 +6,7 @@ import {
   CountUp,
   HeroStat,
   HeroStats,
+  PhoneProgressCard,
   ProgressSegments
 } from '@/ds/HeroNumbers'
 import { shortDay } from '@/ui/boards/dueLabel'
@@ -81,6 +82,29 @@ export function HeroNumbers({
         )}
       </HeroStats>
     </>
+  )
+}
+
+export function PhoneNumbers({
+  numbers
+}: {
+  numbers: BoardNumbers
+}): ReactElement {
+  const { t } = useI18n()
+  const { donePercent, formatPercent } = useShares(numbers)
+  return (
+    <PhoneProgressCard
+      done={t('hero.donePercent', { percent: formatPercent(donePercent) })}
+      bar={<Progress numbers={numbers} />}
+      late={
+        numbers.late > 0 && (
+          <AlertCount
+            value={numbers.late}
+            label={t('hero.late', { smart_count: numbers.late })}
+          />
+        )
+      }
+    />
   )
 }
 
