@@ -1425,5 +1425,16 @@
   },
   "ActionsBar": {
     "selected_light": "%{smart_count} ausgewählt"
+  },
+  "home": {
+    "title": "Start",
+    "greeting": "Hallo, %{name}",
+    "greetingAnonymous": "Hallo",
+    "counts": "Ihre Aufgaben auf einen Blick",
+    "dueToday": "Heute fällig",
+    "assigned": "Ihnen zugewiesen",
+    "waiting": "Wartet auf andere",
+    "upNext": "Als Nächstes für Sie",
+    "activity": "Letzte Aktivität"
   }
 }

@@ -1425,5 +1425,16 @@
   },
   "ActionsBar": {
     "selected_light": "Выбрана %{smart_count} |||| Выбрано %{smart_count} |||| Выбрано %{smart_count}"
+  },
+  "home": {
+    "title": "Главная",
+    "greeting": "Здравствуйте, %{name}",
+    "greetingAnonymous": "Здравствуйте",
+    "counts": "Ваши задачи вкратце",
+    "dueToday": "На сегодня",
+    "assigned": "Назначены вам",
+    "waiting": "Ждут других",
+    "upNext": "Дальше для вас",
+    "activity": "Последние события"
   }
 }

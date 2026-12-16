@@ -1425,5 +1425,16 @@
   },
   "ActionsBar": {
     "selected_light": "%{smart_count} selected"
+  },
+  "home": {
+    "title": "Home",
+    "greeting": "Hello, %{name}",
+    "greetingAnonymous": "Hello",
+    "counts": "Your tasks at a glance",
+    "dueToday": "Due today",
+    "assigned": "Assigned to you",
+    "waiting": "Waiting on others",
+    "upNext": "Up next for you",
+    "activity": "Recent activity"
   }
 }
