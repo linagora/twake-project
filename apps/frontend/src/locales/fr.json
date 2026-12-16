@@ -989,6 +989,15 @@
     "emptyHint": "Suivez une tâche pour être informé ici de ses changements.",
     "loadFailed": "Impossible de charger les notifications.",
     "markAllRead": "Tout marquer comme lu",
+    "filters": "Afficher",
+    "filter": {
+      "all": "Toutes",
+      "mentions": "Mentions",
+      "assigned": "Assignées à moi",
+      "unread": "Non lues"
+    },
+    "reply": "Répondre",
+    "openTask": "Ouvrir la tâche",
     "follow": "Suivre",
     "followingTask": "Suivi",
     "unfollow": "Ne plus suivre",
@@ -1002,7 +1011,8 @@
     "sentence": {
       "assigned": "%{actor} vous a assigné(e)",
       "unassigned": "%{actor} vous a retiré(e)",
-      "mentioned": "%{actor} vous a mentionné(e)"
+      "mentioned": "%{actor} vous a mentionné(e)",
+      "commented": "%{actor} a commenté"
     },
     "justNow": "À l’instant",
     "minutesAgo": "il y a %{smart_count} min",

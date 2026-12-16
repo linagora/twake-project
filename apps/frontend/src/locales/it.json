@@ -989,6 +989,15 @@
     "emptyHint": "Segui un’attività per ricevere qui le sue modifiche.",
     "loadFailed": "Impossibile caricare le notifiche.",
     "markAllRead": "Segna tutte come lette",
+    "filters": "Mostra",
+    "filter": {
+      "all": "Tutte",
+      "mentions": "Menzioni",
+      "assigned": "Assegnate a me",
+      "unread": "Non lette"
+    },
+    "reply": "Rispondi",
+    "openTask": "Apri l’attività",
     "follow": "Segui",
     "followingTask": "Seguita",
     "unfollow": "Non seguire più",
@@ -1002,7 +1011,8 @@
     "sentence": {
       "assigned": "%{actor} ti ha assegnato",
       "unassigned": "%{actor} ha rimosso la tua assegnazione",
-      "mentioned": "%{actor} ti ha menzionato"
+      "mentioned": "%{actor} ti ha menzionato",
+      "commented": "%{actor} ha commentato"
     },
     "justNow": "Proprio ora",
     "minutesAgo": "%{smart_count} min fa",

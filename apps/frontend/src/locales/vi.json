@@ -989,6 +989,15 @@
     "emptyHint": "Theo dõi một công việc để nhận thông báo về thay đổi tại đây.",
     "loadFailed": "Không thể tải thông báo.",
     "markAllRead": "Đánh dấu tất cả là đã đọc",
+    "filters": "Hiển thị",
+    "filter": {
+      "all": "Tất cả",
+      "mentions": "Lượt nhắc",
+      "assigned": "Giao cho tôi",
+      "unread": "Chưa đọc"
+    },
+    "reply": "Trả lời",
+    "openTask": "Mở công việc",
     "follow": "Theo dõi",
     "followingTask": "Đang theo dõi",
     "unfollow": "Bỏ theo dõi",
@@ -1002,7 +1011,8 @@
     "sentence": {
       "assigned": "%{actor} đã giao cho bạn",
       "unassigned": "%{actor} đã bỏ giao bạn",
-      "mentioned": "%{actor} đã nhắc đến bạn"
+      "mentioned": "%{actor} đã nhắc đến bạn",
+      "commented": "%{actor} đã bình luận"
     },
     "justNow": "Vừa xong",
     "minutesAgo": "%{smart_count} phút trước",

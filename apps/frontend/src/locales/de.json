@@ -989,6 +989,15 @@
     "emptyHint": "Folgen Sie einer Aufgabe, um hier über ihre Änderungen informiert zu werden.",
     "loadFailed": "Die Benachrichtigungen konnten nicht geladen werden.",
     "markAllRead": "Alle als gelesen markieren",
+    "filters": "Anzeigen",
+    "filter": {
+      "all": "Alle",
+      "mentions": "Erwähnungen",
+      "assigned": "Mir zugewiesen",
+      "unread": "Ungelesen"
+    },
+    "reply": "Antworten",
+    "openTask": "Aufgabe öffnen",
     "follow": "Folgen",
     "followingTask": "Gefolgt",
     "unfollow": "Nicht mehr folgen",
@@ -1002,7 +1011,8 @@
     "sentence": {
       "assigned": "%{actor} hat Sie zugewiesen",
       "unassigned": "%{actor} hat Ihre Zuweisung aufgehoben",
-      "mentioned": "%{actor} hat Sie erwähnt"
+      "mentioned": "%{actor} hat Sie erwähnt",
+      "commented": "%{actor} hat kommentiert"
     },
     "justNow": "Gerade eben",
     "minutesAgo": "vor %{smart_count} Min.",

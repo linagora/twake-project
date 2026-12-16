@@ -989,6 +989,15 @@
     "emptyHint": "Follow a task to hear about its changes here.",
     "loadFailed": "Couldn’t load notifications.",
     "markAllRead": "Mark all as read",
+    "filters": "Show",
+    "filter": {
+      "all": "All",
+      "mentions": "Mentions",
+      "assigned": "Assigned to me",
+      "unread": "Unread"
+    },
+    "reply": "Reply",
+    "openTask": "Open task",
     "follow": "Follow",
     "followingTask": "Following",
     "unfollow": "Unfollow",
@@ -1002,7 +1011,8 @@
     "sentence": {
       "assigned": "%{actor} assigned you",
       "unassigned": "%{actor} unassigned you",
-      "mentioned": "%{actor} mentioned you"
+      "mentioned": "%{actor} mentioned you",
+      "commented": "%{actor} commented"
     },
     "justNow": "Just now",
     "minutesAgo": "%{smart_count} min ago",
