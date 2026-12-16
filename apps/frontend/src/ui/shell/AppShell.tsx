@@ -48,16 +48,14 @@ import {
 import {
   AccountCard,
   AppFrame,
-  BrandMark,
   CountBadge,
   OneLineNavText,
   SidebarButton,
   SidebarNav,
   SidebarSection,
-  SidebarShelves,
-  TopBar,
-  TopBarSearch
+  SidebarShelves
 } from '@/ds/AppFrame'
+import { BrandMark, TopBar, TopBarSearch } from '@/ds/TopBar'
 import { AddButton } from '@/ds/AddButton'
 import { SearchButton } from '@/ds/SearchBar'
 import { useContrast } from '@/ds/contrast'
@@ -67,7 +65,6 @@ import {
   DrawerTitle,
   MenuButton,
   PhoneFab,
-  SearchRow,
   useNarrowScreen
 } from '@/ds/PhoneShell'
 import { FoldingNavItem, SubNavItem } from '@/ds/SidebarNavItems'
@@ -243,7 +240,7 @@ function Header({
 
   if (narrow && onResults) return <PhoneSearchBar inputRef={phoneField} />
 
-  // Phones open the menu beside it, on a row of their own under the bar.
+  // Phones open the menu beside it.
   const search = (
     <TopBarSearch>
       <MenuButton />
@@ -257,10 +254,12 @@ function Header({
   )
 
   // The platform bar holds the account.
-  const bar = sdk ? (
+  return sdk ? (
     <PlatformBar
       sdk={sdk}
-      slots={narrow ? {} : { search: <div className="u-mh-2">{search}</div> }}
+      slots={{
+        search: narrow ? search : <div className="u-mh-2">{search}</div>
+      }}
     />
   ) : (
     <TopBar>
@@ -272,18 +271,9 @@ function Header({
       >
         <BrandMark name={t('app.name')} />
       </Link>
-      {narrow ? <span className="u-flex-grow-1" /> : search}
+      {search}
       <AccountMenu onHelp={onHelp} />
     </TopBar>
-  )
-
-  return narrow ? (
-    <>
-      {bar}
-      <SearchRow>{search}</SearchRow>
-    </>
-  ) : (
-    bar
   )
 }
 

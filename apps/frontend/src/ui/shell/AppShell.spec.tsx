@@ -639,17 +639,14 @@ describe('AppShell', () => {
       vi.unstubAllGlobals()
     })
 
-    it('puts the menu and the search on their own row, under the platform bar', async () => {
+    it('puts the menu and the search in the platform bar, on one row', async () => {
       const session = fakeSession(() => Promise.resolve(fakeUser('id-token')))
       renderRoute('/', { session, boardsApi: fakeBoardsApi() })
 
       const bar = within(await screen.findByRole('banner'))
-      expect(bar.getByText('Twake Project')).toBeInTheDocument()
-      expect(bar.queryByRole('button', { name: 'Search' })).toBe(null)
-      expect(bar.queryByRole('button', { name: 'Main menu' })).toBe(null)
-      const search = screen.getByRole('button', { name: 'Search' })
+      const search = bar.getByRole('button', { name: 'Search' })
       expect(search.parentElement).toContainElement(
-        screen.getByRole('button', { name: 'Main menu' })
+        bar.getByRole('button', { name: 'Main menu' })
       )
     })
 

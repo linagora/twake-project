@@ -214,6 +214,7 @@
     "create": "Tạo",
     "recent": "Gần đây",
     "forYou": "%{smart_count} cho bạn",
+    "dueToday": "%{smart_count} công việc cần bạn hôm nay",
     "fold": "Thu gọn các bảng",
     "unfold": "Mở rộng các bảng",
     "favorites": "Yêu thích",

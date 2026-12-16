@@ -214,6 +214,7 @@
     "create": "Create",
     "recent": "Recent",
     "forYou": "%{smart_count} for you",
+    "dueToday": "1 task needs you today |||| %{smart_count} tasks need you today",
     "fold": "Fold boards",
     "unfold": "Unfold boards",
     "favorites": "Favorites",

@@ -56,24 +56,16 @@ export function MenuButton(): ReactElement | null {
       }}
       sx={{
         flex: 'none',
-        width: 44,
-        height: 44,
-        color: 'text.secondary',
-        bgcolor: 'action.hover'
+        width: 40,
+        height: 40,
+        color: 'text.primary',
+        bgcolor: 'background.default'
       }}
     >
-      <Icon icon={Burger} size={20} />
+      <Icon icon={Burger} size={16} />
     </IconButton>
   )
 }
-
-// Below lg, the menu and the search under the bar, at the page's margins.
-export const SearchRow = styled('div')(({ theme }) => ({
-  display: 'flex',
-  flex: '0 0 auto',
-  padding: theme.spacing(2, 2, 1),
-  backgroundColor: theme.vars.palette.background.paper
-}))
 
 /** Below lg, the search in place of the top bar: back, then the field. */
 export function PhoneSearchHeader({

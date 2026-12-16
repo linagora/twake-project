@@ -109,7 +109,7 @@ function Row({
       priority={
         task.priority !== null && <PriorityChip priority={task.priority} />
       }
-      due={<DueChip task={task} />}
+      due={<DueChip task={task} todayWord />}
       people={
         task.assignees.length > 0 && <Assignees people={task.assignees} />
       }

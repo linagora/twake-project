@@ -214,6 +214,7 @@
     "create": "Erstellen",
     "recent": "Zuletzt geöffnet",
     "forYou": "%{smart_count} für Sie",
+    "dueToday": "1 Aufgabe wartet heute auf Sie |||| %{smart_count} Aufgaben warten heute auf Sie",
     "fold": "Boards einklappen",
     "unfold": "Boards ausklappen",
     "favorites": "Favoriten",
