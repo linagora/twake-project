@@ -24,7 +24,7 @@ import { LabelChip } from '@/ds/Columns'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { HeaderToggleGroup, ToggleLabel } from '@/ds/PageHeader'
+import { HeaderToggleGroup, PageMain, ToggleLabel } from '@/ds/PageHeader'
 import { ShelfHeader, ShelfList, ShelfRow, ShelfWhen } from '@/ds/ShelfList'
 import { Toast } from '@/ds/Toast'
 import { isAdmin, isEditable, type Board, type Task } from '@/domain/board'
@@ -184,9 +184,10 @@ export function ShelfScreen({
   const origin = shown?.archived && !flush ? archivesOrigin : boardsOrigin
   const boardStep = { to: '..', label: shown?.name ?? '…', relative: true }
   useDocumentTitle(shown ? `${title} - ${shown.name}` : null)
+  const Main = flush ? 'main' : PageMain
 
   return (
-    <main className={flush ? undefined : 'u-ph-2 u-pt-half u-pb-2'}>
+    <Main>
       <PageCrumbs
         origin={origin}
         steps={[boardStep]}
@@ -214,7 +215,7 @@ export function ShelfScreen({
           </BoardStepsContext>
         </OriginContext>
       )}
-    </main>
+    </Main>
   )
 }
 

@@ -39,22 +39,22 @@ import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Highlight } from '@/ds/Highlight'
 import { Icon } from '@/ds/Icon'
-import { ViewToggleGroup } from '@/ds/PageHeader'
-import { TaskGroup, TaskRow } from '@/ds/TaskList'
 import {
-  BoardChip,
-  StatCards,
-  TaskTable,
-  TaskTableGroup,
-  TaskTableRow
-} from '@/ds/TaskTable'
+  PageMain,
+  SegmentedToggleGroup,
+  ViewToggleGroup
+} from '@/ds/PageHeader'
+import { useNarrowScreen } from '@/ds/PhoneShell'
+import { TaskGroup, TaskRow } from '@/ds/TaskList'
+import { StatCards } from '@/ds/StatCards'
+import { TaskTable, TaskTableGroup, TaskTableRow } from '@/ds/TaskTable'
 import {
   AgendaTaskPanel,
   useAgendaPanels,
   type AgendaPanels
 } from '@/ui/agenda/AgendaTaskPanel'
 import { useFilterBoards } from '@/ui/agenda/filterBoards'
-import { QuickActions } from '@/ui/agenda/QuickActions'
+import { QuickActions, QuickComplete } from '@/ui/agenda/QuickActions'
 import { FilterForm } from '@/ui/agenda/FiltersScreen'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { OriginContext, PageCrumbs, type Origin } from '@/ui/boards/Crumbs'
@@ -429,15 +429,17 @@ export function AgendaScreen(
   const [span, setSpan] = useUpcomingSpan()
   const agenda = useAgenda(view, span)
   const title = 'title' in props ? props.title : t(`agenda.${props.view}`)
+  // A phone creates tasks from its floating button.
+  const phone = useNarrowScreen()
   const actions =
     'actions' in props ? (
       props.actions
     ) : view === 'mine' ? (
-      <NewTaskButton view={view} />
+      !phone && <NewTaskButton view={view} />
     ) : view === 'upcoming' ? (
       <>
-        <SpanToggle value={span} onChange={setSpan} />
-        <NewTaskButton view={view} />
+        <SpanToggle value={span} onChange={setSpan} fill={phone} />
+        {!phone && <NewTaskButton view={view} />}
       </>
     ) : undefined
   const form = 'form' in props ? props.form : undefined
@@ -457,7 +459,7 @@ export function AgendaScreen(
 
   return (
     <OriginContext value={origin}>
-      <main className="u-ph-2 u-pt-half u-pb-2">
+      <PageMain>
         <PageCrumbs
           origin={origin}
           current={'origin' in props ? title || '…' : undefined}
@@ -501,7 +503,7 @@ export function AgendaScreen(
               }
             />
           ))}
-      </main>
+      </PageMain>
     </OriginContext>
   )
 }
@@ -548,14 +550,18 @@ function NewTaskButton({
 
 function SpanToggle({
   value,
-  onChange
+  onChange,
+  fill
 }: {
   value: UpcomingSpan
   onChange: (span: UpcomingSpan) => void
+  /** Across the page, in equal parts. */
+  fill: boolean
 }): ReactElement {
   const { t } = useI18n()
+  const Group = fill ? SegmentedToggleGroup : ViewToggleGroup
   return (
-    <ViewToggleGroup
+    <Group
       exclusive
       size="small"
       value={value}
@@ -569,7 +575,7 @@ function SpanToggle({
           {t('agenda.days', { smart_count: span })}
         </ToggleButton>
       ))}
-    </ViewToggleGroup>
+    </Group>
   )
 }
 
@@ -813,22 +819,21 @@ const TableRow = memo(function TableRow({
             {task.title}
           </Link>
           {open && <AgendaTaskPanel task={task} />}
-          {task.parentTitle && (
-            <Typography variant="caption" color="textSecondary" noWrap>
-              {t('agenda.subtaskOf', { title: task.parentTitle })}
-            </Typography>
-          )}
-          {task.labels.map(label => (
-            <LabelChip key={label.id} name={label.name} color={label.color} />
-          ))}
         </>
       }
-      taskKey={task.key}
-      board={
-        <BoardChip
-          name={boardName({ id: task.boardId, name: task.boardName })}
-        />
+      note={
+        task.parentTitle && (
+          <Typography variant="caption" color="textSecondary" noWrap>
+            {t('agenda.subtaskOf', { title: task.parentTitle })}
+          </Typography>
+        )
       }
+      labels={task.labels.map(label => (
+        <LabelChip key={label.id} name={label.name} color={label.color} />
+      ))}
+      lead={<QuickComplete task={task} />}
+      taskKey={task.key}
+      board={boardName({ id: task.boardId, name: task.boardName })}
       subtasks={
         task.subtasks && (
           <MetaChip
@@ -872,6 +877,8 @@ function MyTasks({
   const byDue = useByDue()
   const byBoard = useByBoard()
   const byPriority = useByPriority()
+  const phone = useNarrowScreen()
+  const GroupingToggle = phone ? SegmentedToggleGroup : ViewToggleGroup
   const open = tasks.filter(isOpen)
   const completed = tasks.length - open.length
   const late = open.filter(task => isLate(task, today)).length
@@ -889,7 +896,11 @@ function MyTasks({
         label={t('agenda.stats')}
         stats={[
           { label: t('agenda.statOpen'), value: open.length - late },
-          { label: t('agenda.statLate'), value: late },
+          {
+            label: t('agenda.statLate'),
+            value: late,
+            tone: late > 0 ? 'error' : undefined
+          },
           {
             label: t('agenda.statToday'),
             value: open.filter(task => task.dueDate === today).length
@@ -906,16 +917,16 @@ function MyTasks({
         ]}
       />
       <div className="u-flex u-flex-wrap u-flex-items-center u-flex-justify-between u-mb-1">
-        <div className="u-flex u-flex-items-center">
+        <div className={`u-flex u-flex-items-center${phone ? ' u-w-100' : ''}`}>
           <Typography
             id="mine-grouping"
             variant="caption"
             color="textSecondary"
-            className="u-mr-1"
+            className="u-mr-1 u-flex-shrink-0"
           >
             {t('agenda.groupBy')}
           </Typography>
-          <ViewToggleGroup
+          <GroupingToggle
             exclusive
             size="small"
             value={grouping}
@@ -929,7 +940,7 @@ function MyTasks({
                 {t(`agenda.grouping.${each}`)}
               </ToggleButton>
             ))}
-          </ViewToggleGroup>
+          </GroupingToggle>
         </div>
         <FormControlLabel
           control={

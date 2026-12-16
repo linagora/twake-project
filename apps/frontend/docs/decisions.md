@@ -556,3 +556,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, 2026-12-16; applied by agent
 - Why: at 16px it drew more attention than Create, the sidebar's main action.
 - Scope: `ds/AddButton` `dense`, `BoardsNav`.
+
+## 2026-12-16, [UI] Today, Future and My tasks follow the phone design
+
+- Decision: in a narrow table, each group is a bordered card, and each task leads with a circle that marks it done, then its title, a "KEY · Board" line and a row of its labels, priority, due date and sub-tasks, its people at the end of the first line. Wide tables keep their columns. Future's spans and My tasks' grouping are a segmented control across the page below lg, where New task gives way to the floating button. My tasks' four counts stay on one row, the late one in red. The pages' content lines up with their title, 16px in, below sm.
+- Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
+- Why: the rows read as a desktop table squeezed to a phone's width, and the page's content sat further in than its title.
+- Scope: `ds/TaskTable` (`TaskTableRow`, `TaskTableGroup`, `CompleteCircle`), `ds/StatCards`, `ds/PageHeader` `PageMain` and `SegmentedToggleGroup`, `AgendaScreen`, `QuickComplete`; `PageMain` also in Search, Notifications, Archives and Not found.

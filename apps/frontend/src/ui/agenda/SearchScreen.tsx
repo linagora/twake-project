@@ -18,6 +18,7 @@ import type { BoardSummary } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { fold, Highlight } from '@/ds/Highlight'
+import { PageMain } from '@/ds/PageHeader'
 import { PhoneSearchHeader, useNarrowScreen } from '@/ds/PhoneShell'
 import { SearchBar } from '@/ds/SearchBar'
 import { TaskGroup, TaskRow } from '@/ds/TaskList'
@@ -237,7 +238,7 @@ export function SearchScreen(): ReactElement {
 
   return (
     <OriginContext value={origin}>
-      <main className="u-ph-2 u-pt-half u-pb-2">
+      <PageMain>
         {narrow ? (
           <>
             <h1 className="u-visuallyhidden">{t('search.label')}</h1>
@@ -280,7 +281,7 @@ export function SearchScreen(): ReactElement {
             highlight={text}
           />
         )}
-      </main>
+      </PageMain>
     </OriginContext>
   )
 }

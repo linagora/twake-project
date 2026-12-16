@@ -18,6 +18,7 @@ import emptyBell from '@/assets/notifications-empty.svg'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { ListSection } from '@/ds/ListView'
+import { PageMain } from '@/ds/PageHeader'
 import {
   NotificationList,
   NotificationRow,
@@ -165,7 +166,7 @@ export function NotificationsScreen(): ReactElement {
   ]
 
   return (
-    <main className="u-ph-2 u-pt-half u-pb-2">
+    <PageMain>
       <PageCrumbs
         origin={{
           icon: Bell,
@@ -319,6 +320,6 @@ export function NotificationsScreen(): ReactElement {
             )
         )}
       </NotificationList>
-    </main>
+    </PageMain>
   )
 }

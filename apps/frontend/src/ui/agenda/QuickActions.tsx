@@ -7,6 +7,7 @@ import { ApiError, type AgendaTask } from '@/application/boards'
 import { addDays, reschedule } from '@/application/reschedule'
 import { isEditable } from '@/domain/board'
 import { Icon, type IconProps } from '@/ds/Icon'
+import { CompleteCircle } from '@/ds/TaskTable'
 import { useBoardsApi } from '@/ui/boards/BoardsApiProvider'
 import { localToday } from '@/ui/boards/dueLabel'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -59,6 +60,29 @@ function useQuickAction(task: AgendaTask) {
       void queryClient.invalidateQueries({ queryKey: keys.board(boardId) })
     }
   })
+}
+
+/** The circle that completes the task, where its board can be edited. */
+export function QuickComplete({
+  task
+}: {
+  task: AgendaTask
+}): ReactElement | null {
+  const { t } = useI18n()
+  const summary = useBoards().data?.find(each => each.id === task.boardId)
+  const quick = useQuickAction(task)
+  if (summary === undefined || !isEditable(summary)) return null
+  const done = task.completedAt !== null
+  return (
+    <CompleteCircle
+      label={t('agenda.complete')}
+      checked={done || quick.isPending}
+      disabled={done || quick.isPending}
+      onChange={() => {
+        quick.mutate({ kind: 'complete' })
+      }}
+    />
+  )
 }
 
 /** Done, a day later, or today when late, without opening the task. */
