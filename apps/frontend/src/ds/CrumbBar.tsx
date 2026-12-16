@@ -117,3 +117,10 @@ export const CrumbStep = styled(Link)({
   display: 'block',
   fontWeight: 400
 }) as typeof Link
+
+// A first step with a tile before its name, as a board's project.
+export const CrumbBadgeStep = styled(CrumbStep)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1)
+})) as typeof Link

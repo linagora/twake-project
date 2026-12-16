@@ -101,9 +101,12 @@ describe('BoardScreen', () => {
       within(breadcrumb).getByRole('heading', { level: 1, name: 'Design' })
     ).toBeInTheDocument()
     expect(within(breadcrumb).queryByText('…')).toBe(null)
-    const boards = within(breadcrumb).getByRole('link', { name: 'All boards' })
-    expect(boards).toHaveTextContent(/^$/)
-    expect(boards.querySelector('svg')).not.toBe(null)
+    // Its project, with the project's tile, leads back to the boards.
+    const project = within(breadcrumb).getByRole('link', {
+      name: board.project.name
+    })
+    expect(project).toHaveAttribute('href', '/')
+    expect(within(project).getByTestId('board-icon')).toBeInTheDocument()
   })
 
   it('starts the breadcrumb of an archived board from the Archives', async () => {
@@ -720,13 +723,16 @@ describe('BoardScreen', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Design' })
     ).toHaveAttribute('aria-current', 'page')
-    const crumbs = within(
-      screen.getByRole('navigation', { name: 'Where the page is' })
-    )
-    expect(crumbs.getByRole('link', { name: 'All boards' })).toHaveAttribute(
-      'href',
-      '/'
-    )
+    // The board's project starts the breadcrumb, a link to all boards.
+    await waitFor(() => {
+      const crumbs = within(
+        screen.getByRole('navigation', { name: 'Where the page is' })
+      )
+      expect(crumbs.getByRole('link', { name: 'Design' })).toHaveAttribute(
+        'href',
+        '/'
+      )
+    })
   })
 
   it('says when the board does not exist', async () => {

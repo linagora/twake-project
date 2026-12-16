@@ -88,24 +88,29 @@ export const HeaderToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
 // Icons alone, as the list and grid switch of Twake Drive: the one shown on
 // a grey ground, the others paler. twake-mui does the reverse, greying the
 // others and colouring the icon shown, hence the doubled class.
+// A segmented track, the current view raised on it, as on the designs.
 export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
-  gap: theme.spacing(1.5),
+  gap: 2,
+  padding: 2,
+  borderRadius: 100,
+  backgroundColor: theme.vars.palette.background.default,
   '&& .MuiToggleButton-root': {
-    height: 30,
-    minWidth: 36,
+    height: 32,
+    minWidth: 40,
     margin: 0,
-    padding: theme.spacing(0, 1.25),
+    padding: 0,
     border: 0,
-    borderRadius: 6,
+    borderRadius: 100,
     color: theme.vars.palette.text.secondary,
     backgroundColor: 'transparent',
-    '& svg': { color: 'inherit' },
+    '& svg': { color: 'inherit', width: 18, height: 18 },
     '&:hover': { backgroundColor: theme.vars.palette.action.hover }
   },
   '&& .MuiToggleButton-root.Mui-selected': {
     color: theme.vars.palette.text.primary,
-    backgroundColor: theme.vars.palette.action.selected,
-    '&:hover': { backgroundColor: theme.vars.palette.action.focus }
+    backgroundColor: theme.vars.palette.background.paper,
+    boxShadow: '0 1px 4px rgba(28,27,31,.16)',
+    '&:hover': { backgroundColor: theme.vars.palette.background.paper }
   },
   ...markedInHighContrast(theme)
 }))

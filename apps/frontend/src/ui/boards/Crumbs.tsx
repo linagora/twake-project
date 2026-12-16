@@ -3,7 +3,13 @@ import { IconButton, Tooltip, Typography } from '@linagora/twake-mui'
 import { createContext, type ReactElement, type ReactNode } from 'react'
 import { Link as RouterLink } from 'react-router'
 
-import { CrumbRow, CrumbSlot, CrumbStep, CrumbTrail } from '@/ds/CrumbBar'
+import {
+  CrumbBadgeStep,
+  CrumbRow,
+  CrumbSlot,
+  CrumbStep,
+  CrumbTrail
+} from '@/ds/CrumbBar'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { CutTooltip } from '@/ds/CutTooltip'
 import { Icon, type IconProps } from '@/ds/Icon'
@@ -20,6 +26,8 @@ export interface Crumb {
 /** Where a page starts the breadcrumb from: All boards, Today, My tasks… */
 export interface Origin extends Crumb {
   icon: IconProps['icon']
+  /** Shown with its label in place of the icon: a board's project tile. */
+  badge?: ReactNode
 }
 
 /** The page a task is opened from, for its breadcrumb to start there. */
@@ -43,16 +51,18 @@ export function useArchivesOrigin(): Origin {
 
 function Page({
   heading,
+  small = false,
   children
 }: {
   heading: boolean
+  small?: boolean
   children: ReactNode
 }): ReactElement {
   const Title = heading ? PageTitle : Typography
   return (
     <CutTooltip>
       <Title
-        variant={heading ? 'h3' : 'body2'}
+        variant={heading ? (small ? 'h4' : 'h3') : 'body2'}
         component={heading ? 'h1' : 'div'}
         color="textPrimary"
         aria-current="page"
@@ -89,9 +99,22 @@ export function Crumbs({
   heading?: boolean
 }): ReactElement {
   return (
-    <CrumbTrail aria-label={label} separator={<Icon icon={Right} size={16} />}>
+    <CrumbTrail aria-label={label} separator={<Icon icon={Right} size={14} />}>
       {origin === undefined ? null : current === undefined ? (
         <Page heading={heading}>{origin.label}</Page>
+      ) : origin.badge ? (
+        <CrumbBadgeStep
+          component={RouterLink}
+          to={origin.to}
+          relative={origin.relative ? 'path' : 'route'}
+          color="textSecondary"
+          underline="hover"
+          variant="body2"
+          noWrap
+        >
+          {origin.badge}
+          {origin.label}
+        </CrumbBadgeStep>
       ) : (
         // As the root folder in Twake Drive's path: its icon alone.
         <Tooltip title={origin.label}>
@@ -122,7 +145,11 @@ export function Crumbs({
           </CrumbStep>
         </CutTooltip>
       ))}
-      {current !== undefined && <Page heading={heading}>{current}</Page>}
+      {current !== undefined && (
+        <Page heading={heading} small={origin?.badge !== undefined}>
+          {current}
+        </Page>
+      )}
     </CrumbTrail>
   )
 }
