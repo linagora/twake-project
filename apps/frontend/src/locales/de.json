@@ -858,6 +858,7 @@
     "noDate": "Kein Datum",
     "addOn": "Aufgabe fällig am %{date} hinzufügen",
     "addUndated": "Aufgabe ohne Datum hinzufügen",
+    "allDated": "Jede Aufgabe auf diesem Board hat ein Datum.",
     "task": "Aufgabe",
     "due": "Fällig",
     "today": "Heute",

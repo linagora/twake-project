@@ -1,4 +1,4 @@
-import { Bottom, Left, Plus, Right } from '@linagora/twake-icons'
+import { Bottom, Check, Left, Plus, Right } from '@linagora/twake-icons'
 import {
   Box,
   Button,
@@ -13,6 +13,7 @@ import {
 } from '@linagora/twake-mui'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
+import { toned, type Tone } from '@/ds/Columns'
 import { useContrast } from '@/ds/contrast'
 import { Icon } from '@/ds/Icon'
 
@@ -171,10 +172,10 @@ export function CalendarBody({
         display: 'grid',
         gridTemplateColumns: {
           xs: 'minmax(0, 1fr)',
-          lg: 'minmax(0, 1fr) 15rem'
+          lg: 'minmax(0, 1fr) 280px'
         },
         alignItems: 'start',
-        gap: 3
+        gap: 2
       }}
     >
       <div>{children}</div>
@@ -436,6 +437,8 @@ export type ChipDrag = HTMLAttributes<HTMLElement> & {
 
 export function CalendarChip({
   done,
+  late = false,
+  dueToday = false,
   time,
   highlighted = false,
   onClick,
@@ -443,6 +446,10 @@ export function CalendarChip({
   children
 }: {
   done: boolean
+  /** Tinted red, as a late task across the designs. */
+  late?: boolean
+  /** Tinted amber, as a task due today. */
+  dueToday?: boolean
   time?: string | null | undefined
   /** The task just created, standing out as a selected one. */
   highlighted?: boolean
@@ -451,6 +458,14 @@ export function CalendarChip({
   children: ReactNode
 }): ReactElement {
   const { dragging = false, ...draggable } = drag ?? {}
+  const { high } = useContrast()
+  const tone: Tone = done
+    ? 'muted'
+    : late
+      ? 'error'
+      : dueToday
+        ? 'warning'
+        : 'info'
   return (
     <ButtonBase
       className="CalendarChip"
@@ -470,22 +485,21 @@ export function CalendarChip({
         justifyContent: 'flex-start',
         gap: 0.75,
         minWidth: 0,
-        px: 0.5,
-        py: 0.25,
-        borderRadius: 1,
-        color: done ? 'text.secondary' : 'text.primary',
+        minHeight: 24,
+        px: 0.75,
+        borderRadius: '4px',
+        ...toned(theme, tone, high),
         textDecoration: done ? 'line-through' : 'none',
         typography: 'caption',
-        '&:hover': { bgcolor: 'action.hover' },
+        fontSize: 12,
+        '&:hover': { filter: 'brightness(0.97)' },
         '&:focus-visible': {
           outline: `2px solid ${theme.vars.palette.primary.main}`,
           outlineOffset: -2
         },
         ...(highlighted && {
-          bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.12),
-          '&:hover': {
-            bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.16)
-          }
+          outline: `2px solid ${theme.vars.palette.primary.main}`,
+          outlineOffset: -2
         })
       })}
     >
@@ -493,16 +507,24 @@ export function CalendarChip({
         component="span"
         aria-hidden
         className="CalendarChip-mark"
-        sx={theme => ({
+        sx={{
           flexShrink: 0,
-          width: '0.75rem',
-          height: '0.75rem',
-          borderRadius: 0.5,
-          bgcolor: done
-            ? 'action.disabledBackground'
-            : theme.alpha(theme.vars.palette.primary.main, 0.24)
-        })}
-      />
+          display: 'grid',
+          placeItems: 'center',
+          width: 12,
+          height: 12,
+          boxSizing: 'border-box',
+          borderRadius: '3px',
+          ...(done
+            ? { bgcolor: 'text.disabled', color: 'background.paper' }
+            : {
+                border: '1.5px solid currentColor',
+                bgcolor: 'background.paper'
+              })
+        }}
+      >
+        {done && <Icon icon={Check} size={10} />}
+      </Box>
       <Box
         component="span"
         className="CalendarChip-title"
@@ -536,6 +558,7 @@ export function CalendarChip({
 export function CalendarTray({
   label,
   count,
+  empty,
   expanded,
   onToggle,
   add,
@@ -545,6 +568,8 @@ export function CalendarTray({
 }: {
   label: string
   count: number
+  /** Said in place of the list when the tray holds nothing. */
+  empty?: string | undefined
   expanded: boolean
   onToggle: () => void
   add?: CalendarAdd | undefined
@@ -558,42 +583,73 @@ export function CalendarTray({
       ref={ref}
       component="section"
       sx={theme => ({
-        borderRadius: 2,
+        p: '8px 8px 16px 12px',
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: '12px',
         ...(highlighted && dropTarget(theme))
       })}
     >
       <Typography
-        variant="subtitle1"
         component="h2"
-        sx={{ mb: 1, display: 'flex', alignItems: 'center', gap: 0.5 }}
+        sx={{ minHeight: 40, display: 'flex', alignItems: 'center', gap: 0.5 }}
       >
         <ButtonBase
           aria-expanded={expanded}
           onClick={onToggle}
           sx={{
             gap: 1,
-            px: 1,
+            px: 0.5,
             py: 0.5,
-            ml: -1,
+            ml: -0.5,
+            mr: 'auto',
             borderRadius: 1,
             font: 'inherit',
-            fontWeight: 600,
-            '&:hover': { bgcolor: 'action.hover' }
+            fontSize: 14,
+            fontWeight: 500,
+            '&:hover': { bgcolor: 'action.hover' },
+            '& > svg': { color: 'text.secondary' }
           }}
         >
           <Icon icon={expanded ? Bottom : Right} size={12} />
           {label}{' '}
-          <Typography component="span" variant="caption" color="textSecondary">
+          <Box
+            component="span"
+            sx={{
+              display: 'grid',
+              placeItems: 'center',
+              minWidth: 18,
+              height: 18,
+              px: '5px',
+              boxSizing: 'border-box',
+              borderRadius: 999,
+              bgcolor: 'action.selected',
+              fontSize: 11,
+              fontWeight: 400
+            }}
+          >
             {count}
-          </Typography>
+          </Box>
         </ButtonBase>
         {add && <AddButton add={add} />}
       </Typography>
-      {expanded && (
-        <ChipList label={label} roomy>
-          {children}
-        </ChipList>
-      )}
+      {expanded &&
+        (count === 0 && empty ? (
+          <Typography
+            sx={{
+              m: '8px 4px 0',
+              fontSize: 13,
+              lineHeight: '19px',
+              color: 'text.secondary'
+            }}
+          >
+            {empty}
+          </Typography>
+        ) : (
+          <ChipList label={label} roomy>
+            {children}
+          </ChipList>
+        ))}
     </Box>
   )
 }

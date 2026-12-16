@@ -293,6 +293,17 @@ describe('board layouts', () => {
     ).toBeVisible()
   })
 
+  it('says so when every task has a date, as its design', async () => {
+    const board = designBoard({ layout: 'calendar', defaultLayout: 'calendar' })
+    Object.assign(board.tasks[1] ?? {}, { dueDate: localToday() })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    expect(
+      await screen.findByText('Every task on this board has a date.')
+    ).toBeVisible()
+    expect(screen.queryByRole('list', { name: 'No date' })).toBeNull()
+  })
+
   it('adds a task due on a day from its +', async () => {
     const board = designBoard({ layout: 'calendar', defaultLayout: 'calendar' })
     const { router } = renderRoute(`/boards/${board.id}`, {

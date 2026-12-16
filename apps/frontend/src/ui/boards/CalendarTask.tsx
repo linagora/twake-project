@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { CalendarChip } from '@/ds/Calendar'
 import type { Task } from '@/domain/board'
 import { useChipDrag } from '@/ui/boards/CalendarDrag'
-import { timeLabel } from '@/ui/boards/dueLabel'
+import { timeLabel, urgency } from '@/ui/boards/dueLabel'
 import { useTaskPanel } from '@/ui/boards/useTaskPanel'
 import { useNewTaskHighlight } from '@/ui/shell/NewTaskHighlight'
 
@@ -24,6 +24,8 @@ export function CalendarTask({
     <li>
       <CalendarChip
         done={task.completedAt !== null}
+        late={urgency(task) === 'error'}
+        dueToday={urgency(task) === 'warning'}
         time={showTime ? timeLabel(task) : null}
         highlighted={newTask.isNew}
         drag={drag}

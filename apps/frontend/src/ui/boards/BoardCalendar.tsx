@@ -9,10 +9,11 @@ import { useNewTaskParam } from '@/ui/shell/useNewTaskParam'
 
 export function BoardCalendar({
   board,
-  tasks
+  shown
 }: {
   board: Board
-  tasks: Task[]
+  /** The tasks the board's filter keeps, and whether it hides any. */
+  shown: { tasks: Task[]; filtered: boolean }
 }): ReactElement {
   const editable = isEditable(board)
   const reschedule = useReschedule(board.id)
@@ -20,7 +21,8 @@ export function BoardCalendar({
   const { period, setPeriod } = useCalendarPeriod(board.id)
   return (
     <CalendarLayout
-      tasks={tasks}
+      tasks={shown.tasks}
+      filtered={shown.filtered}
       period={period}
       onPeriod={setPeriod}
       item={(task, showTime) => (

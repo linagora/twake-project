@@ -146,9 +146,12 @@ export function CalendarLayout({
   period,
   onPeriod,
   onAdd,
-  onMove
+  onMove,
+  filtered = false
 }: {
   tasks: Task[]
+  /** A filter hides some tasks, so an empty tray does not mean all are dated. */
+  filtered?: boolean
   item: (task: Task, showTime: boolean) => ReactElement
   period: CalendarPeriod
   onPeriod: (period: CalendarPeriod) => void
@@ -269,6 +272,7 @@ export function CalendarLayout({
             <Tray
               label={t('layout.noDate')}
               count={undated.length}
+              empty={filtered ? undefined : t('layout.allDated')}
               expanded={trayOpen ?? !compact}
               onToggle={() => {
                 setTrayOpen(!(trayOpen ?? !compact))

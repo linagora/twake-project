@@ -858,6 +858,7 @@
     "noDate": "No date",
     "addOn": "Add a task due on %{date}",
     "addUndated": "Add a task without a date",
+    "allDated": "Every task on this board has a date.",
     "task": "Task",
     "due": "Due",
     "today": "Today",

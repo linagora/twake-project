@@ -389,7 +389,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
         />
       )}
       {board.layout === 'calendar' && (
-        <BoardCalendar board={board} tasks={shown.tasks} />
+        <BoardCalendar board={board} shown={shown} />
       )}
       <LinkedTask board={board} editable={editable} />
       {removal && (

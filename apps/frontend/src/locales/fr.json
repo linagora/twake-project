@@ -858,6 +858,7 @@
     "noDate": "Sans date",
     "addOn": "Ajouter une tâche pour le %{date}",
     "addUndated": "Ajouter une tâche sans date",
+    "allDated": "Toutes les tâches de ce tableau ont une date.",
     "task": "Tâche",
     "due": "Échéance",
     "today": "Aujourd’hui",

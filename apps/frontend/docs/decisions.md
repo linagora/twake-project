@@ -759,3 +759,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the board timeline, list and calendar mockups show them so.
 - Scope: `ds/Gantt`, `ds/PageHeader`.
+
+## 2026-12-16, [UI] The calendar follows the design
+
+- Decision: a calendar chip is tinted by its due state (red when late, amber when due today, blue otherwise, grey when done) and opens with a checkbox. The tasks without a date sit in a bordered 280 px card, which says when every task has a date. A task just created is outlined in blue, since a blue tint no longer sets it apart.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board calendar mockup shows them so.
+- Scope: `ds/Calendar`, `ds/Columns`, `CalendarTask`, `Layouts`, the locales.
