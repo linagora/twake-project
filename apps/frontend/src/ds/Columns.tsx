@@ -7,7 +7,8 @@ import {
   Skeleton,
   styled,
   Tooltip,
-  Typography
+  Typography,
+  type Theme
 } from '@linagora/twake-mui'
 import {
   useId,
@@ -136,11 +137,11 @@ export function Column({
       // eslint-disable-next-line no-restricted-syntax -- a drag's transform, every frame
       style={style}
       sx={theme => ({
-        flex: '0 0 18rem',
+        flex: '0 0 290px',
         display: 'flex',
         flexDirection: 'column',
         gap: 1,
-        p: 1.5,
+        p: 1,
         borderRadius: COLUMN_RADIUS,
         bgcolor: highlighted
           ? theme.alpha(theme.vars.palette.primary.main, 0.08)
@@ -156,6 +157,9 @@ export function Column({
           display: 'flex',
           alignItems: 'center',
           gap: 1,
+          minHeight: 36,
+          pl: 1,
+          pr: 0.5,
           ...(handle && { cursor: 'grab' })
         }}
       >
@@ -165,7 +169,7 @@ export function Column({
           component="h2"
           // Otherwise the heading takes the handle's name, count included.
           aria-label={handle ? title : undefined}
-          sx={{ overflowWrap: 'anywhere' }}
+          sx={{ overflowWrap: 'anywhere', fontSize: 15 }}
         >
           {handle ? (
             <Box
@@ -191,7 +195,7 @@ export function Column({
             color="textSecondary"
             aria-hidden={handle ? true : undefined}
             // A total keeps its amount and unit together beside a long name.
-            sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+            sx={{ whiteSpace: 'nowrap', flexShrink: 0, fontSize: 13 }}
           >
             {count}
           </Typography>
@@ -259,10 +263,11 @@ export function Card({
         gap: 1,
         p: 1.5,
         overflowWrap: 'anywhere',
-        borderRadius: '10px',
+        borderRadius: 2,
         bgcolor: 'background.paper',
         border: 1,
         borderColor: 'divider',
+        boxShadow: '0 1px 2px rgba(28,27,31,.04)',
         // A board can hold hundreds of cards: the ones off screen are not painted on every scroll or hover frame.
         contentVisibility: 'auto',
         containIntrinsicSize: 'auto 96px',
@@ -395,12 +400,12 @@ export function CardTitle({
   return (
     <Box
       sx={{
-        fontWeight: 500,
+        lineHeight: '20px',
         display: '-webkit-box',
         WebkitLineClamp: 3,
         WebkitBoxOrient: 'vertical',
         overflow: 'hidden',
-        '& > *': { fontWeight: 'inherit' },
+        '& > *': { fontWeight: 'inherit', lineHeight: 'inherit' },
         // Stretches the title button or link over the whole card, so a click anywhere on it opens the task.
         '& > :is(button, a)': {
           position: 'static',
@@ -453,20 +458,135 @@ export function Meta({ children }: { children: ReactNode }): ReactElement {
   )
 }
 
-type Tone = 'neutral' | 'error' | 'warning' | 'info' | 'success'
+// The chip colours of the approved designs, light then dark: `neutral` has no
+// ground, `muted` and `plain` the grey one with a secondary or a primary text.
+type Tint = readonly [ground: string, text: string]
+const TINTS = {
+  neutral: [
+    ['transparent', 'rgba(66,66,68,.64)'],
+    ['transparent', 'rgba(255,255,255,.64)']
+  ],
+  muted: [
+    ['#F3F6F9', 'rgba(66,66,68,.64)'],
+    ['rgba(255,255,255,.072)', 'rgba(255,255,255,.64)']
+  ],
+  plain: [
+    ['#F3F6F9', '#424244'],
+    ['rgba(255,255,255,.072)', '#FFFFFF']
+  ],
+  error: [
+    ['#fceeee', '#ff3347'],
+    ['rgba(255,122,135,.16)', '#ff7a87']
+  ],
+  warning: [
+    ['#fff8e1', '#b5672c'],
+    ['rgba(255,202,40,.16)', '#ffca28']
+  ],
+  success: [
+    ['#e0f5f1', '#00796b'],
+    ['rgba(80,225,197,.22)', '#91e7dd']
+  ],
+  info: [
+    ['#e3f1ff', '#0a84ff'],
+    ['rgba(123,189,255,.16)', '#7bbdff']
+  ],
+  pink: [
+    ['#fce4ec', '#ad1457'],
+    ['rgba(255,50,118,.22)', '#e791b7']
+  ],
+  violet: [
+    ['#f1e8fd', '#7b3fe4'],
+    ['rgba(138,50,255,.22)', '#b091e7']
+  ]
+} as const satisfies Record<string, readonly [Tint, Tint]>
 
-// A compact icon and text pill for a card's facts (due date, counts).
+export type Tone = keyof typeof TINTS
+
+const tinted = (theme: Theme, tone: Tone) => {
+  const [[ground, text], [darkGround, darkText]] = TINTS[tone]
+  return {
+    color: text,
+    bgcolor: ground,
+    ...theme.applyStyles('dark', { color: darkText, bgcolor: darkGround })
+  }
+}
+
+// High contrast keeps the theme's own colours, which reach 4.5:1.
+const PALETTE_TONES = ['error', 'warning', 'success', 'info'] as const
+const contrasted = (theme: Theme, tone: Tone) => {
+  const palette = PALETTE_TONES.find(each => each === tone)
+  return palette
+    ? {
+        color: theme.vars.palette[palette].main,
+        bgcolor: theme.alpha(theme.vars.palette[palette].main, 0.12)
+      }
+    : { color: theme.vars.palette.text.secondary, bgcolor: 'transparent' }
+}
+
+// The label tones of the designs, which a label without a colour of its own
+// takes by its name, keyed as twake-mui keys an avatar's colour.
+const LABEL_TONES: readonly Tone[] = [
+  'pink',
+  'success',
+  'violet',
+  'pink',
+  'info',
+  'warning',
+  'success',
+  'info',
+  'violet',
+  'warning',
+  'pink'
+]
+
+// A picked colour shows as the label tone nearest its hue; a grey one as
+// grey.
+export function labelTone(name: string, color: string | null): Tone {
+  if (color === null) {
+    const key = Array.from(name.toUpperCase()).reduce(
+      (sum, letter) => sum + letter.charCodeAt(0),
+      0
+    )
+    return LABEL_TONES[key % LABEL_TONES.length] ?? 'pink'
+  }
+  const [red, green, blue] = [1, 3, 5].map(at =>
+    parseInt(color.slice(at, at + 2), 16)
+  ) as [number, number, number]
+  const high = Math.max(red, green, blue)
+  const low = Math.min(red, green, blue)
+  if (high - low < 40) return 'muted'
+  const hue =
+    high === red
+      ? (60 * (green - blue)) / (high - low)
+      : high === green
+        ? 120 + (60 * (blue - red)) / (high - low)
+        : 240 + (60 * (red - green)) / (high - low)
+  const degrees = (hue + 360) % 360
+  if (degrees < 15 || degrees >= 300) return 'pink'
+  if (degrees < 65) return 'warning'
+  if (degrees < 190) return 'success'
+  if (degrees < 245) return 'info'
+  return 'violet'
+}
+
+// A compact icon and text pill for a card's facts (due date, counts). A
+// `strong` one, the priority, is medium; a `date` is wider, as on the designs.
 export function MetaChip({
   icon,
   tone = 'neutral',
   label,
+  strong = false,
+  date = false,
   children
 }: {
   icon: ReactNode
   tone?: Tone
   label: string
+  strong?: boolean
+  date?: boolean
   children?: ReactNode
 }): ReactElement {
+  const { high } = useContrast()
   return (
     <Box
       component="span"
@@ -475,23 +595,22 @@ export function MetaChip({
       sx={theme => ({
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 0.5,
-        height: 22,
-        px: 0.75,
+        gap: date ? '6px' : 0.5,
+        height: 24,
+        px: tone === 'neutral' ? 0 : date ? 1 : 0.75,
+        ...(date && { minWidth: 80 }),
+        boxSizing: 'border-box',
         borderRadius: 1,
-        typography: 'caption',
-        fontWeight: 500,
+        fontSize: 12,
+        fontWeight: strong ? 500 : 400,
         lineHeight: 1,
         whiteSpace: 'nowrap',
-        color:
-          tone === 'neutral'
-            ? theme.vars.palette.text.secondary
-            : theme.vars.palette[tone].main,
-        bgcolor:
-          tone === 'neutral'
-            ? 'transparent'
-            : theme.alpha(theme.vars.palette[tone].main, 0.12),
-        '& svg': { width: 12, height: 12, flexShrink: 0 }
+        ...(high ? contrasted(theme, tone) : tinted(theme, tone)),
+        '& svg': {
+          width: strong ? 12 : 14,
+          height: strong ? 12 : 14,
+          flexShrink: 0
+        }
       })}
     >
       {icon}
@@ -547,22 +666,13 @@ export function LabelChip({
                 bgcolor: 'var(--tint)'
               }
             }
-          : color === null
-            ? {
-                color: `hsl(${String(hue)} 60% 32%)`,
-                bgcolor: `hsl(${String(hue)} 75% 93%)`,
-                ...theme.applyStyles('dark', {
-                  color: `hsl(${String(hue)} 70% 78%)`,
-                  bgcolor: `hsl(${String(hue)} 40% 24%)`
-                })
-              }
-            : { color: theme.palette.getContrastText(color), bgcolor: color }),
+          : tinted(theme, labelTone(name, color))),
         display: 'inline-flex',
         alignItems: 'center',
         height: 20,
         px: 1,
         borderRadius: 10,
-        typography: 'caption',
+        fontSize: 12,
         fontWeight: 500,
         lineHeight: 1,
         maxWidth: '100%',
@@ -596,12 +706,12 @@ export function AvatarStack({
       sx={theme => ({
         display: 'flex',
         ml: 'auto',
-        // A thin ring in the divider tint, not a solid one in a surface
-        // color, reads on any ground: a card, a cover, a frosted bar.
+        // A ring in the card's colour parts the avatars, as on the designs.
         '& > .MuiAvatar-root': {
-          border: 0,
-          boxShadow: `0 0 0 1px ${theme.vars.palette.divider}`,
-          fontSize: 0.45 * size,
+          boxSizing: 'border-box',
+          border: `2px solid ${theme.vars.palette.background.paper}`,
+          fontSize: (10 / 24) * size,
+          fontWeight: 500,
           letterSpacing: 0
         },
         // Solid, so the avatar it overlaps does not show through the tint.
@@ -610,7 +720,7 @@ export function AvatarStack({
           bgcolor: 'background.paper',
           backgroundImage: `linear-gradient(${theme.vars.palette.action.selected}, ${theme.vars.palette.action.selected})`
         },
-        '& > * + *': { ml: -0.5 }
+        '& > * + *': { ml: '-6px' }
       })}
     >
       {children}
