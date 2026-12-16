@@ -27,7 +27,7 @@ export function BoardIconButton({
           setAnchor(event.currentTarget)
         }}
       >
-        {icon ?? <Icon icon={AddReactionIcon} size={28} />}
+        {icon ?? <Icon icon={AddReactionIcon} size={24} />}
       </AvatarButton>
       <EmojiPicker
         anchor={anchor}

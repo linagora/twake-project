@@ -573,7 +573,7 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 
 ## 2026-12-16, [UI] A dialog's one-line fields are 44 px high
 
-- Decision: the one-line fields of a dialog, under their label or in its top bar, and the Template button beside them, are 44 px high, below the theme's 56 px (medium) and 48 px (small). The task prefix of a new board spans the form's width, as the other fields.
+- Decision: the one-line fields of a dialog, under their label or in its top bar, and the Template button beside them, are 44 px high, below the theme's 56 px (medium) and 48 px (small). The task prefix of a new board spans the form's width, as the other fields. As on the approved New board design, a field's label is 14 px, its hint 12 px and upright, fields stand 20 px apart, and the icon picker beside the name is a 72 px circle.
 - Decided by: Swann Maillard, review of the New board and New task dialogs on 2026-12-16; applied by agent
 - Why: the theme's heights read as too large in a dialog, and a short field alone on its row looked unfinished.
 - Scope: `ds/LabeledField` `DIALOG_FIELD`, `ds/DialogForm` `ToolbarSelect` and `ToolbarMenuButton`, `NewBoardDialog`.

@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from 'react'
 /** The fields of a dialog form, one under the other. */
 export function FormRows({ children }: { children: ReactNode }): ReactElement {
   return (
-    <Stack spacing={3} sx={{ pt: 1 }}>
+    <Stack spacing={2.5} sx={{ pt: 1 }}>
       {children}
     </Stack>
   )
@@ -50,14 +50,18 @@ export function LabeledField({
       <Typography
         component="label"
         htmlFor={id}
-        variant="body1"
-        sx={{ display: 'block', fontWeight: 500, mb: 1 }}
+        variant="body2"
+        sx={{ display: 'block', fontWeight: 500, mb: 0.75 }}
       >
         {label}
       </Typography>
       {children}
       {hint && (
-        <FormHelperText id={hintId(id)} error={error}>
+        <FormHelperText
+          id={hintId(id)}
+          error={error}
+          sx={{ fontStyle: 'normal', fontSize: 12, mt: 0.75 }}
+        >
           {hint}
         </FormHelperText>
       )}
