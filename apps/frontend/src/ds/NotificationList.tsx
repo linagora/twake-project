@@ -1,5 +1,10 @@
 import { Box, Button, Typography } from '@linagora/twake-mui'
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import type {
+  ComponentProps,
+  ElementType,
+  ReactElement,
+  ReactNode
+} from 'react'
 
 import { tonal } from '@/ds/SettingsSection'
 
@@ -8,7 +13,7 @@ export function NotificationList({
 }: {
   children: ReactNode
 }): ReactElement {
-  return <Box sx={{ maxWidth: 780 }}>{children}</Box>
+  return <Box sx={{ maxWidth: 800 }}>{children}</Box>
 }
 
 export function TonalButton(
@@ -20,8 +25,11 @@ export function TonalButton(
       variant="text"
       sx={theme => ({
         ...tonal(theme),
+        height: 36,
         borderRadius: 999,
         px: 2,
+        fontSize: 14,
+        fontWeight: 500,
         '&:hover': {
           bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.3)
         }
@@ -30,29 +38,88 @@ export function TonalButton(
   )
 }
 
+/** Toggles that narrow a list, one pressed at a time. */
+export function FilterChips<Key extends string>({
+  label,
+  chips,
+  value,
+  onChange
+}: {
+  label: string
+  chips: { key: Key; label: string }[]
+  value: Key
+  onChange: (key: Key) => void
+}): ReactElement {
+  return (
+    <Box
+      role="group"
+      aria-label={label}
+      sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1 }}
+    >
+      {chips.map(chip => {
+        const pressed = chip.key === value
+        return (
+          <Box
+            key={chip.key}
+            component="button"
+            type="button"
+            aria-pressed={pressed}
+            onClick={() => {
+              onChange(chip.key)
+            }}
+            sx={theme => ({
+              height: 32,
+              px: 1.5,
+              border: 0,
+              borderRadius: 2,
+              cursor: 'pointer',
+              font: 'inherit',
+              fontSize: 13,
+              color: pressed ? 'primary.main' : 'text.primary',
+              bgcolor: pressed
+                ? theme.alpha(theme.vars.palette.primary.main, 0.12)
+                : 'action.hover',
+              '&:focus-visible': {
+                outline: `2px solid ${theme.vars.palette.primary.main}`,
+                outlineOffset: 2
+              }
+            })}
+          >
+            {chip.label}
+          </Box>
+        )
+      })}
+    </Box>
+  )
+}
+
 export function NotificationRow({
   label,
   leading,
-  badge,
+  who,
   sentence,
   unread,
   task,
   excerpt,
   meta,
+  actions,
   trailing
 }: {
   label: string
   leading: ReactNode
-  /** A small icon on the leading avatar's corner, named by its label. */
-  badge?: { icon: ReactNode; label: string } | undefined
+  /** The start of the sentence that names who acted, set in bold. */
+  who?: string | undefined
   sentence: string
   /** The name of the unread mark, or false once read. */
   unread: string | false
   task: ReactNode
   excerpt: string | null
   meta: ReactNode
+  /** Shown while the row is hovered or focused. */
+  actions?: ReactNode
   trailing: ReactNode
 }): ReactElement {
+  const named = who !== undefined && sentence.startsWith(who)
   return (
     <Box
       component="li"
@@ -67,57 +134,54 @@ export function NotificationRow({
         listStyle: 'none',
         borderBottom: 1,
         borderColor: 'divider',
-        '&:last-of-type': { borderBottom: 0 },
-        '&:hover, &:focus-within': { bgcolor: 'action.hover' },
+        '&:hover, &:focus-within': { bgcolor: 'action.hover', borderRadius: 2 },
+        '& .NotificationRow-actions': { opacity: 0 },
+        '&:hover .NotificationRow-actions, &:focus-within .NotificationRow-actions':
+          { opacity: 1 },
+        '@media (hover: none)': {
+          '& .NotificationRow-actions': { opacity: 1 }
+        },
         '& a': { color: 'inherit', textDecoration: 'none' },
-        '& a::after': { content: '""', position: 'absolute', inset: 0 },
+        '& .NotificationRow-task a::after': {
+          content: '""',
+          position: 'absolute',
+          inset: 0
+        },
         '& a:focus-visible': { outline: 'none' },
-        '& button, & time': { position: 'relative', zIndex: 1 }
+        '& button, & time, & .NotificationRow-actions a': {
+          position: 'relative',
+          zIndex: 1
+        }
       }}
     >
-      <Box sx={{ position: 'relative', flexShrink: 0 }}>
-        <Box
-          aria-hidden
-          sx={{
-            display: 'grid',
-            placeItems: 'center',
-            width: 32,
-            height: 32,
-            borderRadius: '50%',
-            bgcolor: 'action.hover',
-            color: 'text.secondary'
-          }}
-        >
-          {leading}
-        </Box>
-        {badge && (
-          <Box
-            component="span"
-            role="img"
-            aria-label={badge.label}
-            sx={{
-              position: 'absolute',
-              right: -4,
-              bottom: -4,
-              display: 'grid',
-              placeItems: 'center',
-              width: 16,
-              height: 16,
-              borderRadius: '50%',
-              border: 1,
-              borderColor: 'divider',
-              bgcolor: 'background.paper',
-              color: 'text.secondary'
-            }}
-          >
-            {badge.icon}
-          </Box>
-        )}
+      <Box
+        aria-hidden
+        sx={{
+          display: 'grid',
+          placeItems: 'center',
+          flexShrink: 0,
+          width: 32,
+          height: 32,
+          borderRadius: '50%',
+          bgcolor: 'action.hover',
+          color: 'text.secondary'
+        }}
+      >
+        {leading}
       </Box>
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <Typography variant="body1" noWrap>
-            {sentence}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+          <Typography noWrap sx={{ fontSize: 15 }}>
+            {named ? (
+              <>
+                <Box component="strong" sx={{ fontWeight: 500 }}>
+                  {who}
+                </Box>
+                {sentence.slice(who.length)}
+              </>
+            ) : (
+              sentence
+            )}
           </Typography>
           {unread && (
             <Box
@@ -125,8 +189,8 @@ export function NotificationRow({
               role="img"
               aria-label={unread}
               sx={{
-                width: 10,
-                height: 10,
+                width: 8,
+                height: 8,
                 flexShrink: 0,
                 borderRadius: '50%',
                 bgcolor: 'primary.main'
@@ -134,29 +198,77 @@ export function NotificationRow({
             />
           )}
         </Box>
-        <Typography variant="body2" color="textSecondary" noWrap>
+        <Typography
+          className="NotificationRow-task"
+          noWrap
+          sx={{ mt: 0.25, fontSize: 14 }}
+        >
           {task}
         </Typography>
         {excerpt && (
           <Typography
-            variant="body2"
             color="textSecondary"
             noWrap
-            sx={{ fontStyle: 'italic' }}
+            sx={{ fontSize: 14, fontStyle: 'italic' }}
           >
             {excerpt}
           </Typography>
         )}
         <Typography
-          variant="caption"
           component="p"
           color="textSecondary"
           noWrap
+          sx={{ mt: 0.25, fontSize: 12 }}
         >
           {meta}
         </Typography>
       </Box>
+      {actions && (
+        <Box
+          className="NotificationRow-actions"
+          sx={{ display: 'flex', gap: 0.5 }}
+        >
+          {actions}
+        </Box>
+      )}
       {trailing}
     </Box>
+  )
+}
+
+export function RowAction({
+  primary = false,
+  linkComponent,
+  to,
+  onClick,
+  children
+}: {
+  primary?: boolean
+  linkComponent: ElementType
+  to: string
+  onClick: () => void
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Button
+      component={linkComponent}
+      to={to}
+      onClick={onClick}
+      variant="text"
+      sx={theme => ({
+        ...(primary
+          ? tonal(theme)
+          : { bgcolor: 'background.default', color: 'text.primary' }),
+        minWidth: 0,
+        height: 32,
+        px: 1.5,
+        borderRadius: 999,
+        fontSize: 13,
+        fontWeight: 500,
+        whiteSpace: 'nowrap'
+      })}
+    >
+      {children}
+    </Button>
   )
 }

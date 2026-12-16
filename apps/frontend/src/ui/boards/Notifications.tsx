@@ -20,8 +20,10 @@ import { Icon } from '@/ds/Icon'
 import { ListSection } from '@/ds/ListView'
 import { PageMain } from '@/ds/PhoneShell'
 import {
+  FilterChips,
   NotificationList,
   NotificationRow,
+  RowAction,
   TonalButton
 } from '@/ds/NotificationList'
 import type { Task } from '@/domain/board'
@@ -60,6 +62,9 @@ export function sentenceOf(
   if (reason === 'following' && change) {
     return describe(change, undefined, t, lang, boardName)
   }
+  if (reason === 'following' && notification.commentExcerpt && actor) {
+    return t('notifications.sentence.commented', { actor: displayName(actor) })
+  }
   if (
     (reason === 'assigned' ||
       reason === 'unassigned' ||
@@ -70,6 +75,14 @@ export function sentenceOf(
   }
   return t(`notifications.reason.${reason}`)
 }
+
+const FILTERS = {
+  all: () => true,
+  mentions: (each: Notification) => each.reason === 'mentioned',
+  assigned: (each: Notification) => each.reason === 'assigned',
+  unread: (each: Notification) => each.readAt === null
+}
+type Filter = keyof typeof FILTERS
 
 export function useFollow(
   task: Task,
@@ -142,14 +155,16 @@ export function NotificationsScreen(): ReactElement {
   const markAllRead = useMarkNotificationsRead()
   const remove = useRemoveNotification()
   const [folded, setFolded] = useState<ReadonlySet<string>>(new Set())
-  const all = notifications.data ?? []
-  const unread = all.filter(each => each.readAt === null)
+  const [filter, setFilter] = useState<Filter>('all')
+  const everyone = notifications.data ?? []
+  const unread = everyone.filter(each => each.readAt === null)
+  const all = everyone.filter(FILTERS[filter])
   const today = localDay(new Date())
   const isToday = (each: Notification) =>
     localDay(new Date(each.createdAt)) === today
   const read = all.filter(each => each.readAt !== null)
   const unreadFirst = (inGroup: (each: Notification) => boolean) => [
-    ...unread.filter(inGroup),
+    ...all.filter(each => each.readAt === null).filter(inGroup),
     ...read.filter(inGroup)
   ]
   const groups = [
@@ -220,6 +235,22 @@ export function NotificationsScreen(): ReactElement {
         />
       )}
       <NotificationList>
+        {everyone.length > 0 && (
+          <FilterChips
+            label={t('notifications.filters')}
+            value={filter}
+            onChange={setFilter}
+            chips={(Object.keys(FILTERS) as Filter[]).map(key => ({
+              key,
+              label: t(`notifications.filter.${key}`)
+            }))}
+          />
+        )}
+        {everyone.length > 0 && all.length === 0 && (
+          <Typography color="textSecondary" className="u-p-1">
+            {t('notifications.empty')}
+          </Typography>
+        )}
         {groups.map(
           group =>
             group.items.length > 0 && (
@@ -240,20 +271,14 @@ export function NotificationsScreen(): ReactElement {
                   const at = new Date(notification.createdAt)
                   const { actor, reason } = notification
                   const unreadOne = notification.readAt === null
+                  const taskLink = `/boards/${notification.boardId}?task=${notification.key}`
+                  const opened = () => {
+                    if (unreadOne) markRead.mutate(notification.id)
+                  }
                   return (
                     <NotificationRow
                       key={notification.id}
                       label={`${notification.key} ${notification.title}`}
-                      badge={
-                        actor
-                          ? {
-                              icon: (
-                                <Icon icon={REASON_ICONS[reason]} size={10} />
-                              ),
-                              label: t(`notifications.reason.${reason}`)
-                            }
-                          : undefined
-                      }
                       leading={
                         actor ? (
                           <PersonAvatar
@@ -266,15 +291,15 @@ export function NotificationsScreen(): ReactElement {
                           <Icon icon={REASON_ICONS[reason]} size={16} />
                         )
                       }
+                      who={actor ? displayName(actor) : undefined}
                       sentence={sentenceOf(notification, t, lang, boardName)}
                       unread={unreadOne && t('notifications.unreadMark')}
                       task={
                         <Link
                           component={RouterLink}
-                          to={`/boards/${notification.boardId}?task=${notification.key}`}
-                          onClick={() => {
-                            if (unreadOne) markRead.mutate(notification.id)
-                          }}
+                          to={taskLink}
+                          underline="none"
+                          onClick={opened}
                         >
                           {notification.title}
                         </Link>
@@ -292,6 +317,27 @@ export function NotificationsScreen(): ReactElement {
                           >
                             {relativeMoment(at, t, lang)}
                           </time>
+                        </>
+                      }
+                      actions={
+                        <>
+                          {notification.commentExcerpt && (
+                            <RowAction
+                              primary
+                              linkComponent={RouterLink}
+                              to={`${taskLink}&reply`}
+                              onClick={opened}
+                            >
+                              {t('notifications.reply')}
+                            </RowAction>
+                          )}
+                          <RowAction
+                            linkComponent={RouterLink}
+                            to={taskLink}
+                            onClick={opened}
+                          >
+                            {t('notifications.openTask')}
+                          </RowAction>
                         </>
                       }
                       trailing={
