@@ -1,7 +1,8 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { followZone } from '@/ui/boards/dueLabel'
 import { renderRoute } from '@/testing/renderWithProviders'
 
@@ -165,6 +166,29 @@ describe('Dates', () => {
       editor.getByText('The due date cannot be before the start date.')
     ).toBeVisible()
     expect(editor.getByRole('button', { name: 'Save dates' })).toBeDisabled()
+  })
+
+  it('shows the dates as pills on a wide screen', async () => {
+    const { board, logo, boardsApi } = logoBoard()
+    Object.assign(logo, { startDate: '2026-11-12', dueDate: '2026-11-20' })
+    renderRoute(`/boards/${board.id}?task=DES-1`, { boardsApi })
+    expect(await screen.findByText(/^Starts /)).toHaveStyle({
+      display: 'inline-flex'
+    })
+  })
+
+  it('lists the dates as lines of text on a phone', async () => {
+    phoneScreen()
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const { board, logo, boardsApi } = logoBoard()
+    Object.assign(logo, { startDate: '2026-11-12', dueDate: '2026-11-20' })
+    renderRoute(`/boards/${board.id}?task=DES-1`, { boardsApi })
+    expect(await screen.findByText(/^Starts /)).toHaveStyle({
+      display: 'block'
+    })
+    expect(screen.getByText(/^Due /)).toHaveStyle({ display: 'block' })
   })
 
   it('refuses a deadline before the start date of a task without a due date', async () => {

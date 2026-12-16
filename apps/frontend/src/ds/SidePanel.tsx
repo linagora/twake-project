@@ -662,7 +662,7 @@ export function Properties({
         rowGap: 1,
         [ROWS]: {
           gridTemplateColumns: '136px 1fr',
-          columnGap: 0,
+          columnGap: { xs: 1, md: 0 },
           rowGap: 0,
           alignItems: 'center'
         }
@@ -701,7 +701,8 @@ export function Property({
           gap: '10px',
           color: 'text.primary',
           '& svg': { width: 16, height: 16, flexShrink: 0 },
-          [ROWS]: { minHeight: 36 }
+          // A finger's touch target on a phone.
+          [ROWS]: { minHeight: { xs: 44, md: 36 } }
         }}
       >
         {icon}

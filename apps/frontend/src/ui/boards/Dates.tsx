@@ -5,7 +5,9 @@ import {
   Link,
   MenuItem,
   TextField,
-  Typography
+  Typography,
+  useMediaQuery,
+  useTheme
 } from '@linagora/twake-mui'
 import { useState, type ReactElement } from 'react'
 
@@ -60,6 +62,7 @@ function draftOf(task: Task): Draft {
 
 function Summary({ task }: { task: Task }): ReactElement {
   const { t, lang } = useI18n()
+  const phone = useMediaQuery(useTheme().breakpoints.down('md'))
   const due = dueLabel(task, lang)
   const dueTone = urgency(task)
   const facts = (
@@ -94,15 +97,12 @@ function Summary({ task }: { task: Task }): ReactElement {
       </Typography>
     )
   }
-  return (
-    <>
-      {facts.map(([fact, tone]) => (
-        <FieldChip key={fact} tone={tone}>
-          {fact}
-        </FieldChip>
-      ))}
-    </>
-  )
+  const chips = facts.map(([fact, tone]) => (
+    <FieldChip key={fact} tone={tone} bare={phone}>
+      {fact}
+    </FieldChip>
+  ))
+  return phone ? <div>{chips}</div> : <>{chips}</>
 }
 
 export function Dates({
