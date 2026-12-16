@@ -542,3 +542,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: the full editor at the end of the page was out of reach while reading the task, and the breadcrumb did not fit a phone's width.
 - Scope: `TaskPanel`, `TaskBreadcrumb`, `Comments`, `ds/DockedComposer`, `ds/SidePanel` `DoneToggle`.
+
+## 2026-12-16, [UI] Feedback is a menu entry, not a floating button
+
+- Decision: "Give us feedback" is an entry of the platform bar's help menu, as in Twake Space, of the account menu when the app runs without the platform bar, and of the menu drawer on a phone, whose bar has no help menu. The floating "Something wrong?" button is gone. Each opening builds a new form in the language and theme of the app, and one form is open at a time.
+- Decided by: Khaled Ferjani, 2026-12-16; applied by agent
+- Why: the floating button covered the page and moved on a phone to leave room for the new task button; the bar is where the platform's apps offer help.
+- Scope: `PlatformBar` (twake-bar 1.4 `helpItems`), `AccountMenu`, `ShelfLinks`, `useFeedback`, `FeedbackWidget.open`, the Sentry adapter.
+
+## 2026-12-16, [UI] The "+" beside Boards is as small as the "+" of Create
+
+- Decision: the sidebar's "+" that creates a board is a 12px glyph in an xsmall button, the size of the "+" of Create and of the fold arrow beside it.
+- Decided by: Swann Maillard, 2026-12-16; applied by agent
+- Why: at 16px it drew more attention than Create, the sidebar's main action.
+- Scope: `ds/AddButton` `dense`, `BoardsNav`.

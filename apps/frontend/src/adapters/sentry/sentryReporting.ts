@@ -1,5 +1,4 @@
 import {
-  attachFeedback,
   makeFeedbackIntegration,
   type FeedbackIntegration
 } from '@linagora/twake-feedback/sentry'
@@ -34,9 +33,32 @@ export function readSentryConfig(
   }
 }
 
+// A new form for each opening, removed once closed or sent: its texts follow
+// the language, and the menu item that opened it is gone by then.
 function sentryFeedback(integration: FeedbackIntegration): FeedbackWidget {
+  let isOpen = false
   return {
-    attach: (el, labels) => attachFeedback(integration, el, labels),
+    open: labels => {
+      if (isOpen) return
+      isOpen = true
+      let form: Awaited<ReturnType<FeedbackIntegration['createForm']>> | null =
+        null
+      const remove = (): void => {
+        form?.removeFromDom()
+        isOpen = false
+      }
+      integration
+        .createForm({ ...labels, onFormClose: remove, onFormSubmitted: remove })
+        .then(created => {
+          form = created
+          created.appendToDom()
+          created.open()
+        })
+        .catch((error: unknown) => {
+          isOpen = false
+          Sentry.captureException(error)
+        })
+    },
     setColorScheme: scheme => {
       integration.setTheme(scheme)
     }

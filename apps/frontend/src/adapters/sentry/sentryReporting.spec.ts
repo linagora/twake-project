@@ -1,7 +1,4 @@
-import {
-  attachFeedback,
-  makeFeedbackIntegration
-} from '@linagora/twake-feedback/sentry'
+import { makeFeedbackIntegration } from '@linagora/twake-feedback/sentry'
 import * as Sentry from '@sentry/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -12,8 +9,21 @@ import {
   startSentry
 } from '@/adapters/sentry/sentryReporting'
 
-const integration = { name: 'Feedback', setTheme: vi.fn() }
-const detach = vi.fn()
+const form = {
+  appendToDom: vi.fn(),
+  open: vi.fn(),
+  removeFromDom: vi.fn()
+}
+const integration = {
+  name: 'Feedback',
+  setTheme: vi.fn(),
+  createForm: vi.fn<
+    (options: {
+      onFormClose: () => void
+      onFormSubmitted: () => void
+    }) => Promise<typeof form>
+  >(() => Promise.resolve(form))
+}
 const handler = vi.fn()
 
 vi.mock('@sentry/react', () => ({
@@ -23,8 +33,7 @@ vi.mock('@sentry/react', () => ({
 }))
 
 vi.mock('@linagora/twake-feedback/sentry', () => ({
-  makeFeedbackIntegration: vi.fn(() => integration),
-  attachFeedback: vi.fn(() => detach)
+  makeFeedbackIntegration: vi.fn(() => integration)
 }))
 
 describe('readSentryConfig', () => {
@@ -149,10 +158,10 @@ describe('startSentry', () => {
     expect(Sentry.init).toHaveBeenCalledWith(
       expect.objectContaining({ integrations: [integration] })
     )
-    expect(attachFeedback).not.toHaveBeenCalled()
+    expect(integration.createForm).not.toHaveBeenCalled()
   })
 
-  it('attaches the form to the button, and detaches it', () => {
+  it('opens one form at a time, and a new one once it is closed', async () => {
     const reporting = startSentry(
       {
         dsn: 'https://key@errors.example.com/1',
@@ -161,13 +170,24 @@ describe('startSentry', () => {
       },
       '1.2.3'
     )
-    const button = document.createElement('button')
     const labels = { formTitle: 'Send feedback' }
 
-    const detached = reporting.feedback?.attach(button, labels)
+    reporting.feedback?.open(labels)
+    reporting.feedback?.open(labels)
 
-    expect(attachFeedback).toHaveBeenCalledWith(integration, button, labels)
-    expect(detached).toBe(detach)
+    expect(integration.createForm).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining(labels)
+    )
+    await vi.waitFor(() => {
+      expect(form.open).toHaveBeenCalled()
+    })
+    expect(form.appendToDom).toHaveBeenCalled()
+
+    const options = integration.createForm.mock.calls[0]?.[0]
+    options?.onFormClose()
+    expect(form.removeFromDom).toHaveBeenCalled()
+    reporting.feedback?.open(labels)
+    expect(integration.createForm).toHaveBeenCalledTimes(2)
   })
 
   it('gives the color scheme of the app to the form', () => {

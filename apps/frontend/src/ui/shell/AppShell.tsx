@@ -4,6 +4,7 @@ import {
   Bottom,
   CalendarPermissions,
   CalendarToday,
+  Comment,
   Check,
   Filter,
   HelpOutlined,
@@ -78,11 +79,11 @@ import { useRecentBoards } from '@/ui/boards/recentBoards'
 import { useBoards } from '@/ui/queries/boards'
 import { useFilters } from '@/ui/queries/filters'
 import { useUnreadNotifications } from '@/ui/queries/notifications'
-import { AppFeedback } from '@/ui/shell/AppFeedback'
+import { useFeedback } from '@/ui/shell/AppFeedback'
 import { PlatformBar } from '@/ui/shell/PlatformBar'
 import { NewTaskFromUrl } from '@/ui/shell/NewTaskDialog'
 import { NewTaskHighlightProvider } from '@/ui/shell/NewTaskHighlight'
-import { SidebarLink } from '@/ui/shell/SidebarLink'
+import { SidebarAction, SidebarLink } from '@/ui/shell/SidebarLink'
 import { ShortcutsHelp, useShortcuts } from '@/ui/shell/Shortcuts'
 import { agendaPreset, useNewTaskParam } from '@/ui/shell/useNewTaskParam'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -106,6 +107,7 @@ export function AppShell(): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
   const narrow = useNarrowScreen()
+  const feedback = useFeedback()
   // A phone has no room for the palette: its search is the page.
   const phoneField = useRef<HTMLInputElement>(null)
   const openSearch = (): void => {
@@ -182,13 +184,23 @@ export function AppShell(): ReactElement {
           <AppNav boardsLit={lit.boards} boardLit={lit.board} />
           <Recent />
           <Favorites lit={lit.favorite} onOpen={lit.openFavorite} />
-          <ShelfLinks archivesLit={lit.archives} />
+          <ShelfLinks
+            archivesLit={lit.archives}
+            feedback={
+              narrow && feedback
+                ? () => {
+                    // An open drawer would trap the focus away from the form.
+                    setMenuAt(null)
+                    feedback()
+                  }
+                : null
+            }
+          />
         </>
       }
     >
       <NewTaskHighlightProvider>
         <Outlet />
-        <AppFeedback />
         <NewTaskFromUrl inBoardId={inBoardId} />
       </NewTaskHighlightProvider>
       {searching && (
@@ -282,6 +294,7 @@ function AccountMenu({ onHelp }: { onHelp: () => void }): ReactElement {
   const { t } = useI18n()
   const { user, signOut } = useSession()
   const contrast = useContrast()
+  const feedback = useFeedback()
   const { data: settings } = useSettings()
   const email = user.email ?? ''
   const name = displayName({ email, name: settings?.name ?? user.name ?? null })
@@ -354,6 +367,20 @@ function AccountMenu({ onHelp }: { onHelp: () => void }): ReactElement {
               ?
             </Typography>
           </MenuItem>
+          {feedback && (
+            <MenuItem
+              data-testid="twake-feedback-button"
+              onClick={() => {
+                close()
+                feedback()
+              }}
+            >
+              <ListItemIcon>
+                <Icon icon={Comment} />
+              </ListItemIcon>
+              <ListItemText>{t('app.giveFeedback')}</ListItemText>
+            </MenuItem>
+          )}
           {/* Stays open, so the change shows at once. */}
           <MenuItem
             role="menuitemcheckbox"
@@ -488,7 +515,14 @@ function AppNavLink({
   )
 }
 
-function ShelfLinks({ archivesLit }: { archivesLit: boolean }): ReactElement {
+function ShelfLinks({
+  archivesLit,
+  feedback
+}: {
+  archivesLit: boolean
+  /** Only on a phone, whose bar has no help menu to hold it. */
+  feedback: (() => void) | null
+}): ReactElement {
   const { t } = useI18n()
   return (
     <>
@@ -516,6 +550,16 @@ function ShelfLinks({ archivesLit }: { archivesLit: boolean }): ReactElement {
           </SidebarLink>
         </NavItem>
       </SidebarShelves>
+      {feedback && (
+        <SidebarShelves label={t('app.giveFeedback')} divided={false}>
+          <NavItem>
+            <SidebarAction onClick={feedback}>
+              <NavIcon icon={Comment} />
+              <NavText>{t('app.giveFeedback')}</NavText>
+            </SidebarAction>
+          </NavItem>
+        </SidebarShelves>
+      )}
     </>
   )
 }
@@ -589,6 +633,7 @@ function BoardsNav({
       <FoldingNavItem
         secondaryAction={
           <AddButton
+            dense
             label={t('newBoard.title')}
             onClick={() => {
               setCreating(true)

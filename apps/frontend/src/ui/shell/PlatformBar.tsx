@@ -6,6 +6,7 @@ import projectTextIcon from '@/assets/project-text.svg?url'
 import projectIcon from '@/assets/project.svg'
 import { PlatformBarFrame } from '@/ds/TopBar'
 import { useI18n } from '@/ui/i18n/useI18n'
+import { useFeedback } from '@/ui/shell/AppFeedback'
 import { useSession } from '@/ui/session/SessionGate'
 
 /**
@@ -21,6 +22,7 @@ export function PlatformBar({
 }): ReactElement {
   const { t } = useI18n()
   const { signOut } = useSession()
+  const feedback = useFeedback()
 
   return (
     <SdkProvider client={sdk}>
@@ -34,6 +36,17 @@ export function PlatformBar({
           }}
           slots={slots}
           onLogOut={() => void signOut()}
+          helpItems={
+            feedback
+              ? [
+                  {
+                    label: t('app.giveFeedback'),
+                    onClick: feedback,
+                    'data-testid': 'twake-feedback-button'
+                  }
+                ]
+              : []
+          }
         />
       </PlatformBarFrame>
     </SdkProvider>

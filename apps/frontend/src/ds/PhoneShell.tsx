@@ -164,7 +164,7 @@ export function MenuDrawer({
             bgcolor: 'background.default',
             // The phone design: 44px rows a thumb hits, the page's entry in
             // the text color on its grey, and a count at the row's end.
-            '& a > [role="presentation"]': {
+            '& :is(a, button) > [role="presentation"]': {
               position: 'relative',
               minHeight: 44
             },

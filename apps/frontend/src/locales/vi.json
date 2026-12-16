@@ -158,7 +158,8 @@
     "name": "Twake Project",
     "loading": "Đang tải",
     "mainMenu": "Menu chính",
-    "skipToContent": "Chuyển đến nội dung"
+    "skipToContent": "Chuyển đến nội dung",
+    "giveFeedback": "Gửi phản hồi cho chúng tôi"
   },
   "account": {
     "highContrast": "Độ tương phản cao"

@@ -1,13 +1,9 @@
 export interface FeedbackWidget {
   /**
-   * Opens the feedback form when `el` is clicked, with the texts of the form
-   * by Sentry's label name. The returned function detaches it and removes the
-   * form.
+   * Opens the feedback form, unless it is already open, with the texts of the
+   * form by Sentry's label name. It is removed once closed or sent.
    */
-  attach: (
-    el: HTMLElement,
-    labels: Readonly<Record<string, string>>
-  ) => () => void
+  open: (labels: Readonly<Record<string, string>>) => void
   /** Follows the light or dark theme of the app in the form. */
   setColorScheme: (scheme: 'light' | 'dark' | 'system') => void
 }

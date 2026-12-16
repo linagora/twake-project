@@ -267,7 +267,7 @@ export const SidebarButton = styled(Button)(({ theme }) => ({
 // Holds the router link of a sidebar entry, which draws as the entry itself.
 export const SidebarEntry = styled('div')(({ theme }) => ({
   display: 'contents',
-  '& > a': {
+  '& > a, & > button': {
     display: 'flex',
     width: '100%',
     color: 'inherit',
