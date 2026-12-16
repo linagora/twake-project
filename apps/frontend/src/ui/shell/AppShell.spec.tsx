@@ -265,6 +265,7 @@ describe('AppShell', () => {
     expect(
       nav.getAllByRole('link').map(link => link.getAttribute('href'))
     ).toEqual([
+      '/home',
       '/',
       '/today',
       '/upcoming',
@@ -280,6 +281,7 @@ describe('AppShell', () => {
       )
     ).toEqual([['/archives'], ['/settings'], ['/bin']])
     expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual([
+      'Home',
       'All boards',
       'Today',
       'Future',
