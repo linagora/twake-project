@@ -619,3 +619,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the task panel differed from its mockup.
 - Scope: `ds/Columns` `FieldChip`, `MetaChip` `field`, `LabelChip` and `PersonChip` with a cross, `Checklist`, `Row`; `ds/SidePanel` header; `Dates`; `PriorityChip`. Replaces the dates joined by dots on one line.
+
+## 2026-12-16, [UI] Task lists follow the design
+
+- Decision: on a wide screen the counts above a list are grey tiles with an icon; a phone keeps them outlined. A segmented switch fits its words, 14 px each side. A list's groups have 16 px headings, without the calendar before Late. Its rows are 44 px high with 14 px titles, 4 px-cornered labels, a 112 px board tag and the designs' column widths; the quick actions show at the end of the title's column.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: My tasks, Today and Future differed from their mockups.
+- Scope: `ds/StatCards`, `ds/PageHeader` `ViewToggleGroup`, `ds/TaskTable`, `AgendaScreen`.

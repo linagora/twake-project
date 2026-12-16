@@ -1,13 +1,21 @@
-import { Box, Typography } from '@linagora/twake-mui'
-import type { ReactElement } from 'react'
+import { Box } from '@linagora/twake-mui'
+import type { ReactElement, ReactNode } from 'react'
 
-/** The counts above a list, each in a card of its own. */
+/**
+ * The counts above a list, each in a tile of its own: outlined on a phone,
+ * filled grey with its icon on a wider screen, as on the designs.
+ */
 export function StatCards({
   label,
   stats
 }: {
   label: string
-  stats: { label: string; value: number; tone?: 'error' | undefined }[]
+  stats: {
+    label: string
+    value: number
+    icon?: ReactNode
+    tone?: 'error' | undefined
+  }[]
 }): ReactElement {
   return (
     <Box
@@ -16,7 +24,7 @@ export function StatCards({
       sx={{
         listStyle: 'none',
         m: 0,
-        mb: { xs: 2, md: 3 },
+        mb: { xs: 2, md: 2.5 },
         p: 0,
         display: 'grid',
         gap: { xs: 1, md: 1.5 },
@@ -27,37 +35,67 @@ export function StatCards({
         <Box
           key={stat.label}
           component="li"
-          sx={{
-            px: { xs: 1.25, md: 2 },
-            py: { xs: 1, md: 1.5 },
+          sx={theme => ({
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: '2px',
+            boxSizing: 'border-box',
+            px: 1.5,
+            py: 1.25,
             border: 1,
             borderColor: 'divider',
-            borderRadius: 2,
-            bgcolor: 'background.paper'
-          }}
+            borderRadius: 3,
+            [theme.breakpoints.up('md')]: {
+              height: 76,
+              px: 2,
+              py: 1.75,
+              border: 0,
+              bgcolor: 'action.hover'
+            }
+          })}
         >
-          <Typography
-            variant="body2"
-            color="textPrimary"
-            noWrap
+          <Box
+            component="span"
             sx={{
-              typography: { xs: 'caption', md: 'body2' },
-              '&::first-letter': { textTransform: 'uppercase' }
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              minWidth: 0,
+              fontSize: { xs: 12, md: 13 },
+              color: 'text.secondary',
+              whiteSpace: 'nowrap',
+              '& svg': {
+                display: { xs: 'none', md: 'block' },
+                width: 14,
+                height: 14,
+                flexShrink: 0
+              },
+              '& > span': {
+                display: 'inline-block',
+                minWidth: 0,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              },
+              '& > span::first-letter': { textTransform: 'uppercase' }
             }}
           >
-            {stat.label}
-          </Typography>
-          <Typography
-            variant="h4"
+            {stat.icon}
+            <span>{stat.label}</span>
+          </Box>
+          <Box
             component="p"
-            color={stat.tone === 'error' ? 'error' : undefined}
             sx={{
+              m: 0,
+              fontSize: { xs: 22, md: 24 },
+              lineHeight: '28px',
+              fontWeight: 500,
               fontVariantNumeric: 'tabular-nums',
-              typography: { xs: 'h5', md: 'h4' }
+              color: stat.tone === 'error' ? 'error.main' : 'text.primary'
             }}
           >
             {stat.value}
-          </Typography>
+          </Box>
         </Box>
       ))}
     </Box>

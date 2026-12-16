@@ -17,14 +17,12 @@ export function TaskTableGroup({
   label,
   count,
   tone,
-  icon,
   add,
   children
 }: {
   label: string
   count: number
   tone?: 'error' | undefined
-  icon?: ReactNode
   /** The "+" at the end of the group's header. */
   add?: { label: string; onClick: () => void } | undefined
   children: ReactNode
@@ -52,10 +50,19 @@ export function TaskTableGroup({
           px: 1.5,
           borderBottom: expanded ? 1 : 0,
           borderColor: 'divider',
-          [COLUMNS]: { px: 0, borderBottom: 1 }
+          [COLUMNS]: {
+            minHeight: 48,
+            px: 0,
+            borderBottom: 1,
+            borderColor: 'divider'
+          }
         }}
       >
-        <Typography variant="subtitle1" component="h2" sx={{ flex: 1 }}>
+        <Typography
+          variant="subtitle1"
+          component="h2"
+          sx={{ flex: 1, [COLUMNS]: { fontSize: 16 } }}
+        >
           <ButtonBase
             aria-expanded={expanded}
             aria-controls={`${id}-rows`}
@@ -65,7 +72,7 @@ export function TaskTableGroup({
               setExpanded(shown => !shown)
             }}
             sx={{
-              gap: 1,
+              gap: '6px',
               px: 0.5,
               py: 0.5,
               borderRadius: 1,
@@ -75,24 +82,33 @@ export function TaskTableGroup({
               '&:hover': { bgcolor: 'action.hover' }
             }}
           >
-            <Icon icon={expanded ? Bottom : Right} size={10} />
-            {icon}
+            <Box
+              component="span"
+              sx={{ display: 'flex', color: 'text.secondary' }}
+            >
+              <Icon icon={expanded ? Bottom : Right} size={12} />
+            </Box>
             <span id={`${id}-label`}>{label}</span>
             <Box
               component="span"
               id={`${id}-count`}
-              sx={{
+              sx={theme => ({
                 display: 'inline-grid',
                 placeItems: 'center',
                 minWidth: 16,
                 height: 16,
                 px: 0.5,
+                boxSizing: 'border-box',
                 borderRadius: 8,
-                typography: 'caption',
+                fontSize: 11,
+                fontWeight: 400,
                 lineHeight: 1,
                 color: tone === 'error' ? 'error.main' : 'text.secondary',
-                bgcolor: tone === 'error' ? undefined : 'action.selected'
-              }}
+                bgcolor:
+                  tone === 'error'
+                    ? `rgba(${theme.vars.palette.error.mainChannel} / 0.1)`
+                    : 'action.selected'
+              })}
             >
               {count}
             </Box>
@@ -217,23 +233,56 @@ export function TaskTableRow({
           whiteSpace: 'normal',
           textDecoration: 'inherit'
         },
+        // The due date's column fits a date with its year; the actions sit
+        // over the end of the title's column.
         [COLUMNS]: {
           gridTemplateColumns:
-            'minmax(0, 1fr) 4.5rem 9rem 4rem 3.5rem 7rem 6.5rem 5.5rem',
+            'minmax(0, 1fr) 56px 112px 48px 44px 112px minmax(48px, auto)',
           alignItems: 'center',
-          columnGap: 2,
-          px: 1.5,
-          py: 0.75,
-          '&, &:last-of-type': { borderBottom: 1 },
+          columnGap: 2.5,
+          minHeight: 44,
+          pl: 3,
+          pr: 1.5,
+          py: 0.5,
+          '&, &:last-of-type': { borderBottom: 1, borderColor: 'divider' },
           '& .TaskTableRow-lead, & .TaskTableRow-meta': { display: 'none' },
           '& .TaskTableRow-body': { display: 'contents' },
-          '& .TaskTableRow-title': { display: 'flex' },
-          '& .TaskTableRow-title button': { whiteSpace: 'nowrap' },
+          '& .TaskTableRow-title': {
+            display: 'flex',
+            gridColumn: 1,
+            gridRow: 1
+          },
+          '& .TaskTableRow-title button': {
+            whiteSpace: 'nowrap',
+            fontSize: 14
+          },
+          '& .TaskTableRow-labels > span': {
+            flex: 'none',
+            height: 24,
+            px: 1,
+            borderRadius: 1,
+            fontSize: 13,
+            fontWeight: 400
+          },
           '& .TaskTableRow-cells > *': { order: 0 },
           '& .TaskTableRow-key': { display: 'block' },
           '& .TaskTableRow-board': { display: 'flex' },
           '& .TaskTableRow-people': { gridColumn: 'auto', order: 0 },
-          '& .TaskTableRow-actions': { order: 1 }
+          '& .TaskTableRow-actions': {
+            gridColumn: 1,
+            gridRow: 1,
+            justifySelf: 'end',
+            order: 0
+          },
+          // Room for the shown actions, so the title ellipsises before them
+          // instead of running under.
+          '&:has(.TaskTableRow-actions:not(:empty)):is(:hover, :focus-within) .TaskTableRow-title':
+            { pr: 11 },
+          '@media (hover: none)': {
+            '&:has(.TaskTableRow-actions:not(:empty)) .TaskTableRow-title': {
+              pr: 11
+            }
+          }
         },
         '& .TaskTableRow-title button::after': {
           content: '""',
@@ -351,13 +400,15 @@ export function BoardChip({ name }: { name: string }): ReactElement {
       noWrap
       sx={{
         display: 'block',
-        maxWidth: '100%',
-        px: 1.5,
-        py: 0.75,
+        boxSizing: 'border-box',
+        width: '100%',
+        height: 24,
+        px: 1,
         borderRadius: 1,
-        fontWeight: 500,
+        fontSize: 13,
+        lineHeight: '24px',
         color: 'text.primary',
-        bgcolor: 'action.selected'
+        bgcolor: 'action.hover'
       }}
     >
       {name}
