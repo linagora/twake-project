@@ -102,6 +102,21 @@ describe('the progress layout', () => {
     expect(column.queryByText('Video')).toBeNull()
   })
 
+  it('heads the people and flags the priorities, as its design', async () => {
+    const board = launchBoard()
+    Object.assign(board.tasks[0] ?? {}, { priority: 1 })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const people = within(
+      await screen.findByRole('region', { name: 'Open tasks by person' })
+    )
+    expect(people.getByText('Person')).toBeVisible()
+    const priorities = within(
+      screen.getByRole('region', { name: 'Open tasks by priority' })
+    )
+    expect(priorities.getByLabelText('Priority 1')).toBeVisible()
+  })
+
   it('counts a task completed elsewhere, without a reload', async () => {
     const board = launchBoard()
     const boardsApi = fakeBoardsApi([board])

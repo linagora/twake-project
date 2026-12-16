@@ -885,6 +885,7 @@
     "open": "Ouvertes",
     "overdue": "En retard",
     "dueWeek": "À faire cette semaine",
+    "who": "Personne",
     "doneWeek": "Terminées ces 7 derniers jours",
     "noAssignee": "Sans responsable",
     "show": "%{label} : %{count}. Afficher ces tâches",

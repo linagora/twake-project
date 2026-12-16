@@ -885,6 +885,7 @@
     "open": "Aperte",
     "overdue": "In ritardo",
     "dueWeek": "In scadenza questa settimana",
+    "who": "Persona",
     "doneWeek": "Completate negli ultimi 7 giorni",
     "noAssignee": "Senza assegnatario",
     "show": "%{label}: %{count}. Mostra queste attività",

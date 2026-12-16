@@ -885,6 +885,7 @@
     "open": "Open",
     "overdue": "Overdue",
     "dueWeek": "Due this week",
+    "who": "Person",
     "doneWeek": "Done in the last 7 days",
     "noAssignee": "No assignee",
     "show": "%{label}: %{count}. Show these tasks",
