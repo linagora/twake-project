@@ -105,9 +105,9 @@ export function PhoneSearchHeader({
   )
 }
 
-// As `u-ph-2 u-pt-half u-pb-2`, but on a phone at the breadcrumb's margins.
+// At the breadcrumb's margins, so the page lines up under its title.
 export const PageMain = styled('main')(({ theme }) => ({
-  padding: theme.spacing(1, 4, 4),
+  padding: theme.spacing(1, 3, 4),
   [theme.breakpoints.down('sm')]: { paddingInline: theme.spacing(2) }
 }))
 

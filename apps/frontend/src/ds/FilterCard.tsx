@@ -16,16 +16,15 @@ export function FilterCards({
   const headingId = useId()
   return (
     <Box component="section" aria-labelledby={headingId}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, mb: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, mb: 1.5 }}>
         <Typography
           id={headingId}
-          variant="subtitle1"
           component="h2"
-          sx={{ fontWeight: 600 }}
+          sx={{ fontSize: 16, fontWeight: 500 }}
         >
           {label}
         </Typography>
-        <Typography variant="caption" color="textSecondary">
+        <Typography color="textSecondary" sx={{ fontSize: 13 }}>
           {count}
         </Typography>
       </Box>
@@ -99,12 +98,27 @@ export function FilterCard({
         '& a, & a:hover': { color: 'text.primary', textDecoration: 'none' },
         '& a::after': { content: '""', position: 'absolute', inset: 0 },
         '& a:focus-visible': { outline: 'none' },
-        '& [data-card-action]': { opacity: 0, transition: 'opacity 120ms' },
+        // Hidden actions take no room, so a lone star sits at the corner.
+        // Shown, they must not clip the focus ring or the 44px touch target.
+        '& [data-card-action]': {
+          opacity: 0,
+          maxWidth: 0,
+          overflow: 'hidden',
+          transition: 'opacity 120ms'
+        },
         '&:hover [data-card-action], &:focus-within [data-card-action]': {
-          opacity: 1
+          opacity: 1,
+          maxWidth: 'none',
+          overflow: 'visible'
         },
         // Nothing hovers on a touch screen.
-        '@media (hover: none)': { '& [data-card-action]': { opacity: 1 } }
+        '@media (hover: none)': {
+          '& [data-card-action]': {
+            opacity: 1,
+            maxWidth: 'none',
+            overflow: 'visible'
+          }
+        }
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -154,7 +168,12 @@ export function FilterCard({
           <Chip
             key={chip.key}
             size="small"
-            sx={{ maxWidth: '100%' }}
+            sx={{
+              maxWidth: '100%',
+              height: 24,
+              fontSize: 13,
+              bgcolor: 'action.hover'
+            }}
             title={`${chip.name ?? ''}${chip.value}`}
             label={
               <>
