@@ -30,7 +30,7 @@ import { localToday } from '@/ui/boards/dueLabel'
 import { CompactNumbers, HeroNumbers } from '@/ui/boards/HeroBoardNumbers'
 import { boardNumbers } from '@/ui/boards/progress'
 import { criteriaCount } from '@/ui/boards/taskFilter'
-import { LayoutSwitch } from '@/ui/boards/Layouts'
+import { LayoutSwitch } from '@/ui/boards/LayoutSwitch'
 import { MembersDialog, MemberStack } from '@/ui/boards/MembersDialog'
 import { MoveBoardDialog, useMoveTargets } from '@/ui/boards/MoveBoardDialog'
 import {

@@ -59,7 +59,7 @@ import { FilterForm } from '@/ui/agenda/FiltersScreen'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { OriginContext, PageCrumbs, type Origin } from '@/ui/boards/Crumbs'
 import { formatDay, localDay, localToday, shortDay } from '@/ui/boards/dueLabel'
-import { LayoutToggle } from '@/ui/boards/Layouts'
+import { LayoutToggle } from '@/ui/boards/LayoutSwitch'
 import { weekStart } from '@/ui/boards/progress'
 import { Assignees, DueChip, PriorityChip } from '@/ui/boards/TaskFacts'
 import {
