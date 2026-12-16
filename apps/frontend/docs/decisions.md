@@ -731,3 +731,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: confirmations were wider, with larger type and more space than their mockups.
 - Scope: `ds/ConfirmDialog`.
+
+## 2026-12-16, [UI] The keyboard shortcuts follow the design
+
+- Decision: the shortcuts dialog takes the size of a confirmation, and lists one shortcut per row between dividers, each key in its own key cap, keys pressed in turn joined by a grey "then". The hint under the switch is 12 px grey text under its label. The `shortcuts.then` text is now the word alone in every language.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the dialog showed the keys as plain text, unlike its mockup.
+- Scope: `Shortcuts`, `ds/KeyList`, `ds/HintedSwitch`, `ds/ConfirmDialog`, the locales.

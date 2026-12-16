@@ -4,9 +4,6 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  FormControlLabel,
-  FormHelperText,
-  Switch,
   Typography
 } from '@linagora/twake-mui'
 import {
@@ -19,6 +16,9 @@ import {
 } from 'react'
 import { useNavigate } from 'react-router'
 
+import { SMALL_DIALOG } from '@/ds/ConfirmDialog'
+import { HintedSwitch } from '@/ds/HintedSwitch'
+import { KeyList } from '@/ds/KeyList'
 import { isPaletteKey, shortcutLabel } from '@/ui/agenda/SearchPalette'
 import { useI18n } from '@/ui/i18n/useI18n'
 
@@ -120,7 +120,6 @@ export function ShortcutsHelp({
   const { t } = useI18n()
   const titleId = useId()
   const hintId = useId()
-  const toggleHintId = useId()
   const [on, setOn] = useState(shortcutsOn)
   const toggle = (next: boolean): void => {
     setOn(next)
@@ -131,15 +130,15 @@ export function ShortcutsHelp({
     }
   }
   const rows = [
-    ['q', t('newTask.title')],
-    [shortcutLabel(), t('search.label')],
-    ['/', t('search.label')],
-    ['f', t('boardFilter.shortcut')],
-    ...Object.entries(GO).map(([key, { label }]) => [
-      t('shortcuts.then', { key }),
-      t(label)
-    ]),
-    ['?', t('shortcuts.title')]
+    { keys: ['q'], label: t('newTask.title') },
+    { keys: [shortcutLabel()], label: t('search.label') },
+    { keys: ['/'], label: t('search.label') },
+    { keys: ['f'], label: t('boardFilter.shortcut') },
+    ...Object.entries(GO).map(([key, { label }]) => ({
+      keys: ['g', key],
+      label: t(label)
+    })),
+    { keys: ['?'], label: t('shortcuts.title') }
   ]
   return (
     <Dialog
@@ -147,37 +146,21 @@ export function ShortcutsHelp({
       onClose={onClose}
       aria-labelledby={titleId}
       aria-describedby={hintId}
+      size="small"
+      slotProps={SMALL_DIALOG}
     >
       <DialogTitle id={titleId}>{t('shortcuts.title')}</DialogTitle>
       <DialogContent>
         <Typography id={hintId} className="u-mb-1">
           {t('shortcuts.hint')}
         </Typography>
-        <FormControlLabel
+        <HintedSwitch
           label={t('shortcuts.toggle')}
-          control={
-            <Switch
-              checked={on}
-              onChange={event => {
-                toggle(event.target.checked)
-              }}
-              slotProps={{ input: { 'aria-describedby': toggleHintId } }}
-            />
-          }
+          hint={t('shortcuts.toggleHint')}
+          checked={on}
+          onChange={toggle}
         />
-        <FormHelperText id={toggleHintId} className="u-mt-0 u-mb-1">
-          {t('shortcuts.toggleHint')}
-        </FormHelperText>
-        <dl>
-          {rows.map(([keys, label]) => (
-            <div key={keys} className="u-flex u-mb-half">
-              <Typography component="dt" className="u-w-4 u-mr-1">
-                <kbd>{keys}</kbd>
-              </Typography>
-              <Typography component="dd">{label}</Typography>
-            </div>
-          ))}
-        </dl>
+        <KeyList rows={rows} then={t('shortcuts.then')} />
       </DialogContent>
       <DialogActions>
         <Button variant="secondary" onClick={onClose}>

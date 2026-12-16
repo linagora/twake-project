@@ -85,6 +85,21 @@ describe('keyboard shortcuts', () => {
     expect(help).toHaveTextContent('Create a task')
   })
 
+  it('draws each key apart, the keys pressed in turn joined by then', async () => {
+    await home()
+
+    press('?')
+
+    const help = within(
+      await screen.findByRole('dialog', { name: 'Keyboard shortcuts' })
+    )
+    const today = help.getByText('Today').previousElementSibling
+    expect(today).toHaveTextContent('gthent')
+    expect(
+      [...(today?.querySelectorAll('kbd') ?? [])].map(key => key.textContent)
+    ).toEqual(['g', 't'])
+  })
+
   it('offers to turn the single-key shortcuts off, on by default', async () => {
     await home()
 
