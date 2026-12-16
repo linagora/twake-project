@@ -247,7 +247,7 @@ export function TaskTableRow({
           outline: `2px solid ${theme.vars.palette.primary.main}`,
           outlineOffset: -2
         },
-        '& .TaskTableRow-actions, & [role=img]': {
+        '& .TaskTableRow-lead, & .TaskTableRow-actions, & [role=img]': {
           position: 'relative',
           zIndex: 1
         }

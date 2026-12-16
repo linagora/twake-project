@@ -197,7 +197,9 @@ export function SearchScreen(): ReactElement {
   const narrow = useNarrowScreen()
   const [params] = useSearchParams()
   const text = params.get('q')?.trim() ?? ''
-  const [scope, setScope] = useSearchScope()
+  const [chosenScope, setScope] = useSearchScope()
+  // A phone has no choice of kind: a kind set on a wide screen is left out.
+  const scope = narrow ? { ...chosenScope, kind: undefined } : chosenScope
   const { kind, ...taskScope } = scope
   const results = useSearch(kind === 'boards' ? '' : text, taskScope)
   const boards = useBoards()
