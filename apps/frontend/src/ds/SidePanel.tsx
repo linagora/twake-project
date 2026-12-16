@@ -100,7 +100,7 @@ export function useInPeek(): boolean {
 // a wide screen.
 const WIDE = '@container (min-width: 960px)'
 // Wide enough for a column of labels beside the values.
-const ROWS = '@container (min-width: 420px)'
+const ROWS = '@container (min-width: 360px)'
 const ASIDE_WIDTH = 'max(280px, 100% / 3)'
 // 800px of text between the gutters.
 const READING_WIDTH = 848

@@ -521,3 +521,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: the phone screens did not match the approved phone design: the bar took two rows and the home page lacked the day's count and the progress.
 - Scope: `ds/TopBar` (the bar pieces moved out of `ds/AppFrame`), `ds/PhoneShell`, `ds/TileGrid` `BoardCard`, `AppShell`, `PlatformBar`, `BoardsScreen`, `TaskFacts` `DueChip`, the `boards.dueToday` text.
+
+## 2026-12-16, [UI] New task takes the whole phone screen, and the phone menu follows the phone design
+
+- Decision: below lg, New task opens full screen with its title on the first row and the board and section picks stacked at the top of the form, rather than in the toolbar. The side panel lays its fields out in rows from 360px wide. The phone menu's entries are 44px tall, the current page's entry is in the text color on its grey, and a count is a pill at the end of its row.
+- Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
+- Why: on a phone the dialog left little room to write, and the menu's entries were small to tap.
+- Scope: `NewTaskDialog`, `ds/SidePanel` (the row width), `ds/PhoneShell` `MenuDrawer`.

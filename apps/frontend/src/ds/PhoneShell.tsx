@@ -161,7 +161,26 @@ export function MenuDrawer({
             width: 332,
             maxWidth: 'calc(100% - 56px)',
             pb: PHONE_BOTTOM,
-            bgcolor: 'background.default'
+            bgcolor: 'background.default',
+            // The phone design: 44px rows a thumb hits, the page's entry in
+            // the text color on its grey, and a count at the row's end.
+            '& a > [role="presentation"]': {
+              position: 'relative',
+              minHeight: 44
+            },
+            // Outranks twake-mui's, which paints the item and its spans.
+            '&&& a .active, &&& a .active *': { color: 'text.primary' },
+            '& a .MuiBadge-root': { position: 'static' },
+            '&&& a .MuiBadge-badge': {
+              top: '50%',
+              right: 12,
+              transform: 'translateY(-50%)',
+              minWidth: 20,
+              height: 20,
+              px: 0.75,
+              borderRadius: 100,
+              fontSize: 12
+            }
           }
         }
       }}
