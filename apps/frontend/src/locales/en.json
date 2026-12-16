@@ -863,7 +863,8 @@
     "due": "Due",
     "today": "Today",
     "todayDate": "%{date}, today",
-    "nothingDue": "Nothing due this day."
+    "nothingDue": "Nothing due this day.",
+    "dayTasks": "%{smart_count} task |||| %{smart_count} tasks"
   },
   "gantt": {
     "scale": "Scale",

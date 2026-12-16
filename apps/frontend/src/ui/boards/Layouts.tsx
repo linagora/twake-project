@@ -10,7 +10,8 @@ import {
   DayButton,
   DayCell,
   MonthGrid,
-  WeekGrid
+  WeekGrid,
+  type DayMark
 } from '@/ds/Calendar'
 import { ListHeader, ListSection, ListView } from '@/ds/ListView'
 import { DropListSection, SortableList } from '@/ds/Sortable'
@@ -23,7 +24,7 @@ import {
   DropDayCell,
   DropTray
 } from '@/ui/boards/CalendarDrag'
-import { formatDay, localToday } from '@/ui/boards/dueLabel'
+import { formatDay, localToday, urgency } from '@/ui/boards/dueLabel'
 import { weekStart } from '@/ui/boards/progress'
 import type { CalendarPeriod } from '@/ui/boards/calendarPeriod'
 import type { ListSort, SortKey } from '@/ui/boards/listSort'
@@ -133,6 +134,12 @@ const shiftMonth = (month: string, amount: number) => {
 
 const PERIODS = ['month', 'week'] as const
 
+const markOf = (task: Task): DayMark => {
+  if (task.completedAt || task.canceledAt) return 'done'
+  const tone = urgency(task)
+  return tone === 'error' ? 'late' : tone === 'warning' ? 'today' : 'open'
+}
+
 // In a month, phones get a grid of day buttons with the picked day's tasks
 // below it, since seven columns leave no room for titles.
 /**
@@ -204,18 +211,17 @@ export function CalendarLayout({
           new Date(`${addDays(week, 6)}T00:00:00Z`)
         )
       : new Intl.DateTimeFormat(lang, {
-          month: compact ? 'short' : 'long',
+          month: 'long',
           year: 'numeric',
           timeZone: 'UTC'
         }).format(new Date(`${month}-01T00:00:00Z`))
-  const weekdayFormat = (weekday: 'short' | 'narrow') => {
-    const format = new Intl.DateTimeFormat(lang, { weekday, timeZone: 'UTC' })
-    return (day: string) => format.format(new Date(`${day}T00:00:00Z`))
-  }
-  const weekdayName = weekdayFormat('short')
-  const weekdays = monthGrid('2024-01', firstDay)
-    .slice(0, 7)
-    .map(compact ? weekdayFormat('narrow') : weekdayName)
+  const weekdayFormat = new Intl.DateTimeFormat(lang, {
+    weekday: 'short',
+    timeZone: 'UTC'
+  })
+  const weekdayName = (day: string) =>
+    weekdayFormat.format(new Date(`${day}T00:00:00Z`))
+  const weekdays = monthGrid('2024-01', firstDay).slice(0, 7).map(weekdayName)
   const step = (amount: number) => {
     setShown(
       period === 'week'
@@ -309,7 +315,7 @@ export function CalendarLayout({
             ))}
           </WeekGrid>
         ) : (
-          <MonthGrid weekdays={weekdays}>
+          <MonthGrid weekdays={weekdays} bare={compact}>
             {monthGrid(month, firstDay).map(day =>
               compact ? (
                 <Button
@@ -320,7 +326,7 @@ export function CalendarLayout({
                   outside={!day.startsWith(month)}
                   today={day === today}
                   selected={day === picked}
-                  marks={dueOn(day).length}
+                  marks={dueOn(day).map(markOf)}
                   onSelect={() => {
                     setPicked(day)
                   }}
@@ -345,7 +351,16 @@ export function CalendarLayout({
         )}
         {compact && period === 'month' && (
           <DayAgenda
-            label={formatDay(picked, lang)}
+            label={new Intl.DateTimeFormat(lang, {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              timeZone: 'UTC'
+            }).format(new Date(`${picked}T00:00:00Z`))}
+            note={[
+              ...(picked === today ? [t('layout.today')] : []),
+              t('layout.dayTasks', { smart_count: dueOn(picked).length })
+            ].join(' · ')}
             empty={t('layout.nothingDue')}
             add={addOn(picked)}
           >

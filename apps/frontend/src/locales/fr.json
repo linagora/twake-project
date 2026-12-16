@@ -863,7 +863,8 @@
     "due": "Échéance",
     "today": "Aujourd’hui",
     "todayDate": "%{date}, aujourd’hui",
-    "nothingDue": "Rien à rendre ce jour-là."
+    "nothingDue": "Rien à rendre ce jour-là.",
+    "dayTasks": "%{smart_count} tâche |||| %{smart_count} tâches"
   },
   "gantt": {
     "scale": "Échelle",

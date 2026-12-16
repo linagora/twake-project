@@ -863,7 +863,8 @@
     "due": "Scadenza",
     "today": "Oggi",
     "todayDate": "%{date}, oggi",
-    "nothingDue": "Nessuna scadenza in questo giorno."
+    "nothingDue": "Nessuna scadenza in questo giorno.",
+    "dayTasks": "%{smart_count} attività |||| %{smart_count} attività"
   },
   "gantt": {
     "scale": "Scala",

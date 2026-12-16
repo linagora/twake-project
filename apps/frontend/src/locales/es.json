@@ -863,7 +863,8 @@
     "due": "Vencimiento",
     "today": "Hoy",
     "todayDate": "%{date}, hoy",
-    "nothingDue": "Nada vence este día."
+    "nothingDue": "Nada vence este día.",
+    "dayTasks": "%{smart_count} tarea |||| %{smart_count} tareas"
   },
   "gantt": {
     "scale": "Escala",

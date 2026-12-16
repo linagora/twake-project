@@ -863,7 +863,8 @@
     "due": "Срок",
     "today": "Сегодня",
     "todayDate": "%{date}, сегодня",
-    "nothingDue": "На этот день задач нет."
+    "nothingDue": "На этот день задач нет.",
+    "dayTasks": "%{smart_count} задача |||| %{smart_count} задачи |||| %{smart_count} задач"
   },
   "gantt": {
     "scale": "Масштаб",
