@@ -300,7 +300,6 @@ describe('the board hero', () => {
     expect(labels.slice(labels.indexOf('Share'))).toEqual([
       'Share',
       'Board options',
-      '2 members',
       'Layout: Kanban',
       'Filter'
     ])

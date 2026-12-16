@@ -91,11 +91,20 @@ export function PhoneNumbers({
   numbers: BoardNumbers
 }): ReactElement {
   const { t } = useI18n()
-  const { donePercent, formatPercent } = useShares(numbers)
+  const { share, donePercent, formatPercent } = useShares(numbers)
   return (
     <PhoneProgressCard
       done={t('hero.donePercent', { percent: formatPercent(donePercent) })}
-      bar={<Progress numbers={numbers} />}
+      bar={
+        <ProgressSegments
+          label={t('hero.progress')}
+          text={t('hero.donePercent', {
+            percent: formatPercent(donePercent)
+          })}
+          done={share(numbers.done)}
+          single
+        />
+      }
       late={
         numbers.late > 0 && (
           <AlertCount
