@@ -186,7 +186,15 @@ export function AppShell(): ReactElement {
           <Favorites lit={lit.favorite} onOpen={lit.openFavorite} />
           <ShelfLinks
             archivesLit={lit.archives}
-            feedback={narrow ? feedback : null}
+            feedback={
+              narrow && feedback
+                ? () => {
+                    // An open drawer would trap the focus away from the form.
+                    setMenuAt(null)
+                    feedback()
+                  }
+                : null
+            }
           />
         </>
       }

@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { fakeBoardsApi } from '@/testing/fakeBoardsApi'
@@ -48,6 +48,9 @@ describe('Feedback', () => {
     fireEvent.click(menu.getByRole('button', { name: 'Give us feedback' }))
 
     expect(reporting.open).toHaveBeenCalled()
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Main menu' })).toBeNull()
+    })
     vi.unstubAllGlobals()
   })
 
