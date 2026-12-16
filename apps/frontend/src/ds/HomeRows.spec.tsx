@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { ActivityRow, HomeTaskRow } from '@/ds/HomeRows'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('HomeRows', () => {
@@ -30,6 +31,7 @@ describe('HomeRows', () => {
       <ul>
         <ActivityRow
           avatar={null}
+          who="Bob"
           sentence="Bob assigned you"
           task="Demo video"
           meta="LCH-18 · Launch plan · 12 minutes ago"
@@ -40,5 +42,24 @@ describe('HomeRows', () => {
     expect(await screen.findByRole('listitem')).toHaveTextContent(
       'Bob assigned youDemo videoLCH-18 · Launch plan · 12 minutes ago'
     )
+    expect(screen.getByText('Bob')).toHaveProperty('tagName', 'STRONG')
+  })
+
+  it('puts the key and board under the title on a phone', async () => {
+    phoneScreen()
+    renderWithProviders(
+      <ul>
+        <HomeTaskRow
+          label="LCH-1 Press release"
+          title="Press release"
+          taskKey="LCH-1"
+          board="Launch plan"
+          priority={null}
+          due={null}
+        />
+      </ul>
+    )
+
+    expect(await screen.findByText('LCH-1 · Launch plan')).toBeVisible()
   })
 })

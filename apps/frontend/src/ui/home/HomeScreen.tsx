@@ -188,6 +188,11 @@ export function HomeScreen(): ReactElement {
                         />
                       )
                     }
+                    who={
+                      notification.actor
+                        ? displayName(notification.actor)
+                        : undefined
+                    }
                     sentence={sentenceOf(notification, t, lang, boardName)}
                     task={
                       <Link
