@@ -14,6 +14,7 @@ import {
   EmbedNewTask,
   EmbedProjectScreen
 } from '@/ui/embed/Embed'
+import { HomeScreen } from '@/ui/home/HomeScreen'
 import { SettingsScreen } from '@/ui/settings/SettingsScreen'
 import { AppShell } from '@/ui/shell/AppShell'
 import { CrashScreen, NotFoundScreen } from '@/ui/shell/Problems'
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
         errorElement: <CrashScreen />,
         children: [
           { path: '/', element: <BoardsScreen /> },
+          { path: '/home', element: <HomeScreen /> },
           { path: '/archives', element: <BoardsScreen shelf="archived" /> },
           { path: '/bin', element: <BinScreen /> },
           { path: '/boards/:boardId', element: <BoardScreen /> },

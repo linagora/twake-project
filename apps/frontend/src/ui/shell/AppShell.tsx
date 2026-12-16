@@ -7,6 +7,7 @@ import {
   Check,
   Filter,
   HelpOutlined,
+  Home,
   Logout,
   Plus,
   Profile,
@@ -91,7 +92,11 @@ const AGENDAS = ['today', 'upcoming', 'mine'] as const
 export function AppShell(): ReactElement {
   const { openNewTask } = useNewTaskParam()
   const { pathname, key } = useLocation()
-  const agenda = AGENDAS.find(view => pathname === `/${view}`)
+  // Home lists the person's own tasks, as My tasks does.
+  const agenda =
+    pathname === '/home'
+      ? 'mine'
+      : AGENDAS.find(view => pathname === `/${view}`)
   const startNewTask = (): void => {
     openNewTask(agenda && agendaPreset(agenda))
   }
@@ -437,6 +442,7 @@ function AppNav({ boardsLit }: { boardsLit: boolean }): ReactElement {
 
   return (
     <SidebarNav aria-label={t('app.mainMenu')}>
+      <AppNavLink to="/home" icon={Home} label={t('home.title')} />
       <BoardsNav boardsLit={boardsLit} />
       <AppNavLink to="/today" icon={CalendarToday} label={t('agenda.today')} />
       <AppNavLink

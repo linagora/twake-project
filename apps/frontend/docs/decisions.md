@@ -626,3 +626,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: My tasks, Today and Future differed from their mockups.
 - Scope: `ds/StatCards`, `ds/PageHeader` `ViewToggleGroup`, `ds/TaskTable`, `AgendaScreen`.
+
+## 2026-12-16, [UX] Home shows the person's day, first in the sidebar
+
+- Decision: Home, at `/home` and first in the sidebar, greets the person by their first name under the day's date and has a Create button for a task assigned to them. Four counts of their open tasks each open their page: Due today and Overdue open Today, Assigned to you and Waiting on others open My tasks; Waiting on others counts those blocked by another task. Up next for you lists their five soonest open tasks, undated ones last, each opening its panel. Recent activity shows their last three notifications. Boards shows four boards, favourites first.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the designs open the app on Home.
+- Scope: `ds/Home`, `HomeScreen`, the sidebar's `AppNav`, the routes. All boards stays at `/`; moving it is not part of this decision.
