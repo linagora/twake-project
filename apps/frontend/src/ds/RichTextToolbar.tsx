@@ -334,6 +334,7 @@ function Tool({
         sx={{
           width: 28,
           height: 28,
+          p: 0,
           borderRadius: 1,
           fontSize: 14,
           color: pressed ? 'primary.main' : 'text.secondary',

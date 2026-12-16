@@ -710,3 +710,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone task differed from its mockup.
 - Scope: `ds/SidePanel`, `ds/Columns` `FieldChip`, `Dates`.
+
+## 2026-12-16, [UI] The new task dialog follows the design
+
+- Decision: the new task dialog pads its toolbar, content, notice and actions 24 px on the sides on a wide screen (16 px on a phone), as its design; the toolbar ends 16 px from the right edge, its close button's own padding makes up the rest. The text toolbar's buttons have no padding, so their icons keep 16 px. The new task description starts 80 px high.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the dialog was 32 px in on the sides and its toolbar icons were shrunk to 12 px.
+- Scope: `ds/DialogForm`, `ds/RichTextToolbar`, `NewTaskDialog`.
