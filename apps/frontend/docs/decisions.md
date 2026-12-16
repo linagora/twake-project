@@ -703,3 +703,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the board sat 32 px in, with members and a three-colour bar the phone mockup does not have.
 - Scope: `BoardScreen`, `BoardHeader`, `HeroBoardNumbers`, `ds/HeroNumbers`, `ds/BoardHero`.
+
+## 2026-12-16, [UI] A task on a phone follows the design
+
+- Decision: on a phone, a task's fields are 44 px rows with 8 px between label and value, and its dates are lines of text in their tone rather than pills. A wide panel keeps 36 px rows and pills.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone task differed from its mockup.
+- Scope: `ds/SidePanel`, `ds/Columns` `FieldChip`, `Dates`.

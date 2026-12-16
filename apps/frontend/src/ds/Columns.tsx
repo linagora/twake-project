@@ -580,24 +580,42 @@ const FIELD_PILL = {
 /** A fact of a task's field row, such as one of its dates, in its tone. */
 export function FieldChip({
   tone = 'plain',
+  bare = false,
   children
 }: {
   tone?: Tone
+  /** Its text alone, in its tone, as a phone lists the dates. */
+  bare?: boolean
   children: ReactNode
 }): ReactElement {
   const { high } = useContrast()
   return (
     <Box
       component="span"
-      sx={theme => ({
-        ...FIELD_PILL,
-        display: 'inline-flex',
-        alignItems: 'center',
-        px: '10px',
-        boxSizing: 'border-box',
-        whiteSpace: 'nowrap',
-        ...(high ? contrasted(theme, tone) : tinted(theme, tone))
-      })}
+      sx={theme => {
+        if (bare) {
+          const [[, text], [, darkText]] = TINTS[tone]
+          return {
+            display: 'block',
+            fontSize: 14,
+            ...(high
+              ? { color: contrasted(theme, tone).color }
+              : {
+                  color: text,
+                  ...theme.applyStyles('dark', { color: darkText })
+                })
+          }
+        }
+        return {
+          ...FIELD_PILL,
+          display: 'inline-flex',
+          alignItems: 'center',
+          px: '10px',
+          boxSizing: 'border-box',
+          whiteSpace: 'nowrap',
+          ...(high ? contrasted(theme, tone) : tinted(theme, tone))
+        }
+      }}
     >
       {children}
     </Box>
