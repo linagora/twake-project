@@ -48,6 +48,7 @@ import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
+import { useNarrowScreen } from '@/ds/PhoneShell'
 import { EditorActions, EditorPopover } from '@/ds/Pickers'
 import { RichTextEditor } from '@/ds/RichText'
 import { Inline, PlainTitleInput, Properties, Property } from '@/ds/SidePanel'
@@ -246,6 +247,7 @@ export function NewTaskDialog({
   onCreated: (task: CreatedTask, staysOpen: boolean) => void
 }): ReactElement {
   const { t, lang } = useI18n()
+  const narrow = useNarrowScreen()
   const { user } = useSession()
   const navigate = useNavigate()
   const titleId = useId()
@@ -506,58 +508,73 @@ export function NewTaskDialog({
     </Typography>
   )
 
+  const selects = (
+    <>
+      {targets && chosen && (
+        <ToolbarSelect
+          label={t('newTask.board')}
+          icon={<Icon icon={BoardNavIcon} size={16} />}
+          value={chosen.id}
+          options={targets.map(each => ({
+            value: each.id,
+            label: boardName(each)
+          }))}
+          onChange={pickBoard}
+          disabled={started !== undefined}
+        />
+      )}
+      {/* A choice only when there is one to make, else a row below. */}
+      {pickable && (
+        <ToolbarSelect
+          label={t('newTask.section')}
+          icon={<Icon icon={FolderOutlined} size={16} />}
+          value={pickable.id}
+          options={sections.map(each => ({
+            value: each.id,
+            label: each.name
+          }))}
+          onChange={sectionId => {
+            if (!create.isIdle && !create.isPending) create.reset()
+            setPickedSection(sectionId)
+          }}
+          disabled={started !== undefined}
+        />
+      )}
+    </>
+  )
+  // A phone gives the whole screen to the form, as the design: the title in
+  // the toolbar, the board and section as the first fields.
+  const full = request !== undefined || narrow
+
   return (
     <Dialog
       open
       onClose={close}
       aria-labelledby={titleId}
       size="large"
-      fullScreen={request !== undefined}
+      fullScreen={full}
     >
       <DialogForm
-        fullScreen={request !== undefined}
+        fullScreen={full}
         onSubmit={event => {
           event.preventDefault()
           handleSubmit()
         }}
       >
-        <h2 id={titleId} className="u-visuallyhidden">
-          {t('newTask.title')}
-        </h2>
+        {!narrow && (
+          <h2 id={titleId} className="u-visuallyhidden">
+            {t('newTask.title')}
+          </h2>
+        )}
         <DialogToolbar
           start={
-            <>
-              {targets && chosen && (
-                <ToolbarSelect
-                  label={t('newTask.board')}
-                  icon={<Icon icon={BoardNavIcon} size={16} />}
-                  value={chosen.id}
-                  options={targets.map(each => ({
-                    value: each.id,
-                    label: boardName(each)
-                  }))}
-                  onChange={pickBoard}
-                  disabled={started !== undefined}
-                />
-              )}
-              {/* A choice only when there is one to make, else a row below. */}
-              {pickable && (
-                <ToolbarSelect
-                  label={t('newTask.section')}
-                  icon={<Icon icon={FolderOutlined} size={16} />}
-                  value={pickable.id}
-                  options={sections.map(each => ({
-                    value: each.id,
-                    label: each.name
-                  }))}
-                  onChange={sectionId => {
-                    if (!create.isIdle && !create.isPending) create.reset()
-                    setPickedSection(sectionId)
-                  }}
-                  disabled={started !== undefined}
-                />
-              )}
-            </>
+            narrow ? (
+              <Typography id={titleId} variant="h5" component="h2">
+                {t('newTask.title')}
+              </Typography>
+            ) : (
+              selects
+            )
           }
           end={
             <>
@@ -579,6 +596,7 @@ export function NewTaskDialog({
         />
         <DialogBody>
           <Stack spacing={2} useFlexGap>
+            {narrow && selects}
             <div>
               <PlainTitleInput
                 placeholder={t('board.taskTitle')}
