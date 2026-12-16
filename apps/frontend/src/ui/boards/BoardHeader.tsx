@@ -1,5 +1,5 @@
 import { Share } from '@linagora/twake-icons'
-import { Alert, Button, Chip, Tooltip } from '@linagora/twake-mui'
+import { Alert, Button, Chip, IconButton, Tooltip } from '@linagora/twake-mui'
 import { useRef, useState, type ReactElement } from 'react'
 import { useNavigate } from 'react-router'
 
@@ -27,14 +27,17 @@ import { BoardMenu } from '@/ui/boards/BoardMenu'
 import { BoardTitle } from '@/ui/boards/BoardTitle'
 import { Crumbs, type Origin } from '@/ui/boards/Crumbs'
 import { localToday } from '@/ui/boards/dueLabel'
-import { CompactNumbers, HeroNumbers } from '@/ui/boards/HeroBoardNumbers'
+import {
+  CompactNumbers,
+  HeroNumbers,
+  PhoneNumbers
+} from '@/ui/boards/HeroBoardNumbers'
 import { boardNumbers } from '@/ui/boards/progress'
 import { criteriaCount } from '@/ui/boards/taskFilter'
 import { LayoutSwitch } from '@/ui/boards/LayoutSwitch'
 import { MembersDialog, MemberStack } from '@/ui/boards/MembersDialog'
 import { MoveBoardDialog, useMoveTargets } from '@/ui/boards/MoveBoardDialog'
 import {
-  PhoneBoardActions,
   PhoneBoardTitle,
   usePhoneBoardLayout
 } from '@/ui/boards/PhoneBoardHeader'
@@ -133,21 +136,34 @@ export function BoardHeader({
       />
     </>
   )
-  const share = shareButton && (
-    // Where the board cannot be shared, it lists its members and says why.
-    <Tooltip title={whyNot ?? ''} describeChild>
-      <PhoneIconButton
-        startIcon={<Icon icon={Share} />}
-        aria-haspopup="dialog"
-        onClick={() => {
-          if (shareable) setSharing(true)
-          else setListing(true)
-        }}
-      >
-        {t('sharing.share')}
-      </PhoneIconButton>
-    </Tooltip>
-  )
+  const openShare = () => {
+    if (shareable) setSharing(true)
+    else setListing(true)
+  }
+  const share =
+    shareButton &&
+    (phoneLayout ? (
+      <Tooltip title={whyNot ?? t('sharing.share')}>
+        <IconButton
+          aria-label={t('sharing.share')}
+          aria-haspopup="dialog"
+          onClick={openShare}
+        >
+          <Icon icon={Share} />
+        </IconButton>
+      </Tooltip>
+    ) : (
+      // Where the board cannot be shared, it lists its members and says why.
+      <Tooltip title={whyNot ?? ''} describeChild>
+        <PhoneIconButton
+          startIcon={<Icon icon={Share} />}
+          aria-haspopup="dialog"
+          onClick={openShare}
+        >
+          {t('sharing.share')}
+        </PhoneIconButton>
+      </Tooltip>
+    ))
 
   const numbers = boardNumbers(board, localToday())
   const title = (
@@ -185,23 +201,17 @@ export function BoardHeader({
           )
         }
         // From the tasks the board has loaded.
-        numbers={numbers.counted > 0 && <HeroNumbers numbers={numbers} />}
+        numbers={
+          numbers.counted > 0 &&
+          (phoneLayout ? (
+            <PhoneNumbers numbers={numbers} />
+          ) : (
+            <HeroNumbers numbers={numbers} />
+          ))
+        }
         compact={numbers.counted > 0 && <CompactNumbers numbers={numbers} />}
         people={people}
-        share={
-          phoneLayout ? (
-            <>
-              <PhoneBoardActions
-                board={board}
-                searchable={filterable}
-                onSearch={startFiltering}
-              />
-              {share}
-            </>
-          ) : (
-            share
-          )
-        }
+        share={share}
         filter={
           // Kept, disabled, where it cannot filter: the buttons hold their place.
           <BoardFilterButton
@@ -216,7 +226,7 @@ export function BoardHeader({
           />
         }
         // After Share, as the list and grid switch of Twake Drive.
-        views={<LayoutSwitch board={board} />}
+        views={<LayoutSwitch board={board} phone={phoneLayout} />}
         menu={
           <>
             <BoardMenu
@@ -237,6 +247,8 @@ export function BoardHeader({
                     }
                   : undefined
               }
+              phone={phoneLayout}
+              onSearch={filterable ? startFiltering : undefined}
             />
           </>
         }

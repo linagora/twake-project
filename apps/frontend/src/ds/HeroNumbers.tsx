@@ -150,6 +150,54 @@ export function HeroStat({
   )
 }
 
+/**
+ * A phone's numbers, as the design: one card with the share done, its bar,
+ * then the late count once some are late.
+ */
+export function PhoneProgressCard({
+  done,
+  bar,
+  late
+}: {
+  done: string
+  bar: ReactNode
+  late?: ReactNode
+}): ReactElement {
+  return (
+    <Box
+      sx={{
+        flex: '1 1 100%',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1.5,
+        p: 1.5,
+        borderRadius: 3,
+        bgcolor: 'background.default',
+        // Its track stands out from the card's grey.
+        '& [role="progressbar"]': {
+          flex: '1 1 auto',
+          width: 'auto',
+          bgcolor: 'action.selected'
+        }
+      }}
+    >
+      <Typography variant="body2" noWrap sx={{ fontWeight: 500 }}>
+        {done}
+      </Typography>
+      {bar}
+      {late && (
+        <>
+          <Box
+            aria-hidden
+            sx={{ width: '1px', height: 20, bgcolor: 'divider' }}
+          />
+          {late}
+        </>
+      )}
+    </Box>
+  )
+}
+
 /** The share of done, started and late tasks, as one bar. */
 export function ProgressSegments({
   label,

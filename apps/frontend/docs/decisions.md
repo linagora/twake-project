@@ -528,3 +528,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: on a phone the dialog left little room to write, and the menu's entries were small to tap.
 - Scope: `NewTaskDialog`, `ds/SidePanel` (the row width), `ds/PhoneShell` `MenuDrawer`.
+
+## 2026-12-16, [UI] A phone's board header keeps only share and the menu
+
+- Decision: on a phone, the board header shows back, the board, an icon-only Share and the board's menu. The star and Search the board move to the top of that menu, the star in every layout, search where the board can be filtered. The numbers become one card: the share done, its bar, then the late count. The layouts are picked from a "Kanban ▾" button opening a menu of the layouts, named, in place of the row of icons.
+- Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
+- Why: the phone header held five buttons and five layout icons on one line, more than a phone's width.
+- Scope: `BoardHeader`, `PhoneBoardHeader` (its own star and search are gone), `BoardMenu`, `HeroBoardNumbers` `PhoneNumbers`, `ds/HeroNumbers` `PhoneProgressCard`, `ds/PageHeader` `ViewMenuButton`, `LayoutSwitch`.
