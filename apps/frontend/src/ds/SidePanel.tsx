@@ -8,6 +8,7 @@ import {
   MenuItem,
   Select,
   styled,
+  Tabs,
   Tooltip,
   Typography,
   useMediaQuery,
@@ -554,11 +555,60 @@ export function PropertySelect({
   )
 }
 
+// 20 px medium, as on the designs; set on the field itself, which twake-mui
+// gives a size of its own.
+const TITLE_FONT = { fontSize: 20, fontWeight: 500, lineHeight: '28px' }
+
+export const TitleText = styled(Typography)(TITLE_FONT) as typeof Typography
+
+// Tabs as wide as their names, over a line, as on the designs.
+export const ActivityTabs = styled(Tabs)(({ theme }) => ({
+  minHeight: 40,
+  borderBottom: `1px solid ${theme.vars.palette.divider}`,
+  '& .MuiTab-root': {
+    minWidth: 'auto',
+    minHeight: 40,
+    height: 40,
+    padding: theme.spacing(0, 2),
+    fontSize: 14,
+    fontWeight: 500
+  }
+}))
+
+/** A thin bar of the share of sub-tasks done. */
+export function ProgressLine({
+  done,
+  total,
+  label
+}: {
+  done: number
+  total: number
+  label: string
+}): ReactElement {
+  return (
+    <Box
+      component="span"
+      role="img"
+      aria-label={label}
+      sx={theme => ({
+        display: 'block',
+        height: 4,
+        mb: 0.75,
+        borderRadius: 100,
+        bgcolor: theme.vars.palette.action.selected,
+        backgroundImage: `linear-gradient(${theme.vars.palette.primary.main}, ${theme.vars.palette.primary.main})`,
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: `${String((100 * done) / Math.max(total, 1))}% 100%`
+      })}
+    />
+  )
+}
+
 export const TitleInput = styled(InputBase)(({ theme }) => ({
-  ...theme.typography.h4,
+  ...TITLE_FONT,
   width: '100%',
   borderRadius: theme.shape.borderRadius,
-  '& textarea, & input': { padding: theme.spacing(0.5, 1) },
+  '& textarea, & input': { ...TITLE_FONT, padding: theme.spacing(0.5, 1) },
   marginLeft: theme.spacing(-1),
   '&:hover': { backgroundColor: theme.vars.palette.action.hover },
   '&.Mui-focused': {
@@ -609,8 +659,9 @@ export function Properties({
         columnGap: 2,
         rowGap: 1,
         [ROWS]: {
-          gridTemplateColumns: '8rem 1fr',
-          rowGap: 0.5,
+          gridTemplateColumns: '136px 1fr',
+          columnGap: 0,
+          rowGap: 0,
           alignItems: 'center'
         }
       }}
@@ -645,10 +696,10 @@ export function Property({
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: 1,
+          gap: '10px',
           color: 'text.primary',
           '& svg': { width: 16, height: 16, flexShrink: 0 },
-          [ROWS]: { minHeight: 40 }
+          [ROWS]: { minHeight: 36 }
         }}
       >
         {icon}
@@ -673,8 +724,8 @@ export function Property({
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
-          gap: 1,
-          minHeight: 40
+          gap: '6px',
+          minHeight: 36
         }}
       >
         {children}
