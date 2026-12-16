@@ -34,7 +34,40 @@ export function ConfirmDialog({
 }): ReactElement {
   const titleId = useId()
   return (
-    <Dialog open onClose={onCancel} aria-labelledby={titleId} size="small">
+    <Dialog
+      open
+      onClose={onCancel}
+      aria-labelledby={titleId}
+      size="small"
+      slotProps={{
+        paper: {
+          sx: {
+            width: 440,
+            '&.small': {
+              maxWidth: 'calc(100% - 32px)',
+              p: 0,
+              borderRadius: '12px'
+            },
+            '& .MuiDialogTitle-root': {
+              p: '16px 24px 8px',
+              fontSize: 20,
+              lineHeight: '28px',
+              fontWeight: 600
+            },
+            '&& .MuiDialogContent-root': { p: '4px 24px 8px' },
+            '& .MuiDialogContent-root .MuiTypography-root': {
+              fontSize: 14,
+              lineHeight: '22px'
+            },
+            '&& .MuiDialogActions-root': {
+              m: 0,
+              p: '16px 24px 24px',
+              gap: 1
+            }
+          }
+        }
+      }}
+    >
       {icon && (
         <Box aria-hidden className="u-flex u-flex-justify-center u-pt-2">
           <Box

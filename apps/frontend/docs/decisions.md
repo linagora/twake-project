@@ -724,3 +724,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the menus differed from their mockups.
 - Scope: `ds/Menu`, `ds/IconMenuItem`, `BoardMenu`, `CardMenu`, `AppShell`.
+
+## 2026-12-16, [UI] Confirmations follow the design
+
+- Decision: a confirmation is a 440 px dialog with 12 px corners, a 20 px title, 14 px text and 24 px side padding, as its design.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: confirmations were wider, with larger type and more space than their mockups.
+- Scope: `ds/ConfirmDialog`.
