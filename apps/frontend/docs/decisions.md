@@ -675,3 +675,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the hidden buttons kept their width on a phone and cut the text to a few letters.
 - Scope: `ds/NotificationList`, `ds/HomeRows`.
+
+## 2026-12-16, [UI] Today, Future and My tasks on a phone follow the design
+
+- Decision: in the stacked layout of a narrow table (a phone, or beside an open panel), a task row has no quick actions (its panel sets the date or completes it), and the Late group starts with a calendar. Group counts are 20 px grey pills on a phone; in the wide table they stay 16 px, and Late's count is red with no pill.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the quick actions took a line of their own on a phone and left an empty band under the chips.
+- Scope: `ds/TaskTable`, `ds/CompleteCircle`, `AgendaScreen`.

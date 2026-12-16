@@ -63,6 +63,16 @@ describe('AgendaScreen', () => {
     expect(boardsApi.agenda).toHaveBeenCalledWith(localZone(), 1)
   })
 
+  it('marks the late group with a calendar, and no other', async () => {
+    const { boardsApi } = boards()
+    renderRoute('/today', { boardsApi })
+
+    const late = await screen.findByRole('region', { name: 'Late' })
+    expect(late.querySelector('.TaskTableGroup-late svg')).not.toBeNull()
+    const today = screen.getByRole('region', { name: /^Today · / })
+    expect(today.querySelector('.TaskTableGroup-late')).toBeNull()
+  })
+
   it('names the Inbox of a task in the language of the interface', async () => {
     const inbox = aBoard({ name: 'Inbox', keyPrefix: 'INBOX', inbox: true })
     inbox.tasks = [
