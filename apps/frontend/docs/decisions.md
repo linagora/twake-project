@@ -668,3 +668,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: Home on a phone differed from its mockup.
 - Scope: `ds/Home`, `ds/HomeRows`, `HomeScreen`.
+
+## 2026-12-16, [UI] Notifications on a phone follow the design
+
+- Decision: on a phone, a notification has no Reply or Open task button (tapping the row opens the task) and each day is a bordered card. The phone layouts of notification and Home rows are chosen in code, not by CSS alone, so the specs see them.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the hidden buttons kept their width on a phone and cut the text to a few letters.
+- Scope: `ds/NotificationList`, `ds/HomeRows`.

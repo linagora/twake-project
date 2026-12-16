@@ -1,4 +1,4 @@
-import { Box } from '@linagora/twake-mui'
+import { Box, useMediaQuery, useTheme } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
 import { BoardChip } from '@/ds/TaskTable'
@@ -21,6 +21,7 @@ export function HomeTaskRow({
   priority: ReactNode
   due: ReactNode
 }): ReactElement {
+  const phone = useMediaQuery(useTheme().breakpoints.down('md'))
   return (
     <Box
       component="li"
@@ -54,40 +55,36 @@ export function HomeTaskRow({
           content: '""',
           position: 'absolute',
           inset: 0
-        },
-        '& .HomeTaskRow-wide': { display: { xs: 'none', md: 'flex' } },
-        '& .HomeTaskRow-facts': { display: { xs: 'flex', md: 'none' } }
+        }
       }}
     >
       <Box className="HomeTaskRow-title" sx={{ minWidth: 0 }}>
         {title}
       </Box>
-      <Box
-        className="HomeTaskRow-wide"
-        sx={{ fontSize: 14, color: 'text.secondary' }}
-      >
-        {taskKey}
-      </Box>
-      <Box className="HomeTaskRow-wide">
-        <BoardChip name={board} />
-      </Box>
-      <Box className="HomeTaskRow-wide">{priority}</Box>
-      <Box className="HomeTaskRow-wide">{due}</Box>
-      {/* A phone puts the facts on a line under the title. */}
-      <Box
-        className="HomeTaskRow-facts"
-        sx={{ alignItems: 'center', gap: 1, minWidth: 0 }}
-      >
-        {priority}
-        {due}
+      {phone ? (
         <Box
-          component="span"
-          className="u-ellipsis"
-          sx={{ fontSize: 12, color: 'text.secondary' }}
+          sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}
         >
-          {`${taskKey} · ${board}`}
+          {priority}
+          {due}
+          <Box
+            component="span"
+            className="u-ellipsis"
+            sx={{ fontSize: 12, color: 'text.secondary' }}
+          >
+            {`${taskKey} · ${board}`}
+          </Box>
         </Box>
-      </Box>
+      ) : (
+        <>
+          <Box sx={{ fontSize: 14, color: 'text.secondary' }}>{taskKey}</Box>
+          <Box sx={{ display: 'flex' }}>
+            <BoardChip name={board} />
+          </Box>
+          <Box sx={{ display: 'flex' }}>{priority}</Box>
+          <Box sx={{ display: 'flex' }}>{due}</Box>
+        </>
+      )}
     </Box>
   )
 }
