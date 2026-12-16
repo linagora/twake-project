@@ -7,7 +7,7 @@ import { useContrast } from '@/ds/contrast'
 import { Icon } from '@/ds/Icon'
 import type { Person, Priority, Task } from '@/domain/board'
 import { displayName } from '@/domain/person'
-import { dueLabel, shortDay, urgency } from '@/ui/boards/dueLabel'
+import { dueLabel, localToday, shortDay, urgency } from '@/ui/boards/dueLabel'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
 import { useI18n } from '@/ui/i18n/useI18n'
 
@@ -35,13 +35,23 @@ export function PriorityChip({
   )
 }
 
-export function DueChip({ task }: { task: Task }): ReactElement | null {
+export function DueChip({
+  task,
+  todayWord = false
+}: {
+  task: Task
+  /** Says "Today" in place of today's date. */
+  todayWord?: boolean
+}): ReactElement | null {
   const { t, lang } = useI18n()
   const { high } = useContrast()
   const due = dueLabel(task, lang)
   if (!task.dueDate || !due) return null
   const tone = urgency(task)
-  const day = shortDay(task.dueDate, lang)
+  const day =
+    todayWord && task.dueDate === localToday()
+      ? t('agenda.today')
+      : shortDay(task.dueDate, lang)
   // High contrast says it in words, not by the red alone
   const spelled = high && tone === 'error'
   return (

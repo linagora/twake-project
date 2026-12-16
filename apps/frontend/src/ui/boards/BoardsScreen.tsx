@@ -36,6 +36,7 @@ import {
 } from '@/ui/boards/FavoriteButton'
 import { NewBoardDialog } from '@/ui/boards/NewBoardDialog'
 import { PeopleAvatars } from '@/ui/boards/MembersDialog'
+import { useAgenda } from '@/ui/queries/agenda'
 import { useBoards, useSetBoardArchived } from '@/ui/queries/boards'
 import {
   PageCrumbs,
@@ -155,6 +156,11 @@ function BoardItem({
           : undefined
       }
       members={<BoardMembers board={board} />}
+      done={
+        board.totalTasks > 0
+          ? Math.round((100 * board.doneTasks) / board.totalTasks)
+          : 0
+      }
       footerAction={
         onUnarchive && (
           <Button variant="text" size="small" onClick={onUnarchive}>
@@ -196,6 +202,7 @@ export function BoardsScreen({
   const { t } = useI18n()
   const navigate = useNavigate()
   const boards = useBoards()
+  const dueToday = useAgenda('today').data?.tasks.length ?? 0
   const [creating, setCreating] = useState(false)
   const starFocus = useStarFocus()
   const unarchive = useSetBoardArchived()
@@ -257,7 +264,9 @@ export function BoardsScreen({
         subtitle={
           archives
             ? shown.length > 0 && t('boards.emptyArchivedHint')
-            : !narrow && t('boards.subtitle')
+            : narrow
+              ? dueToday > 0 && t('boards.dueToday', { smart_count: dueToday })
+              : t('boards.subtitle')
         }
         actions={
           archives ? (

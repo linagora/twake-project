@@ -2,6 +2,7 @@ import {
   Box,
   ButtonBase,
   Chip,
+  LinearProgress,
   Tooltip,
   Typography,
   type Theme
@@ -39,8 +40,9 @@ export function CardGrid({
           xs: '1fr',
           sm: 'repeat(auto-fill, minmax(240px, 1fr))'
         },
-        // Every row as tall as the tallest, the create card's too.
-        gridAutoRows: '1fr',
+        // Every row as tall as the tallest, the create card's too. A phone's
+        // single column fits each card, as the design.
+        gridAutoRows: { xs: 'auto', sm: '1fr' },
         gap: 1.75,
         m: 0,
         p: 0,
@@ -69,8 +71,11 @@ export function BoardCard({
   star,
   starred,
   footerAction,
+  done = 0,
   heading = 'h2'
 }: {
+  /** The share of tasks done, from 0 to 100: a bar below lg once above 0. */
+  done?: number
   label: string
   title: ReactNode
   /** h3 under a section's own heading. */
@@ -195,6 +200,19 @@ export function BoardCard({
           </Typography>
         </Box>
       </Box>
+      {done > 0 && (
+        <LinearProgress
+          variant="determinate"
+          value={done}
+          aria-hidden
+          sx={{
+            display: { lg: 'none' },
+            height: 4,
+            borderRadius: 2,
+            bgcolor: 'action.hover'
+          }}
+        />
+      )}
       <Box
         sx={{
           display: 'flex',
@@ -224,9 +242,9 @@ export function BoardCard({
             {meta}
           </Typography>
           {forYou && <TintChip label={forYou} tint="primary" />}
+          {late && <TintChip label={late} tint="error" />}
         </Box>
         {chip}
-        {late && <TintChip label={late} tint="error" />}
         {footerAction && (
           <Box
             data-above=""

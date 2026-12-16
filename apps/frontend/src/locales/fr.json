@@ -214,6 +214,7 @@
     "create": "Créer",
     "recent": "Récents",
     "forYou": "%{smart_count} pour vous",
+    "dueToday": "1 tâche vous attend aujourd'hui |||| %{smart_count} tâches vous attendent aujourd'hui",
     "fold": "Replier les tableaux",
     "unfold": "Déplier les tableaux",
     "favorites": "Favoris",

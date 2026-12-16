@@ -214,6 +214,7 @@
     "create": "Crea",
     "recent": "Recenti",
     "forYou": "%{smart_count} per te",
+    "dueToday": "1 attività ti aspetta oggi |||| %{smart_count} attività ti aspettano oggi",
     "fold": "Comprimi le bacheche",
     "unfold": "Espandi le bacheche",
     "favorites": "Preferiti",

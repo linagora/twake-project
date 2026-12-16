@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 
 import projectTextIcon from '@/assets/project-text.svg?url'
 import projectIcon from '@/assets/project.svg'
-import { PlatformBarFrame } from '@/ds/AppFrame'
+import { PlatformBarFrame } from '@/ds/TopBar'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useSession } from '@/ui/session/SessionGate'
 

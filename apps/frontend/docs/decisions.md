@@ -514,3 +514,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat, issue [#1130](https://github.com/linagora/twake-project/issues/1130)
 - Why: a stale day left in one browser overwrote the day the person had picked on another device.
 - Scope: `useGeneralSettings`; the backend entry "The server says when no first day was picked" of the same day.
+
+## 2026-12-16, [UI] The phone bar is one row, and the phone boards home follows the phone design
+
+- Decision: below lg, the app bar is one 48px row: the Twake Workplace logo, the menu button, the search and the avatar; in Twake Workplace the platform bar holds the same row, its help and apps buttons hidden. On a phone the boards home's subtitle says how many tasks need the person today (none when there are none), each board card shows its share of done tasks as a bar and fits its own height, and the late chip sits beside "For you". A due chip of a task due today says "Today".
+- Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
+- Why: the phone screens did not match the approved phone design: the bar took two rows and the home page lacked the day's count and the progress.
+- Scope: `ds/TopBar` (the bar pieces moved out of `ds/AppFrame`), `ds/PhoneShell`, `ds/TileGrid` `BoardCard`, `AppShell`, `PlatformBar`, `BoardsScreen`, `TaskFacts` `DueChip`, the `boards.dueToday` text.

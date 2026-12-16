@@ -1,4 +1,3 @@
-import { Task } from '@linagora/twake-icons'
 import {
   Badge,
   Box,
@@ -21,7 +20,6 @@ import { useState, type ReactElement, type ReactNode } from 'react'
 import { COLLAPSED_HEIGHT } from '@/ds/BoardHero'
 import { CRUMB_HOST, CrumbHostContext, ScrollHostContext } from '@/ds/CrumbBar'
 import { CENTERS_EMPTY_STATE } from '@/ds/EmptyState'
-import { Icon } from '@/ds/Icon'
 import { SELECTION_BAR, WIDE_BAR_HEIGHT } from '@/ds/SelectionBar'
 import {
   MenuContext,
@@ -33,8 +31,6 @@ import { PanelHostContext } from '@/ds/SidePanel'
 import { FAB_ROOM } from '@/ds/Toast'
 import { useOffsetTop } from '@/ds/useOffsetTop'
 import { useScrollbarWidth } from '@/ds/useScrollbarWidth'
-
-export const TOP_BAR_HEIGHT = 64
 
 // Layout forwards `sx` to its div, so it is styled from outside.
 const FrameLayout = styled(Layout)(({ theme }) => ({
@@ -218,75 +214,6 @@ export const EmbedFrame = styled('div')(({ theme }) => ({
   backgroundColor: theme.vars.palette.background.paper
 }))
 
-export function TopBar({ children }: { children: ReactNode }): ReactElement {
-  return (
-    <Box
-      component="header"
-      sx={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: { xs: 1, md: 2 },
-        flex: '0 0 auto',
-        height: TOP_BAR_HEIGHT,
-        px: { xs: 2, md: 3 },
-        bgcolor: 'background.default'
-      }}
-    >
-      {children}
-    </Box>
-  )
-}
-
-// The brand column lines up with the sidebar below it on wide screens.
-export function BrandMark({ name }: { name: string }): ReactElement {
-  return (
-    <Box
-      component="span"
-      sx={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 1.5,
-        width: { lg: 204 },
-        color: 'primary.main'
-      }}
-    >
-      <Icon icon={Task} size={32} />
-      <Typography
-        variant="h5"
-        component="span"
-        color="textPrimary"
-        noWrap
-        sx={{ display: { xs: 'none', md: 'block' } }}
-      >
-        {name}
-      </Typography>
-    </Box>
-  )
-}
-
-export function TopBarSearch({
-  children
-}: {
-  children: ReactNode
-}): ReactElement {
-  return (
-    // All the room the bar leaves, as Twake Drive's search.
-    <Box
-      sx={{
-        flex: '1 1 auto',
-        minWidth: 0,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 1,
-        '& > :last-child': { flex: '1 1 auto', minWidth: 0 },
-        '& input::-webkit-search-cancel-button': { display: 'none' }
-      }}
-    >
-      {children}
-    </Box>
-  )
-}
-
 export function CountBadge({
   count,
   children
@@ -323,13 +250,6 @@ export const OneLineNavText = styled(NavText)({
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap'
   }
-})
-
-// twake-bar draws the app text logo 22px tall like the Twake wordmark, whose
-// box is all capitals. Ours also holds the j's dot and descender: scaled up
-// and moved down, its capitals and baseline meet the wordmark's.
-export const PlatformBarFrame = styled('div')({
-  '& img[src*="project-text"]': { height: 26, transform: 'translateY(3px)' }
 })
 
 // The main action above the nav, as wide as its entries.
