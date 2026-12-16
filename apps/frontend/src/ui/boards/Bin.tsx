@@ -9,7 +9,8 @@ import { LabelChip } from '@/ds/Columns'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { PageMain } from '@/ds/PhoneShell'
+import { SpreadActions } from '@/ds/PageHeader'
+import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
 import {
   ShelfHeader,
   ShelfHeading,
@@ -100,20 +101,25 @@ export function BinScreen(): ReactElement {
     boards.isError || binned.isError || trashes.some(trash => trash.isError)
   // Only a board's admins delete its tasks for good.
   const purgeable = filled.filter(({ board }) => isAdmin(board.role))
+  const narrow = useNarrowScreen()
+  const actions = (
+    <BinActions
+      everything={itemsOf(binnedIds, filled)}
+      purgeable={itemsOf(binnedIds, purgeable)}
+    />
+  )
 
   return (
     <PageMain>
+      {/* A phone's Bin is titled alone, reached from the menu drawer. */}
       <PageCrumbs
-        origin={boardsOrigin}
-        current={title}
+        origin={
+          narrow ? { icon: Trash, label: title, to: '/bin' } : boardsOrigin
+        }
+        current={narrow ? undefined : title}
         heading
         subtitle={t('archive.retention')}
-        actions={
-          <BinActions
-            everything={itemsOf(binnedIds, filled)}
-            purgeable={itemsOf(binnedIds, purgeable)}
-          />
-        }
+        actions={narrow ? <SpreadActions>{actions}</SpreadActions> : actions}
       />
       {failed && (
         <Alert severity="error" className="u-mb-1">

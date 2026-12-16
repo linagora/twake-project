@@ -563,3 +563,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: the rows read as a desktop table squeezed to a phone's width, and the page's content sat further in than its title.
 - Scope: `ds/TaskTable` (`TaskTableRow`, `TaskTableGroup`, `CompleteCircle`), `ds/StatCards`, `ds/PageHeader` `PageMain` and `SegmentedToggleGroup`, `AgendaScreen`, `QuickComplete`; `PageMain` also in Search, Notifications, Archives and Not found.
+
+## 2026-12-16, [UI] Archives, Bin, Filters, Search and Not found follow the phone design
+
+- Decision: below lg, Archives and Bin are titled alone, without the breadcrumb, and their actions take a row of their own, Restore all at its start and the bin action at its end; Filters' New filter sits at the start of that row. A phone's search lists everything, without the Everything, Tasks and Boards choice, and filters on grey chips, the chosen one tinted blue. Not found shows the large illustrated tile.
+- Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
+- Why: the breadcrumb repeated the menu drawer's entry, and the right-aligned actions read as an afterthought on a phone's width.
+- Scope: `ds/PageHeader` `SpreadActions` and `ChipToggleGroup`, `BoardsScreen`, `ArchivesActions`, `BinScreen`, `FiltersScreen`, `ScopeBar`, `NotFoundScreen`.

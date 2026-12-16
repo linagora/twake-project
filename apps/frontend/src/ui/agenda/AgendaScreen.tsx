@@ -39,12 +39,8 @@ import { EditIcon } from '@/ds/EditIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Highlight } from '@/ds/Highlight'
 import { Icon } from '@/ds/Icon'
-import {
-  PageMain,
-  SegmentedToggleGroup,
-  ViewToggleGroup
-} from '@/ds/PageHeader'
-import { useNarrowScreen } from '@/ds/PhoneShell'
+import { SegmentedToggleGroup, ViewToggleGroup } from '@/ds/PageHeader'
+import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
 import { TaskGroup, TaskRow } from '@/ds/TaskList'
 import { StatCards } from '@/ds/StatCards'
 import { TaskTable, TaskTableGroup, TaskTableRow } from '@/ds/TaskTable'

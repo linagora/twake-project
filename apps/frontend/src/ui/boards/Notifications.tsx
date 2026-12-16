@@ -18,7 +18,7 @@ import emptyBell from '@/assets/notifications-empty.svg'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { ListSection } from '@/ds/ListView'
-import { PageMain } from '@/ds/PageHeader'
+import { PageMain } from '@/ds/PhoneShell'
 import {
   NotificationList,
   NotificationRow,

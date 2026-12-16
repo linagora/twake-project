@@ -162,12 +162,6 @@ export const PageTitle = styled(Typography)({
   fontWeight: 700
 }) as typeof Typography
 
-// On a phone the content lines up with the page's title, 16px in.
-export const PageMain = styled('main')(({ theme }) => ({
-  padding: theme.spacing(1, 4, 4),
-  [theme.breakpoints.down('sm')]: { paddingInline: theme.spacing(2) }
-}))
-
 // A short title keeps its actions beside it on a phone, where 16rem would
 // leave them no room.
 export const TITLE_FLEX = { xs: '1 1 auto', sm: '1 1 16rem' }
@@ -205,6 +199,47 @@ const SegmentedGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   },
   ...markedInHighContrast(theme)
 }))
+
+// The phone design's filters: grey chips, the one chosen tinted blue.
+export const ChipToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
+  gap: theme.spacing(1),
+  '&& .MuiToggleButton-root': {
+    height: 32,
+    margin: 0,
+    padding: theme.spacing(0, 1.5),
+    border: 0,
+    borderRadius: 8,
+    color: theme.vars.palette.text.primary,
+    backgroundColor: theme.vars.palette.action.hover
+  },
+  '&& .MuiToggleButton-root.Mui-selected': {
+    color: theme.vars.palette.primary.main,
+    backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.12)
+  },
+  ...markedInHighContrast(theme)
+}))
+
+/** A phone's page actions on their own row, the first at its start. */
+export function SpreadActions({
+  children
+}: {
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Box
+      data-fill
+      sx={{
+        flex: '1 1 100%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: 1,
+        '&:empty': { display: 'none' }
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
 
 export function SegmentedToggleGroup(
   props: ComponentProps<typeof ToggleButtonGroup>
