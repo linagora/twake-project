@@ -23,6 +23,12 @@ const SHEET = {
   '& .MuiMenuItem-root': { minHeight: 48 }
 } as const
 
+const POPUP = {
+  borderRadius: '12px',
+  '& .MuiList-root': { py: 0.75 },
+  '& .MuiDivider-root': { my: 0.75 }
+} as const
+
 function SlideUp(props: SlideProps): ReactElement {
   return <Slide {...props} direction="up" />
 }
@@ -30,7 +36,14 @@ function SlideUp(props: SlideProps): ReactElement {
 /** A menu that rises from the bottom of a phone screen, as a bottom sheet. */
 export function Menu({ slotProps, ...props }: MenuProps): ReactElement {
   const narrow = useNarrowScreen()
-  if (!narrow) return <MuiMenu slotProps={slotProps} {...props} />
+  if (!narrow)
+    return (
+      <MuiMenu
+        sx={{ '& .MuiMenu-paper': POPUP }}
+        slotProps={slotProps}
+        {...props}
+      />
+    )
   const paper = typeof slotProps?.paper === 'object' ? slotProps.paper : {}
   return (
     <MuiMenu

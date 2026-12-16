@@ -98,6 +98,7 @@ export function CardMenu({
         onClose={() => {
           setMenuAnchor(null)
         }}
+        slotProps={{ paper: { sx: { width: 248 } } }}
       >
         <IconMenuItem
           icon={PersonAddIcon}

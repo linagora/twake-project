@@ -5,8 +5,8 @@ import {
   Dots,
   Download,
   FolderMoveto,
+  Left,
   List,
-  Logout,
   Magnifier,
   MosaicMin,
   Restore,
@@ -116,9 +116,15 @@ export function BoardMenu({
   const close = (): void => {
     setAnchor(null)
   }
-  const item = (icon: ElementType, label: string, action: () => void) => (
+  const item = (
+    icon: ElementType,
+    label: string,
+    action: () => void,
+    danger = false
+  ) => (
     <IconMenuItem
       icon={icon}
+      danger={danger}
       onClick={() => {
         close()
         action()
@@ -147,6 +153,7 @@ export function BoardMenu({
         open={anchor !== null}
         onClose={close}
         slotProps={{
+          paper: { sx: { width: 264 } },
           transition: {
             onExited: () => {
               setNext(null)
@@ -248,9 +255,14 @@ export function BoardMenu({
           )}
         {self && <Divider />}
         {self &&
-          item(Logout, t('leave.action'), () => {
-            setNext('leave')
-          })}
+          item(
+            Left,
+            t('leave.action'),
+            () => {
+              setNext('leave')
+            },
+            true
+          )}
       </Menu>
       {managing && (
         <ManageBoardDialog

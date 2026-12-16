@@ -34,6 +34,13 @@ describe('Menu', () => {
     expect(paperOf(menu).style.top).not.toBe('')
   })
 
+  it('rounds its corners by 12 px, as its design', async () => {
+    renderMenu()
+
+    const menu = await screen.findByRole('menu', { name: 'Do' })
+    expect(paperOf(menu)).toHaveStyle({ borderRadius: '12px' })
+  })
+
   it('rises from the bottom of a phone screen instead', async () => {
     phoneScreen()
     renderMenu()
