@@ -16,7 +16,6 @@ import {
   Divider,
   IconButton,
   Tab,
-  Tabs,
   TextField,
   Tooltip,
   Typography,
@@ -40,10 +39,12 @@ import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
 import { RichText, RichTextEditor } from '@/ds/RichText'
 import {
+  ActivityTabs,
   DoneToggle,
   Grow,
   Inline,
   PanelSection,
+  ProgressLine,
   SidePanel
 } from '@/ds/SidePanel'
 import {
@@ -221,6 +222,16 @@ export function TaskPanel({
               )
             }
           >
+            {children.length > 0 && (
+              <ProgressLine
+                done={done}
+                total={children.length}
+                label={t('board.subtaskProgress', {
+                  done,
+                  total: children.length
+                })}
+              />
+            )}
             {board && (
               <Subtasks
                 parentId={task.id}
@@ -247,7 +258,7 @@ export function TaskPanel({
             />
           ))}
         <div>
-          <Tabs
+          <ActivityTabs
             value={tab}
             onChange={(_event, value: 'comments' | 'history') => {
               setTab(value)
@@ -255,7 +266,11 @@ export function TaskPanel({
           >
             <Tab
               value="comments"
-              label={t('task.comments')}
+              label={
+                task.commentCount > 0
+                  ? `${t('task.comments')} ${String(task.commentCount)}`
+                  : t('task.comments')
+              }
               id={`${tabsId}-comments`}
               aria-controls={`${tabsId}-panel`}
             />
@@ -265,7 +280,7 @@ export function TaskPanel({
               id={`${tabsId}-history`}
               aria-controls={`${tabsId}-panel`}
             />
-          </Tabs>
+          </ActivityTabs>
           <div
             role="tabpanel"
             id={`${tabsId}-panel`}

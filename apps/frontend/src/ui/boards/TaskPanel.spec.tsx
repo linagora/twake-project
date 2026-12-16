@@ -1011,7 +1011,7 @@ describe('TaskPanel', () => {
       expect(panel.getByText('Description')).toBeVisible()
     })
 
-    it('shows where the task is, from the boards to its key', async () => {
+    it('shows where the task is, from its project to its key', async () => {
       const { board, boardsApi } = logoBoard()
       renderRoute(`/boards/${board.id}?task=DES-1&panel=full`, { boardsApi })
 
@@ -1021,13 +1021,13 @@ describe('TaskPanel', () => {
       const crumbs = within(
         panel.getByRole('navigation', { name: 'Where the task is' })
       )
-      expect(crumbs.getByRole('link', { name: 'All boards' })).toHaveAttribute(
-        'href',
-        '/'
-      )
-      expect(crumbs.getByRole('link', { name: board.name })).toHaveAttribute(
-        'href',
-        `/boards/${board.id}`
+      await waitFor(() => {
+        expect(
+          crumbs.getAllByRole('link').map(link => link.getAttribute('href'))
+        ).toEqual(['/', `/boards/${board.id}`])
+      })
+      expect(crumbs.getAllByRole('link')[0]).toContainElement(
+        crumbs.getByTestId('board-icon')
       )
       expect(crumbs.getByText('DES-1')).toHaveAttribute('aria-current', 'page')
     })

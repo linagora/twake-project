@@ -16,7 +16,8 @@ import {
   Property,
   PropertySelect,
   PropertyText,
-  TitleInput
+  TitleInput,
+  TitleText
 } from '@/ds/SidePanel'
 import type { Board, Task } from '@/domain/board'
 import {
@@ -140,9 +141,9 @@ export function Title({
 
   if (!editable) {
     return (
-      <Typography variant="h4" component="h2">
+      <TitleText variant="h4" component="h2">
         {task.title}
-      </Typography>
+      </TitleText>
     )
   }
   return (
