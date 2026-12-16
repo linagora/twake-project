@@ -6,7 +6,7 @@ import {
   waitForElementToBeRemoved,
   within
 } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import type { Notification } from '@/application/boards'
 import {
@@ -17,6 +17,7 @@ import {
 } from '@/testing/fakeBoardsApi'
 import { followZone } from '@/ui/boards/dueLabel'
 import { findEmptyState } from '@/testing/emptyState'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 
 function aBoardWithLogo() {
@@ -342,6 +343,20 @@ describe('notifications', () => {
       expect.stringMatching(/\?task=[^&]+&reply$/)
     )
     expect(row.getByRole('link', { name: 'Open task' })).toBeInTheDocument()
+  })
+
+  it('leaves the whole row to the text on a phone, the task opening from it', async () => {
+    phoneScreen()
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const { boardsApi } = anInbox({ actor: alice, change: null })
+    renderRoute('/notifications', { boardsApi })
+
+    const row = within(await rowOf())
+    expect(row.queryByRole('link', { name: 'Reply' })).toBeNull()
+    expect(row.queryByRole('link', { name: 'Open task' })).toBeNull()
+    expect(row.getByRole('link', { name: /Logo/ })).toBeInTheDocument()
   })
 
   it('narrows the list to mentions, assignments or unread ones', async () => {

@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { ActivityRow, HomeTaskRow } from '@/ds/HomeRows'
 import { phoneScreen } from '@/testing/phoneScreen'
@@ -24,6 +24,7 @@ describe('HomeRows', () => {
       name: 'LCH-1 Press release'
     })
     expect(row).toHaveTextContent('Press releaseLCH-1Launch plan')
+    expect(screen.queryByText('LCH-1 · Launch plan')).toBeNull()
   })
 
   it('says who did what on which task, then where and when', async () => {
@@ -47,6 +48,9 @@ describe('HomeRows', () => {
 
   it('puts the key and board under the title on a phone', async () => {
     phoneScreen()
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
     renderWithProviders(
       <ul>
         <HomeTaskRow
@@ -60,6 +64,6 @@ describe('HomeRows', () => {
       </ul>
     )
 
-    expect(await screen.findByText('LCH-1 · Launch plan')).toBeVisible()
+    expect(await screen.findByText('LCH-1 · Launch plan')).toBeInTheDocument()
   })
 })

@@ -1,4 +1,10 @@
-import { Box, Button, Typography } from '@linagora/twake-mui'
+import {
+  Box,
+  Button,
+  Typography,
+  useMediaQuery,
+  useTheme
+} from '@linagora/twake-mui'
 import type {
   ComponentProps,
   ElementType,
@@ -13,7 +19,25 @@ export function NotificationList({
 }: {
   children: ReactNode
 }): ReactElement {
-  return <Box sx={{ maxWidth: 800 }}>{children}</Box>
+  return (
+    <Box
+      sx={theme => ({
+        maxWidth: 800,
+        // A phone shows each day as a card.
+        [theme.breakpoints.down('md')]: {
+          '& > section': {
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 3,
+            overflow: 'hidden'
+          },
+          '& > section li:last-of-type': { borderBottom: 0 }
+        }
+      })}
+    >
+      {children}
+    </Box>
+  )
 }
 
 export function TonalButton(
@@ -120,6 +144,8 @@ export function NotificationRow({
   trailing: ReactNode
 }): ReactElement {
   const named = who !== undefined && sentence.startsWith(who)
+  // A phone opens the task from the row and has no room for its buttons.
+  const phone = useMediaQuery(useTheme().breakpoints.down('md'))
   return (
     <Box
       component="li"
@@ -223,7 +249,7 @@ export function NotificationRow({
           {meta}
         </Typography>
       </Box>
-      {actions && (
+      {actions && !phone && (
         <Box
           className="NotificationRow-actions"
           sx={{ display: 'flex', gap: 0.5 }}
