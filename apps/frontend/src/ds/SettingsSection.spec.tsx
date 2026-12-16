@@ -30,13 +30,14 @@ describe('SettingsTabs', () => {
     expect(scroller && getComputedStyle(scroller).overflow).toBe('visible')
   })
 
-  it('writes every tab in medium, 36 px high', async () => {
+  it('writes every tab in medium, 36 px high, without spacing out its letters', async () => {
     renderTabs()
 
     for (const name of ['Notifications', 'Templates']) {
       expect(await screen.findByRole('tab', { name })).toHaveStyle({
         fontWeight: '500',
-        height: '36px'
+        height: '36px',
+        letterSpacing: '0'
       })
     }
   })

@@ -128,12 +128,13 @@ export function SettingsTabs<T extends string>({
           minWidth: 0,
           minHeight: 36,
           height: 36,
-          px: { xs: 1, sm: 2.25 },
+          px: { xs: 0.75, sm: 2.25 },
           flexBasis: 'auto',
-          gap: 1,
+          gap: { xs: 0.75, sm: 1 },
           color: 'text.primary',
           fontSize: 14,
-          fontWeight: 500
+          fontWeight: 500,
+          letterSpacing: 0
         },
         '& .MuiTab-icon': { flexShrink: 0, m: 0 },
         '&& .MuiTab-root.Mui-selected': { color: 'primary.main' }
