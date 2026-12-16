@@ -95,6 +95,7 @@ function KnownTitle({
           name={useBoardName()(board)}
           icon={board.icon}
           cover={useBoardBackground(board)}
+          inbox={board.inbox}
         />
       }
       title={title}

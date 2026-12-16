@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react'
 import { Avatar } from '@linagora/twake-mui'
 import { describe, expect, it } from 'vitest'
 
-import { AvatarStack, Card, CardTitle, Column } from '@/ds/Columns'
+import { AvatarStack, Card, CardTitle, Column, labelTone } from '@/ds/Columns'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('Column', () => {
@@ -54,8 +54,8 @@ describe('Column', () => {
 
 describe('AvatarStack', () => {
   it.each([
-    [24, '10.8px'],
-    [32, '14.4px']
+    [24, '10px'],
+    [32, '13.333333333333332px']
   ])('scales the initials of %ipx avatars to %s', async (size, fontSize) => {
     renderWithProviders(
       <AvatarStack size={size}>
@@ -67,5 +67,23 @@ describe('AvatarStack', () => {
 
     const avatar = await screen.findByRole('img', { name: 'Maya M' })
     expect(getComputedStyle(avatar).fontSize).toBe(fontSize)
+  })
+})
+
+describe('labelTone', () => {
+  it.each([
+    ['Marketing', null, 'pink'],
+    ['Backend', null, 'info'],
+    ['Design', null, 'violet'],
+    ['Legal', null, 'warning'],
+    ['Press', null, 'success'],
+    ['Any', '#ED768D', 'pink'],
+    ['Any', '#2D83FF', 'info'],
+    ['Any', '#7E57E3', 'violet'],
+    ['Any', '#EDA91D', 'warning'],
+    ['Any', '#038199', 'success'],
+    ['Any', '#646580', 'muted']
+  ])('gives %s (%s) the %s tone of the designs', (name, color, tone) => {
+    expect(labelTone(name, color)).toBe(tone)
   })
 })

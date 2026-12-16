@@ -584,3 +584,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win over the library's defaults
 - Why: every screen read heavier than its design.
 - Scope: `ds/theme` typography, in the default and high contrast themes; `ds/AppFrame` `SidebarEntry`; `ds/PageHeader` `PageTitle`. Text that sets its own weight keeps it.
+
+## 2026-12-16, [UI] Cards, chips, labels and avatars take the designs' colours and sizes
+
+- Decision: a card's chips are 24 px high and use the tints of the approved designs in light and dark: priorities P1 red, P2 amber, P3 teal, P4 grey; a due date red when late, amber today, grey otherwise. Labels take one of the designs' five tints (pink, blue, violet, amber, teal): a label without a colour by its name, a picked colour by its nearest hue, a grey one in grey. People's avatars and boards' initials are solid colours of the designs in place of twake-mui's gradients; the inbox is grey. Columns are 290 px wide.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win over the library's defaults
+- Why: the board's cards differed from their mockups in colour, size and weight.
+- Scope: `ds/Columns` `MetaChip`, `LabelChip`, `AvatarStack`, `Card`, `Column`; `ds/BoardIcon`; `PersonAvatar`; `TaskFacts`. High contrast keeps its own colours. Replaces the hue picked from a label's name.

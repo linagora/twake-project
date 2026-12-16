@@ -14,8 +14,8 @@ import { useI18n } from '@/ui/i18n/useI18n'
 const PRIORITY_TONE = {
   1: 'error',
   2: 'warning',
-  3: 'info',
-  4: 'neutral'
+  3: 'success',
+  4: 'muted'
 } as const
 
 export function PriorityChip({
@@ -28,6 +28,7 @@ export function PriorityChip({
     <MetaChip
       icon={<Icon icon={Flag} />}
       tone={PRIORITY_TONE[priority]}
+      strong
       label={t('board.priorityLabel', { level: priority })}
     >
       {t('board.priority', { level: priority })}
@@ -48,6 +49,7 @@ export function DueChip({
   const due = dueLabel(task, lang)
   if (!task.dueDate || !due) return null
   const tone = urgency(task)
+  const finished = task.completedAt !== null || task.canceledAt !== null
   const day =
     todayWord && task.dueDate === localToday()
       ? t('agenda.today')
@@ -57,7 +59,8 @@ export function DueChip({
   return (
     <MetaChip
       icon={<Icon icon={spelled ? Warning : CalendarToday} />}
-      tone={tone}
+      tone={tone !== 'neutral' ? tone : finished ? 'muted' : 'plain'}
+      date
       label={
         tone === 'error'
           ? t('board.overdue', { date: due })
@@ -81,7 +84,7 @@ export function BlockedChip({ task }: { task: Task }): ReactElement {
   return (
     <Tooltip title={tip}>
       <span>
-        <MetaChip icon={<Icon icon={Lock} />} tone="error" label={tip}>
+        <MetaChip icon={<Icon icon={Lock} />} tone="error" strong label={tip}>
           {t('dependencies.blocked')}
         </MetaChip>
       </span>

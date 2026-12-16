@@ -121,6 +121,7 @@ function BoardItem({
           name={name}
           icon={board.icon}
           cover={useBoardBackground(board)}
+          inbox={board.inbox}
         />
       }
       label={name}
