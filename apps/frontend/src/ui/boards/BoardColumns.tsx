@@ -141,10 +141,9 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
   const listRow = (task: Task, sortable = false) => (
     <TaskListRow
       key={task.id}
+      board={board}
       sortable={sortable}
       task={task}
-      sections={board.sections}
-      fields={board.fields}
       onOpen={openTask}
     />
   )

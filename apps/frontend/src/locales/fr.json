@@ -366,6 +366,7 @@
     "subtaskProgress": "Sous-tâches, %{done} sur %{total} terminées",
     "moreAssignees": "%{smart_count} autre responsable |||| %{smart_count} autres responsables",
     "moreLabels": "%{smart_count} autre étiquette : %{names} |||| %{smart_count} autres étiquettes : %{names}",
+    "unassigned": "Non assignée",
     "options": "Options de %{key}",
     "moveTo": "Déplacer vers %{section}",
     "assign": "Assigner",

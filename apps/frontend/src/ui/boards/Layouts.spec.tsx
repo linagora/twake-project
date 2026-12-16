@@ -130,6 +130,18 @@ describe('board layouts', () => {
     expect(row.getByText('Urgent')).toBeVisible()
   })
 
+  it('says who is unassigned and counts comments, as its design', async () => {
+    const board = designBoard({ layout: 'list', defaultLayout: 'list' })
+    Object.assign(board.tasks[0] ?? {}, { commentCount: 2 })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const row = within(
+      await screen.findByRole('listitem', { name: 'DES-1 Logo' })
+    )
+    expect(row.getByText('Unassigned')).toBeInTheDocument()
+    expect(row.getByLabelText('2 comments')).toHaveTextContent('2')
+  })
+
   it('collapses a section and shows its count', async () => {
     const board = designBoard({ layout: 'list', defaultLayout: 'list' })
     renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })

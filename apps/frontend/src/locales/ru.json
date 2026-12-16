@@ -366,6 +366,7 @@
     "subtaskProgress": "Подзадачи: выполнено %{done} из %{total}",
     "moreAssignees": "Ещё %{smart_count} исполнитель |||| Ещё %{smart_count} исполнителя |||| Ещё %{smart_count} исполнителей",
     "moreLabels": "Ещё %{smart_count} метка: %{names} |||| Ещё %{smart_count} метки: %{names} |||| Ещё %{smart_count} меток: %{names}",
+    "unassigned": "Не назначена",
     "options": "Действия с %{key}",
     "moveTo": "Переместить в %{section}",
     "assign": "Назначить",

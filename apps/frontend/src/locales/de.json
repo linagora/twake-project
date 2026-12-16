@@ -366,6 +366,7 @@
     "subtaskProgress": "Unteraufgaben, %{done} von %{total} erledigt",
     "moreAssignees": "%{smart_count} weitere zugewiesene Person |||| %{smart_count} weitere zugewiesene Personen",
     "moreLabels": "%{smart_count} weiteres Label: %{names} |||| %{smart_count} weitere Labels: %{names}",
+    "unassigned": "Nicht zugewiesen",
     "options": "Optionen für %{key}",
     "moveTo": "Nach %{section} verschieben",
     "assign": "Zuweisen",
