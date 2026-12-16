@@ -62,11 +62,16 @@ export function StatTiles({ children }: { children: ReactNode }): ReactElement {
       component="ul"
       sx={{
         display: 'grid',
-        gap: 1.5,
+        gap: { xs: 1, sm: 1.5 },
         gridTemplateColumns: {
-          xs: 'repeat(2, minmax(0, 1fr))',
+          // Three tiles, then two wider ones, as the phone design.
+          xs: 'repeat(6, minmax(0, 1fr))',
           sm: 'repeat(3, minmax(0, 1fr))',
           lg: 'repeat(5, minmax(0, 1fr))'
+        },
+        '& > li': { gridColumn: { xs: 'span 3', sm: 'auto' } },
+        '& > li:nth-of-type(-n + 3)': {
+          gridColumn: { xs: 'span 2', sm: 'auto' }
         },
         listStyle: 'none',
         m: 0,
@@ -93,15 +98,19 @@ export function StatTile({
 }): ReactElement {
   const content = (
     <>
-      <Typography variant="body2" color="textSecondary" component="span">
+      <Typography
+        color="textSecondary"
+        component="span"
+        sx={{ fontSize: 13, overflowWrap: 'anywhere' }}
+      >
         {label}
       </Typography>
       <Typography
         component="span"
         sx={{
-          fontSize: 28,
-          lineHeight: '36px',
-          fontWeight: 600,
+          fontSize: { xs: 24, sm: 28 },
+          lineHeight: { xs: '32px', sm: '36px' },
+          fontWeight: 500,
           color: tone === 'error' && value > 0 ? 'error.main' : 'text.primary'
         }}
       >
@@ -115,10 +124,9 @@ export function StatTile({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
-    justifyContent: 'space-between',
     gap: 0.5,
-    p: 2,
-    borderRadius: 3,
+    p: { xs: '12px 14px', sm: '16px 20px' },
+    borderRadius: '12px',
     bgcolor: 'background.default',
     textAlign: 'start'
   } as const
@@ -162,7 +170,7 @@ export function ProgressCard({
       component="section"
       aria-label={title}
       sx={{
-        p: '20px',
+        p: { xs: '14px 16px', sm: '20px' },
         border: 1,
         borderColor: 'divider',
         borderRadius: '12px',
@@ -172,7 +180,12 @@ export function ProgressCard({
     >
       <Typography
         component="h2"
-        sx={{ fontSize: 15, fontWeight: 500, lineHeight: '22px', mb: 2 }}
+        sx={{
+          fontSize: { xs: 14, sm: 15 },
+          fontWeight: 500,
+          lineHeight: '22px',
+          mb: { xs: 1.5, sm: 2 }
+        }}
       >
         {title}
       </Typography>

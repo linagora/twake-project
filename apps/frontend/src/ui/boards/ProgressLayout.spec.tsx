@@ -79,6 +79,14 @@ describe('the progress layout', () => {
     expect(column.queryByText('Video')).toBeNull()
   })
 
+  it('writes a count in medium weight, as its design', async () => {
+    const board = launchBoard()
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const count = within(await tile(/^Open: 5\./)).getByText('5')
+    expect(getComputedStyle(count).fontWeight).toBe('500')
+  })
+
   it('shows the load of each person, and of nobody', async () => {
     const board = launchBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
