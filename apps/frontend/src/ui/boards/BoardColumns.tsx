@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router'
 import type { SectionMove, Shelf, TaskMove } from '@/application/boards'
 import { CardDragPreview, Column, Columns, EmptyColumn } from '@/ds/Columns'
 import { CompletedFold } from '@/ds/CompletedFold'
-import { ListDragPreview } from '@/ds/ListView'
+import { ListDragPreview } from '@/ds/ListDragPreview'
 import {
   DropColumn,
   SortableColumn,

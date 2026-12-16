@@ -1,5 +1,5 @@
 import { ArrowUp, Bottom, Right } from '@linagora/twake-icons'
-import { Box, ButtonBase, Paper, Typography } from '@linagora/twake-mui'
+import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
 import { SelectableKey, type KeySelect } from '@/ds/Columns'
@@ -17,7 +17,9 @@ const rowGrid = {
   display: 'grid',
   alignItems: 'center',
   columnGap: 2,
-  gridTemplateColumns: 'auto minmax(0, 1fr)',
+  // A fixed key column lines the titles up from row to row; a longer key
+  // widens its own row rather than run under the title.
+  gridTemplateColumns: 'minmax(3rem, max-content) minmax(0, 1fr) auto',
   px: 1.5
 } as const
 
@@ -36,6 +38,9 @@ export function ListHeader({
 }: {
   columns: [ListColumn, ListColumn, ListColumn, ListColumn, ListColumn]
 }): ReactElement {
+  const sorted = columns.some(
+    ({ sort }) => sort !== undefined && sort.order !== 'none'
+  )
   return (
     <Box
       role="row"
@@ -43,6 +48,11 @@ export function ListHeader({
         ...rowGrid,
         display: 'flex',
         [COLUMNS]: { ...columnGrid, display: 'grid' },
+        // A narrow list has no heading row, as the phone design, unless it
+        // is sorted: the row then says how, and undoes it.
+        ...(!sorted && {
+          '@container list (max-width: 57.99rem)': { display: 'none' }
+        }),
         py: 0.5,
         mb: 1,
         borderBottom: 1,
@@ -244,11 +254,12 @@ export function ListRow({
       data-new-task={highlighted ? '' : undefined}
       sx={theme => ({
         ...rowGrid,
-        [COLUMNS]: columnGrid,
+        rowGap: 0.5,
+        py: 1,
+        [COLUMNS]: { ...columnGrid, py: 0.5 },
         position: 'relative',
         listStyle: 'none',
         minHeight: 44,
-        py: 0.5,
         borderBottom: 1,
         borderColor: 'divider',
         '&:hover, &:focus-within': { bgcolor: 'action.hover' },
@@ -311,8 +322,9 @@ export function ListRow({
       </Box>
       <Box
         sx={{
+          // A phone's facts line up under the title, the people at the end.
           display: 'flex',
-          gridColumn: '1 / -1',
+          gridColumn: '2 / 3',
           minHeight: 24,
           alignItems: 'center',
           gap: 1,
@@ -321,31 +333,54 @@ export function ListRow({
           [COLUMNS]: { display: 'contents' }
         }}
       >
-        <Cell>
-          {people ??
-            (nobody && (
-              <Typography
-                variant="body2"
-                color="textSecondary"
-                sx={{ display: 'none', [COLUMNS]: { display: 'block' } }}
-              >
-                {nobody}
-              </Typography>
-            ))}
-        </Cell>
-        <Cell>{due}</Cell>
-        <Cell>{priority}</Cell>
-        <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
+        <Cell column={5}>{priority}</Cell>
+        <Cell column={4}>{due}</Cell>
+        <Box
+          sx={{
+            flex: '1 1 0',
+            minWidth: 0,
+            [COLUMNS]: { gridColumn: 6, gridRow: 1 }
+          }}
+        >
           {labels.length > 0 && (
             <FittingChips chips={labels} moreLabel={moreLabels} />
           )}
         </Box>
       </Box>
+      <Box
+        sx={{
+          gridColumn: 3,
+          gridRow: '1 / span 2',
+          display: 'flex',
+          alignItems: 'center',
+          '&& > *': { ml: 0 },
+          '&:empty': { display: 'none' },
+          [COLUMNS]: { gridRow: 1, '&:empty': { display: 'flex' } }
+        }}
+      >
+        {people ??
+          (nobody && (
+            <Typography
+              variant="body2"
+              color="textSecondary"
+              sx={{ display: 'none', [COLUMNS]: { display: 'block' } }}
+            >
+              {nobody}
+            </Typography>
+          ))}
+      </Box>
     </Box>
   )
 }
 
-function Cell({ children }: { children: ReactNode }): ReactElement {
+function Cell({
+  column,
+  children
+}: {
+  /** Its column once the list is wide enough for columns. */
+  column: number
+  children: ReactNode
+}): ReactElement {
   return (
     <Box
       sx={{
@@ -355,47 +390,15 @@ function Cell({ children }: { children: ReactNode }): ReactElement {
         // At the start of its column, as the designs line up the avatars.
         '&& > *': { ml: 0 },
         '&:empty': { display: 'none' },
-        [COLUMNS]: { '&:empty': { display: 'flex' } }
+        // Row 1 too: placed out of order, a cell would start a new row.
+        [COLUMNS]: {
+          gridColumn: column,
+          gridRow: 1,
+          '&:empty': { display: 'flex' }
+        }
       }}
     >
       {children}
     </Box>
-  )
-}
-
-/**
- * The row under the pointer while it is dragged: its key and title on a
- * sheet as wide as they are, as Twake Drive shows a file being moved.
- */
-export function ListDragPreview({
-  taskKey,
-  title
-}: {
-  taskKey: string
-  title: string
-}): ReactElement {
-  return (
-    <Paper
-      elevation={8}
-      className="u-flex u-flex-items-center u-p-half"
-      sx={{
-        width: 'fit-content',
-        maxWidth: 'min(16rem, 60vw)',
-        gap: 1,
-        cursor: 'grabbing'
-      }}
-    >
-      <Typography
-        variant="caption"
-        color="textSecondary"
-        noWrap
-        sx={{ flexShrink: 0 }}
-      >
-        {taskKey}
-      </Typography>
-      <Typography variant="body2" noWrap>
-        {title}
-      </Typography>
-    </Paper>
   )
 }
