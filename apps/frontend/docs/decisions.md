@@ -696,3 +696,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the assignees sat among the chips, and the floating button covered results, unlike the mockups.
 - Scope: `ds/TaskList`, `AgendaScreen`, `AppShell`.
+
+## 2026-12-16, [UI] A board on a phone follows the design
+
+- Decision: on a phone, a board sits 16 px from the screen's edges so the next column peeks in, its progress card spans the width with a thin blue bar of the done share, and someone who can share finds the members through Share rather than beside the card. A viewer, who has no Share, keeps their role and the members there.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board sat 32 px in, with members and a three-colour bar the phone mockup does not have.
+- Scope: `BoardScreen`, `BoardHeader`, `HeroBoardNumbers`, `ds/HeroNumbers`, `ds/BoardHero`.

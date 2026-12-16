@@ -3,6 +3,7 @@ import { Typography } from '@linagora/twake-mui'
 import { useEffect, type ReactElement } from 'react'
 import { useParams } from 'react-router'
 
+import { isShareable } from '@/domain/board'
 import { BoardHeroSkeleton } from '@/ds/BoardHero'
 import { BoardIcon } from '@/ds/BoardIcon'
 import { ColumnsSkeleton } from '@/ds/Columns'
@@ -87,7 +88,7 @@ export function BoardScreen({
           className={
             flush
               ? undefined
-              : 'u-ph-2 u-pt-half u-pb-2 u-flex u-flex-column u-mih-100'
+              : `${phoneLayout ? 'u-ph-1' : 'u-ph-2'} u-pt-half u-pb-2 u-flex u-flex-column u-mih-100`
           }
         >
           {loading ? (
@@ -112,6 +113,7 @@ export function BoardScreen({
               }
               share={!flush}
               numbers={listed?.totalTasks !== 0}
+              people={!(phoneLayout && known && isShareable(known))}
             />
           ) : (
             // Once loaded, the board titles itself with its breadcrumb.

@@ -171,8 +171,8 @@ export function BoardHero({
   title: ReactNode
   /**
    * A phone's layout, whose title brings the board's icon: the cover has no
-   * thumbnail, the people sit beside the numbers, and the views have their own
-   * row with the filter at the right.
+   * thumbnail, the people, when given, sit beside the numbers, and the views
+   * have their own row with the filter at the right.
    */
   phone?: boolean
   /** The numbers and the progress, under the title. */
@@ -229,9 +229,10 @@ export function BoardHero({
               ...(embedded && { mb: 1 }),
               // From the left edge of the content, where the picture starts.
               ...(picture && {
-                flexBasis: { xs: 'calc(100% + 16px)', sm: 'calc(100% + 24px)' },
-                ml: { xs: -2, sm: -3 },
-                pl: { xs: 2, sm: 3 }
+                // A phone keeps it inside the 16 px its columns keep.
+                flexBasis: { xs: '100%', sm: 'calc(100% + 24px)' },
+                ml: { xs: 0, sm: -3 },
+                pl: { xs: 0, sm: 3 }
               })
             }
           ]}
@@ -366,7 +367,7 @@ export function BoardHero({
               >
                 {numbers}
               </Box>
-              {viewsFirst && (
+              {viewsFirst && people && (
                 <Box
                   sx={[
                     { display: 'flex', alignItems: 'center', gap: 1.5 },
@@ -418,6 +419,7 @@ export function BoardHeroSkeleton({
   title,
   share,
   numbers,
+  people = true,
   phone = false
 }: {
   /** Omitted when not known yet, for a placeholder. */
@@ -426,6 +428,8 @@ export function BoardHeroSkeleton({
   share: boolean
   /** Whether the board will show numbers: not when it has no tasks. */
   numbers: boolean
+  /** Whether the members will show beside the buttons. */
+  people?: boolean
   /** As the loaded header's. */
   phone?: boolean
 }): ReactElement {
@@ -441,7 +445,7 @@ export function BoardHeroSkeleton({
           </Typography>
         )
       }
-      people={pill(120, 32)}
+      people={people && pill(120, 32)}
       share={share && pill({ xs: 40, sm: 118 })}
       filter={pill(200, 32)}
       views={null}

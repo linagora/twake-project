@@ -210,7 +210,8 @@ export function BoardHeader({
           ))
         }
         compact={numbers.counted > 0 && <CompactNumbers numbers={numbers} />}
-        people={people}
+        // A phone leaves the members to Share for those who can share.
+        people={phoneLayout && shareable && shareButton ? null : people}
         share={share}
         filter={
           // Kept, disabled, where it cannot filter: the buttons hold their place.

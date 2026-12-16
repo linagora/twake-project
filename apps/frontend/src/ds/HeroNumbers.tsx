@@ -203,23 +203,28 @@ export function ProgressSegments({
   label,
   text,
   done,
-  started,
-  late,
-  width = 128
+  started = 0,
+  late = 0,
+  width = 128,
+  single = false
 }: {
   label: string
   text: string
   /** Shares of the whole, from 0 to 1. */
   done: number
-  started: number
-  late: number
+  started?: number
+  late?: number
   width?: number
+  /** The done share alone, thin and blue, as a phone shows it. */
+  single?: boolean
 }): ReactElement {
-  const segments = [
-    ['success.main', done],
-    ['primary.main', started],
-    ['error.main', late]
-  ] as const
+  const segments = single
+    ? ([['primary.main', done]] as const)
+    : ([
+        ['success.main', done],
+        ['primary.main', started],
+        ['error.main', late]
+      ] as const)
   return (
     <Box
       role="progressbar"
@@ -232,7 +237,7 @@ export function ProgressSegments({
         display: 'flex',
         flex: 'none',
         width,
-        height: 6,
+        height: single ? 4 : 6,
         borderRadius: 3,
         overflow: 'hidden',
         bgcolor: 'background.default'
