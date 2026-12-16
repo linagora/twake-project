@@ -51,7 +51,7 @@ describe('leaving a board', () => {
     fireEvent.click(dialog.getByRole('button', { name: 'Leave' }))
 
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/')
+      expect(router.state.location.pathname).toBe('/boards')
     })
     expect(boardsApi.removeMember).toHaveBeenCalledWith(board.id, 'alice')
     expect(await screen.findByText('You left “Launch”')).toBeInTheDocument()

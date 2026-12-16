@@ -37,7 +37,7 @@ import { searchMinLength, useSearch } from '@/ui/queries/search'
 const SHOWN = 5
 
 const PAGES = [
-  ['/', 'boards.title'],
+  ['/boards', 'boards.title'],
   ['/today', 'agenda.today'],
   ['/upcoming', 'agenda.upcoming'],
   ['/mine', 'agenda.mine'],

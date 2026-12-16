@@ -67,7 +67,7 @@ export function HomeScreen(): ReactElement {
   const shown = all.find(task => panels.isOpen(task.key))
   const notifications = useNotifications()
   const markRead = useMarkNotificationRead()
-  const origin: Origin = { icon: Home, label: t('home.title'), to: '/home' }
+  const origin: Origin = { icon: Home, label: t('home.title'), to: '/' }
   const boards = listBoards(
     (useBoards().data ?? []).filter(board => !board.archived)
   ).slice(0, BOARDS)
@@ -214,7 +214,7 @@ export function HomeScreen(): ReactElement {
           {boards.length > 0 && (
             <HomeSection
               title={t('boards.title')}
-              more={{ label: t('boards.allBoards'), to: '/' }}
+              more={{ label: t('boards.allBoards'), to: '/boards' }}
               linkComponent={RouterLink}
             >
               <CardGrid label={t('boards.title')}>

@@ -41,7 +41,7 @@ export const BoardStepsContext = createContext<Crumb[] | null>(null)
 
 export function useBoardsOrigin(): Origin {
   const { t } = useI18n()
-  return { icon: BoardNavIcon, label: t('boards.allBoards'), to: '/' }
+  return { icon: BoardNavIcon, label: t('boards.allBoards'), to: '/boards' }
 }
 
 export function useArchivesOrigin(): Origin {

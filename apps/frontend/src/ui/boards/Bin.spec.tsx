@@ -214,7 +214,7 @@ describe('BinScreen', () => {
       screen.getByText('Tasks in the bin are deleted for good after 30 days.')
     ).toBeVisible()
     fireEvent.click(crumbs.getByRole('link', { name: 'All boards' }))
-    expect(router.state.location.pathname).toBe('/')
+    expect(router.state.location.pathname).toBe('/boards')
   })
 
   it('restores everything in the bin, once confirmed', async () => {

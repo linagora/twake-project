@@ -179,7 +179,11 @@ export function ShelfScreen({
   const title = t(
     shelf === 'archived' ? 'archive.archivedTasks' : 'archive.trash'
   )
-  const boardsOrigin = { ...useBoardsOrigin(), to: '../../..', relative: true }
+  const boardsOrigin = {
+    ...useBoardsOrigin(),
+    // An embed's shelf goes back to its project's page.
+    ...(projectId !== undefined && { to: '../../..', relative: true })
+  }
   const archivesOrigin = useArchivesOrigin()
   // As on the board: from the Archives, except in an embed.
   const origin = shown?.archived && !flush ? archivesOrigin : boardsOrigin

@@ -36,7 +36,7 @@ function home() {
 
 describe('HomeScreen', () => {
   it('greets the person and counts their tasks, each opening its page', async () => {
-    renderRoute('/home', { boardsApi: home() })
+    renderRoute('/', { boardsApi: home() })
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Hello, Alice' })
@@ -54,7 +54,7 @@ describe('HomeScreen', () => {
   })
 
   it('lists the person’s next tasks, the soonest due first and undated last', async () => {
-    renderRoute('/home', { boardsApi: home() })
+    renderRoute('/', { boardsApi: home() })
 
     const next = within(
       await screen.findByRole('region', { name: 'Up next for you' })
@@ -66,13 +66,13 @@ describe('HomeScreen', () => {
     ).toEqual(['LCH-1 Press release', 'LCH-2 Go / no-go', 'LCH-3 Brief'])
   })
 
-  it('is the first entry of the sidebar', async () => {
-    renderRoute('/home', { boardsApi: home() })
+  it('opens the app, first in the sidebar, where the old Home address leads', async () => {
+    const { router } = renderRoute('/home', { boardsApi: home() })
 
-    const home_ = within(
-      await screen.findByRole('list', { name: 'Main menu' })
-    ).getAllByRole('link')[0]
-    expect(home_).toHaveAttribute('href', '/home')
-    expect(home_).toHaveAttribute('aria-current', 'page')
+    const nav = within(await screen.findByRole('list', { name: 'Main menu' }))
+    expect(nav.getAllByRole('link')[0]).toBe(
+      await nav.findByRole('link', { name: 'Home', current: 'page' })
+    )
+    expect(router.state.location.pathname).toBe('/')
   })
 })

@@ -238,7 +238,7 @@ describe('AppShell', () => {
     })
   })
 
-  it('links the app name to the boards', async () => {
+  it('links the app name to Home', async () => {
     renderRoute('/boards/board-1', { boardsApi: fakeBoardsApi() })
 
     expect(
@@ -265,8 +265,8 @@ describe('AppShell', () => {
     expect(
       nav.getAllByRole('link').map(link => link.getAttribute('href'))
     ).toEqual([
-      '/home',
       '/',
+      '/boards',
       '/today',
       '/upcoming',
       '/mine',
@@ -522,7 +522,7 @@ describe('AppShell', () => {
     })
 
     it('creates a board from the floating button of the boards page', async () => {
-      renderRoute('/', { boardsApi: fakeBoardsApi([aBoard()]) })
+      renderRoute('/boards', { boardsApi: fakeBoardsApi([aBoard()]) })
 
       fireEvent.click(await screen.findByRole('button', { name: 'New board' }))
 
@@ -561,7 +561,7 @@ describe('AppShell', () => {
     ).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('fr')
     await waitFor(() => {
-      expect(document.title).toBe('Tous les tableaux - Twake Project')
+      expect(document.title).toBe('Accueil - Twake Project')
     })
   })
 })

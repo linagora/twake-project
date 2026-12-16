@@ -22,7 +22,7 @@ export async function aliceSpace(page: Page) {
   })
   await signIn(page, 'alice')
   await expect(async () => {
-    await page.goto('/')
+    await page.goto('/boards')
     await expect(page.getByRole('link', { name })).toBeVisible({
       timeout: 1000
     })
