@@ -50,7 +50,6 @@ export function SidebarLink({
   )
 }
 
-/** An entry that acts rather than leads to a page, drawn as the others. */
 export function SidebarAction({
   onClick,
   children
