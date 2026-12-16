@@ -885,6 +885,7 @@
     "open": "Abiertas",
     "overdue": "Vencidas",
     "dueWeek": "Vencen esta semana",
+    "who": "Persona",
     "doneWeek": "Hechas en los últimos 7 días",
     "noAssignee": "Sin responsable",
     "show": "%{label}: %{count}. Mostrar estas tareas",

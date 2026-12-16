@@ -19,8 +19,14 @@ export function ProgressGrid({
       sx={{
         display: 'grid',
         gap: 2,
-        gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
-        alignItems: 'start',
+        gridTemplateColumns: {
+          xs: '1fr',
+          md: 'repeat(2, minmax(0, 1fr))',
+          lg: 'repeat(3, minmax(0, 1fr))'
+        },
+        alignItems: 'stretch',
+        // The first card, the weeks' chart, takes two of the three columns.
+        '& > :first-of-type': { gridColumn: { lg: 'span 2' } },
         pb: 2
       }}
     >
@@ -156,15 +162,18 @@ export function ProgressCard({
       component="section"
       aria-label={title}
       sx={{
-        p: 2.5,
+        p: '20px',
         border: 1,
         borderColor: 'divider',
-        borderRadius: 3,
+        borderRadius: '12px',
         bgcolor: 'background.paper',
         minWidth: 0
       }}
     >
-      <Typography variant="h6" component="h2" sx={{ fontWeight: 600, mb: 2 }}>
+      <Typography
+        component="h2"
+        sx={{ fontSize: 15, fontWeight: 500, lineHeight: '22px', mb: 2 }}
+      >
         {title}
       </Typography>
       {children}
@@ -175,14 +184,16 @@ export function ProgressCard({
 /** A name, its count and share, over a bar as long as the share. */
 export function ShareBar({
   name,
-  value,
+  count,
+  percent,
   share,
   label,
   tone = 'primary'
 }: {
   name: ReactNode
-  /** Shown at the end of the line, such as "4 · 40%". */
-  value: string
+  /** Shown at the end of the line as "4 · 40%", the count in bold. */
+  count: number
+  percent: string
   share: number
   /** What a screen reader says for the line. */
   label: string
@@ -197,6 +208,7 @@ export function ShareBar({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 1,
+          minHeight: 24,
           mb: 0.75
         }}
       >
@@ -209,19 +221,23 @@ export function ShareBar({
           {name}
         </Typography>
         <Typography
-          variant="body2"
           color="textSecondary"
           component="span"
-          sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}
+          sx={{
+            flexShrink: 0,
+            fontSize: 13,
+            fontVariantNumeric: 'tabular-nums',
+            '& strong': { fontWeight: 600, color: 'text.primary' }
+          }}
         >
-          {value}
+          <strong>{count}</strong> · {percent}
         </Typography>
       </Box>
       <Box
         aria-hidden
         sx={{
-          height: 8,
-          borderRadius: 1,
+          height: 6,
+          borderRadius: 999,
           bgcolor: 'background.default',
           overflow: 'hidden'
         }}
@@ -231,7 +247,7 @@ export function ShareBar({
             height: '100%',
             width: `${String(Math.round(share * 100))}%`,
             minWidth: share > 0 ? 4 : 0,
-            borderRadius: 1,
+            borderRadius: 999,
             bgcolor: `${tone}.main`
           }}
         />
@@ -244,7 +260,7 @@ export function ShareBars({ children }: { children: ReactNode }): ReactElement {
   return (
     <Box
       component="ul"
-      sx={{ display: 'flex', flexDirection: 'column', gap: 1.75, m: 0, p: 0 }}
+      sx={{ display: 'flex', flexDirection: 'column', gap: 2, m: 0, p: 0 }}
     >
       {children}
     </Box>

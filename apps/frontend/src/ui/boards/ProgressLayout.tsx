@@ -22,6 +22,7 @@ import { displayName } from '@/domain/person'
 import { useBoardFilter } from '@/ui/boards/BoardFilter'
 import { localToday, shortDay } from '@/ui/boards/dueLabel'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
+import { PriorityChip } from '@/ui/boards/TaskFacts'
 import { boardProgress, completionsByWeek } from '@/ui/boards/progress'
 import { NO_FILTER, type BoardFilter } from '@/ui/boards/taskFilter'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -59,7 +60,8 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
   const share = (name: string, count: number, of: number) => {
     const ratio = of === 0 ? 0 : count / of
     return {
-      value: `${String(count)} · ${percent.format(ratio)}`,
+      count,
+      percent: percent.format(ratio),
       share: ratio,
       label: t('progress.share', {
         name,
@@ -170,6 +172,7 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
           ) : (
             <LoadList
               columns={[
+                t('progress.who'),
                 t('progress.open'),
                 t('progress.overdue'),
                 t('progress.dueWeek')
@@ -232,7 +235,13 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
               return (
                 <ShareBar
                   key={priority ?? 'none'}
-                  name={name}
+                  name={
+                    priority === null ? (
+                      name
+                    ) : (
+                      <PriorityChip priority={priority} />
+                    )
+                  }
                   {...share(name, count, progress.open)}
                 />
               )

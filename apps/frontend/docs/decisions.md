@@ -766,3 +766,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the board calendar mockup shows them so.
 - Scope: `ds/Calendar`, `ds/Columns`, `CalendarTask`, `Layouts`, the locales.
+
+## 2026-12-16, [UI] The progress view follows the design
+
+- Decision: on a wide screen the progress cards stand three a row, the weeks' chart over two of them. A card is titled in 15 px medium, a share line shows its count in bold, priorities show as their flag chips, and the people's table heads its first column "Person" and rules its rows.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board progress mockup shows them so.
+- Scope: `ds/Progress`, `ds/LoadList`, `ProgressLayout`, the locales.

@@ -885,6 +885,7 @@
     "open": "Đang mở",
     "overdue": "Quá hạn",
     "dueWeek": "Đến hạn tuần này",
+    "who": "Người",
     "doneWeek": "Hoàn thành trong 7 ngày qua",
     "noAssignee": "Chưa giao",
     "show": "%{label}: %{count}. Hiện các công việc này",

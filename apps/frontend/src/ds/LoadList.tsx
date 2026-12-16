@@ -3,10 +3,9 @@ import type { ReactElement, ReactNode } from 'react'
 
 const COLUMNS = {
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) repeat(3, 4.5rem)',
+  gridTemplateColumns: 'minmax(0, 1fr) 56px 72px 72px',
   alignItems: 'center',
-  columnGap: 1,
-  px: 1
+  columnGap: 1
 } as const
 
 /** Three counts a person, under headings drawn once above the rows. */
@@ -14,19 +13,26 @@ export function LoadList({
   columns,
   children
 }: {
-  columns: [string, string, string]
+  /** The people's heading, then the three counts'. */
+  columns: [string, string, string, string]
   children: ReactNode
 }): ReactElement {
   return (
     <>
-      <Box aria-hidden sx={{ ...COLUMNS, pb: 1 }}>
-        <span />
-        {columns.map(column => (
+      <Box aria-hidden sx={{ ...COLUMNS, alignItems: 'end', pb: 1 }}>
+        {columns.map((column, index) => (
           <Typography
             key={column}
             variant="caption"
             color="textSecondary"
-            sx={{ textAlign: 'end', lineHeight: 1.2 }}
+            sx={{
+              textAlign: index === 0 ? 'start' : 'end',
+              fontSize: 12,
+              lineHeight: 1.2,
+              // A long word, such as Russian's "Открытые", breaks in its column.
+              overflowWrap: 'anywhere',
+              hyphens: 'auto'
+            }}
           >
             {column}
           </Typography>
@@ -63,7 +69,8 @@ export function LoadRow({
           ...COLUMNS,
           width: '100%',
           minHeight: 44,
-          borderRadius: 2,
+          borderTop: 1,
+          borderColor: 'divider',
           textAlign: 'start',
           '&:hover': { bgcolor: 'action.hover' },
           '&.Mui-focusVisible': { outline: 2, outlineColor: 'primary.main' }

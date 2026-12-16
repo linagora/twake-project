@@ -885,6 +885,7 @@
     "open": "Offen",
     "overdue": "Überfällig",
     "dueWeek": "Diese Woche fällig",
+    "who": "Person",
     "doneWeek": "In den letzten 7 Tagen erledigt",
     "noAssignee": "Ohne Zuständige",
     "show": "%{label}: %{count}. Diese Aufgaben anzeigen",
