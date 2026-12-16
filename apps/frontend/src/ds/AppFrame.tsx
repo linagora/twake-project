@@ -102,7 +102,7 @@ export function AppFrame({
             height: '100dvh',
             display: 'flex',
             flexDirection: 'column',
-            ...(narrow && { [FAB_ROOM]: '88px' })
+            ...(narrow && Boolean(fab) && { [FAB_ROOM]: '88px' })
           }}
         >
           {/* Following #content would push a history entry through the router. */}

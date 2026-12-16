@@ -689,3 +689,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: on a 390 px phone the labels were cut to "Gen…" and "Notificati…" where the mockup shows them whole.
 - Scope: `ds/SettingsSection`.
+
+## 2026-12-16, [UI] Search results follow the design
+
+- Decision: a task found by search shows its assignees at the end of its row, top right on a phone, where rows also get 14 px of vertical padding. Search on a phone has no floating create button.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the assignees sat among the chips, and the floating button covered results, unlike the mockups.
+- Scope: `ds/TaskList`, `AgendaScreen`, `AppShell`.
