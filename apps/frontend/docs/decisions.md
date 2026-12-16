@@ -801,3 +801,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone and desktop board timeline mockups draw it so.
 - Scope: `ds/Gantt`, `ds/GanttBar`, `ds/GanttRow`, `ds/Calendar`, `ui/boards/GanttLayout`.
+
+## 2026-12-17, [UI] Progress tiles and cards follow the design
+
+- Decision: a count tile has a 13 px label over a medium weight count, from the top, 16 by 20 px of padding and a 12 px radius. A phone lays three tiles then two wider ones, with 24 px counts, tighter padding and 14 px card titles.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the desktop and phone board progress mockups draw them so.
+- Scope: `ds/Progress`.
