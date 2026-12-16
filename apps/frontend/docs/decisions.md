@@ -562,7 +562,7 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decision: in a narrow table, each group is a bordered card, and each task leads with a circle that marks it done, then its title, a "KEY · Board" line and a row of its labels, priority, due date and sub-tasks, its people at the end of the first line. Wide tables keep their columns. Future's spans and My tasks' grouping are a segmented control across the page below lg, where New task gives way to the floating button. My tasks' four counts stay on one row, the late one in red. The pages' content lines up with their title, 16px in, below sm.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: the rows read as a desktop table squeezed to a phone's width, and the page's content sat further in than its title.
-- Scope: `ds/TaskTable` (`TaskTableRow`, `TaskTableGroup`, `CompleteCircle`), `ds/StatCards`, `ds/PageHeader` `PageMain` and `SegmentedToggleGroup`, `AgendaScreen`, `QuickComplete`; `PageMain` also in Search, Notifications, Archives and Not found.
+- Scope: `ds/TaskTable` (`TaskTableRow`, `TaskTableGroup`, `CompleteCircle`), `ds/StatCards`, `ds/PageHeader` `SegmentedToggleGroup`, `ds/PhoneShell` `PageMain`, `AgendaScreen`, `QuickComplete`; `PageMain` also in Search, Notifications, Archives and Not found.
 
 ## 2026-12-16, [UI] Archives, Bin, Filters, Search and Not found follow the phone design
 
@@ -570,3 +570,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, approved phone design of 2026-12-15, issue [#1103](https://github.com/linagora/twake-project/issues/1103); applied by agent
 - Why: the breadcrumb repeated the menu drawer's entry, and the right-aligned actions read as an afterthought on a phone's width.
 - Scope: `ds/PageHeader` `SpreadActions` and `ChipToggleGroup`, `BoardsScreen`, `ArchivesActions`, `BinScreen`, `FiltersScreen`, `ScopeBar`, `NotFoundScreen`.
+
+## 2026-12-16, [UI] A dialog's one-line fields are 44 px high
+
+- Decision: the one-line fields of a dialog, under their label or in its top bar, and the Template button beside them, are 44 px high, below the theme's 56 px (medium) and 48 px (small). The task prefix of a new board spans the form's width, as the other fields.
+- Decided by: Swann Maillard, review of the New board and New task dialogs on 2026-12-16; applied by agent
+- Why: the theme's heights read as too large in a dialog, and a short field alone on its row looked unfinished.
+- Scope: `ds/LabeledField` `DIALOG_FIELD`, `ds/DialogForm` `ToolbarSelect` and `ToolbarMenuButton`, `NewBoardDialog`.

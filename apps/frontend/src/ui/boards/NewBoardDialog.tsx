@@ -247,7 +247,7 @@ export function NewBoardDialog({
             >
               <TextField
                 id={prefixId}
-                size="small"
+                fullWidth
                 value={keyPrefix}
                 placeholder={t('newBoard.keyPrefixPlaceholder')}
                 onChange={event => {
@@ -259,7 +259,6 @@ export function NewBoardDialog({
                 slotProps={{
                   htmlInput: {
                     maxLength: 10,
-                    size: 12,
                     pattern: '[A-Z][A-Z0-9]*',
                     'aria-describedby': hintId(prefixId)
                   }

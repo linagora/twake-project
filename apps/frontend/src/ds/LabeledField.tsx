@@ -46,7 +46,7 @@ export function LabeledField({
   children: ReactNode
 }): ReactElement {
   return (
-    <Box>
+    <Box sx={DIALOG_FIELD}>
       <Typography
         component="label"
         htmlFor={id}
@@ -67,3 +67,8 @@ export function LabeledField({
 }
 
 export const hintId = (id: string): string => `${id}-hint`
+
+// A dialog's one-line fields are 44 px high, below the theme's 48 and 56.
+export const DIALOG_FIELD = {
+  '& .MuiOutlinedInput-input:not(textarea)': { py: '10.5px' }
+} as const
