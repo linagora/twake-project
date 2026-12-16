@@ -25,14 +25,26 @@ export function ClosableTitle({
           onClick={onClose}
           sx={{
             position: 'absolute',
-            top: { xs: '0.25rem', md: '1.15rem' },
-            right: { xs: '0.25rem', md: '1.15rem' }
+            // Centred on the title's 28 px line, 16 px from the top.
+            top: 6,
+            right: 8
           }}
         >
           <Icon icon={Cross} />
         </IconButton>
       </Tooltip>
-      <DialogTitle id={id} className="dialogTitleWithClose u-ellipsis">
+      <DialogTitle
+        id={id}
+        className="dialogTitleWithClose u-ellipsis"
+        sx={{
+          '&&': {
+            p: '16px 56px 8px 24px',
+            fontSize: 20,
+            lineHeight: '28px',
+            fontWeight: 600
+          }
+        }}
+      >
         {title}
       </DialogTitle>
     </>

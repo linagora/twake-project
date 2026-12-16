@@ -1,7 +1,8 @@
-import { Typography } from '@linagora/twake-mui'
+import { Dialog, Typography } from '@linagora/twake-mui'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { DialogHeader } from '@/ds/DialogHeader'
 import { PageTitle } from '@/ds/PageHeader'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
@@ -21,5 +22,24 @@ describe('theme', () => {
     expect(weight('Body')).toBe('400')
     expect(weight('Caption')).toBe('400')
     expect(weight('Title')).toBe('500')
+  })
+
+  it('rounds a dialog by 12 px and titles it in 20 px, as its design', async () => {
+    renderWithProviders(
+      <Dialog open aria-labelledby="title" size="medium">
+        <DialogHeader
+          id="title"
+          title="Edit label"
+          close={{ label: 'Close', onClick: () => undefined }}
+        />
+      </Dialog>
+    )
+
+    const dialog = await screen.findByRole('dialog', { name: 'Edit label' })
+    expect(dialog).toHaveStyle({ borderRadius: '12px' })
+    expect(screen.getByRole('heading', { name: 'Edit label' })).toHaveStyle({
+      fontSize: '20px',
+      fontWeight: '600'
+    })
   })
 })

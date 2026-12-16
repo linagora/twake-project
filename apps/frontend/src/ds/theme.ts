@@ -35,7 +35,25 @@ const fingerTargets = {
   }
 }
 
-const baseline = { ...forcedColors, ...fingerTargets }
+// The approved designs round every floating dialog by 12px and keep its
+// content 24px from the sides; twake-mui's sizes set 6px and 32px from a class
+// of their own, hence the extra weight. The sides weigh just one class more
+// than twake-mui's, so that a dialog's own `&&` rules (SMALL_DIALOG) still win.
+const floatingPaper =
+  ':where(.MuiDialog-root .MuiDialog-paper:not(.MuiDialog-paperFullScreen))'
+const roundDialogs = {
+  '.MuiDialog-root .MuiDialog-paper.MuiPaper-root:not(.MuiDialog-paperFullScreen)':
+    { borderRadius: 12 },
+  // twake-mui pads a small paper below its lg breakpoint, which would add to
+  // the 24 px of its content.
+  '.MuiDialog-root .MuiDialog-paper.MuiPaper-root.small': { padding: 0 },
+  [`${floatingPaper} > .MuiDialogContent-root.MuiDialogContent-root, ${floatingPaper} > form > .MuiDialogContent-root.MuiDialogContent-root`]:
+    { paddingLeft: 24, paddingRight: 24 },
+  [`${floatingPaper} > .MuiDialogActions-root.MuiDialogActions-root, ${floatingPaper} > form > .MuiDialogActions-root.MuiDialogActions-root`]:
+    { marginLeft: 24, marginRight: 24 }
+}
+
+const baseline = { ...forcedColors, ...fingerTargets, ...roundDialogs }
 
 // The ring is set on ButtonBase alone: a function override on MenuItem, Tab
 // or ListItemButton would replace twake-mui's own instead of merging with it.
