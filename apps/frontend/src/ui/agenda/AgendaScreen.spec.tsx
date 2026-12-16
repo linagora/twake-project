@@ -326,8 +326,12 @@ describe('AgendaScreen', () => {
       await screen.findByRole('listitem', { name: 'DES-1 Logo' })
     )
 
-    expect(row.getByText('DES-1')).toBeVisible()
-    expect(row.getByText('Design')).toBeVisible()
+    // The narrow table, as jsdom runs no container query: one line under the
+    // title for the key and the board.
+    expect(row.getByText('DES-1 · Design')).toBeVisible()
+    expect(
+      row.getByRole('checkbox', { name: 'Mark as done' })
+    ).toBeInTheDocument()
     expect(
       row.getByRole('img', { name: 'Sub-tasks, 1 of 2 done' })
     ).toBeVisible()
@@ -739,8 +743,9 @@ describe('AgendaScreen', () => {
       expect(boardsApi.getBoard).toHaveBeenCalledTimes(boardReads)
       expect(posterTask.sectionId).toBe(done?.id)
 
+      // The circle before the title, as on a phone, does the same.
       fireEvent.click(
-        (await rowOf('DES-2 Flyer')).getByRole('button', {
+        (await rowOf('DES-2 Flyer')).getByRole('checkbox', {
           name: 'Mark as done'
         })
       )

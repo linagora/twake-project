@@ -5,6 +5,7 @@ import { Link as RouterLink, useRouteError } from 'react-router'
 
 import { EmptyState } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
+import { PageMain } from '@/ds/PhoneShell'
 import { PageCrumbs, useBoardsOrigin } from '@/ui/boards/Crumbs'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useReporting } from '@/ui/reporting/ReportingProvider'
@@ -22,10 +23,11 @@ export function NotFoundScreen({
   useDocumentTitle(t('problems.notFound'))
   const { to, label } = back ?? { to: '/', label: t('board.back') }
   return (
-    <main className="u-ph-2 u-pt-half u-pb-2">
+    <PageMain>
       <PageCrumbs origin={origin} current={t('problems.notFound')} />
       <EmptyState
         heading
+        illustrated
         icon={Compass}
         title={title ?? t('problems.notFound')}
         text={t('problems.notFoundHint')}
@@ -40,7 +42,7 @@ export function NotFoundScreen({
           </Button>
         }
       />
-    </main>
+    </PageMain>
   )
 }
 

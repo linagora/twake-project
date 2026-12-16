@@ -27,6 +27,7 @@ import {
   Typography
 } from '@linagora/twake-mui'
 import {
+  Fragment,
   useEffect,
   useEffectEvent,
   useId,
@@ -51,6 +52,8 @@ import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
 import { LabeledField } from '@/ds/LabeledField'
 import { MultiSelect } from '@/ds/MultiSelect'
+import { SpreadActions } from '@/ds/PageHeader'
+import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
 import {
   Properties,
   Property,
@@ -115,25 +118,28 @@ export function FiltersScreen(): ReactElement {
   const unpinDeleted = useUnpinDeletedFilter()
   const shown = filters.data?.filter(filter => filter.id !== deleted?.id)
   useDocumentTitle(t('filters.title'))
+  const Spread = useNarrowScreen() ? SpreadActions : Fragment
 
   return (
-    <main className="u-ph-2 u-pt-half u-pb-2">
+    <PageMain>
       <PageCrumbs
         origin={{ icon: Filter, label: t('filters.title'), to: '/filters' }}
         heading
         subtitle={t('filters.subtitle')}
         actions={
-          <Button
-            ref={newButton}
-            variant="secondary"
-            startIcon={<Icon icon={Plus} />}
-            onClick={() => {
-              setLanding(null)
-              setForm('new')
-            }}
-          >
-            {t('filters.new')}
-          </Button>
+          <Spread>
+            <Button
+              ref={newButton}
+              variant="secondary"
+              startIcon={<Icon icon={Plus} />}
+              onClick={() => {
+                setLanding(null)
+                setForm('new')
+              }}
+            >
+              {t('filters.new')}
+            </Button>
+          </Spread>
         }
       />
       {form && (
@@ -195,7 +201,7 @@ export function FiltersScreen(): ReactElement {
           }}
         />
       )}
-    </main>
+    </PageMain>
   )
 }
 

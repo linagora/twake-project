@@ -1,9 +1,11 @@
 import { Restore, Trash } from '@linagora/twake-icons'
 import { Button } from '@linagora/twake-mui'
-import { useState, type ReactElement } from 'react'
+import { Fragment, useState, type ReactElement } from 'react'
 
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { Icon } from '@/ds/Icon'
+import { SpreadActions } from '@/ds/PageHeader'
+import { useNarrowScreen } from '@/ds/PhoneShell'
 import { isArchivable, type BoardSummary } from '@/domain/board'
 import { useDeleteBoards, useUnarchiveBoards } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -18,12 +20,14 @@ export function ArchivesActions({
   const restore = useUnarchiveBoards()
   const remove = useDeleteBoards()
   const [asking, setAsking] = useState<'restore' | 'bin' | null>(null)
+  const narrow = useNarrowScreen()
   const ids = archived.filter(isArchivable).map(board => board.id)
   if (ids.length === 0) return null
   const change = asking === 'restore' ? restore : remove
+  const Row = narrow ? SpreadActions : Fragment
 
   return (
-    <>
+    <Row>
       <Button
         variant="secondary"
         startIcon={<Icon icon={Restore} />}
@@ -82,6 +86,6 @@ export function ArchivesActions({
           }}
         />
       )}
-    </>
+    </Row>
   )
 }

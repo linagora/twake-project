@@ -9,7 +9,7 @@ import {
   type Theme
 } from '@linagora/twake-mui'
 import { Bottom } from '@linagora/twake-icons'
-import type { ReactElement, ReactNode } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
 import { Icon } from '@/ds/Icon'
 
@@ -172,8 +172,80 @@ export const HEADER_ACTIONS = {
   alignItems: 'center',
   justifyContent: 'flex-end',
   gap: 1,
-  ml: 'auto'
+  ml: 'auto',
+  '&:has(> [data-fill])': { flex: '1 1 100%' }
 } as const
+
+// The phone design's choice of a few spans: equal parts on a grey track
+// across the page, the one chosen raised on the paper.
+const SegmentedGroup = styled(ToggleButtonGroup)(({ theme }) => ({
+  flex: '1 1 100%',
+  padding: 3,
+  borderRadius: 8,
+  backgroundColor: theme.vars.palette.action.hover,
+  '&& .MuiToggleButton-root': {
+    flex: 1,
+    height: 30,
+    margin: 0,
+    border: 0,
+    borderRadius: 6,
+    color: theme.vars.palette.text.secondary,
+    backgroundColor: 'transparent'
+  },
+  '&& .MuiToggleButton-root.Mui-selected': {
+    color: theme.vars.palette.text.primary,
+    backgroundColor: theme.vars.palette.background.paper,
+    boxShadow: theme.shadows[1]
+  },
+  ...markedInHighContrast(theme)
+}))
+
+// The phone design's filters: grey chips, the one chosen tinted blue.
+export const ChipToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
+  gap: theme.spacing(1),
+  '&& .MuiToggleButton-root': {
+    height: 32,
+    margin: 0,
+    padding: theme.spacing(0, 1.5),
+    border: 0,
+    borderRadius: 8,
+    color: theme.vars.palette.text.primary,
+    backgroundColor: theme.vars.palette.action.hover
+  },
+  '&& .MuiToggleButton-root.Mui-selected': {
+    color: theme.vars.palette.primary.main,
+    backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.12)
+  },
+  ...markedInHighContrast(theme)
+}))
+
+/** A phone's page actions on their own row, the first at its start. */
+export function SpreadActions({
+  children
+}: {
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Box
+      data-fill
+      sx={{
+        flex: '1 1 100%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: 1,
+        '&:empty': { display: 'none' }
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
+
+export function SegmentedToggleGroup(
+  props: ComponentProps<typeof ToggleButtonGroup>
+): ReactElement {
+  return <SegmentedGroup data-fill {...props} />
+}
 
 export const StackButton = styled(ButtonBase)(({ theme }) => ({
   borderRadius: theme.shape.borderRadius,

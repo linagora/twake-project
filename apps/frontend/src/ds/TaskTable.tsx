@@ -1,5 +1,5 @@
-import { Bottom, Right } from '@linagora/twake-icons'
-import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
+import { Bottom, CheckCircle, Right } from '@linagora/twake-icons'
+import { Box, ButtonBase, Checkbox, Typography } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 
 import { AddButton } from '@/ds/AddButton'
@@ -32,14 +32,27 @@ export function TaskTableGroup({
   const [expanded, setExpanded] = useState(true)
   const id = useId()
   return (
-    <Box component="section" aria-label={label} sx={{ mb: 2 }}>
+    <Box
+      component="section"
+      aria-label={label}
+      sx={{
+        mb: 1.5,
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 2,
+        bgcolor: 'background.paper',
+        [COLUMNS]: { mb: 2, border: 0, borderRadius: 0, bgcolor: 'transparent' }
+      }}
+    >
       <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
           minHeight: 44,
-          borderBottom: 1,
-          borderColor: 'divider'
+          px: 1.5,
+          borderBottom: expanded ? 1 : 0,
+          borderColor: 'divider',
+          [COLUMNS]: { px: 0, borderBottom: 1 }
         }}
       >
         <Typography variant="subtitle1" component="h2" sx={{ flex: 1 }}>
@@ -102,11 +115,16 @@ export function TaskTableGroup({
 
 /**
  * A task as one line of the table. `actions` show on hover and on focus, and
- * always on a screen without hover.
+ * always on a screen without hover. A narrow table draws it as the phone
+ * design does: `lead` before it, the title, the key and board under it, then
+ * its labels and chips, and the people at the end of the first line.
  */
 export function TaskTableRow({
   label,
   title,
+  note,
+  labels,
+  lead,
   done = false,
   taskKey,
   board,
@@ -118,9 +136,13 @@ export function TaskTableRow({
 }: {
   label: string
   title: ReactNode
+  /** A line under the title, as the parent of a sub-task. */
+  note?: ReactNode
+  labels?: ReactNode
+  lead?: ReactNode
   done?: boolean
   taskKey: string
-  board: ReactNode
+  board: string
   subtasks: ReactNode
   priority: ReactNode
   due: ReactNode
@@ -128,8 +150,9 @@ export function TaskTableRow({
   actions?: ReactNode
 }): ReactElement {
   // An empty cell keeps its column in the table, but no gap on a phone.
-  const cell = (content: ReactNode) => (
+  const cell = (content: ReactNode, className?: string) => (
     <Box
+      className={className}
       sx={{
         display: 'flex',
         alignItems: 'center',
@@ -148,23 +171,36 @@ export function TaskTableRow({
       sx={theme => ({
         position: 'relative',
         listStyle: 'none',
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        columnGap: 2,
-        rowGap: 0.5,
+        display: 'grid',
+        gridTemplateColumns: 'auto minmax(0, 1fr) auto',
+        alignItems: 'start',
+        columnGap: 1.5,
         minHeight: 48,
-        px: 1.5,
-        py: 0.75,
+        px: 2,
+        py: 1.5,
         borderBottom: 1,
         borderColor: 'divider',
-        [COLUMNS]: {
-          display: 'grid',
-          gridTemplateColumns:
-            'minmax(0, 1fr) 4.5rem 9rem 4rem 3.5rem 7rem 6.5rem 5.5rem'
+        '&:last-of-type': { borderBottom: 0 },
+        // The title, its lines and the chips flow in one box.
+        '& .TaskTableRow-body': {
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          columnGap: 0.75,
+          rowGap: 0.75,
+          minWidth: 0
         },
+        '& .TaskTableRow-title, & .TaskTableRow-labels, & .TaskTableRow-cells':
+          { display: 'contents' },
+        '& .TaskTableRow-note, & .TaskTableRow-meta': { flexBasis: '100%' },
+        '& .TaskTableRow-meta': { order: 1, mt: -0.5 },
+        '& .TaskTableRow-labels > *': { order: 2 },
+        '& .TaskTableRow-cells > *': { order: 3 },
+        '& .TaskTableRow-key, & .TaskTableRow-board': { display: 'none' },
+        '& .TaskTableRow-subtasks': { order: 4 },
+        '& .TaskTableRow-actions': { order: 5, opacity: 0 },
+        '& .TaskTableRow-people': { gridColumn: 3 },
         '&:hover, &:focus-within': { bgcolor: 'action.hover' },
-        '& .TaskTableRow-actions': { opacity: 0 },
         '&:hover .TaskTableRow-actions, &:focus-within .TaskTableRow-actions': {
           opacity: 1
         },
@@ -178,8 +214,26 @@ export function TaskTableRow({
           maxWidth: '100%',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
+          whiteSpace: 'normal',
           textDecoration: 'inherit'
+        },
+        [COLUMNS]: {
+          gridTemplateColumns:
+            'minmax(0, 1fr) 4.5rem 9rem 4rem 3.5rem 7rem 6.5rem 5.5rem',
+          alignItems: 'center',
+          columnGap: 2,
+          px: 1.5,
+          py: 0.75,
+          '&, &:last-of-type': { borderBottom: 1 },
+          '& .TaskTableRow-lead, & .TaskTableRow-meta': { display: 'none' },
+          '& .TaskTableRow-body': { display: 'contents' },
+          '& .TaskTableRow-title': { display: 'flex' },
+          '& .TaskTableRow-title button': { whiteSpace: 'nowrap' },
+          '& .TaskTableRow-cells > *': { order: 0 },
+          '& .TaskTableRow-key': { display: 'block' },
+          '& .TaskTableRow-board': { display: 'flex' },
+          '& .TaskTableRow-people': { gridColumn: 'auto', order: 0 },
+          '& .TaskTableRow-actions': { order: 1 }
         },
         '& .TaskTableRow-title button::after': {
           content: '""',
@@ -191,42 +245,102 @@ export function TaskTableRow({
           outline: `2px solid ${theme.vars.palette.primary.main}`,
           outlineOffset: -2
         },
-        '& .TaskTableRow-actions, & [role=img]': {
+        '& .TaskTableRow-lead, & .TaskTableRow-actions, & [role=img]': {
           position: 'relative',
           zIndex: 1
         }
       })}
     >
+      {lead && <Box className="TaskTableRow-lead">{lead}</Box>}
       <Box
-        className="TaskTableRow-title"
-        sx={{
-          flex: '1 1 100%',
-          minWidth: 0,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1,
-          typography: 'body1',
-          color: done ? 'text.secondary' : 'text.primary',
-          textDecoration: done ? 'line-through' : 'none'
-        }}
+        className="TaskTableRow-body"
+        sx={{ gridColumn: lead ? 2 : '1 / 3' }}
       >
-        {title}
+        <Box
+          className="TaskTableRow-title"
+          sx={{
+            minWidth: 0,
+            alignItems: 'center',
+            gap: 1,
+            typography: 'body1',
+            color: done ? 'text.secondary' : 'text.primary',
+            textDecoration: done ? 'line-through' : 'none'
+          }}
+        >
+          {title}
+          {note && <span className="TaskTableRow-note">{note}</span>}
+          {labels && <span className="TaskTableRow-labels">{labels}</span>}
+        </Box>
+        <Typography
+          className="TaskTableRow-meta"
+          variant="caption"
+          color="textSecondary"
+          noWrap
+        >
+          {`${taskKey} · ${board}`}
+        </Typography>
+        <Box className="TaskTableRow-cells">
+          <Typography
+            className="TaskTableRow-key"
+            variant="body2"
+            color="textSecondary"
+            noWrap
+          >
+            {taskKey}
+          </Typography>
+          {cell(<BoardChip name={board} />, 'TaskTableRow-board')}
+          {cell(subtasks, 'TaskTableRow-subtasks')}
+          {cell(priority)}
+          {cell(due)}
+          <Box
+            className="TaskTableRow-actions"
+            sx={{ display: 'flex', justifyContent: 'flex-end', ml: 'auto' }}
+          >
+            {actions}
+          </Box>
+        </Box>
       </Box>
-      <Typography variant="body2" color="textSecondary" noWrap>
-        {taskKey}
-      </Typography>
-      {cell(board)}
-      {cell(subtasks)}
-      {cell(priority)}
-      {cell(due)}
-      {cell(people)}
-      <Box
-        className="TaskTableRow-actions"
-        sx={{ display: 'flex', justifyContent: 'flex-end', ml: 'auto' }}
-      >
-        {actions}
-      </Box>
+      {cell(people, 'TaskTableRow-people')}
     </Box>
+  )
+}
+
+/** The round box that completes a task from its row. */
+export function CompleteCircle({
+  label,
+  checked,
+  disabled,
+  onChange
+}: {
+  label: string
+  checked: boolean
+  disabled: boolean
+  onChange: (checked: boolean) => void
+}): ReactElement {
+  return (
+    <Checkbox
+      size="small"
+      checked={checked}
+      disabled={disabled}
+      icon={
+        <Box
+          component="span"
+          sx={{
+            width: 18,
+            height: 18,
+            borderRadius: '50%',
+            border: 1.5,
+            borderColor: 'text.secondary'
+          }}
+        />
+      }
+      checkedIcon={<Icon icon={CheckCircle} size={20} />}
+      slotProps={{ input: { 'aria-label': label } }}
+      onChange={event => {
+        onChange(event.target.checked)
+      }}
+      sx={{ m: -1 }}
+    />
   )
 }
 
@@ -248,59 +362,5 @@ export function BoardChip({ name }: { name: string }): ReactElement {
     >
       {name}
     </Typography>
-  )
-}
-
-/** The counts above a list, each in a card of its own. */
-export function StatCards({
-  label,
-  stats
-}: {
-  label: string
-  stats: { label: string; value: number }[]
-}): ReactElement {
-  return (
-    <Box
-      component="ul"
-      aria-label={label}
-      sx={{
-        listStyle: 'none',
-        m: 0,
-        mb: 3,
-        p: 0,
-        display: 'grid',
-        gap: 1.5,
-        gridTemplateColumns: {
-          xs: 'repeat(2, minmax(0, 1fr))',
-          md: 'repeat(4, minmax(0, 1fr))'
-        }
-      }}
-    >
-      {stats.map(stat => (
-        <Box
-          key={stat.label}
-          component="li"
-          sx={{
-            px: 2,
-            py: 1.5,
-            border: 1,
-            borderColor: 'divider',
-            borderRadius: 2,
-            bgcolor: 'background.paper'
-          }}
-        >
-          <Typography variant="body2" color="textPrimary">
-            {stat.label}
-          </Typography>
-          <Typography
-            variant="h4"
-            component="p"
-            sx={{ fontVariantNumeric: 'tabular-nums' }}
-          >
-            {stat.value}
-          </Typography>
-        </Box>
-      ))}
-    </Box>
   )
 }

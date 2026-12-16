@@ -4,7 +4,8 @@ import { useSearchParams } from 'react-router'
 
 import type { SearchScope } from '@/application/boards'
 import { FilterBar, FilterChip } from '@/ds/FilterBar'
-import { ViewToggleGroup } from '@/ds/PageHeader'
+import { ChipToggleGroup, ViewToggleGroup } from '@/ds/PageHeader'
+import { useNarrowScreen } from '@/ds/PhoneShell'
 import { useFilterBoards } from '@/ui/agenda/filterBoards'
 import { useI18n } from '@/ui/i18n/useI18n'
 
@@ -65,30 +66,35 @@ export function ScopeBar({
   const { t } = useI18n()
   const boards = useFilterBoards()
   const board = scope.board
+  // A phone searches everything, and filters on chips.
+  const phone = useNarrowScreen()
+  const StatusGroup = phone ? ChipToggleGroup : ViewToggleGroup
   return (
     <FilterBar
       role="group"
       label={t('search.scope')}
       onEscape={() => undefined}
     >
-      <ViewToggleGroup
-        exclusive
-        size="small"
-        value={scope.kind ?? 'all'}
-        aria-label={t('search.kind')}
-        onChange={(_event, kind: (typeof KINDS)[number] | null) => {
-          if (kind)
-            onChange({ ...scope, kind: kind === 'all' ? undefined : kind })
-        }}
-      >
-        {KINDS.map(kind => (
-          <ToggleButton key={kind} value={kind}>
-            {t(`search.kinds.${kind}`)}
-          </ToggleButton>
-        ))}
-      </ViewToggleGroup>
-      {scope.kind !== 'boards' && (
+      {!phone && (
         <ViewToggleGroup
+          exclusive
+          size="small"
+          value={scope.kind ?? 'all'}
+          aria-label={t('search.kind')}
+          onChange={(_event, kind: (typeof KINDS)[number] | null) => {
+            if (kind)
+              onChange({ ...scope, kind: kind === 'all' ? undefined : kind })
+          }}
+        >
+          {KINDS.map(kind => (
+            <ToggleButton key={kind} value={kind}>
+              {t(`search.kinds.${kind}`)}
+            </ToggleButton>
+          ))}
+        </ViewToggleGroup>
+      )}
+      {scope.kind !== 'boards' && (
+        <StatusGroup
           exclusive
           size="small"
           value={scope.status ?? 'all'}
@@ -106,7 +112,7 @@ export function ScopeBar({
               {t(`search.statuses.${status}`)}
             </ToggleButton>
           ))}
-        </ViewToggleGroup>
+        </StatusGroup>
       )}
       {scope.kind !== 'boards' && (
         <FilterChip

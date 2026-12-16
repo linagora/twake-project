@@ -18,7 +18,7 @@ import type { BoardSummary } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { fold, Highlight } from '@/ds/Highlight'
-import { PhoneSearchHeader, useNarrowScreen } from '@/ds/PhoneShell'
+import { PageMain, PhoneSearchHeader, useNarrowScreen } from '@/ds/PhoneShell'
 import { SearchBar } from '@/ds/SearchBar'
 import { TaskGroup, TaskRow } from '@/ds/TaskList'
 import { BoardChip } from '@/ds/BoardChip'
@@ -197,7 +197,9 @@ export function SearchScreen(): ReactElement {
   const narrow = useNarrowScreen()
   const [params] = useSearchParams()
   const text = params.get('q')?.trim() ?? ''
-  const [scope, setScope] = useSearchScope()
+  const [chosenScope, setScope] = useSearchScope()
+  // A phone has no choice of kind: a kind set on a wide screen is left out.
+  const scope = narrow ? { ...chosenScope, kind: undefined } : chosenScope
   const { kind, ...taskScope } = scope
   const results = useSearch(kind === 'boards' ? '' : text, taskScope)
   const boards = useBoards()
@@ -237,7 +239,7 @@ export function SearchScreen(): ReactElement {
 
   return (
     <OriginContext value={origin}>
-      <main className="u-ph-2 u-pt-half u-pb-2">
+      <PageMain>
         {narrow ? (
           <>
             <h1 className="u-visuallyhidden">{t('search.label')}</h1>
@@ -280,7 +282,7 @@ export function SearchScreen(): ReactElement {
             highlight={text}
           />
         )}
-      </main>
+      </PageMain>
     </OriginContext>
   )
 }
