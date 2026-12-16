@@ -159,7 +159,7 @@ export function PhoneIconButton({
 }
 
 export const PageTitle = styled(Typography)({
-  fontWeight: 700
+  fontWeight: 500
 }) as typeof Typography
 
 // A short title keeps its actions beside it on a phone, where 16rem would

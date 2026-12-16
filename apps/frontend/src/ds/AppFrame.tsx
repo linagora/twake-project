@@ -273,6 +273,8 @@ export const SidebarEntry = styled('div')(({ theme }) => ({
     color: 'inherit',
     textDecoration: 'none',
     borderRadius: 8,
+    // Regular, as on the approved designs; twake-mui's NavText is medium.
+    '& div > span:first-of-type': { fontWeight: 400 },
     // Inset: the sidebar cuts what spills out of its sides.
     '&:focus-visible': {
       outline: `2px solid ${theme.vars.palette.primary.main}`,

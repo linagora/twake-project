@@ -577,3 +577,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Swann Maillard, review of the New board and New task dialogs on 2026-12-16; applied by agent
 - Why: the theme's heights read as too large in a dialog, and a short field alone on its row looked unfinished.
 - Scope: `ds/LabeledField` `DIALOG_FIELD`, `ds/DialogForm` `ToolbarSelect` and `ToolbarMenuButton`, `NewBoardDialog`.
+
+## 2026-12-16, [UI] Text weights follow the approved designs
+
+- Decision: running text (body2), captions and the sidebar's entries are regular (400); page titles are medium (500). twake-mui sets body2, captions and its NavText in medium, and the app's page titles were bold.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win over the library's defaults
+- Why: every screen read heavier than its design.
+- Scope: `ds/theme` typography, in the default and high contrast themes; `ds/AppFrame` `SidebarEntry`; `ds/PageHeader` `PageTitle`. Text that sets its own weight keeps it.

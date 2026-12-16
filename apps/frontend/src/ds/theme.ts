@@ -66,6 +66,13 @@ const secondaryChevron: NonNullable<ThemeOptions['components']>['MuiSelect'] = {
   }
 }
 
+// The approved designs set running text and captions in Inter regular;
+// twake-mui's are medium.
+const typography: ThemeOptions['typography'] = {
+  body2: { fontWeight: 400 },
+  caption: { fontWeight: 400 }
+}
+
 const components: ThemeOptions['components'] = {
   MuiCssBaseline: { styleOverrides: baseline },
   MuiButtonBase: ringOnButtons,
@@ -87,6 +94,7 @@ export const accessibleTheme: ThemeOptions = {
     // twake-mui builds it from the light scheme above
     contrast: {}
   },
+  typography,
   components
 }
 
@@ -150,6 +158,7 @@ export const highContrastTheme: ThemeOptions = {
     },
     contrast: {}
   },
+  typography,
   components: {
     ...components,
     MuiCssBaseline: {
