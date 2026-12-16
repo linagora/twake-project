@@ -32,6 +32,16 @@ const aSharedBoard = (overrides: Partial<Board> = {}) =>
   })
 
 describe('leaving a board', () => {
+  it('sets leaving apart from the other actions, in the error tone', async () => {
+    const board = aSharedBoard()
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const menu = await openMenu()
+    const tone = (name: string) =>
+      getComputedStyle(menu.getByRole('menuitem', { name })).color
+    expect(tone('Leave board')).not.toBe(tone('Archived tasks'))
+  })
+
   it('takes the board off the member, and says so in Boards', async () => {
     const board = aSharedBoard()
     const boardsApi = fakeBoardsApi([board, aBoard({ name: 'Roadmap' })])

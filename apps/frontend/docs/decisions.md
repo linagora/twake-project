@@ -717,3 +717,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the dialog was 32 px in on the sides and its toolbar icons were shrunk to 12 px.
 - Scope: `ds/DialogForm`, `ds/RichTextToolbar`, `NewTaskDialog`.
+
+## 2026-12-16, [UI] Menus follow the design
+
+- Decision: a menu on a wide screen has 12 px corners, 6 px above and below its list and around its dividers, and 18 px icons 14 px from their label. The board menu is 264 px wide and the card menu 248 px. Leaving a board is in the error tone, with a left arrow. In the account menu, high contrast keeps its label in line with the others when off.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the menus differed from their mockups.
+- Scope: `ds/Menu`, `ds/IconMenuItem`, `BoardMenu`, `CardMenu`, `AppShell`.

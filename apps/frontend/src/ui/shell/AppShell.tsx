@@ -60,6 +60,7 @@ import { SearchButton } from '@/ds/SearchBar'
 import { useContrast } from '@/ds/contrast'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
+import { IconMenuItem } from '@/ds/IconMenuItem'
 import {
   DrawerTitle,
   MenuButton,
@@ -385,18 +386,16 @@ function AccountMenu({ onHelp }: { onHelp: () => void }): ReactElement {
             </MenuItem>
           )}
           {/* Stays open, so the change shows at once. */}
-          <MenuItem
+          <IconMenuItem
             role="menuitemcheckbox"
             aria-checked={contrast.high}
+            icon={contrast.high ? Check : undefined}
             onClick={() => {
               contrast.setChoice(contrast.high ? 'standard' : 'high')
             }}
           >
-            <ListItemIcon>
-              {contrast.high && <Icon icon={Check} />}
-            </ListItemIcon>
-            <ListItemText>{t('account.highContrast')}</ListItemText>
-          </MenuItem>
+            {t('account.highContrast')}
+          </IconMenuItem>
           <Divider component="li" />
           <MenuItem
             onClick={() => {
