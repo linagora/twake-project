@@ -111,7 +111,7 @@ export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     '&:hover': { backgroundColor: theme.vars.palette.action.hover }
   },
   '&& .MuiToggleButton-root.Mui-selected': {
-    color: theme.vars.palette.text.primary,
+    color: theme.vars.palette.primary.main,
     backgroundColor: theme.vars.palette.background.paper,
     boxShadow: '0 1px 4px rgba(28,27,31,.16)',
     '&:hover': { backgroundColor: theme.vars.palette.background.paper }

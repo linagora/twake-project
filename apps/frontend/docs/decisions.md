@@ -752,3 +752,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the board list mockup shows these facts and this layout.
 - Scope: `ds/ListView`, `TaskListRow`, the locales.
+
+## 2026-12-16, [UI] The timeline header and view switches follow the design
+
+- Decision: the timeline circles today's date in blue, keeps the month named at the start of the visible days, and draws its header rows 28 px high. A view switch (layouts, zoom) colours the chosen segment blue.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board timeline, list and calendar mockups show them so.
+- Scope: `ds/Gantt`, `ds/PageHeader`.

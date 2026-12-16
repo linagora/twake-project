@@ -65,7 +65,7 @@ export function ganttAxis(
         left: x(day),
         width: dayWidth,
         label: String(Number(day.slice(8))),
-        today: day === today
+        today: day === today ? 'date' : undefined
       })
     }
     return { groups: monthStretches, ticks, shades, lines }
