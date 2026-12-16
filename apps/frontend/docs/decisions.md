@@ -780,3 +780,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone board list mockup shows the rows so, with no heading row and no sort.
 - Scope: `ds/ListView`, `ds/ListDragPreview`.
+
+## 2026-12-17, [UI] Task facts on a phone follow the phone design
+
+- Decision: on a phone a card's title is 15 px, its chips 13 px, a label chip 24 px high, an ordinary due date bare of its grey ground, and a task's people 32 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone board Kanban and list mockups draw them so.
+- Scope: `ds/Columns`.

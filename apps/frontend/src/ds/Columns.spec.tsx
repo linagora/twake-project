@@ -1,8 +1,17 @@
+import { CalendarToday } from '@linagora/twake-icons'
 import { screen } from '@testing-library/react'
 import { Avatar } from '@linagora/twake-mui'
 import { describe, expect, it } from 'vitest'
 
-import { AvatarStack, Card, CardTitle, Column, labelTone } from '@/ds/Columns'
+import {
+  AvatarStack,
+  Card,
+  CardTitle,
+  Column,
+  labelTone,
+  MetaChip
+} from '@/ds/Columns'
+import { Icon } from '@/ds/Icon'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('Column', () => {
@@ -88,5 +97,36 @@ describe('labelTone', () => {
     ['Any', '#646580', 'muted']
   ])('gives %s (%s) the %s tone of the designs', (name, color, tone) => {
     expect(labelTone(name, color)).toBe(tone)
+  })
+})
+
+// jsdom applies no media query, so this reads the rule the chip is given.
+function phoneRuleOf(chip: HTMLElement): string {
+  const classes = [...chip.classList]
+  return (
+    [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .filter(text => text.startsWith('@media (max-width:'))
+      .find(text => classes.some(name => text.includes(`.${name}{`)))
+      ?.replace(/\s/g, '') ?? ''
+  )
+}
+
+describe('a date chip on a phone', () => {
+  it('is written a size up and bare, as the phone designs', async () => {
+    renderWithProviders(
+      <MetaChip
+        icon={<Icon icon={CalendarToday} />}
+        tone="plain"
+        date
+        label="Due Dec 24"
+      >
+        Dec 24
+      </MetaChip>
+    )
+
+    const rule = phoneRuleOf(await screen.findByLabelText('Due Dec 24'))
+    expect(rule).toContain('font-size:13px')
+    expect(rule).toContain('background-color:transparent')
   })
 })

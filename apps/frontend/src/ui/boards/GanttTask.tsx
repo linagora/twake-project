@@ -35,7 +35,7 @@ export function GanttFacts({
         <PriorityChip priority={task.priority} />
       )}
       {onCard('assignees') && task.assignees.length > 0 && (
-        <Assignees people={task.assignees} />
+        <Assignees people={task.assignees} compact />
       )}
     </>
   )
