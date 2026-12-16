@@ -53,7 +53,7 @@ export function GanttFrame({
       aria-label={label}
       tabIndex={-1}
       onScroll={onScroll}
-      sx={{
+      sx={theme => ({
         overflow: 'auto',
         // Down to the bottom of the page, whatever the header above it holds:
         // the page itself never scrolls too. An embed keeps a fixed guess.
@@ -63,8 +63,16 @@ export function GanttFrame({
         borderColor: 'divider',
         borderRadius: 2,
         bgcolor: 'background.paper',
-        overscrollBehaviorX: 'contain'
-      }}
+        overscrollBehaviorX: 'contain',
+        // A phone runs it from edge to edge, as its design.
+        [theme.breakpoints.down('sm')]: {
+          mx: -2,
+          border: 0,
+          borderTop: 1,
+          borderColor: 'divider',
+          borderRadius: 0
+        }
+      })}
     >
       <Box sx={{ position: 'relative', width: labelWidth + trackWidth }}>
         {header}
@@ -105,15 +113,18 @@ export function GanttHeader({
   labelWidth,
   corner,
   groups,
-  ticks
+  ticks,
+  daysOnly = false
 }: {
   labelWidth: number
   corner: string
   groups: GanttStretch[]
   ticks: GanttStretch[]
+  /** The days alone, a size up, as a phone's month: its title names it. */
+  daysOnly?: boolean
 }): ReactElement {
   const row = (stretches: GanttStretch[], small: boolean) => (
-    <Box sx={{ position: 'relative', height: 28 }}>
+    <Box sx={{ position: 'relative', height: daysOnly ? 32 : 28 }}>
       {stretches.map(stretch => (
         <Box
           key={stretch.key}
@@ -126,7 +137,7 @@ export function GanttHeader({
             display: 'flex',
             alignItems: 'center',
             justifyContent: small ? 'center' : 'flex-start',
-            borderLeft: 1,
+            borderLeft: daysOnly ? 0 : 1,
             borderColor: 'divider',
             // A clip, not a hidden overflow, which would stop the sticky label.
             overflow: 'clip',
@@ -190,9 +201,9 @@ export function GanttHeader({
           ...sticky(labelWidth),
           zIndex: 4,
           display: 'flex',
-          alignItems: 'flex-end',
-          px: 1.5,
-          pb: 0.5,
+          alignItems: daysOnly ? 'center' : 'flex-end',
+          px: daysOnly ? 2 : 1.5,
+          pb: daysOnly ? 0 : 0.5,
           typography: 'caption',
           color: 'text.secondary'
         }}
@@ -200,10 +211,16 @@ export function GanttHeader({
         {corner}
       </Box>
       <Box sx={{ flex: 1 }}>
-        {row(groups, false)}
-        <Box sx={{ borderTop: 1, borderColor: 'divider' }}>
-          {row(ticks, true)}
-        </Box>
+        {daysOnly ? (
+          row(ticks, true)
+        ) : (
+          <>
+            {row(groups, false)}
+            <Box sx={{ borderTop: 1, borderColor: 'divider' }}>
+              {row(ticks, true)}
+            </Box>
+          </>
+        )}
       </Box>
     </Box>
   )
@@ -256,8 +273,7 @@ export function GanttGrid({
             left: today,
             width: 2,
             ml: '-1px',
-            bgcolor: 'primary.main',
-            opacity: 0.6
+            bgcolor: 'primary.main'
           }}
         />
       )}

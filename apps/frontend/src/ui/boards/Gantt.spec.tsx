@@ -1,8 +1,9 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { addDays } from '@/application/reschedule'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { localToday } from '@/ui/boards/dueLabel'
 
@@ -121,6 +122,23 @@ describe('the Gantt layout', () => {
 
     expect(await bar(/^RM-1 Discovery/)).toBeInTheDocument()
     expect(screen.queryByLabelText('Move RM-1 Discovery')).toBeNull()
+  })
+
+  it('heads a phone month with its days alone, the toolbar naming it', async () => {
+    phoneScreen()
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const month = new Intl.DateTimeFormat('en', {
+      month: 'long',
+      timeZone: 'UTC'
+    }).format(new Date(`${today}T00:00:00Z`))
+    const board = roadmap()
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const timeline = await screen.findByRole('region', { name: 'Gantt' })
+    expect(within(timeline).getByText('Task')).toBeVisible()
+    expect(within(timeline).queryByText(new RegExp(month, 'i'))).toBeNull()
   })
 
   it('folds a column', async () => {

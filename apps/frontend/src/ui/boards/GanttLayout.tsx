@@ -87,7 +87,8 @@ export function GanttLayout({
   const { t, lang } = useI18n()
   const theme = useTheme()
   const compact = useMediaQuery(theme.breakpoints.down('md'))
-  const labelWidth = compact ? 150 : 280
+  const phone = useMediaQuery(theme.breakpoints.down('sm'))
+  const labelWidth = phone ? 144 : compact ? 150 : 280
   const today = localToday()
   const firstDay = useFirstDay()
   const dayWidth = DAY_WIDTH[scale]
@@ -131,6 +132,7 @@ export function GanttLayout({
           corner={t('layout.task')}
           groups={axis.groups}
           ticks={axis.ticks}
+          daysOnly={phone && scale === 'month'}
         />
       ),
       grid: (
@@ -141,7 +143,18 @@ export function GanttLayout({
         />
       )
     }
-  }, [first, last, scale, dayWidth, today, lang, firstDay, labelWidth, t])
+  }, [
+    first,
+    last,
+    scale,
+    dayWidth,
+    today,
+    lang,
+    firstDay,
+    labelWidth,
+    phone,
+    t
+  ])
 
   const visible = () => {
     const frame = scrollRef.current

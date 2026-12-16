@@ -794,3 +794,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone board calendar mockup draws it so.
 - Scope: `ds/Calendar`, `ui/boards/Layouts`.
+
+## 2026-12-17, [UI] A phone's timeline follows the phone design
+
+- Decision: on a phone the timeline runs edge to edge under a 16 px title. Its names column is 144 px with each task's key above its title, a month is headed by its days alone, and bars are drawn bare, 20 px high. Today's line is solid on every screen.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone and desktop board timeline mockups draw it so.
+- Scope: `ds/Gantt`, `ds/GanttBar`, `ds/GanttRow`, `ds/Calendar`, `ui/boards/GanttLayout`.

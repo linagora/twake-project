@@ -144,8 +144,8 @@ export function CalendarToolbar({
             : {
                 // A phone gives the title a line of its own, under the buttons
                 ...(compact && { order: 1, flexBasis: '100%' }),
-                fontSize: compact ? 18 : 22,
-                fontWeight: 400
+                fontSize: compact ? 16 : 22,
+                fontWeight: compact ? 500 : 400
               })
         }}
         // High contrast wraps the month rather than cutting it
