@@ -738,3 +738,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the dialog showed the keys as plain text, unlike its mockup.
 - Scope: `Shortcuts`, `ds/KeyList`, `ds/HintedSwitch`, `ds/ConfirmDialog`, the locales.
+
+## 2026-12-16, [UI] Dialogs follow the design
+
+- Decision: every dialog that floats over the page has 12 px corners and keeps its content and actions 24 px from its sides. A dialog's title row is a 20 px semibold title, 16 px from the top and 24 px from the left. Full screen dialogs keep their own.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: twake-mui draws 6 px corners, 32 px sides and a 22 px title, unlike every dialog mockup.
+- Scope: `ds/theme`, `ds/DialogHeader`, `ds/ClosableTitle`.

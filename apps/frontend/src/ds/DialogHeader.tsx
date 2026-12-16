@@ -20,15 +20,21 @@ export function DialogHeader({
         display: 'flex',
         alignItems: 'center',
         gap: 0.5,
-        px: { xs: 2, md: 4 },
-        py: 1
+        pl: 3,
+        pr: 2,
+        pt: 2,
+        pb: 1
       }}
     >
       <Typography
         id={id}
         variant="h4"
         component="h2"
-        sx={{ flex: '1 1 auto', minWidth: 0 }}
+        sx={{
+          flex: '1 1 auto',
+          minWidth: 0,
+          '&&': { fontSize: 20, lineHeight: '28px', fontWeight: 600 }
+        }}
       >
         {title}
       </Typography>
