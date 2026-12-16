@@ -4,12 +4,13 @@ import { useEffect, type ReactElement } from 'react'
 import { useParams } from 'react-router'
 
 import { BoardHeroSkeleton } from '@/ds/BoardHero'
+import { BoardIcon } from '@/ds/BoardIcon'
 import { ColumnsSkeleton } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
 import { SelectionBarHost } from '@/ds/SelectionBar'
 import { BoardColumns } from '@/ui/boards/BoardColumns'
 import { BoardHeader } from '@/ui/boards/BoardHeader'
-import { useBoardName } from '@/ui/boards/BoardsScreen'
+import { useBoardName, useProjectName } from '@/ui/boards/BoardsScreen'
 import { BoardSelection } from '@/ui/boards/BulkActions'
 import {
   BoardStepsContext,
@@ -47,10 +48,17 @@ export function BoardScreen({
   const boardName = useBoardName()
   const known = shown ?? (missing ? null : listed)
   const name = known ? boardName(known) : '…'
+  // The board's project starts the breadcrumb, with its tile.
+  const projectName = useProjectName()
+  const project = known && projectName(known.project)
   const boardsOrigin = {
     ...useBoardsOrigin(),
     to: '../..',
-    relative: true
+    relative: true,
+    ...(project && {
+      label: project,
+      badge: <BoardIcon name={project} cover={null} size={24} />
+    })
   }
   const archivesOrigin = useArchivesOrigin()
   // An archived board is reached from the Archives, as the sidebar shows,
