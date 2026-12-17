@@ -165,5 +165,8 @@ describe('theme', () => {
     expect(phone).toMatch(/\.MuiDialog-container\{[^}]*;align-items:flex-end;/)
     expect(phone).toMatch(/border-radius:16px 16px 0 0/)
     expect(phone).toMatch(/::before\{content:"";display:block;/)
+    expect(phone).toMatch(
+      /\.MuiDialogActions-root \.MuiButton-root\.MuiButton-root\{[^}]*flex:none;[^}]*min-height:44px;/
+    )
   })
 })

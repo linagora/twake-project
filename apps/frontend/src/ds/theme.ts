@@ -98,7 +98,11 @@ const phoneSheets = {
       backgroundColor: 'rgba(255,255,255,.28)'
     },
     [`${floatingPaper} > .MuiDialogTitle-root.MuiDialogTitle-root, ${floatingPaper} > form > .MuiDialogTitle-root.MuiDialogTitle-root`]:
-      { paddingTop: 12 }
+      { paddingTop: 12 },
+    // twake-mui stretches a small screen's actions over the row; the designs
+    // keep them at the end, 44 px high.
+    [`${floatingPaper} > .MuiDialogActions-root .MuiButton-root.MuiButton-root, ${floatingPaper} > form > .MuiDialogActions-root .MuiButton-root.MuiButton-root`]:
+      { flex: 'none', minHeight: 44 }
   }
 }
 
