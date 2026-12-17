@@ -1214,3 +1214,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Not found, Offline and Sign in mockups, desktop and phone, light and dark, draw them so; this replaces the icon-only origin taken from Twake Drive's path.
 - Scope: `ui/boards/Crumbs`, `ds/EmptyState`, `ds/Toast` `WarningToast`, `ui/shell/Offline`, `index.html`. The sign-in screen stays light in dark mode: it shows before the app knows the user's theme.
+
+## 2026-12-17, [UI] A phone's Share, board filters, selection and board shelves follow their designs
+
+- Decision: the Share dialog is titled after the project it shares, in quotes, lists "People with access" under a heading, and says who an invite reaches in a footer under a line. On a phone, a board's filter panel has no card around it, its criteria are 32 px pills scrolling in one row, and a line closes it; while selecting, a list row shows its check box before its key, the keys one column wide; a board's archived tasks and bin take the board's phone header, the board's name over the shelf's, with the two shelves as full width tabs. New board keeps Swann's 2026-12-16 review (labels above, a 72 px icon circle) over the older phone mockup.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Share, Board filters, Bulk select, Board trash and Board archived mockups, light and dark, draw them so.
+- Scope: `ui/boards/ShareDialog`, `ds/FilterBar`, `ds/Columns` `SelectableKey`, `ds/PhoneTitle`, `ds/PageHeader` `PhoneTabs` and `ToggleLabel`, `ui/boards/Archive`.

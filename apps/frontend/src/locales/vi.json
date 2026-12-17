@@ -792,7 +792,7 @@
   },
   "sharing": {
     "share": "Chia sẻ",
-    "title": "Chia sẻ %{name}",
+    "title": "Chia sẻ “%{name}”",
     "email": "Email",
     "roles": {
       "viewer": "Người xem",

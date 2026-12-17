@@ -2,6 +2,7 @@ import {
   Alert,
   Button,
   Dialog,
+  DialogActions,
   DialogContent,
   List,
   Typography
@@ -24,6 +25,7 @@ import {
 } from '@/ds/Sharing'
 import { isLastAdmin, ROLES, type Board, type Role } from '@/domain/board'
 import { displayName } from '@/domain/person'
+import { useProjectName } from '@/ui/boards/BoardsScreen'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
 import { useBoardChange, useBoards } from '@/ui/queries/boards'
 import { usePeopleSuggestions, useSharing } from '@/ui/queries/sharing'
@@ -46,6 +48,7 @@ export function ShareDialog({
   onClose: () => void
 }): ReactElement {
   const { t } = useI18n()
+  const projectName = useProjectName()
   const { user } = useSession()
   const sharing = useSharing(board.id)
   const boards = useBoards()
@@ -156,11 +159,11 @@ export function ShareDialog({
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="sm">
       <ClosableTitle
-        title={t('sharing.title', { name: board.name })}
+        title={t('sharing.title', { name: projectName(board.project) })}
         closeLabel={t('sharing.close')}
         onClose={onClose}
       />
-      <DialogContent className="u-pt-0 u-pb-2">
+      <DialogContent dividers className="u-pb-2">
         {failure && (
           <Alert
             severity="error"
@@ -230,10 +233,8 @@ export function ShareDialog({
               </Button>
             }
           />
-          {/* Who an invite reaches, which the design has no place for. */}
-          <Typography variant="caption" color="textSecondary">
-            {reach && `${reach} `}
-            {t('sharing.sameOrganization')}
+          <Typography variant="subtitle2" component="h3" color="textSecondary">
+            {t('sharing.people')}
           </Typography>
           {sharing.isPending ? (
             <MembersLoading />
@@ -347,6 +348,12 @@ export function ShareDialog({
             )}
         </ShareSection>
       </DialogContent>
+      <DialogActions className="u-p-1">
+        <Typography variant="caption" color="textSecondary">
+          {reach && `${reach} `}
+          {t('sharing.sameOrganization')}
+        </Typography>
+      </DialogActions>
     </Dialog>
   )
 }

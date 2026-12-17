@@ -16,6 +16,7 @@ import {
   type Theme
 } from '@linagora/twake-mui'
 import {
+  Children,
   createContext,
   use,
   useState,
@@ -128,6 +129,8 @@ export function FilterBar({
   /** On a tinted panel, its field and criteria 44 px high. */
   panel?: boolean
 }): ReactElement {
+  // On a phone, a panel's criteria scroll in one row under its field.
+  const [field, ...criteria] = Children.toArray(children)
   return (
     <PanelContext value={panel}>
       <Box
@@ -151,11 +154,50 @@ export function FilterBar({
             p: 1.5,
             borderRadius: '12px',
             bgcolor: 'background.default',
-            ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' })
+            ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' }),
+            [theme.breakpoints.down('sm')]: {
+              mx: -2,
+              px: 2,
+              pt: 0.5,
+              pb: 1,
+              gap: '10px',
+              borderRadius: 0,
+              bgcolor: 'transparent',
+              borderBottom: 1,
+              borderColor: 'divider',
+              ...theme.applyStyles('dark', { bgcolor: 'transparent' })
+            }
           })
         })}
       >
-        {children}
+        {panel ? (
+          <>
+            {field}
+            <Box
+              sx={theme => ({
+                display: 'contents',
+                [theme.breakpoints.down('sm')]: {
+                  display: 'flex',
+                  flex: '1 1 100%',
+                  gap: 1,
+                  overflowX: 'auto',
+                  mx: -2,
+                  px: 2,
+                  scrollbarWidth: 'none',
+                  '& .MuiChip-root': {
+                    flex: 'none',
+                    height: 32,
+                    borderRadius: '100px'
+                  }
+                }
+              })}
+            >
+              {criteria}
+            </Box>
+          </>
+        ) : (
+          children
+        )}
         <Box sx={{ display: 'flex', gap: 1, ml: 'auto' }}>{actions}</Box>
       </Box>
     </PanelContext>

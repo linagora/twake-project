@@ -12,6 +12,7 @@ export function PhoneTitle({
   back,
   icon,
   title,
+  overline,
   subtitle,
   heading
 }: {
@@ -20,6 +21,8 @@ export function PhoneTitle({
   back: ReactNode
   icon: ReactNode
   title: ReactNode
+  /** Above the title: the page it belongs to, as a board for its bin. */
+  overline?: string | undefined
   subtitle?: string | undefined
   /** Off while the title is a field, whose label a heading would take. */
   heading: boolean
@@ -33,6 +36,16 @@ export function PhoneTitle({
       <Box sx={{ display: 'flex', ml: -1 }}>{back}</Box>
       {icon}
       <Box sx={{ flex: 1, minWidth: 0 }}>
+        {overline && (
+          <Typography
+            variant="caption"
+            component="p"
+            color="textSecondary"
+            noWrap
+          >
+            {overline}
+          </Typography>
+        )}
         {heading ? (
           <CutTooltip>
             <Typography

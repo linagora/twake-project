@@ -764,7 +764,7 @@ describe('BoardScreen', () => {
       fireEvent.click(await screen.findByRole('button', { name: '2 members' }))
 
       expect(
-        await screen.findByRole('dialog', { name: 'Share Design' })
+        await screen.findByRole('dialog', { name: 'Share “Design”' })
       ).toBeVisible()
     })
 

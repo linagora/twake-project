@@ -381,7 +381,16 @@ export function SelectableKey({
             shown
         },
         '&:focus-within': shown,
-        ...(select.selecting && shown)
+        ...(select.selecting && shown),
+        // While selecting on a phone, the check box comes before the key.
+        ...(select.selecting && {
+          '@media (max-width: 543.95px)': {
+            display: 'inline-flex',
+            gap: 1.5,
+            '&&& > [data-key]': { opacity: 1, minWidth: '3.75em' },
+            '& > [data-select]': { order: -1 }
+          }
+        })
       }}
     >
       <Box component="span" data-key="" sx={{ display: 'flex' }}>

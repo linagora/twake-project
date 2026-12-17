@@ -1,4 +1,4 @@
-import { Compass, Restore, Stack, Trash } from '@linagora/twake-icons'
+import { Compass, Left, Restore, Stack, Trash } from '@linagora/twake-icons'
 import {
   Alert,
   Button,
@@ -17,19 +17,23 @@ import {
   useState,
   type ReactElement
 } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Link as RouterLink, useNavigate, useParams } from 'react-router'
 
 import type { HiddenTask, Shelf } from '@/application/boards'
+import { BoardIcon } from '@/ds/BoardIcon'
 import { LabelChip } from '@/ds/Columns'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { HeaderToggleGroup, ToggleLabel } from '@/ds/PageHeader'
+import { HeaderToggleGroup, PhoneTabs, ToggleLabel } from '@/ds/PageHeader'
 import { PageMain } from '@/ds/PhoneShell'
+import { PhoneTitle } from '@/ds/PhoneTitle'
 import { ShelfHeader, ShelfList, ShelfRow, ShelfWhen } from '@/ds/ShelfList'
 import { Toast } from '@/ds/Toast'
 import { isAdmin, isEditable, type Board, type Task } from '@/domain/board'
+import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { momentFormat } from '@/ui/boards/dueLabel'
+import { usePhoneBoardLayout } from '@/ui/boards/PhoneBoardHeader'
 import { useBoardChange, useBoardOf, useHiddenTasks } from '@/ui/queries/boards'
 import { Assignees, PriorityChip } from '@/ui/boards/TaskFacts'
 import { TaskPanel } from '@/ui/boards/TaskPanel'
@@ -190,16 +194,21 @@ export function ShelfScreen({
   const boardStep = { to: '..', label: shown?.name ?? '…', relative: true }
   useDocumentTitle(shown ? `${title} - ${shown.name}` : null)
   const Main = flush ? 'main' : PageMain
+  const phone = usePhoneBoardLayout(true, flush)
 
   return (
     <Main>
-      <PageCrumbs
-        origin={origin}
-        steps={[boardStep]}
-        current={title}
-        heading
-        actions={shown && <ShelfSwitch shelf={shelf} />}
-      />
+      {phone && shown ? (
+        <PhoneShelfHeader board={shown} shelf={shelf} title={title} />
+      ) : (
+        <PageCrumbs
+          origin={origin}
+          steps={[boardStep]}
+          current={title}
+          heading
+          actions={shown && <ShelfSwitch shelf={shelf} />}
+        />
+      )}
       {missing && (
         <EmptyState
           icon={Compass}
@@ -224,11 +233,62 @@ export function ShelfScreen({
   )
 }
 
-function ShelfSwitch({ shelf }: { shelf: Shelf }): ReactElement {
+// A phone's board header, the board over the shelf, then the two shelves.
+function PhoneShelfHeader({
+  board,
+  shelf,
+  title
+}: {
+  board: Board
+  shelf: Shelf
+  title: string
+}): ReactElement {
+  const { t } = useI18n()
+  return (
+    <>
+      <PhoneTitle
+        label={t('page.breadcrumb')}
+        back={
+          <IconButton
+            component={RouterLink}
+            to=".."
+            relative="path"
+            size="small"
+            color="inherit"
+            aria-label={board.name}
+          >
+            <Icon icon={Left} />
+          </IconButton>
+        }
+        icon={
+          <BoardIcon
+            name={board.name}
+            icon={board.icon}
+            cover={useBoardBackground(board)}
+            size={32}
+          />
+        }
+        overline={board.name}
+        title={title}
+        heading
+      />
+      <ShelfSwitch shelf={shelf} phone />
+    </>
+  )
+}
+
+function ShelfSwitch({
+  shelf,
+  phone = false
+}: {
+  shelf: Shelf
+  phone?: boolean
+}): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
+  const Group = phone ? PhoneTabs : HeaderToggleGroup
   return (
-    <HeaderToggleGroup
+    <Group
       exclusive
       size="small"
       value={shelf}
@@ -246,10 +306,10 @@ function ShelfSwitch({ shelf }: { shelf: Shelf }): ReactElement {
           aria-label={t(`archive.${each}Shelf`)}
         >
           <Icon icon={SHELF_ICONS[each]} />
-          <ToggleLabel>{t(`archive.${each}Shelf`)}</ToggleLabel>
+          <ToggleLabel always={phone}>{t(`archive.${each}Shelf`)}</ToggleLabel>
         </ToggleButton>
       ))}
-    </HeaderToggleGroup>
+    </Group>
   )
 }
 

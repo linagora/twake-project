@@ -125,15 +125,18 @@ export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
 
 // Phones show the icon alone; the button keeps its label for screen readers.
 export function ToggleLabel({
+  always = false,
   children
 }: {
+  /** Also on a phone, where a switch spans the page. */
+  always?: boolean
   children: ReactNode
 }): ReactElement {
   return (
     <Box
       component="span"
       aria-hidden
-      sx={{ ml: 1, display: { xs: 'none', sm: 'inline' } }}
+      sx={{ ml: 1, display: always ? 'inline' : { xs: 'none', sm: 'inline' } }}
     >
       {children}
     </Box>
@@ -275,6 +278,34 @@ export function SegmentedToggleGroup(
   props: ComponentProps<typeof ToggleButtonGroup>
 ): ReactElement {
   return <SegmentedGroup data-fill {...props} />
+}
+
+/** A phone's switch between a page's tabs, under its title: pills. */
+export function PhoneTabs(
+  props: ComponentProps<typeof ToggleButtonGroup>
+): ReactElement {
+  return (
+    <SegmentedGroup
+      {...props}
+      sx={{
+        flex: 'none',
+        display: 'grid',
+        gridAutoColumns: 'minmax(0, 1fr)',
+        gridAutoFlow: 'column',
+        gap: 0.5,
+        p: 0.5,
+        mt: 1.5,
+        mb: 2,
+        borderRadius: '100px',
+        '&& .MuiToggleButton-root': {
+          height: 36,
+          borderRadius: '100px',
+          fontSize: 14,
+          fontWeight: 500
+        }
+      }}
+    />
+  )
 }
 
 export const StackButton = styled(ButtonBase)(({ theme }) => ({

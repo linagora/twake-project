@@ -1,9 +1,10 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { Board } from '@/domain/board'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { findEmptyState } from '@/testing/emptyState'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 
 function logoBoard(overrides: Partial<Board> = {}) {
@@ -39,6 +40,35 @@ async function openShelf(name: 'Archived tasks' | 'Bin') {
 }
 
 describe('archive and trash', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('titles a shelf under its board on a phone, the shelves as tabs', async () => {
+    phoneScreen()
+    const board = aBoard({ name: 'Design' })
+    renderRoute(`/boards/${board.id}/trash`, {
+      boardsApi: fakeBoardsApi([board])
+    })
+
+    const overline = await screen.findByText('Design', { selector: 'p' })
+    const nav = within(
+      screen.getByRole('navigation', { name: 'Where the page is' })
+    )
+    expect(nav.getByRole('heading', { level: 1, name: 'Bin' })).toBeVisible()
+    expect(nav.getByText('Design', { selector: 'p' })).toBe(overline)
+    expect(nav.getByRole('link', { name: 'Design' })).toHaveAttribute(
+      'href',
+      `/boards/${board.id}`
+    )
+    const tabs = within(screen.getByRole('group', { name: 'Hidden tasks' }))
+    expect(tabs.getByText('Archived')).toBeVisible()
+    expect(tabs.getByRole('button', { name: 'Bin' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+  })
+
   it('archives a task and restores it from the archived tasks', async () => {
     const { board, logo, boardsApi } = logoBoard()
 
