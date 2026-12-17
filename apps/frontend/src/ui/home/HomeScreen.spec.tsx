@@ -1,7 +1,12 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import {
+  aBoard,
+  aNotification,
+  aTask,
+  fakeBoardsApi
+} from '@/testing/fakeBoardsApi'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { localToday } from '@/ui/boards/dueLabel'
 
@@ -64,6 +69,21 @@ describe('HomeScreen', () => {
         row.getAttribute('aria-label')
       )
     ).toEqual(['LCH-1 Press release', 'LCH-2 Go / no-go', 'LCH-3 Brief'])
+  })
+
+  it('shows who did each recent thing in a 32 px avatar', async () => {
+    const boardsApi = home()
+    boardsApi.notifications.push(
+      aNotification({
+        actor: { userId: 'u-bob', email: 'bob@example.com', name: 'Bob Durand' }
+      })
+    )
+    renderRoute('/', { boardsApi })
+
+    const activity = within(
+      await screen.findByRole('region', { name: 'Recent activity' })
+    )
+    expect(await activity.findByText('BD')).toHaveStyle({ width: '32px' })
   })
 
   it('opens the app, first in the sidebar, where the old Home address leads', async () => {

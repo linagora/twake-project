@@ -1228,3 +1228,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone New task, Template picker, Template dialog, Import and Export mockups, light and dark, draw them so.
 - Scope: `ds/DialogHeader`, `ds/DialogForm` `DialogToolbar`, `ds/Menu` `anchored`, `ds/ImportPreview`, `ui/shell/TemplatePicker`, `ui/settings/TemplateDialog`, `ui/boards/ImportDialog`, `ui/boards/ExportDialog`.
+
+## 2026-12-17, [UI] An embed lists its boards as cards and takes the phone board header
+
+- Decision: an embedded project lists its boards under "All boards" and their count, each a board card with its open, for you and late counts and its members, and an arrow on a phone; it has no subtitle, star nor menu. On a phone, an embedded board takes the phone board header without a way back, the host's to give, and without members. A screen that broke shows the large tile, as Not found. Home's recent activity shows each person in a 32 px avatar.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Embed home, Embed board, Problems and Home mockups, desktop and phone, light and dark, draw them so. The Embed task mockup draws a filled Complete and no board in the breadcrumb, where the Task mockup draws the same panel outlined and with its board; the embed keeps the Task mockup's.
+- Scope: `ui/embed/Embed`, `ds/TileGrid` `BoardCard` (`subtitle` null, `chevron`), `ds/CreateCard`, `ds/CountHeading`, `ui/boards/boardCounts`, `ui/boards/PhoneBoardHeader`, `ui/boards/BoardHeader`, `ui/shell/Problems`, `ui/home/HomeScreen`.

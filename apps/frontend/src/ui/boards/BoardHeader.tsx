@@ -181,10 +181,10 @@ export function BoardHeader({
         picture={picture}
         phone={phoneLayout}
         title={
-          origin && phoneLayout ? (
+          phoneLayout ? (
             <PhoneBoardTitle
               board={board}
-              origin={origin}
+              origin={shareButton ? origin : undefined}
               title={title}
               renaming={renaming}
             />
@@ -210,8 +210,9 @@ export function BoardHeader({
           ))
         }
         compact={numbers.counted > 0 && <CompactNumbers numbers={numbers} />}
-        // A phone leaves the members to Share for those who can share.
-        people={phoneLayout && shareable && shareButton ? null : people}
+        // A phone leaves the members to Share for those who can share, and an
+        // embed to its host.
+        people={phoneLayout && (shareable || !shareButton) ? null : people}
         share={share}
         filter={
           // Kept, disabled, where it cannot filter: the buttons hold their place.

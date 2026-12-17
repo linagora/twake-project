@@ -98,7 +98,7 @@ export function BoardScreen({
                 phoneLayout ? (
                   <PhoneBoardTitle
                     board={known}
-                    origin={origin}
+                    origin={flush ? undefined : origin}
                     title={name}
                     renaming={false}
                   />

@@ -44,7 +44,7 @@ describe('problem pages', () => {
         level: 1,
         name: 'Something went wrong'
       })
-    ).toBeInTheDocument()
+    ).toHaveStyle({ fontSize: '20px', lineHeight: '28px' })
     expect(screen.getByRole('button', { name: 'Reload' })).toBeVisible()
   })
 

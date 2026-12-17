@@ -183,6 +183,7 @@ export function HomeScreen(): ReactElement {
                     avatar={
                       notification.actor && (
                         <PersonAvatar
+                          size={32}
                           email={notification.actor.email}
                           name={notification.actor.name}
                           avatar={notification.actor.avatar}

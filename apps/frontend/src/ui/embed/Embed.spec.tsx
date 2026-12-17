@@ -13,6 +13,7 @@ import { ApiError } from '@/application/boards'
 import type { Board } from '@/domain/board'
 import { findEmptyState } from '@/testing/emptyState'
 import { aBoard, aProject, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderBrowserRoute, renderRoute } from '@/testing/renderWithProviders'
 import {
   connectTwakeSpace,
@@ -31,6 +32,7 @@ function projectBoardsApi(boards: Board[]) {
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 describe('the embedded view', () => {
@@ -52,6 +54,31 @@ describe('the embedded view', () => {
         .map(link => link.textContent)
     ).toEqual(['Roadmap', 'Launch'])
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'All boards 2' })
+    ).toBeVisible()
+    expect(within(list).getAllByRole('listitem')[0]).toHaveTextContent(
+      'No open tasks'
+    )
+  })
+
+  it('takes the phone board header on a phone, with no way back', async () => {
+    phoneScreen()
+    const board = aBoard({ name: 'Plan', project: roadmap })
+    renderRoute(`/embed/projects/${roadmap.id}/boards/${board.id}`, {
+      boardsApi: projectBoardsApi([
+        board,
+        aBoard({ name: 'Launch', project: roadmap })
+      ])
+    })
+
+    const heading = await screen.findByRole('heading', {
+      level: 1,
+      name: 'Plan'
+    })
+    const nav = heading.closest('nav')
+    expect(nav).toHaveAccessibleName('Where the page is')
+    expect(nav?.querySelector('a')).toBeNull()
   })
 
   it('says so when the project cannot be found', async () => {

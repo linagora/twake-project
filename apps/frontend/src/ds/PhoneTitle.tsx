@@ -33,7 +33,7 @@ export function PhoneTitle({
       aria-label={label}
       sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}
     >
-      <Box sx={{ display: 'flex', ml: -1 }}>{back}</Box>
+      {back && <Box sx={{ display: 'flex', ml: -1 }}>{back}</Box>}
       {icon}
       <Box sx={{ flex: 1, minWidth: 0 }}>
         {overline && (
