@@ -106,7 +106,7 @@ export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     fontWeight: 500,
     textTransform: 'none',
     color: theme.vars.palette.text.primary,
-    // An icon alone, past the ripple a click adds beside it.
+    // An icon alone. Not :only-child: a click adds a ripple span beside it.
     '&:has(> svg):not(:has(> :not(svg, .MuiTouchRipple-root)))': {
       padding: 0
     },
