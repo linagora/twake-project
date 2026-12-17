@@ -59,6 +59,14 @@ export function AssignmentToggle({
   )
 }
 
+export function useMovable(): (task: AgendaTask) => boolean {
+  const boards = useBoards().data
+  return task => {
+    const board = boards?.find(each => each.id === task.boardId)
+    return board !== undefined && isEditable(board)
+  }
+}
+
 /** Moves the late tasks listed to today, those of boards the person can edit. */
 export function MoveLateToToday({
   tasks,
@@ -72,11 +80,7 @@ export function MoveLateToToday({
   const queryClient = useQueryClient()
   const refresh = useRefreshLists()
   const { showAlert } = useAlert()
-  const boards = useBoards().data
-  const movable = tasks.filter(task => {
-    const board = boards?.find(each => each.id === task.boardId)
-    return board !== undefined && isEditable(board)
-  })
+  const movable = tasks.filter(useMovable())
   const move = useMutation({
     mutationFn: async (late: AgendaTask[]) => {
       const results = await Promise.allSettled(

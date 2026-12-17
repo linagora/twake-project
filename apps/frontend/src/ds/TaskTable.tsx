@@ -3,6 +3,7 @@ import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 
 import { AddButton } from '@/ds/AddButton'
+import { GroupCount } from '@/ds/GroupCount'
 import { Icon } from '@/ds/Icon'
 
 // A table wide enough lines the facts up in columns after the title; a
@@ -117,35 +118,13 @@ export function TaskTableGroup({
                 </>
               )}
             </span>
-            <Box
-              component="span"
+            <GroupCount
               id={`${id}-count`}
-              sx={{
-                display: 'inline-grid',
-                placeItems: 'center',
-                minWidth: 20,
-                height: 20,
-                px: 0.625,
-                boxSizing: 'border-box',
-                borderRadius: 10,
-                fontSize: 12,
-                fontWeight: 400,
-                lineHeight: 1,
-                color: 'text.primary',
-                bgcolor: 'action.selected',
-                [COLUMNS]: {
-                  minWidth: 16,
-                  height: 16,
-                  px: 0.5,
-                  borderRadius: 8,
-                  fontSize: 11,
-                  color: tone === 'error' ? 'error.main' : 'text.secondary',
-                  bgcolor: tone === 'error' ? 'transparent' : 'action.selected'
-                }
-              }}
-            >
-              {count}
-            </Box>
+              count={count}
+              columns={COLUMNS}
+              late={tone === 'error'}
+              tinted={!action}
+            />
           </ButtonBase>
         </Typography>
         {action}

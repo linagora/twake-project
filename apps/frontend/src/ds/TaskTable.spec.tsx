@@ -24,4 +24,29 @@ describe('TaskTableGroup', () => {
       '400'
     )
   })
+
+  it.each([
+    ['tints', undefined, true],
+    ['clears beside its action', <button key="move">Move</button>, false]
+  ])('%s a late count, as its design', async (_case, action, tinted) => {
+    renderWithProviders(
+      <TaskTable>
+        <TaskTableGroup label="Late" count={2} tone="error" action={action}>
+          <li>Task</li>
+        </TaskTableGroup>
+      </TaskTable>
+    )
+
+    const count = await screen.findByText('2')
+    const classes = [...count.classList]
+    const darkTint = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .some(
+        text =>
+          text.includes('[data-theme="dark"]') &&
+          classes.some(name => text.includes(`.${name}`)) &&
+          text.includes('0.16')
+      )
+    expect(darkTint).toBe(tinted)
+  })
 })
