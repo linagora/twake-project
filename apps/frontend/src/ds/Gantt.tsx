@@ -353,7 +353,12 @@ export function GanttSection({
               {count}
             </Typography>
           </ButtonBase>
-          {add && <AddButton label={add.label} onClick={add.onAdd} />}
+          {add && (
+            // A phone adds from its floating button, as its design.
+            <Box sx={{ display: { xs: 'none', sm: 'flex' } }}>
+              <AddButton label={add.label} onClick={add.onAdd} />
+            </Box>
+          )}
         </Box>
       </Box>
       {expanded && (

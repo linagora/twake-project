@@ -106,7 +106,13 @@ export function CalendarToolbar({
               borderColor: theme.alpha(theme.vars.palette.primary.main, 0.32),
               color: 'primary.main'
             },
-            ...(compact && { height: 36, minWidth: 34, px: 0, fontSize: 13 })
+            ...(compact && {
+              height: 36,
+              minHeight: 36,
+              minWidth: 34,
+              px: 0,
+              fontSize: 13
+            })
           },
           ...(compact && { '&& .MuiButtonGroup-middleButton': { px: 1.5 } }),
           '& button:first-of-type': { borderRadius: '8px 0 0 8px' },
@@ -198,7 +204,7 @@ export function CalendarBody({
           lg: 'minmax(0, 1fr) 280px'
         },
         alignItems: 'start',
-        gap: 2
+        gap: { xs: 0, sm: 2 }
       }}
     >
       <div>{children}</div>
@@ -663,9 +669,11 @@ export function CalendarTray({
         border: 1,
         borderColor: 'divider',
         borderRadius: '12px',
-        // A phone lists it as a row under the day, as its design.
+        // A phone lists it as a row under the day, from edge to edge, as its
+        // design.
         [theme.breakpoints.down('sm')]: {
-          p: 0,
+          mx: -2,
+          p: '0 16px',
           border: 0,
           borderTop: 1,
           borderColor: 'divider',
@@ -676,7 +684,12 @@ export function CalendarTray({
     >
       <Typography
         component="h2"
-        sx={{ minHeight: 40, display: 'flex', alignItems: 'center', gap: 0.5 }}
+        sx={{
+          minHeight: { xs: 44, sm: 40 },
+          display: 'flex',
+          alignItems: 'center',
+          gap: 0.5
+        }}
       >
         <ButtonBase
           aria-expanded={expanded}
@@ -689,7 +702,7 @@ export function CalendarTray({
             mr: 'auto',
             borderRadius: 1,
             font: 'inherit',
-            fontSize: 14,
+            fontSize: { xs: 15, sm: 14 },
             fontWeight: 500,
             '&:hover': { bgcolor: 'action.hover' },
             '& > svg': { color: 'text.secondary' }
@@ -699,7 +712,7 @@ export function CalendarTray({
           {label}{' '}
           <Box
             component="span"
-            sx={{
+            sx={theme => ({
               display: 'grid',
               placeItems: 'center',
               minWidth: 18,
@@ -709,8 +722,15 @@ export function CalendarTray({
               borderRadius: 999,
               bgcolor: 'action.selected',
               fontSize: 11,
-              fontWeight: 400
-            }}
+              fontWeight: 400,
+              [theme.breakpoints.down('sm')]: {
+                minWidth: 0,
+                px: 0,
+                bgcolor: 'transparent',
+                color: 'text.secondary',
+                fontSize: 13
+              }
+            })}
           >
             {count}
           </Box>
@@ -759,9 +779,24 @@ export function DayAgenda({
     <Box
       component="section"
       aria-label={label}
-      sx={{ mt: 1, pt: 1, borderTop: 1, borderColor: 'divider' }}
+      sx={{
+        mt: 1,
+        pt: { xs: 1.75, sm: 1 },
+        // A phone's day runs from edge to edge, as its design.
+        mx: { xs: -2, sm: 0 },
+        px: { xs: 2, sm: 0 },
+        borderTop: 1,
+        borderColor: 'divider'
+      }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
+          mb: { xs: 0.75, sm: 0.5 }
+        }}
+      >
         <Typography component="h3" sx={{ fontSize: 15, fontWeight: 500 }}>
           {label}
         </Typography>
@@ -772,7 +807,23 @@ export function DayAgenda({
       </Box>
       {children.length > 0 && rows ? (
         <ListView>
-          <Box component="ul" aria-label={label} sx={{ m: 0, p: 0 }}>
+          <Box
+            component="ul"
+            aria-label={label}
+            sx={theme => ({
+              m: 0,
+              p: 0,
+              // A phone's day draws a line over its first task; the tray
+              // under it draws the one under its last.
+              [theme.breakpoints.down('sm')]: {
+                '& > li:first-of-type': {
+                  borderTop: 1,
+                  borderColor: 'divider'
+                },
+                '& > li:last-of-type': { borderBottom: 0 }
+              }
+            })}
+          >
             {children}
           </Box>
         </ListView>
