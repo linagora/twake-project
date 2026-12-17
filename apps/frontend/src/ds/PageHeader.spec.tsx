@@ -2,7 +2,11 @@ import { ToggleButton } from '@linagora/twake-mui'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { PageTitle, ViewToggleGroup } from '@/ds/PageHeader'
+import {
+  PageTitle,
+  SegmentedToggleGroup,
+  ViewToggleGroup
+} from '@/ds/PageHeader'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('ViewToggleGroup', () => {
@@ -46,6 +50,25 @@ describe('ViewToggleGroup', () => {
       getComputedStyle(screen.getByRole('button', { name: 'Month' }))
         .paddingLeft
     ).toBe('14px')
+  })
+})
+
+describe('SegmentedToggleGroup', () => {
+  it('sets its spans 32 px high in regular 13 px, as the phone design', async () => {
+    renderWithProviders(
+      <SegmentedToggleGroup exclusive value="7" aria-label="Span">
+        <ToggleButton value="7">7 days</ToggleButton>
+        <ToggleButton value="14">14 days</ToggleButton>
+      </SegmentedToggleGroup>
+    )
+
+    for (const name of ['7 days', '14 days']) {
+      expect(await screen.findByRole('button', { name })).toHaveStyle({
+        height: '32px',
+        fontSize: '13px',
+        fontWeight: '400'
+      })
+    }
   })
 })
 

@@ -1186,3 +1186,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone My tasks mockups, light and dark, draw them so; a label's "g" was cut on a 12 px line.
 - Scope: `ds/TaskTable` `TaskTableGroup` `TaskTableRow`, `ds/Columns` `LabelChip`.
+
+## 2026-12-17, [UI] A phone's span switch is a 10 px track of 32 px segments
+
+- Decision: the phone's segmented switch (Future's spans) sits on a grey track rounded 10 px with 2 px of padding, its segments 32 px high, rounded 8 px, in regular 13 px; the chosen one is raised on the paper.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Future mockups, light and dark, draw it so.
+- Scope: `ds/PageHeader` `SegmentedToggleGroup`.
