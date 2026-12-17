@@ -90,7 +90,7 @@ describe('moving a task to another board', () => {
     return { design, logo, ops, boardsApi: fakeBoardsApi([design, ops]) }
   }
 
-  it('keeps the section label above "No section"', async () => {
+  it('writes the board and section labels above their fields', async () => {
     const { design, ops, boardsApi } = setup()
     const form = await openForm(boardsApi, design.id, 'Logo')
 
@@ -98,9 +98,14 @@ describe('moving a task to another board', () => {
     const section = form.getByRole('combobox', { name: 'Section' })
     fireEvent.change(section, { target: { value: '' } })
 
-    expect(
-      form.getByText('Section', { selector: 'label' }).dataset.shrink
-    ).toBe('true')
+    for (const name of ['Board', 'Section']) {
+      const label = form.getByText(name, { selector: 'label' })
+      expect(label).not.toHaveClass('MuiInputLabel-root')
+      expect(
+        label.compareDocumentPosition(form.getByRole('combobox', { name })) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy()
+    }
   })
 
   it('closes without moving on Cancel', async () => {

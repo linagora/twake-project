@@ -12,6 +12,7 @@ import { useEffect, useId, useRef, useState, type ReactElement } from 'react'
 
 import type { TransferPreview } from '@/application/boards'
 import { defaultSection } from '@/application/newTask'
+import { FormRows, LabeledField } from '@/ds/LabeledField'
 import { isEditable, type BoardSummary, type Task } from '@/domain/board'
 import { displayName } from '@/domain/person'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
@@ -29,6 +30,7 @@ export function SectionSelect({
   onChange: (sectionId: string | null) => void
 }): ReactElement | null {
   const { t } = useI18n()
+  const id = useId()
   const sections = useBoard(boardId).data?.sections
   const first = (sections && defaultSection(sections)?.id) ?? null
   useEffect(() => {
@@ -36,24 +38,61 @@ export function SectionSelect({
   }, [sections, value, first, onChange])
   if (!sections || value === undefined) return null
   return (
-    <TextField
-      select
-      fullWidth
-      margin="dense"
-      label={t('transfer.section')}
-      value={value ?? ''}
-      onChange={event => {
-        onChange(event.target.value === '' ? null : event.target.value)
-      }}
-      slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
-    >
-      <option value="">{t('board.noSection')}</option>
-      {sections.map(section => (
-        <option key={section.id} value={section.id}>
-          {section.name}
-        </option>
-      ))}
-    </TextField>
+    <LabeledField id={id} label={t('transfer.section')}>
+      <TextField
+        id={id}
+        select
+        fullWidth
+        value={value ?? ''}
+        onChange={event => {
+          onChange(event.target.value === '' ? null : event.target.value)
+        }}
+        slotProps={{ select: { native: true } }}
+      >
+        <option value="">{t('board.noSection')}</option>
+        {sections.map(section => (
+          <option key={section.id} value={section.id}>
+            {section.name}
+          </option>
+        ))}
+      </TextField>
+    </LabeledField>
+  )
+}
+
+/** The boards a task can move to, its label above it. */
+export function BoardSelect({
+  targets,
+  value,
+  onChange
+}: {
+  targets: BoardSummary[]
+  value: string
+  onChange: (boardId: string) => void
+}): ReactElement {
+  const { t } = useI18n()
+  const id = useId()
+  const boardName = useBoardName()
+  return (
+    <LabeledField id={id} label={t('transfer.board')}>
+      <TextField
+        id={id}
+        select
+        fullWidth
+        value={value}
+        onChange={event => {
+          onChange(event.target.value)
+        }}
+        slotProps={{ select: { native: true } }}
+      >
+        <option value="" />
+        {targets.map(board => (
+          <option key={board.id} value={board.id}>
+            {boardName(board)}
+          </option>
+        ))}
+      </TextField>
+    </LabeledField>
   )
 }
 
@@ -275,32 +314,23 @@ function TransferTask({
       }}
     >
       <DialogContent>
-        <TextField
-          select
-          fullWidth
-          margin="dense"
-          label={t('transfer.board')}
-          value={target}
-          onChange={event => {
-            setTarget(event.target.value)
-            setSectionId(undefined)
-          }}
-          slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
-        >
-          <option value="" />
-          {targets.map(board => (
-            <option key={board.id} value={board.id}>
-              {boardName(board)}
-            </option>
-          ))}
-        </TextField>
-        {target && (
-          <SectionSelect
-            boardId={target}
-            value={sectionId}
-            onChange={setSectionId}
+        <FormRows>
+          <BoardSelect
+            targets={targets}
+            value={target}
+            onChange={boardId => {
+              setTarget(boardId)
+              setSectionId(undefined)
+            }}
           />
-        )}
+          {target && (
+            <SectionSelect
+              boardId={target}
+              value={sectionId}
+              onChange={setSectionId}
+            />
+          )}
+        </FormRows>
         {removed && (
           <Alert
             role="alert"

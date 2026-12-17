@@ -976,3 +976,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the template dialog mockups, light and dark, draw it so, and every desktop mockup with an editor sets its tools first.
 - Scope: `ds/DialogForm`, `ds/RichText` `RichTextEditor`, `ds/theme`, `TemplateDialog`, `NewTaskDialog`, `FiltersScreen`.
+
+## 2026-12-17, [UI] Dialog titles are 20 px, and moving a task labels its fields above them
+
+- Decision: a dialog's plain title is 20 px semibold, 24 px from the edges, as a `DialogHeader`'s; moving one task or several to another board writes "Board" and "Section" above their fields.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the move and bulk mockups, light and dark, draw them so.
+- Scope: `ds/theme`, `TransferTask` `SectionSelect` `BoardSelect`, `BulkDialogs`.

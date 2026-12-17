@@ -5,14 +5,19 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  TextField,
   Typography
 } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement } from 'react'
 
 import type { TransferPreview } from '@/application/boards'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
-import { isTarget, personName, SectionSelect } from '@/ui/boards/TransferTask'
+import { FormRows } from '@/ds/LabeledField'
+import {
+  BoardSelect,
+  isTarget,
+  personName,
+  SectionSelect
+} from '@/ui/boards/TransferTask'
 import { useBoards } from '@/ui/queries/boards'
 import { usePreviewTasksTransfer } from '@/ui/queries/tasks'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -108,36 +113,24 @@ export function BulkTransferDialog({
         }}
       >
         <DialogContent>
-          <TextField
-            select
-            fullWidth
-            margin="dense"
-            label={t('transfer.board')}
-            value={target}
-            onChange={event => {
-              setTarget(event.target.value)
-              setSectionId(undefined)
-              setWarning(null)
-            }}
-            slotProps={{
-              select: { native: true },
-              inputLabel: { shrink: true }
-            }}
-          >
-            <option value="" />
-            {targets.map(board => (
-              <option key={board.id} value={board.id}>
-                {boardName(board)}
-              </option>
-            ))}
-          </TextField>
-          {target && (
-            <SectionSelect
-              boardId={target}
-              value={sectionId}
-              onChange={setSectionId}
+          <FormRows>
+            <BoardSelect
+              targets={targets}
+              value={target}
+              onChange={boardId => {
+                setTarget(boardId)
+                setSectionId(undefined)
+                setWarning(null)
+              }}
             />
-          )}
+            {target && (
+              <SectionSelect
+                boardId={target}
+                value={sectionId}
+                onChange={setSectionId}
+              />
+            )}
+          </FormRows>
           {warning && (
             <Alert role="alert" severity="warning" className="u-mt-1">
               {t('transfer.droppedAssignees', {

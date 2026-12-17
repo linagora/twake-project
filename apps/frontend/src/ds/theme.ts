@@ -51,7 +51,18 @@ const roundDialogs = {
   [`${floatingPaper} > .MuiDialogContent-root.MuiDialogContent-root, ${floatingPaper} > form > .MuiDialogContent-root.MuiDialogContent-root`]:
     { paddingLeft: 24, paddingRight: 24 },
   [`${floatingPaper} > .MuiDialogActions-root.MuiDialogActions-root, ${floatingPaper} > form > .MuiDialogActions-root.MuiDialogActions-root`]:
-    { marginLeft: 24, marginRight: 24 }
+    { marginLeft: 24, marginRight: 24 },
+  // A plain title as `DialogHeader`'s: 20 px semibold, 24 px from the edges.
+  [`${floatingPaper} > .MuiDialogTitle-root.MuiDialogTitle-root, ${floatingPaper} > form > .MuiDialogTitle-root.MuiDialogTitle-root`]:
+    {
+      padding: '24px 24px 8px',
+      fontSize: 20,
+      lineHeight: '28px',
+      fontWeight: 600
+    },
+  // MUI drops the content's top padding under a title, but not past a form.
+  [`${floatingPaper} > .MuiDialogTitle-root + form > .MuiDialogContent-root.MuiDialogContent-root`]:
+    { paddingTop: 0 }
 }
 
 // The designs draw a field 44 px high; MUI's are 56. Its 14 px text sits on a
