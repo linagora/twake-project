@@ -1,5 +1,6 @@
 import { ArrowUp } from '@linagora/twake-icons'
 import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
+import { Fragment } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
 import { SelectableKey, type KeySelect } from '@/ds/Columns'
@@ -164,8 +165,8 @@ export function ListRow({
         ...rowGrid,
         rowGap: 0.5,
         py: { xs: 1.25, sm: 1 },
-        // A phone's row runs from edge to edge.
         columnGap: { xs: 1, sm: 2 },
+        // A phone's row runs from edge to edge.
         mx: { xs: -2, sm: 0 },
         px: { xs: 2, sm: 1.5 },
         [COLUMNS]: { ...columnGrid, py: 0.5 },
@@ -237,11 +238,7 @@ export function ListRow({
         <Cell column={4}>{due}</Cell>
         {badge && phone && <Badge>{badge}</Badge>}
         {phone ? (
-          labels.map(each => (
-            <Box key={each.key} component="span" sx={{ display: 'flex' }}>
-              {each.chip}
-            </Box>
-          ))
+          labels.map(each => <Fragment key={each.key}>{each.chip}</Fragment>)
         ) : (
           <Box
             sx={{
