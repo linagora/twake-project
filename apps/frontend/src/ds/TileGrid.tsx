@@ -178,8 +178,7 @@ export function BoardCard({
                 gap: 0.5,
                 '& .MuiIconButton-root': { p: 0.25 },
                 '& > [data-card-menu]': { bgcolor: 'background.paper' },
-                // Where the menu always shows, it keeps the corner, in finger
-                // sized buttons.
+                // Where the menu always shows, it keeps the corner.
                 '@media (hover: none)': {
                   flexDirection: 'row-reverse',
                   height: 36,
