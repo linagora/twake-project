@@ -105,8 +105,20 @@ const switchColors = {
     backgroundColor: 'rgba(255,255,255,.16)',
     opacity: 1
   },
-  [`:where([data-theme="dark"]) ${offSwitch} .switchThumb`]: {
-    backgroundColor: '#4E5052'
+  ':where([data-theme="dark"]) .MuiSwitch-switchBase:not(.Mui-disabled) .switchThumb':
+    { backgroundColor: '#4E5052' }
+}
+
+const switchSize = {
+  '.MuiSwitch-root.MuiSwitch-sizeMedium': { padding: '8px 1px' },
+  '.MuiSwitch-sizeMedium .MuiSwitch-track': { width: 40, height: 24 },
+  '.MuiSwitch-sizeMedium .MuiSwitch-switchBase': { top: 6, left: 6 },
+  '.MuiSwitch-sizeMedium .MuiSwitch-switchBase.Mui-checked': {
+    transform: 'translateX(16px)'
+  },
+  '.MuiSwitch-sizeMedium .MuiSwitch-switchBase .switchThumb': {
+    width: 18,
+    height: 18
   }
 }
 
@@ -116,7 +128,8 @@ const baseline = {
   ...roundDialogs,
   ...fieldHeights,
   ...greySelection,
-  ...switchColors
+  ...switchColors,
+  ...switchSize
 }
 
 // The ring is set on ButtonBase alone: a function override on MenuItem, Tab

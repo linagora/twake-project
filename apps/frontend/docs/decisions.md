@@ -997,3 +997,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the New task mockups, light and dark, draw the "Create another" switch so; twake-mui's white thumb glares on the dark paper.
 - Scope: `ds/theme`.
+
+## 2026-12-17, [UI] A switch is 40 by 24 px, its thumb 18 px
+
+- Decision: a medium switch draws a 40 by 24 px track and an 18 px thumb 3 px in from its edge, on or off; in dark the thumb is `#4E5052` on or off. The switch keeps its 56 by 40 px target. The phone settings mockup's 44 px switch is not followed: one switch size on every screen.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the desktop settings and New task mockups, light and dark, draw the switch so.
+- Scope: `ds/theme`.
