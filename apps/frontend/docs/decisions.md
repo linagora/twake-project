@@ -1109,3 +1109,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Labels mockup draws it so, and the Assign one draws Done and boxes; neither draws the search focused.
 - Scope: `ds/PickerSheet` `SheetClose`, `ds/Picker` `PickerCreate`, every caller of `PickerPopover`, `picker.close` in every locale.
+
+## 2026-12-17, [UI] A phone's menu sheet names what it acts on
+
+- Decision: a menu that rises as a sheet has a grab handle, items inset 24 px at 15 px, and, when given one, a heading over a line: a card's menu shows the task's key, first label and title; a board's menu shows its tile, name and project.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone card menu and board menu mockups, light and dark, draw them so.
+- Scope: `ds/Menu` `heading` `MenuHeading`, `CardMenu`, `BoardMenu`.
