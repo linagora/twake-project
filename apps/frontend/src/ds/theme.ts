@@ -155,8 +155,6 @@ const ringOnButtons: NonNullable<ThemeOptions['components']>['MuiButtonBase'] =
     }
   }
 
-// A select's chevron in the secondary text colour. Set from the root: an
-// `icon` override would replace the whole of twake-mui's, which places it.
 // The designs open a select's options under its field, not over it. A caller's
 // own MenuProps replace these whole, so they spread them.
 export const selectMenu = {
@@ -165,6 +163,8 @@ export const selectMenu = {
   slotProps: { paper: { className: 'selectMenu' } }
 } as const
 
+// A select's chevron in the secondary text colour. Set from the root: an
+// `icon` override would replace the whole of twake-mui's, which places it.
 const secondaryChevron: NonNullable<ThemeOptions['components']>['MuiSelect'] = {
   defaultProps: { MenuProps: selectMenu },
   styleOverrides: {
