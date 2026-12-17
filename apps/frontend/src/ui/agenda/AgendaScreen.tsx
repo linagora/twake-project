@@ -59,6 +59,7 @@ import {
   AssignmentToggle,
   MoveLateToToday,
   useAssignment,
+  useMovable,
   type Assignment
 } from '@/ui/agenda/TodayActions'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
@@ -539,10 +540,11 @@ function ByDue({
   onAdd: ((day: string) => void) | undefined
 }): ReactElement {
   const byDue = useByDue()
+  const movable = useMovable()
   return (
     <TaskTableList
       groups={byDue(tasks, today, !moveLate).map(group =>
-        moveLate && group.tone === 'error'
+        moveLate && group.tone === 'error' && group.tasks.some(movable)
           ? {
               ...group,
               action: <MoveLateToToday tasks={group.tasks} today={today} />

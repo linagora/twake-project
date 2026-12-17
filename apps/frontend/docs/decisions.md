@@ -920,3 +920,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the New task, New board, custom field and settings mockups, light and dark, draw them so.
 - Scope: `ds/theme`, `ds/SidePanel` `PlainTitleInput` `Properties`, `ds/DialogForm` `ToolbarMenuButton`, `ds/DiscardDialog`, `ui/boards/NewBoardDialog`, `ui/boards/ArchiveBoardDialog`, `ui/boards/LeaveBoardDialog`.
+
+## 2026-12-17, [UI] A late group's count is tinted unless it has an action
+
+- Decision: on a wide Future or My tasks, the Late group's count sits in a red-tinted pill, 8 % red light and 16 % dark. On Today, where Move to today follows it, the count stays clear. A phone keeps the grey pill, as its mockups draw.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Future, My tasks and Today mockups, light and dark, draw them so.
+- Scope: `ds/TaskTable`, `ds/GroupCount`.
