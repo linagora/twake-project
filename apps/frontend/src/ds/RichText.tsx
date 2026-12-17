@@ -530,7 +530,7 @@ export function RichTextEditor({
             inputProps={{ 'aria-label': label }}
             sx={theme => ({
               alignItems: 'flex-start',
-              px: bare ? 0 : 1.5,
+              px: bare ? 1 : 1.5,
               py: 1,
               fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
               fontSize: '0.8125rem',
@@ -543,7 +543,7 @@ export function RichTextEditor({
           hidden={source !== null}
           sx={theme => ({
             ...prose(theme),
-            px: bare ? 0 : 1.5,
+            px: bare ? 1 : 1.5,
             py: 1,
             cursor: 'text',
             // Bare, a line under the text says where the focus is.
