@@ -984,7 +984,8 @@
   },
   "picker": {
     "count": "%{smart_count} opción |||| %{smart_count} opciones",
-    "done": "Listo"
+    "done": "Listo",
+    "close": "Cerrar"
   },
   "notifications": {
     "title": "Notificaciones",

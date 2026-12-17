@@ -64,7 +64,7 @@ export function PeopleMenu({
   return (
     <PickerPopover
       label={label}
-      done={t('picker.done')}
+      closeWith={{ done: t('picker.done') }}
       anchor={anchor}
       onClose={onClose}
       searchLabel={t('board.searchPeople')}

@@ -134,7 +134,7 @@ function PeoplePicker({
   return (
     <PickerPopover
       label={t('fields.addPeople', { name: field.name })}
-      done={t('picker.done')}
+      closeWith={{ done: t('picker.done') }}
       anchor={anchor}
       onClose={onClose}
       searchLabel={t('fields.searchPeople')}
@@ -320,7 +320,7 @@ function TaskPicker({
   return (
     <PickerPopover
       label={t('fields.chooseTask', { name: field.name })}
-      done={t('picker.done')}
+      closeWith={{ done: t('picker.done') }}
       anchor={anchor}
       onClose={onClose}
       searchLabel={t('dependencies.search')}

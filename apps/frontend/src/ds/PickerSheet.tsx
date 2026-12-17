@@ -1,36 +1,75 @@
-import { Box, Button, Dialog, Typography } from '@linagora/twake-mui'
+import { Cross } from '@linagora/twake-icons'
+import {
+  Box,
+  Button,
+  Dialog,
+  IconButton,
+  Typography
+} from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
+import { Icon } from '@/ds/Icon'
+
+export type SheetClose = { done: string } | { close: string }
+
+/**
+ * A picker that sets many people closes from Done and shows boxes; one of
+ * labels closes from a cross and shows checks, as their designs.
+ */
 export function PickerSheet({
   label,
-  done,
+  closeWith,
   open,
   onClose,
-  onOpened,
   search,
   footer,
   children
 }: {
   label: string
-  done: string
+  closeWith: SheetClose
   open: boolean
   onClose: () => void
-  onOpened: () => void
   search: ReactNode
   footer?: ReactNode
   children: ReactNode
 }): ReactElement {
+  const boxes = 'done' in closeWith
   return (
     <Dialog
       open={open}
       onClose={onClose}
       // twake-mui fills a phone's screen; the theme docks it as a sheet.
       fullScreen={false}
-      disableAutoFocus
-      slotProps={{
-        transition: { onEntering: onOpened },
-        paper: { 'aria-label': label }
-      }}
+      slotProps={{ paper: { 'aria-label': label } }}
+      sx={theme => ({
+        '& .picker-search': {
+          px: boxes ? 2 : 3,
+          '& form': {
+            height: 44,
+            borderRadius: 100,
+            border: 0,
+            bgcolor: 'action.hover',
+            boxShadow: 'none'
+          }
+        },
+        '& .MuiMenuItem-root': { minHeight: boxes ? 56 : 52 },
+        ...(boxes && {
+          '& .picker-check': {
+            width: 20,
+            height: 20,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: '4px',
+            border: `2px solid ${theme.vars.palette.text.secondary}`,
+            '& svg': { width: 12, height: 12 }
+          },
+          '& [aria-checked="true"] .picker-check': {
+            border: 0,
+            bgcolor: 'primary.main',
+            color: 'primary.contrastText'
+          }
+        })
+      })}
     >
       <Box
         sx={{
@@ -39,18 +78,25 @@ export function PickerSheet({
           flex: 'none',
           height: 52,
           pl: 3,
-          pr: 1
+          pr: boxes ? 1 : 1.5
         }}
       >
         <Typography
           component="h2"
+          className="u-ellipsis"
           sx={{ flex: 1, fontSize: 18, fontWeight: 500 }}
         >
           {label}
         </Typography>
-        <Button variant="text" onClick={onClose}>
-          {done}
-        </Button>
+        {'done' in closeWith ? (
+          <Button variant="text" onClick={onClose}>
+            {closeWith.done}
+          </Button>
+        ) : (
+          <IconButton aria-label={closeWith.close} onClick={onClose}>
+            <Icon icon={Cross} size={16} />
+          </IconButton>
+        )}
       </Box>
       {search}
       {children}
