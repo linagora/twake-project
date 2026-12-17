@@ -73,7 +73,7 @@ const roundDialogs = {
 const sheetPaper =
   '.MuiDialog-root .MuiDialog-container > .MuiDialog-paper.MuiPaper-root.MuiPaper-root:not(.MuiDialog-paperFullScreen)'
 const phoneSheets = {
-  '@media (max-width: 599.95px)': {
+  [twakeTheme.breakpoints.down('sm')]: {
     '.MuiDialog-root .MuiDialog-container': { alignItems: 'flex-end' },
     [sheetPaper]: {
       margin: 0,

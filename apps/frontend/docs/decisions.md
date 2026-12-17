@@ -1151,3 +1151,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: every phone page mockup, light and dark, titles its page so.
 - Scope: `ds/PageHeader` `PageTitle`.
+
+## 2026-12-17, [UI] Dialogs turn into sheets at the phone layout's breakpoint
+
+- Decision: dialogs dock to the bottom as sheets below twake-mui's `sm` breakpoint (544 px), the width where the phone layout and the phone pickers start, instead of below 600 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: between 544 and 600 px a dialog was a phone sheet over the wider layout, and a picker inside it was a popover.
+- Scope: `ds/theme` `phoneSheets`.
