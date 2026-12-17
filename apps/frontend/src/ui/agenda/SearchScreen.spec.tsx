@@ -28,9 +28,7 @@ describe('SearchScreen', () => {
     const { boardsApi } = boards()
     renderRoute('/search?q=logo', { boardsApi })
 
-    const results = within(
-      await screen.findByRole('region', { name: 'Results for “logo”' })
-    )
+    const results = within(await screen.findByRole('region', { name: 'Tasks' }))
     expect(
       screen.getByRole('heading', { level: 1, name: 'Search' })
     ).toBeVisible()
@@ -56,7 +54,7 @@ describe('SearchScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tasks' }))
 
     expect(
-      await screen.findByRole('region', { name: 'Results for “des”' })
+      await screen.findByRole('region', { name: 'Tasks' })
     ).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Boards' })).toBe(null)
   })
@@ -330,8 +328,8 @@ describe('SearchScreen', () => {
     const found = within(await screen.findByRole('region', { name: 'Boards' }))
     const row = found.getByRole('listitem', { name: 'Product lâunch' })
     expect(found.getAllByRole('listitem')).toHaveLength(1)
-    expect(row).toHaveTextContent('PRO')
-    expect(row).toHaveTextContent('Space')
+    expect(row).toHaveTextContent('Marketing · PRO')
+    expect(row).toHaveStyle({ height: '96px', borderRadius: '12px' })
     expect(
       [...row.querySelectorAll('mark')].map(mark => mark.textContent)
     ).toEqual(['lâunch'])
@@ -495,7 +493,7 @@ describe('search palette', () => {
     })
     expect(router.state.location.search).toBe('?q=logo&kind=tasks')
     expect(
-      await screen.findByRole('region', { name: 'Results for “logo”' })
+      await screen.findByRole('region', { name: 'Tasks' })
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Tasks' })).toHaveAttribute(
       'aria-pressed',
@@ -650,7 +648,7 @@ describe('search on a phone', () => {
 
     fireEvent.change(field, { target: { value: 'logo' } })
     expect(
-      await screen.findByRole('region', { name: 'Results for “logo”' })
+      await screen.findByRole('region', { name: 'Tasks' })
     ).toBeInTheDocument()
     expect(router.state.location.search).toBe('?q=logo')
 

@@ -22,8 +22,11 @@ import { PageMain, PhoneSearchHeader, useNarrowScreen } from '@/ds/PhoneShell'
 import { SearchBar } from '@/ds/SearchBar'
 import { TaskGroup, TaskRow } from '@/ds/TaskList'
 import { BoardChip } from '@/ds/BoardChip'
+import { BoardIcon } from '@/ds/BoardIcon'
+import { FoundBoardCard, FoundBoardGrid } from '@/ds/FoundBoardCard'
 import { Group } from '@/ui/agenda/AgendaScreen'
 import { ScopeBar, searchPath, useSearchScope } from '@/ui/agenda/SearchScope'
+import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { useBoardName, useProjectName } from '@/ui/boards/BoardsScreen'
 import { useBoards } from '@/ui/queries/boards'
 import { searchMinLength, useSearch } from '@/ui/queries/search'
@@ -146,9 +149,33 @@ function BoardResults({
 }): ReactElement | null {
   const { t } = useI18n()
   const projectName = useProjectName()
+  const narrow = useNarrowScreen()
   const [expanded, setExpanded] = useState(false)
   if (found.length === 0) return null
   const shown = expanded ? found : found.slice(0, SHOWN_BOARDS)
+  const more = shown.length < found.length && (
+    <Button
+      variant="text"
+      className="u-mb-1"
+      onClick={() => {
+        setExpanded(true)
+      }}
+    >
+      {t('search.allBoards', { smart_count: found.length })}
+    </Button>
+  )
+  if (!narrow) {
+    return (
+      <TaskGroup bare label={t('boards.title')} count={found.length}>
+        <FoundBoardGrid label={t('boards.title')}>
+          {shown.map(board => (
+            <FoundBoard key={board.id} board={board} text={text} />
+          ))}
+        </FoundBoardGrid>
+        {more}
+      </TaskGroup>
+    )
+  }
   return (
     <>
       <TaskGroup label={t('boards.title')} count={found.length}>
@@ -177,18 +204,49 @@ function BoardResults({
           />
         ))}
       </TaskGroup>
-      {shown.length < found.length && (
-        <Button
-          variant="text"
-          className="u-mb-1"
-          onClick={() => {
-            setExpanded(true)
-          }}
-        >
-          {t('search.allBoards', { smart_count: found.length })}
-        </Button>
-      )}
+      {more}
     </>
+  )
+}
+
+function FoundBoard({
+  board,
+  text
+}: {
+  board: BoardSummary
+  text: string
+}): ReactElement {
+  const { t } = useI18n()
+  const projectName = useProjectName()
+  return (
+    <FoundBoardCard
+      label={board.name}
+      icon={
+        <BoardIcon
+          name={board.name}
+          icon={board.icon}
+          cover={useBoardBackground(board)}
+          inbox={board.inbox}
+          size={36}
+        />
+      }
+      title={
+        <RouterLink to={`/boards/${board.id}`}>
+          <Highlight text={board.name} query={text} tone="bold" />
+        </RouterLink>
+      }
+      subtitle={`${projectName(board.project)} · ${board.keyPrefix}`}
+      open={
+        board.openTasks === 0
+          ? t('boards.noOpenTasks')
+          : t('boards.openTasks', { smart_count: board.openTasks })
+      }
+      late={
+        board.lateTasks > 0
+          ? t('boards.lateTasks', { smart_count: board.lateTasks })
+          : undefined
+      }
+    />
   )
 }
 
@@ -277,7 +335,7 @@ export function SearchScreen(): ReactElement {
         )}
         {tasksFound && results.data.length > 0 && (
           <Group
-            label={t('search.results', { text })}
+            label={t('search.kinds.tasks')}
             tasks={results.data}
             highlight={text}
           />

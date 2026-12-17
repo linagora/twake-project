@@ -941,7 +941,6 @@
   },
   "search": {
     "label": "Buscar",
-    "results": "Resultados para «%{text}»",
     "empty": "Ninguna tarea coincide",
     "noResults": "Sin resultados",
     "emptyHint": "Prueba con otra palabra o revisa la ortografía.",
