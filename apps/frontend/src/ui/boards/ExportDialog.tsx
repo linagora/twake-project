@@ -42,7 +42,7 @@ export function ExportDialog({
         title={t('csv.exportTitle')}
         close={{ label: t('csv.close'), onClick: onClose }}
       />
-      <DialogContent>
+      <DialogContent className="u-pt-0 u-pb-1">
         <Typography variant="body2" color="text.secondary">
           {t('csv.exportText')}
         </Typography>

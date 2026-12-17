@@ -1221,3 +1221,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Share, Board filters, Bulk select, Board trash and Board archived mockups, light and dark, draw them so.
 - Scope: `ui/boards/ShareDialog`, `ds/FilterBar`, `ds/Columns` `SelectableKey`, `ds/PhoneTitle`, `ds/PageHeader` `PhoneTabs` and `ToggleLabel`, `ui/boards/Archive`.
+
+## 2026-12-17, [UI] A phone's New task, templates, Import and Export follow their designs
+
+- Decision: on a phone, a full screen dialog closes from the start of its header, a back arrow for the template editor, under a line; New task is a sheet 96 px short of the screen's top with no line under its title, and its template list drops from its button rather than rising as a sheet. The template editor puts its toolbar under the text, with emoji, and its buttons at the end. Import maps its fields in two columns, previews the tasks as rows of one list with short dates, and keeps Back apart from Import; Export's text sits right under its title.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone New task, Template picker, Template dialog, Import and Export mockups, light and dark, draw them so.
+- Scope: `ds/DialogHeader`, `ds/DialogForm` `DialogToolbar`, `ds/Menu` `anchored`, `ds/ImportPreview`, `ui/shell/TemplatePicker`, `ui/settings/TemplateDialog`, `ui/boards/ImportDialog`, `ui/boards/ExportDialog`.

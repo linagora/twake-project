@@ -2,7 +2,6 @@ import { Flag, FolderOutlined, Label, Profile } from '@linagora/twake-icons'
 import {
   Button,
   Dialog,
-  DialogActions,
   DialogContent,
   Divider,
   IconButton,
@@ -14,13 +13,14 @@ import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState, type ReactElement } from 'react'
 
 import { ApiError } from '@/application/boards'
-import { ClosableTitle } from '@/ds/ClosableTitle'
-import { DialogForm } from '@/ds/DialogForm'
+import { DialogForm, SplitActions } from '@/ds/DialogForm'
+import { DialogHeader } from '@/ds/DialogHeader'
 import { dialogWidth } from '@/ds/dialogWidth'
 import { LabelChip } from '@/ds/Columns'
 import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
+import { usePhoneScreen } from '@/ds/PhoneShell'
 import { RichTextEditor } from '@/ds/RichText'
 import { Inline, Properties, Property, PropertySelect } from '@/ds/SidePanel'
 import type { Priority, ProjectSummary, Template } from '@/domain/board'
@@ -31,6 +31,7 @@ import { PeopleMenu } from '@/ui/boards/PeopleMenu'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
 import { PriorityChip } from '@/ui/boards/TaskFacts'
 import { MAX_DESCRIPTION } from '@/ui/boards/TaskPanel'
+import { useEmojiInput } from '@/ui/boards/useEmojiInput'
 import { useRichTextLabels } from '@/ui/boards/useRichTextLabels'
 import { focusOnMount } from '@/ui/focusOnMount'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -78,6 +79,8 @@ export function TemplateDialog({
   const whereId = useId()
   const priorityId = useId()
   const richTextLabels = useRichTextLabels()
+  const emojiInput = useEmojiInput()
+  const phone = usePhoneScreen()
   const save = useSaveTemplate()
   const [projectId, setProjectId] = useState(
     template?.projectId ?? projects[0]?.id ?? ''
@@ -161,11 +164,10 @@ export function TemplateDialog({
           submit()
         }}
       >
-        <ClosableTitle
+        <DialogHeader
           id={titleId}
           title={t(template ? 'templates.editTitle' : 'templates.new')}
-          closeLabel={t('templates.close')}
-          onClose={close}
+          close={{ label: t('templates.close'), onClick: close, back: true }}
         />
         <DialogContent>
           <Stack spacing={2}>
@@ -182,18 +184,20 @@ export function TemplateDialog({
                 untitled ? t('templates.nameRequired') : t('templates.nameHint')
               }
               fullWidth
+              required
               inputRef={focusOnMount}
-              slotProps={{
-                htmlInput: { maxLength: 500, 'aria-required': true }
-              }}
+              slotProps={{ htmlInput: { maxLength: 500 } }}
             />
             <RichTextEditor
               label={t('newTask.description')}
               initial={description}
               placeholder={t('templates.descriptionPlaceholder')}
               labels={richTextLabels}
-              minHeight={120}
-              legend
+              minHeight={phone ? 64 : 120}
+              legend={!phone}
+              split={phone}
+              emoji={emojiInput.emoji}
+              suggestions={[emojiInput.suggestions]}
               onChange={setDescription}
               onSubmit={submit}
             />
@@ -326,7 +330,7 @@ export function TemplateDialog({
             )}
           </Stack>
         </DialogContent>
-        <DialogActions>
+        <SplitActions start={null}>
           <Button variant="text" onClick={close}>
             {t('board.cancel')}
           </Button>
@@ -336,7 +340,7 @@ export function TemplateDialog({
           >
             {t(template ? 'templates.save' : 'templates.create')}
           </Button>
-        </DialogActions>
+        </SplitActions>
       </DialogForm>
       {asking && (
         <DiscardDialog

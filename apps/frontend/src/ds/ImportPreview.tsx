@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@linagora/twake-mui'
+import { Box, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
 export function FieldGrid({ children }: { children: ReactNode }): ReactElement {
@@ -6,8 +6,9 @@ export function FieldGrid({ children }: { children: ReactNode }): ReactElement {
     <Box
       sx={{
         display: 'grid',
-        gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-        gap: 2
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        columnGap: 1.5,
+        rowGap: 2.5
       }}
     >
       {children}
@@ -23,18 +24,24 @@ export function PreviewList({
   children: ReactNode
 }): ReactElement {
   return (
-    <Stack
+    <Box
       component="ul"
       aria-label={label}
-      spacing={1}
-      sx={{ p: 0, m: 0, listStyle: 'none' }}
+      sx={{
+        p: 0,
+        m: 0,
+        listStyle: 'none',
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: '8px'
+      }}
     >
       {children}
-    </Stack>
+    </Box>
   )
 }
 
-/** A task as it will be created, on one card. */
+/** A task as it will be created, on one row. */
 export function PreviewItem({
   title,
   meta
@@ -46,12 +53,9 @@ export function PreviewItem({
     <Box
       component="li"
       sx={{
-        border: 1,
-        borderColor: 'divider',
-        borderRadius: '10px',
-        bgcolor: 'background.paper',
-        px: 1.5,
-        py: 1
+        px: '14px',
+        py: '10px',
+        '& + &': { borderTop: 1, borderColor: 'divider' }
       }}
     >
       <Typography variant="body2" noWrap>

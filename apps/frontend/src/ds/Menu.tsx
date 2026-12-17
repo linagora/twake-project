@@ -100,10 +100,15 @@ function SlideUp(props: SlideProps): ReactElement {
 export function Menu({
   slotProps,
   heading,
+  anchored = false,
   ...props
-}: MenuProps & { heading?: ReactNode }): ReactElement {
+}: MenuProps & {
+  heading?: ReactNode
+  /** Drops from its button on a phone too, as a short pick in a sheet. */
+  anchored?: boolean
+}): ReactElement {
   const narrow = useNarrowScreen()
-  if (!narrow)
+  if (!narrow || anchored)
     return (
       <MuiMenu
         sx={{ '& .MuiMenu-paper': POPUP }}

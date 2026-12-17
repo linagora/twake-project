@@ -12,6 +12,7 @@ import { useId, useMemo, useState, type ReactElement } from 'react'
 import type { ImportResult } from '@/application/boards'
 import { defaultSection } from '@/application/newTask'
 import { DialogHeader } from '@/ds/DialogHeader'
+import { SplitActions } from '@/ds/DialogForm'
 import { dialogWidth } from '@/ds/dialogWidth'
 import { FieldGrid, PreviewItem, PreviewList } from '@/ds/ImportPreview'
 import { isAdmin, type Board } from '@/domain/board'
@@ -32,7 +33,7 @@ import {
   type CsvFile,
   type CsvRefusal
 } from '@/ui/boards/boardCsv'
-import { dueLabel } from '@/ui/boards/dueLabel'
+import { shortDay, timeLabel } from '@/ui/boards/dueLabel'
 import { ImportDone, type Skipped } from '@/ui/boards/ImportDone'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useImportTasks } from '@/ui/queries/boards'
@@ -268,11 +269,13 @@ function MapStep({
           </Typography>
         )}
       </DialogContent>
-      <Divider />
-      <DialogActions>
-        <Button variant="text" className="u-mr-auto" onClick={onBack}>
-          {t('csv.back')}
-        </Button>
+      <SplitActions
+        start={
+          <Button variant="text" onClick={onBack}>
+            {t('csv.back')}
+          </Button>
+        }
+      >
         <Button
           variant="contained"
           disabled={
@@ -297,7 +300,7 @@ function MapStep({
         >
           {t('csv.submit', { smart_count: rows.length })}
         </Button>
-      </DialogActions>
+      </SplitActions>
     </>
   )
 }
@@ -307,10 +310,12 @@ const facts = (row: ImportedRow, section: string, lang: string): string =>
     section,
     row.priority ? `P${String(row.priority)}` : '',
     row.dueDate
-      ? (dueLabel(
-          { dueDate: row.dueDate, dueTime: row.dueTime ?? null, dueZone: null },
-          lang
-        ) ?? '')
+      ? [
+          shortDay(row.dueDate, lang),
+          timeLabel({ dueTime: row.dueTime ?? null, dueZone: null })
+        ]
+          .filter(Boolean)
+          .join(', ')
       : '',
     ...(row.labels ?? []),
     ...(row.assignees ?? [])

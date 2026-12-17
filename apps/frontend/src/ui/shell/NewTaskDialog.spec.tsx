@@ -69,6 +69,12 @@ describe('NewTaskDialog', () => {
     const title = dialog.getByRole('textbox', { name: 'Task title' })
     expect(title).toHaveAttribute('placeholder', 'What needs to be done?')
     expect(dialog.getByText('Task title', { selector: 'label' })).toBeVisible()
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /@media \(max-width: 543\.95px\)\{\.MuiDialog-paper:has\([^)]*\)\{height:calc\(100% - 96px\);?\}/
+    )
     vi.unstubAllGlobals()
   })
 
