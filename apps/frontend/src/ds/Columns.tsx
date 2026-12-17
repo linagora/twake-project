@@ -677,6 +677,7 @@ export function MetaChip({
       component="span"
       aria-label={label}
       role="img"
+      className={date && tone === 'plain' ? 'MetaChip-plainDate' : undefined}
       sx={theme => ({
         display: 'inline-flex',
         alignItems: 'center',

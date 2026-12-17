@@ -1172,3 +1172,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Notifications mockups, light and dark, draw them so.
 - Scope: `ds/NotificationList` `NotificationRow` `UnreadBar`, `ui/boards/Notifications`.
+
+## 2026-12-17, [UI] A phone's task rows wrap their title, and a list keeps its dates on a chip
+
+- Decision: on a phone, a task row (search, agenda) wraps its title at 15 px, never underlined, and its excerpt at 13 px. In a task row an ordinary date keeps its grey chip, grey text on a phone; a board card's stays bare.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Search and My tasks mockups draw rows so, and the phone board mockups draw a card's ordinary date bare.
+- Scope: `ds/TaskList` `TaskRow`, `ds/Columns` `MetaChip`.
