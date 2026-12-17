@@ -1095,3 +1095,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone New task mockups, light and dark, draw it so.
 - Scope: `ds/SidePanel` `FramedTitleInput` `FramedTitleLabel`, `ds/RichText` `split`, `ds/DialogForm` `ToolbarTitle`, `NewTaskDialog`, `newTask.titlePlaceholder` and `newTask.sheetTitle` in every locale.
+
+## 2026-12-17, [UI] On a phone, pickers rise from the bottom as sheets
+
+- Decision: on a phone, a picker (assignees, labels, dependencies, a people or task field) rises as a bottom sheet instead of a popover: its title and Done at the top, the search under them, options in 56 px rows with a 32 px avatar and a checkbox at the end, groups in 13 px grey, and its note at the foot under a line. Wider screens keep the popover.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Assign mockup, light and dark, draws it so; rows a thumb can tap.
+- Scope: `ds/Picker` `PickerPopover` `PickerOption` `PickerGroup`, `ds/PickerSheet`, every caller of `PickerPopover`, `picker.done` in every locale.

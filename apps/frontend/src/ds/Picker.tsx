@@ -6,7 +6,9 @@ import {
   MenuItem,
   MenuList,
   Popover,
-  Typography
+  Typography,
+  useMediaQuery,
+  useTheme
 } from '@linagora/twake-mui'
 import {
   useEffect,
@@ -20,6 +22,7 @@ import {
 } from 'react'
 
 import { Icon } from '@/ds/Icon'
+import { PickerSheet } from '@/ds/PickerSheet'
 import { SearchBar } from '@/ds/SearchBar'
 
 function SearchStatus({
@@ -85,6 +88,7 @@ export function PickerPopover({
   searchRef: givenSearchRef,
   countLabel,
   footer,
+  done,
   children
 }: {
   label: string
@@ -99,8 +103,11 @@ export function PickerPopover({
   /** Read out once typing in the search pauses, as "2 options". */
   countLabel: (count: number) => string
   footer?: ReactNode
+  /** On a phone, the button that closes the sheet. */
+  done: string
   children: ReactNode
 }): ReactElement {
+  const phone = useMediaQuery(useTheme().breakpoints.down('sm'))
   const ownSearchRef = useRef<HTMLInputElement>(null)
   const searchRef = givenSearchRef ?? ownSearchRef
   const listRef = useRef<HTMLUListElement>(null)
@@ -119,6 +126,66 @@ export function PickerPopover({
     }
   }
 
+  const searchBar = (
+    <Box sx={{ p: 1.5, pb: 0.5, ...(phone && { px: 2, pt: 0, pb: 1 }) }}>
+      <SearchBar
+        size="small"
+        elevation={0}
+        placeholder={searchLabel}
+        value={search}
+        onChange={event => {
+          onSearch(event.target.value)
+        }}
+        onClear={() => {
+          onSearch('')
+        }}
+        componentsProps={{
+          inputBase: {
+            inputRef: searchRef,
+            inputProps: {
+              'aria-label': searchLabel,
+              title: searchLabel,
+              maxLength: 50,
+              onKeyDown: onSearchKeyDown
+            }
+          }
+        }}
+      />
+    </Box>
+  )
+  const list = (
+    <MenuList
+      ref={listRef}
+      dense={!phone}
+      aria-label={label}
+      sx={
+        phone
+          ? { flex: 1, minHeight: 0, overflowY: 'auto', py: 0 }
+          : { maxHeight: 320, overflowY: 'auto' }
+      }
+    >
+      {children}
+    </MenuList>
+  )
+  const status = (
+    <SearchStatus search={search} listRef={listRef} countLabel={countLabel} />
+  )
+
+  if (phone)
+    return (
+      <PickerSheet
+        label={label}
+        done={done}
+        open={anchor !== null}
+        onClose={onClose}
+        onOpened={() => searchRef.current?.focus()}
+        search={searchBar}
+        footer={footer}
+      >
+        {list}
+        {status}
+      </PickerSheet>
+    )
   return (
     <Popover
       open={anchor !== null}
@@ -139,40 +206,9 @@ export function PickerPopover({
         }
       }}
     >
-      <Box sx={{ p: 1.5, pb: 0.5 }}>
-        <SearchBar
-          size="small"
-          elevation={0}
-          placeholder={searchLabel}
-          value={search}
-          onChange={event => {
-            onSearch(event.target.value)
-          }}
-          onClear={() => {
-            onSearch('')
-          }}
-          componentsProps={{
-            inputBase: {
-              inputRef: searchRef,
-              inputProps: {
-                'aria-label': searchLabel,
-                title: searchLabel,
-                maxLength: 50,
-                onKeyDown: onSearchKeyDown
-              }
-            }
-          }}
-        />
-      </Box>
-      <MenuList
-        ref={listRef}
-        dense
-        aria-label={label}
-        sx={{ maxHeight: 320, overflowY: 'auto' }}
-      >
-        {children}
-      </MenuList>
-      <SearchStatus search={search} listRef={listRef} countLabel={countLabel} />
+      {searchBar}
+      {list}
+      {status}
       {footer && <Box sx={{ px: 2, pb: 1.5 }}>{footer}</Box>}
     </Popover>
   )
@@ -197,12 +233,33 @@ export function PickerOption({
       role="menuitemcheckbox"
       aria-checked={checked}
       onClick={onToggle}
-      sx={{
+      sx={theme => ({
         gap: 1.5,
         '@media (hover: hover)': { '& .picker-action': { opacity: 0 } },
         '&:hover .picker-action, &.Mui-focusVisible .picker-action, & .picker-action:focus-within':
-          { opacity: 1 }
-      }}
+          { opacity: 1 },
+        // A phone's sheet: rows a thumb can tap, a box that shows the choice.
+        [theme.breakpoints.down('sm')]: {
+          minHeight: 56,
+          px: 3,
+          '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 12 },
+          '& .MuiTypography-body2': { fontSize: 15, lineHeight: '20px' },
+          '& .picker-check': {
+            width: 20,
+            height: 20,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: '4px',
+            border: `2px solid ${theme.vars.palette.text.secondary}`,
+            '& svg': { width: 12, height: 12 }
+          },
+          '&[aria-checked="true"] .picker-check': {
+            border: 0,
+            bgcolor: 'primary.main',
+            color: 'primary.contrastText'
+          }
+        }
+      })}
     >
       {start}
       <Box sx={{ flex: 1, minWidth: 0 }} className="u-ellipsis">
@@ -227,7 +284,8 @@ export function PickerOption({
       )}
       <Box
         component="span"
-        sx={{ display: 'flex', color: 'primary.main', width: 16 }}
+        className="picker-check"
+        sx={{ display: 'flex', flex: 'none', color: 'primary.main', width: 16 }}
       >
         {checked && <Icon icon={Check} size={16} />}
       </Box>
@@ -241,7 +299,22 @@ export function PickerGroup({
   children: ReactNode
 }): ReactElement {
   return (
-    <ListSubheader role="none" sx={{ lineHeight: '36px' }}>
+    <ListSubheader
+      role="none"
+      sx={theme => ({
+        lineHeight: '36px',
+        [theme.breakpoints.down('sm')]: {
+          px: 3,
+          pt: 1.5,
+          pb: 0.5,
+          lineHeight: '20px',
+          fontSize: 13,
+          fontWeight: 500,
+          color: 'text.secondary',
+          bgcolor: 'background.paper'
+        }
+      })}
+    >
       {children}
     </ListSubheader>
   )

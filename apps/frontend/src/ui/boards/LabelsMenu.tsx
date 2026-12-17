@@ -82,6 +82,7 @@ export function LabelsMenu({
     <>
       <PickerPopover
         label={label}
+        done={t('picker.done')}
         anchor={anchor}
         onClose={onClose}
         searchLabel={t('board.searchLabels')}

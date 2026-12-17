@@ -983,7 +983,8 @@
     "close": "Đóng tìm kiếm"
   },
   "picker": {
-    "count": "%{smart_count} lựa chọn"
+    "count": "%{smart_count} lựa chọn",
+    "done": "Xong"
   },
   "notifications": {
     "title": "Thông báo",
