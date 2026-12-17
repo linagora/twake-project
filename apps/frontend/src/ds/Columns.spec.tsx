@@ -68,6 +68,27 @@ describe('Column', () => {
     ).toBe(true)
   })
 
+  it('is 320 px wide on a phone, its cards 12 px in, as the phone design', async () => {
+    renderWithProviders(
+      <Column title="To do" count={0}>
+        {null}
+      </Column>
+    )
+
+    const heading = await screen.findByRole('heading', { name: 'To do' })
+    const column = heading.closest('section')
+    const own = column?.classList.item(column.classList.length - 1) ?? ''
+    const phone = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+      .match(
+        new RegExp(`@media \\(min-width:0px\\)\\{\\.${own}\\{[^}]*\\}`, 'g')
+      )
+      ?.join('')
+    expect(phone).toContain('flex:0 0 320px;')
+    expect(phone).toContain('padding:8px 12px 12px;')
+  })
+
   it('greys a selected card with the selected action colour', async () => {
     renderWithProviders(
       <Card label="Ship it" selected>

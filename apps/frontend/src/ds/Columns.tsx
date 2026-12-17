@@ -137,11 +137,11 @@ export function Column({
       // eslint-disable-next-line no-restricted-syntax -- a drag's transform, every frame
       style={style}
       sx={theme => ({
-        flex: '0 0 290px',
+        flex: { xs: '0 0 320px', sm: '0 0 290px' },
         display: 'flex',
         flexDirection: 'column',
         gap: 1,
-        p: 1,
+        p: { xs: '8px 12px 12px', sm: 1 },
         borderRadius: COLUMN_RADIUS,
         bgcolor: highlighted
           ? theme.alpha(theme.vars.palette.primary.main, 0.08)
@@ -354,7 +354,12 @@ export function SelectableKey({
   select?: KeySelect | undefined
 }): ReactElement {
   const key = (
-    <Typography variant="caption" color="textSecondary" noWrap>
+    <Typography
+      variant="caption"
+      color="textSecondary"
+      noWrap
+      sx={{ fontSize: { xs: 13, sm: 12 } }}
+    >
       {taskKey}
     </Typography>
   )

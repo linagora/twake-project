@@ -28,7 +28,7 @@ export function PhoneTitle({
     <Box
       component="nav"
       aria-label={label}
-      sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}
+      sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}
     >
       <Box sx={{ display: 'flex', ml: -1 }}>{back}</Box>
       {icon}
@@ -40,7 +40,7 @@ export function PhoneTitle({
               component="h1"
               aria-current="page"
               noWrap
-              sx={{ fontWeight: 500 }}
+              sx={{ fontWeight: 500, fontSize: 17, lineHeight: '24px' }}
             >
               {title}
             </Typography>
