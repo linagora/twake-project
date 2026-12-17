@@ -871,3 +871,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the export and import mockups, light and dark, draw them so.
 - Scope: `ui/boards/ExportDialog`, `ui/boards/ImportDialog`.
+
+## 2026-12-17, [UI] The notifications header keeps to the list's width
+
+- Decision: the notifications page's title row, with the unread count, Mark all as read and the settings button, keeps to the list's 800 px. A row's avatar initials are 12 px, and dark, Open task is 7.2 % white rather than the page's darker ground.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the notifications mockups, light and dark, draw them so.
+- Scope: `ds/CrumbBar` `CrumbRow`, `ui/boards/Crumbs` `PageCrumbs`, `ds/NotificationList`, `ui/boards/Notifications`.

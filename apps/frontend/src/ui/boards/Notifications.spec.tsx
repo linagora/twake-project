@@ -345,6 +345,24 @@ describe('notifications', () => {
     expect(row.getByRole('link', { name: 'Open task' })).toBeInTheDocument()
   })
 
+  it('lightens Open task over a dark page, as its design', async () => {
+    const { boardsApi } = anInbox({ actor: alice, change: null })
+    renderRoute('/notifications', { boardsApi })
+
+    const open = within(await rowOf()).getByRole('link', { name: 'Open task' })
+    const classes = [...open.classList]
+    const dark = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .filter(text => text.includes('[data-theme="dark"]'))
+    expect(
+      dark.some(
+        text =>
+          classes.some(name => text.includes(`.${name}`)) &&
+          text.includes('rgba(255,255,255,.072)')
+      )
+    ).toBe(true)
+  })
+
   it('leaves the whole row to the text on a phone, the task opening from it', async () => {
     phoneScreen()
     onTestFinished(() => {
