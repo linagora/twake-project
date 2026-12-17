@@ -843,3 +843,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the dark board progress mockup and both board timeline mockups draw them so.
 - Scope: `ds/Progress`, `ds/GanttBar`.
+
+## 2026-12-17, [UI] Sub-tasks sit on their list's edge, under a blue "+" line
+
+- Decision: a sub-task's box sits on the edge of its list, each row 32 px with 10 px before its title, a nested sub-task 26 px in. Add a sub-task is a blue "+" line of body text, no longer a small checklist button.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the task panel mockups, light and dark, draw them so.
+- Scope: `ds/Columns`, `ui/boards/TaskPanel`.
+
+## 2026-12-17, [UI] A settings select is 44 px high
+
+- Decision: a select on a settings line, as the first day of the week, is 44 px high, as the dialogs' one-line fields, not the theme's 48 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the settings mockups, light and dark, draw it so.
+- Scope: `ds/SettingsSection`.

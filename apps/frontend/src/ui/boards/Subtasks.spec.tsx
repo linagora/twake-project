@@ -60,6 +60,16 @@ describe('Sub-tasks', () => {
     ).toBeChecked()
   })
 
+  it('puts a sub-task box on its list edge, as its design', async () => {
+    const { board, boardsApi } = logoWithSketch()
+    renderRoute(`/boards/${board.id}`, { boardsApi })
+
+    const box = (await logoCard())
+      .getByRole('checkbox', { name: 'Sketch' })
+      .closest('.MuiCheckbox-root')
+    expect(box && getComputedStyle(box).padding).toBe('0px')
+  })
+
   it('adds a sub-task from its parent', async () => {
     const { board, logo, boardsApi } = logoWithSketch()
     renderRoute(`/boards/${board.id}`, { boardsApi })

@@ -1,4 +1,4 @@
-import { Cross } from '@linagora/twake-icons'
+import { Cross, Plus } from '@linagora/twake-icons'
 import {
   Box,
   Button,
@@ -850,7 +850,19 @@ export function Checklist({
       sx={{
         listStyle: 'none',
         m: 0,
-        pl: 1,
+        p: 0,
+        // A row is 32 px, its box on the section's edge, as the designs.
+        '& > li': {
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          columnGap: '10px',
+          minHeight: 32
+        },
+        '& > li > .MuiCheckbox-root': { p: 0 },
+        // A zero basis, or a long title wraps below its box.
+        '& > li > button': { flex: '1 1 0', minWidth: 0 },
+        '& ul': { flexBasis: '100%', pl: '26px' },
         // A done item is struck through and greyed, as on the designs.
         '& > li:has(> .Mui-checked) > button': {
           color: 'text.secondary',
@@ -860,6 +872,40 @@ export function Checklist({
     >
       {children}
     </Box>
+  )
+}
+
+/** The blue "+" line under a checklist that adds an item to it. */
+export function ChecklistAdd({
+  children,
+  onClick,
+  ref
+}: {
+  children: ReactNode
+  onClick: () => void
+  ref?: Ref<HTMLButtonElement>
+}): ReactElement {
+  return (
+    <ButtonBase
+      ref={ref}
+      onClick={onClick}
+      sx={{
+        minHeight: 32,
+        gap: '10px',
+        justifyContent: 'flex-start',
+        typography: 'body2',
+        color: 'primary.main',
+        '&:hover': { textDecoration: 'underline' },
+        '&.Mui-focusVisible': {
+          outline: 2,
+          outlineColor: 'primary.main',
+          borderRadius: '4px'
+        }
+      }}
+    >
+      <Icon icon={Plus} size={16} />
+      {children}
+    </ButtonBase>
   )
 }
 

@@ -14,6 +14,7 @@ import { useId, type ReactElement, type ReactNode } from 'react'
 
 import { CRUMB_BAR } from '@/ds/CrumbBar'
 import { Icon, type IconProps } from '@/ds/Icon'
+import { DIALOG_FIELD } from '@/ds/LabeledField'
 
 // primary.light is a pale blue in both schemes, too bright behind a dark page.
 export const tonal = (theme: Theme) => ({
@@ -289,8 +290,9 @@ export function SettingsLine({
         ...(divided
           ? { py: 2, borderTop: 1, borderBottom: 1, borderColor: 'divider' }
           : { mt: 3 }),
-        // A select keeps its width whichever choice it shows.
-        '& .MuiInputBase-root': { width: { xs: '100%', sm: 280 } }
+        // A select keeps its width whichever choice it shows, 44 px high.
+        '& .MuiInputBase-root': { width: { xs: '100%', sm: 280 } },
+        ...DIALOG_FIELD
       }}
     >
       <Box sx={{ flex: '1 1 16rem', minWidth: 0 }}>

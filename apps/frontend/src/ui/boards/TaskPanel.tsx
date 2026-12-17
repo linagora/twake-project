@@ -32,6 +32,7 @@ import {
 } from 'react'
 
 import { ApiError } from '@/application/boards'
+import { ChecklistAdd } from '@/ds/Columns'
 import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
@@ -672,22 +673,19 @@ function AddSubtask({
 
   if (title === null) {
     return (
-      <Button
+      <ChecklistAdd
         ref={(node: HTMLButtonElement | null) => {
           if (node && refocus.current) {
             refocus.current = false
             node.focus()
           }
         }}
-        variant="text"
-        size="small"
-        startIcon={<Icon icon={CheckList} size={14} />}
         onClick={() => {
           setTitle('')
         }}
       >
         {t('task.addSubtask')}
-      </Button>
+      </ChecklistAdd>
     )
   }
   return (

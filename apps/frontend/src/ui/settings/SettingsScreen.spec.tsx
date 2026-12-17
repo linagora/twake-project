@@ -150,6 +150,25 @@ describe('SettingsScreen', () => {
     expect(router.state.location.hash).toBe('#templates')
   })
 
+  it('draws the first day select 44 px high, as its design', async () => {
+    renderRoute('/settings#general', aSetup())
+
+    const firstDay = await screen.findByRole('combobox', {
+      name: 'First day of the week'
+    })
+    const rules = [...document.styleSheets].flatMap(sheet => [
+      ...sheet.cssRules
+    ])
+    expect(
+      rules.some(
+        rule =>
+          rule instanceof CSSStyleRule &&
+          rule.style.paddingTop === '10.5px' &&
+          firstDay.matches(rule.selectorText)
+      )
+    ).toBe(true)
+  })
+
   it('starts the weeks on Monday until another first day is picked', async () => {
     const setup = aSetup()
     renderRoute('/settings#general', setup)
