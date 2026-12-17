@@ -216,7 +216,7 @@ export const EmbedFrame = styled('div')(({ theme }) => ({
   'html:has(&)': { scrollbarGutter: 'stable' }
 }))
 
-// A blue pill at the end of a sidebar entry, as on the designs. The tripled
+// A red pill at the end of a sidebar entry, as on the designs. The tripled
 // `&` outranks the active nav link's rule that paints every span in the
 // primary color.
 export function CountPill({ count }: { count: number }): ReactElement | null {
@@ -239,7 +239,7 @@ export function CountPill({ count }: { count: number }): ReactElement | null {
         fontWeight: 600,
         lineHeight: '18px',
         textAlign: 'center',
-        // The phone drawer's, as its design: 20 px, a regular 12 px count.
+        // Sized as the phone drawer's design.
         [theme.breakpoints.down('sm')]: {
           minWidth: 20,
           height: 20,
