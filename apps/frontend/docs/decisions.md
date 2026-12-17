@@ -941,3 +941,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the desktop search mockups, light and dark, draw it so.
 - Scope: `ds/TaskList` `TaskGroup` `TaskRow`, `ds/FoundBoardCard`, `SearchScreen`, `SearchScope`, `AgendaScreen` `AgendaRow`.
+
+## 2026-12-17, [UI] The phone's menu and create buttons follow the dark design
+
+- Decision: the phone's menu button draws its 16 px icon whole in a 40 px circle, tinted white at 7.2 % in dark. In dark, the floating create button is a deep blue with a light blue icon.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: twake-mui's 16 px padding squeezed the icon to 8 px, and the dark phone mockups draw both buttons so.
+- Scope: `ds/PhoneShell` `MenuButton` `PhoneFab`.

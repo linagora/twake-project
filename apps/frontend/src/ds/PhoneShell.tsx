@@ -54,13 +54,16 @@ export function MenuButton(): ReactElement | null {
       onClick={() => {
         menu.setOpen(true)
       }}
-      sx={{
+      // twake-mui pads an icon button by 16 px, which would crush the icon.
+      sx={theme => ({
         flex: 'none',
         width: 40,
         height: 40,
+        p: 0,
         color: 'text.primary',
-        bgcolor: 'background.default'
-      }}
+        bgcolor: 'background.default',
+        ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' })
+      })}
     >
       <Icon icon={Burger} size={16} />
     </IconButton>
@@ -213,6 +216,11 @@ export function PhoneFab({
         zIndex: 'auto',
         right: 16,
         bottom: `calc(${PHONE_BOTTOM} + 16px)`,
+        ...theme.applyStyles('dark', {
+          bgcolor: '#3F5269',
+          color: 'primary.main',
+          '&:hover': { bgcolor: '#4A6079' }
+        }),
         [theme.breakpoints.down('md')]: {
           [`#content:has([${SELECTION_BAR}]) &`]: { display: 'none' }
         }
