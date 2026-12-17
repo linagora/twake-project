@@ -1,7 +1,7 @@
 import { Box, Checkbox, Tooltip, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
-import { tonal } from '@/ds/SettingsSection'
+import { pill } from '@/ds/SettingsSection'
 
 // Room for Restore and Delete for good side by side.
 const WHEN_AND_ACTION = '11rem 9.5rem'
@@ -380,14 +380,7 @@ function RowAction({ children }: { children: ReactNode }): ReactElement {
         justifyContent: 'flex-end',
         gap: 0.5,
         [theme.breakpoints.down('md')]: {
-          '&& .MuiButton-root': {
-            ...tonal(theme),
-            height: 32,
-            px: 1.5,
-            borderRadius: '100px',
-            fontSize: 13,
-            fontWeight: 500
-          },
+          '&& .MuiButton-root': pill(theme),
           '& .MuiIconButton-root': { width: 44, height: 44 }
         }
       })}

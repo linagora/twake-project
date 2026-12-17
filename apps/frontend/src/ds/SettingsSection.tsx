@@ -24,6 +24,15 @@ export const tonal = (theme: Theme) => ({
   })
 })
 
+export const pill = (theme: Theme) => ({
+  ...tonal(theme),
+  height: 32,
+  px: 1.5,
+  borderRadius: '100px',
+  fontSize: 13,
+  fontWeight: 500
+})
+
 export function SettingsSection({
   title,
   hint,
