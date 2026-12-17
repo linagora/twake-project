@@ -18,7 +18,7 @@ export function ProgressGrid({
     <Box
       sx={{
         display: 'grid',
-        gap: 2,
+        gap: { xs: 1.5, sm: 2 },
         gridTemplateColumns: {
           xs: '1fr',
           md: 'repeat(2, minmax(0, 1fr))',
@@ -54,7 +54,7 @@ export function StatTiles({ children }: { children: ReactNode }): ReactElement {
         },
         listStyle: 'none',
         m: 0,
-        mb: 2,
+        mb: { xs: 1.5, sm: 2 },
         p: 0
       }}
     >
@@ -183,7 +183,7 @@ export function ShareBar({
   tone = 'primary'
 }: {
   name: ReactNode
-  /** Shown at the end of the line as "4 · 40%", the count in bold. */
+  /** Shown at the end of the line as "4 · 40%", the count in bold past a phone. */
   count: number
   percent: string
   share: number
@@ -217,9 +217,12 @@ export function ShareBar({
           component="span"
           sx={{
             flexShrink: 0,
-            fontSize: 13,
+            fontSize: { xs: 14, sm: 13 },
             fontVariantNumeric: 'tabular-nums',
-            '& strong': { fontWeight: 600, color: 'text.primary' }
+            '& strong': {
+              fontWeight: { xs: 400, sm: 600 },
+              color: { sm: 'text.primary' }
+            }
           }}
         >
           <strong>{count}</strong> · {percent}
@@ -253,7 +256,13 @@ export function ShareBars({ children }: { children: ReactNode }): ReactElement {
   return (
     <Box
       component="ul"
-      sx={{ display: 'flex', flexDirection: 'column', gap: 2, m: 0, p: 0 }}
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: { xs: 1.5, sm: 2 },
+        m: 0,
+        p: 0
+      }}
     >
       {children}
     </Box>
@@ -270,9 +279,8 @@ export function WeekBars({
   weeks: {
     key: string
     done: number
-    /** Under the bar, such as "Oct 6", and `tiny` ("10/6") on phones. */
+    /** Under the bar, such as "Oct 6". */
     short: string
-    tiny: string
     /** The bar's tooltip, and what a screen reader says for it. */
     long: string
     current: boolean
@@ -337,19 +345,12 @@ export function WeekBars({
               noWrap
               sx={{
                 maxWidth: '100%',
-                fontSize: { xs: 11, sm: 12 },
+                fontSize: 12,
+                letterSpacing: 0,
                 fontWeight: week.current ? 600 : undefined
               }}
             >
-              <Box
-                component="span"
-                sx={{ display: { xs: 'none', sm: 'inline' } }}
-              >
-                {week.short}
-              </Box>
-              <Box component="span" sx={{ display: { sm: 'none' } }}>
-                {week.tiny}
-              </Box>
+              {week.short}
             </Typography>
           </Box>
         </Tooltip>

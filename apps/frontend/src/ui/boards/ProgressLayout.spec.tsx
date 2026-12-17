@@ -1,9 +1,10 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { ApiError } from '@/application/boards'
 import { addDays } from '@/application/reschedule'
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { localToday } from '@/ui/boards/dueLabel'
 
@@ -35,6 +36,10 @@ function launchBoard() {
 const tile = (name: RegExp) => screen.findByRole('button', { name })
 
 describe('the progress layout', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('is in the layout switch', async () => {
     const board = aBoard({ name: 'Launch' })
     const boardsApi = fakeBoardsApi([board])
@@ -140,6 +145,19 @@ describe('the progress layout', () => {
       screen.getByRole('region', { name: 'Open tasks by priority' })
     )
     expect(priorities.getByLabelText('Priority 1')).toBeVisible()
+  })
+
+  it('writes the priorities plain on a phone, as its design', async () => {
+    phoneScreen()
+    const board = launchBoard()
+    Object.assign(board.tasks[0] ?? {}, { priority: 1 })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const priorities = within(
+      await screen.findByRole('region', { name: 'Open tasks by priority' })
+    )
+    expect(priorities.queryByLabelText('Priority 1')).toBeNull()
+    expect(priorities.getByText('P1')).toBeVisible()
   })
 
   it('counts a task completed elsewhere, without a reload', async () => {

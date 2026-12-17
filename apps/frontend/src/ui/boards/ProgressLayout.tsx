@@ -6,6 +6,7 @@ import { LabelChip } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { LoadList, LoadRow } from '@/ds/LoadList'
+import { usePhoneScreen } from '@/ds/PhoneShell'
 import {
   ProgressCard,
   ProgressGrid,
@@ -43,6 +44,8 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
     ? completionsByWeek(completions.data, today, firstDay)
     : null
   const [, setFilter] = useBoardFilter()
+  // A phone writes its priorities and labels plain, as its design.
+  const phone = usePhoneScreen()
   const setLayout = useSetLayout(board.id)
   const show = (filter: Partial<BoardFilter>) => () => {
     setFilter({ ...NO_FILTER, ...filter })
@@ -51,11 +54,6 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
   const percent = new Intl.NumberFormat(lang, {
     style: 'percent',
     maximumFractionDigits: 0
-  })
-  const tinyDay = new Intl.DateTimeFormat(lang, {
-    month: 'numeric',
-    day: 'numeric',
-    timeZone: 'UTC'
   })
   const share = (name: string, count: number, of: number) => {
     const ratio = of === 0 ? 0 : count / of
@@ -135,7 +133,6 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
                 key: week.start,
                 done: week.done,
                 short: shortDay(week.start, lang),
-                tiny: tinyDay.format(new Date(week.start)),
                 long: t('progress.weekBar', {
                   date: shortDay(week.start, lang),
                   smart_count: week.done
@@ -187,6 +184,7 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
                       email={load.person.email}
                       name={load.person.name}
                       avatar={load.person.avatar}
+                      size={phone ? 32 : 24}
                     />
                   ),
                   load,
@@ -198,8 +196,8 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
                         key: 'nobody',
                         name: t('filters.assignees.nobody'),
                         avatar: (
-                          <Avatar size={24}>
-                            <Icon icon={People} size={14} />
+                          <Avatar size={phone ? 32 : 24}>
+                            <Icon icon={People} size={phone ? 16 : 14} />
                           </Avatar>
                         ),
                         load: progress.nobody,
@@ -236,7 +234,7 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
                 <ShareBar
                   key={priority ?? 'none'}
                   name={
-                    priority === null ? (
+                    priority === null || phone ? (
                       name
                     ) : (
                       <PriorityChip priority={priority} />
@@ -258,7 +256,13 @@ export function ProgressLayout({ board }: { board: Board }): ReactElement {
               {progress.labels.map(({ label, count }) => (
                 <ShareBar
                   key={label.id}
-                  name={<LabelChip name={label.name} color={label.color} />}
+                  name={
+                    phone ? (
+                      label.name
+                    ) : (
+                      <LabelChip name={label.name} color={label.color} />
+                    )
+                  }
                   {...share(label.name, count, progress.open)}
                 />
               ))}
