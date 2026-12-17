@@ -161,7 +161,7 @@ export function SettingsTabs<T extends string>({
 }
 
 const SWITCH_CELL = {
-  width: { xs: 56, sm: 140 },
+  width: { xs: 56, sm: 96 },
   pl: 1,
   pr: { xs: 0, sm: 1 }
 } as const
@@ -179,7 +179,7 @@ export function SwitchTable({
   return (
     <Table
       size="small"
-      sx={{
+      sx={theme => ({
         // twake-mui grids a table with grey cells and outlines.
         '& thead, & th, & td': { bgcolor: 'transparent', outline: 0 },
         // A long column name wraps rather than widen the table on a phone.
@@ -190,21 +190,32 @@ export function SwitchTable({
         },
         '& td': { borderBottom: 0, py: 1.5 },
         '& th': {
-          typography: { xs: 'caption', sm: 'subtitle2' },
+          typography: 'caption',
           fontWeight: 500,
           color: 'text.secondary',
-          py: { xs: 1, sm: 2 }
+          py: 1
         },
-        '& th:first-of-type': { color: { sm: 'text.primary' } },
-        '& tbody tr:first-of-type td': { pt: { sm: 3 } },
         // On a phone the events sit flush with the section's title, a divider
-        // between each.
+        // between each; a wider screen frames them in a card under a grey head.
         '& th:first-of-type, & td:first-of-type': { pl: { xs: 0, sm: 2 } },
-        '& tbody tr + tr td': {
-          borderTop: { xs: 1, sm: 0 },
-          borderColor: 'divider'
+        '& tbody tr + tr td': { borderTop: 1, borderColor: 'divider' },
+        [theme.breakpoints.up('sm')]: {
+          borderCollapse: 'separate',
+          border: 1,
+          borderColor: 'divider',
+          borderRadius: '12px',
+          overflow: 'hidden',
+          '&& thead': {
+            bgcolor: 'background.default',
+            ...theme.applyStyles('dark', {
+              bgcolor: 'rgba(255,255,255,.072)'
+            })
+          },
+          // sx emits a breakpoint before the plain keys, hence `&&`.
+          '&& th': { height: 44, py: 0, fontSize: 13 },
+          '&& td': { height: 64, py: 0 }
         }
-      }}
+      })}
     >
       <TableHead>
         <TableRow>
@@ -239,10 +250,28 @@ export function SwitchRow({
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: { xs: 1.5, sm: 2 }
+            gap: { xs: 1.5, sm: '14px' }
           }}
         >
-          <Box sx={{ display: 'flex', color: 'text.secondary' }}>
+          <Box
+            sx={theme => ({
+              display: 'flex',
+              flex: 'none',
+              color: 'text.secondary',
+              [theme.breakpoints.up('sm')]: {
+                width: 32,
+                height: 32,
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 2,
+                bgcolor: 'background.default',
+                '& svg': { width: 16, height: 16 },
+                ...theme.applyStyles('dark', {
+                  bgcolor: 'rgba(255,255,255,.072)'
+                })
+              }
+            })}
+          >
             <Icon icon={icon} size={20} />
           </Box>
           <Box sx={{ minWidth: 0 }}>

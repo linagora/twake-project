@@ -927,3 +927,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Future, My tasks and Today mockups, light and dark, draw them so.
 - Scope: `ds/TaskTable`, `ds/GroupCount`.
+
+## 2026-12-17, [UI] Notification settings sit in a card past a phone
+
+- Decision: past a phone, the notification events sit in a 12 px bordered card under a 44 px grey head with 13 px column names. Each row is 64 px with its icon on a 32 px grey tile, and the switch columns are 96 px. A phone keeps the flush list with dividers.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the desktop notification settings mockups, light and dark, draw the card; the phone ones draw the flush list.
+- Scope: `ds/SettingsSection` `SwitchTable` `SwitchRow`.
