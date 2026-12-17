@@ -173,7 +173,6 @@ export function PhoneIconButton({
 
 export const PageTitle = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
-  // Every phone page design titles its page 28 px.
   [theme.breakpoints.down('sm')]: {
     '&.MuiTypography-h3': { fontSize: 28, lineHeight: '34px' }
   }
