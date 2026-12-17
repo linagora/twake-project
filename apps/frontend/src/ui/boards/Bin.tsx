@@ -27,7 +27,7 @@ import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { BinActions, PickedItems } from '@/ui/boards/BinActions'
 import { BinnedBoards } from '@/ui/boards/BinnedBoards'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
-import { PageCrumbs, useBoardsOrigin } from '@/ui/boards/Crumbs'
+import { PageCrumbs } from '@/ui/boards/Crumbs'
 import { momentFormat } from '@/ui/boards/dueLabel'
 import { useBoardSelection, type Selection } from '@/ui/boards/Selection'
 import { Assignees, PriorityChip } from '@/ui/boards/TaskFacts'
@@ -76,7 +76,6 @@ export function BinScreen(): ReactElement {
   const navigate = useNavigate()
   const boardName = useBoardName()
   const boards = useBoards()
-  const boardsOrigin = useBoardsOrigin()
   const title = t('bin.title')
   useDocumentTitle(title)
   const restorable = listBoards((boards.data ?? []).filter(isEditable))
@@ -111,12 +110,8 @@ export function BinScreen(): ReactElement {
 
   return (
     <PageMain>
-      {/* A phone's Bin is titled alone, reached from the menu drawer. */}
       <PageCrumbs
-        origin={
-          narrow ? { icon: Trash, label: title, to: '/bin' } : boardsOrigin
-        }
-        current={narrow ? undefined : title}
+        origin={{ icon: Trash, label: title, to: '/bin' }}
         heading
         subtitle={t('archive.retention')}
         actions={narrow ? <SpreadActions>{actions}</SpreadActions> : actions}

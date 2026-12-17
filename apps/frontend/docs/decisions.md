@@ -878,3 +878,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the notifications mockups, light and dark, draw them so.
 - Scope: `ds/CrumbBar` `CrumbRow`, `ui/boards/Crumbs` `PageCrumbs`, `ds/NotificationList`, `ui/boards/Notifications`.
+
+## 2026-12-17, [UI] Segmented tracks and saved filter cards follow the designs
+
+- Decision: a segmented track (the board's view switch, Group by, Settings' tabs) has 4 px around and between its buttons, so 40 px high, its unpicked labels in the text colour; dark, the track is 7.2 % white over the page rather than darker. A saved filter card's name is 15 px medium and its count 13 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board, My tasks, settings and filters mockups, light and dark, draw them so.
+- Scope: `ds/PageHeader` `ViewToggleGroup`, `ds/FilterCard`.
+
+## 2026-12-17, [UI] The Bin is titled alone
+
+- Decision: on a desktop as on a phone, the Bin's title is "Bin" alone, with no All boards crumb before it. Its line under the title still speaks of tasks only: the design says boards and tasks, but only a binned task is purged after 30 days.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Bin mockups, light and dark, draw it so; a line saying boards are purged would be false.
+- Scope: `ui/boards/Bin`.

@@ -90,10 +90,11 @@ export const HeaderToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
 // others and colouring the icon shown, hence the doubled class.
 // A segmented track, the current view raised on it, as on the designs.
 export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
-  gap: 2,
-  padding: 2,
+  gap: 4,
+  padding: 4,
   borderRadius: 100,
   backgroundColor: theme.vars.palette.background.default,
+  ...theme.applyStyles('dark', { backgroundColor: 'rgba(255,255,255,.072)' }),
   '&& .MuiToggleButton-root': {
     height: 32,
     minWidth: 40,
@@ -104,7 +105,7 @@ export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     fontSize: 13,
     fontWeight: 500,
     textTransform: 'none',
-    color: theme.vars.palette.text.secondary,
+    color: theme.vars.palette.text.primary,
     '&:has(> svg:only-child)': { padding: 0 },
     backgroundColor: 'transparent',
     '& svg': { color: 'inherit', width: 18, height: 18 },

@@ -137,10 +137,14 @@ export function FilterCard({
           <Icon icon={Filter} size={18} />
         </Box>
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="body1" component="h3" noWrap>
+          <Typography
+            component="h3"
+            noWrap
+            sx={{ fontSize: 15, fontWeight: 500 }}
+          >
             {title}
           </Typography>
-          <Typography variant="caption" color="textSecondary" component="p">
+          <Typography color="textSecondary" component="p" sx={{ fontSize: 13 }}>
             {meta}
           </Typography>
         </Box>

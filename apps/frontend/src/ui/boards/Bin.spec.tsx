@@ -201,8 +201,8 @@ describe('BinScreen', () => {
     expect(boardsApi.deleteBoardForGood).toHaveBeenCalledWith(old.id)
   })
 
-  it('starts its breadcrumb from All boards, with the retention under its title', async () => {
-    const { router } = renderRoute('/bin', {
+  it('is titled alone, as its design, with the retention under its title', async () => {
+    renderRoute('/bin', {
       boardsApi: fakeBoardsApi([aBoard({ name: 'Design' })])
     })
 
@@ -213,8 +213,7 @@ describe('BinScreen', () => {
     expect(
       screen.getByText('Tasks in the bin are deleted for good after 30 days.')
     ).toBeVisible()
-    fireEvent.click(crumbs.getByRole('link', { name: 'All boards' }))
-    expect(router.state.location.pathname).toBe('/boards')
+    expect(crumbs.queryByRole('link', { name: 'All boards' })).toBeNull()
   })
 
   it('restores everything in the bin, once confirmed', async () => {
