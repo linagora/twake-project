@@ -723,7 +723,6 @@ export function CalendarTray({
               bgcolor: 'action.selected',
               fontSize: 11,
               fontWeight: 400,
-              // A phone writes the count bare, in grey.
               [theme.breakpoints.down('sm')]: {
                 minWidth: 0,
                 px: 0,
