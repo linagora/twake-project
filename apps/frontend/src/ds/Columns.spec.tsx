@@ -46,6 +46,28 @@ describe('Column', () => {
     expect(style.getPropertyValue('contain-intrinsic-size')).toBe('auto 96px')
   })
 
+  it('lightens a dark column over its board, as its design', async () => {
+    renderWithProviders(
+      <Column title="To do" count={0}>
+        {null}
+      </Column>
+    )
+
+    const heading = await screen.findByRole('heading', { name: 'To do' })
+    const column = heading.closest('section')
+    const classes = column ? [...column.classList] : []
+    const dark = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .filter(text => text.includes('[data-theme="dark"]'))
+    expect(
+      dark.some(
+        text =>
+          classes.some(name => text.includes(`.${name}`)) &&
+          text.includes('rgba(255,255,255,.072)')
+      )
+    ).toBe(true)
+  })
+
   it('greys a selected card with the selected action colour', async () => {
     renderWithProviders(
       <Card label="Ship it" selected>

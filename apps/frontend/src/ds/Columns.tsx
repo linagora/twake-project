@@ -146,6 +146,14 @@ export function Column({
         bgcolor: highlighted
           ? theme.alpha(theme.vars.palette.primary.main, 0.08)
           : 'background.default',
+        // Dark, a column is lighter than the board under it, as its design.
+        // Opaque, so a lifted column hides the columns it passes over.
+        ...(!highlighted &&
+          theme.applyStyles('dark', {
+            bgcolor: 'background.paper',
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,.072), rgba(255,255,255,.072))'
+          })),
         transition: 'background-color 120ms',
         ...(drag === 'placeholder' && { opacity: 0.4 }),
         ...(drag === 'lifted' && { boxShadow: theme.vars.shadows[8] })
@@ -455,7 +463,14 @@ export function Meta({ children }: { children: ReactNode }): ReactElement {
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
-        gap: 0.75
+        gap: 0.75,
+        // A count that toggles, as the sub-tasks', reads as the chips beside it.
+        '& > .MuiButton-root': {
+          minHeight: 24,
+          height: 24,
+          fontSize: 12,
+          fontWeight: 400
+        }
       }}
     >
       {children}

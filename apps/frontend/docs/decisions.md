@@ -829,3 +829,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the label and custom field mockups draw them so, within Swann's 44 to 48 px rule for inputs.
 - Scope: `ds/LabeledField`, `ds/ColorPicker`, `ui/boards/LabelDialog`, `ui/boards/CustomFieldDialog`.
+
+## 2026-12-17, [UI] Dark columns and days follow the dark designs
+
+- Decision: dark, a board's columns and the days outside a calendar month are 7.2 % white over the board, lighter than it, not the darker page ground. On every theme, an open task's calendar chip reads in the text colour with its box in blue, a card's sub-task count is 12 px regular as the chips beside it, and a list's Unassigned is 13 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the dark and light board Kanban, list and calendar mockups draw them so.
+- Scope: `ds/Columns`, `ds/Calendar`, `ds/ListView`.
