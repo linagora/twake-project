@@ -11,9 +11,9 @@ import {
 } from '@linagora/twake-icons'
 import { useState, type ReactElement } from 'react'
 
-import type { KeySelect } from '@/ds/Columns'
+import { LabelChip, type KeySelect } from '@/ds/Columns'
 import { IconMenuItem } from '@/ds/IconMenuItem'
-import { Menu } from '@/ds/Menu'
+import { Menu, MenuHeading } from '@/ds/Menu'
 import { CheckBoxIcon, PersonAddIcon } from '@/ds/OutlineIcons'
 import { Toast } from '@/ds/Toast'
 import type { Label, Person, Section, Task } from '@/domain/board'
@@ -93,6 +93,22 @@ export function CardMenu({
   return (
     <>
       <Menu
+        heading={
+          <MenuHeading
+            above={
+              <>
+                {task.key}
+                {task.labels[0] && (
+                  <LabelChip
+                    name={task.labels[0].name}
+                    color={task.labels[0].color}
+                  />
+                )}
+              </>
+            }
+            title={task.title}
+          />
+        }
         anchorEl={menuAnchor}
         open={menuAnchor !== null}
         onClose={() => {

@@ -1,10 +1,11 @@
 import {
+  Box,
   Menu as MuiMenu,
   Slide,
   type MenuProps,
   type SlideProps
 } from '@linagora/twake-mui'
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import { useNarrowScreen } from '@/ds/PhoneShell'
 import { PHONE_BOTTOM } from '@/ds/Toast'
@@ -20,7 +21,17 @@ const SHEET = {
   maxHeight: '80dvh',
   borderRadius: '16px 16px 0 0',
   pb: `calc(${PHONE_BOTTOM} + 8px)`,
-  '& .MuiMenuItem-root': { minHeight: 48 }
+  '&::before': {
+    content: '""',
+    display: 'block',
+    width: 32,
+    height: 4,
+    borderRadius: 100,
+    m: '8px auto 4px',
+    bgcolor: 'text.disabled'
+  },
+  '& .MuiList-root': { pt: 0 },
+  '& .MuiMenuItem-root': { minHeight: 48, px: 3, gap: 2, fontSize: 15 }
 } as const
 
 const POPUP = {
@@ -29,12 +40,68 @@ const POPUP = {
   '& .MuiDivider-root': { my: 0.75 }
 } as const
 
+/** A phone sheet's heading: a line above the title, or a tile beside it. */
+export function MenuHeading({
+  tile,
+  above,
+  title,
+  below
+}: {
+  tile?: ReactNode
+  above?: ReactNode
+  title: string
+  below?: string
+}): ReactElement {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+      {tile}
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        {above && (
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+              mb: 0.75,
+              fontSize: 13,
+              color: 'text.secondary'
+            }}
+          >
+            {above}
+          </Box>
+        )}
+        <Box
+          className="u-ellipsis"
+          sx={{ fontSize: 16, fontWeight: 500, color: 'text.primary' }}
+        >
+          {title}
+        </Box>
+        {below && (
+          <Box
+            className="u-ellipsis"
+            sx={{ fontSize: 12, color: 'text.secondary' }}
+          >
+            {below}
+          </Box>
+        )}
+      </Box>
+    </Box>
+  )
+}
+
 function SlideUp(props: SlideProps): ReactElement {
   return <Slide {...props} direction="up" />
 }
 
-/** A menu that rises from the bottom of a phone screen, as a bottom sheet. */
-export function Menu({ slotProps, ...props }: MenuProps): ReactElement {
+/**
+ * A menu that rises from the bottom of a phone screen, as a bottom sheet,
+ * under a `heading` that names what it acts on.
+ */
+export function Menu({
+  slotProps,
+  heading,
+  ...props
+}: MenuProps & { heading?: ReactNode }): ReactElement {
   const narrow = useNarrowScreen()
   if (!narrow)
     return (
@@ -45,6 +112,7 @@ export function Menu({ slotProps, ...props }: MenuProps): ReactElement {
       />
     )
   const paper = typeof slotProps?.paper === 'object' ? slotProps.paper : {}
+  const list = typeof slotProps?.list === 'object' ? slotProps.list : {}
   return (
     <MuiMenu
       {...props}
@@ -53,7 +121,27 @@ export function Menu({ slotProps, ...props }: MenuProps): ReactElement {
       slotProps={{
         ...slotProps,
         backdrop: { invisible: false },
-        paper: { ...paper, sx: SHEET }
+        paper: { ...paper, sx: SHEET },
+        list: {
+          ...list,
+          subheader: heading && (
+            <Box
+              component="li"
+              role="none"
+              sx={{
+                listStyle: 'none',
+                px: 3,
+                pt: 0.5,
+                pb: 1.5,
+                mb: 0.5,
+                borderBottom: 1,
+                borderColor: 'divider'
+              }}
+            >
+              {heading}
+            </Box>
+          )
+        }
       }}
     />
   )

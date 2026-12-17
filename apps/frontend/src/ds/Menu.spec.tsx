@@ -1,8 +1,8 @@
 import { MenuItem } from '@linagora/twake-mui'
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { Menu } from '@/ds/Menu'
+import { Menu, MenuHeading } from '@/ds/Menu'
 import { phoneScreen } from '@/testing/phoneScreen'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
@@ -16,7 +16,12 @@ function renderMenu(): void {
   const anchor = document.createElement('button')
   document.body.append(anchor)
   renderWithProviders(
-    <Menu anchorEl={anchor} open slotProps={{ list: { 'aria-label': 'Do' } }}>
+    <Menu
+      anchorEl={anchor}
+      open
+      heading={<MenuHeading above="LCH-7" title="Réunion finale" />}
+      slotProps={{ list: { 'aria-label': 'Do' } }}
+    >
       <MenuItem>Rename</MenuItem>
     </Menu>
   )
@@ -48,5 +53,21 @@ describe('Menu', () => {
     const menu = await screen.findByRole('menu', { name: 'Do' })
     expect(paperOf(menu).style.top).toBe('')
     expect(screen.getByRole('menuitem', { name: 'Rename' })).toBeVisible()
+  })
+
+  it('names what it acts on above its items on a phone only', async () => {
+    renderMenu()
+    await screen.findByRole('menu', { name: 'Do' })
+    expect(screen.queryByText('Réunion finale')).toBe(null)
+  })
+
+  it('heads its sheet with what it acts on', async () => {
+    phoneScreen()
+    renderMenu()
+
+    const menu = await screen.findByRole('menu', { name: 'Do' })
+    expect(within(menu).getByText('Réunion finale')).toBeVisible()
+    expect(within(menu).getByText('LCH-7')).toBeVisible()
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(1)
   })
 })

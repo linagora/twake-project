@@ -24,7 +24,8 @@ import type { Shelf } from '@/application/boards'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
-import { Menu } from '@/ds/Menu'
+import { BoardIcon } from '@/ds/BoardIcon'
+import { Menu, MenuHeading } from '@/ds/Menu'
 import { Toast } from '@/ds/Toast'
 import {
   isArchivable,
@@ -37,6 +38,7 @@ import {
   ArchiveBoardDialog,
   BoardArchivedNotice
 } from '@/ui/boards/ArchiveBoardDialog'
+import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { ExportDialog } from '@/ui/boards/ExportDialog'
 import { ImportDialog } from '@/ui/boards/ImportDialog'
 import { LeaveBoardDialog } from '@/ui/boards/LeaveBoardDialog'
@@ -74,6 +76,7 @@ export function BoardMenu({
   onSearch?: (() => void) | undefined
 }): ReactElement {
   const { t } = useI18n()
+  const picture = useBoardBackground(board, cover)
   const summary = useBoards().data?.find(each => each.id === board.id)
   const setFavorite = useSetFavorite()
   const name = useBoardName()(board)
@@ -149,6 +152,20 @@ export function BoardMenu({
         <Icon icon={Dots} />
       </IconButton>
       <Menu
+        heading={
+          <MenuHeading
+            tile={
+              <BoardIcon
+                name={board.name}
+                icon={board.icon}
+                cover={picture}
+                size={36}
+              />
+            }
+            title={board.name}
+            below={board.project.name}
+          />
+        }
         anchorEl={anchor}
         open={anchor !== null}
         onClose={close}
