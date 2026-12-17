@@ -236,7 +236,8 @@ export function RichTextEditor({
   focusOnOpen = false,
   bare = false,
   split = false,
-  legend = false
+  legend = false,
+  chat = false
 }: {
   label: string
   initial: string
@@ -260,6 +261,8 @@ export function RichTextEditor({
   split?: boolean
   /** Past a phone, `label` written on the frame, as an outlined field's. */
   legend?: boolean
+  /** A pill that grows with the text, no tabs and no toolbar, as a chat's. */
+  chat?: boolean
 }): ReactElement {
   // The editor keeps the callbacks it was created with, so it reads the latest ones here.
   const latest = useRef({ onChange, onSubmit, mentions })
@@ -498,7 +501,11 @@ export function RichTextEditor({
               '&:focus-within': {
                 borderColor: 'primary.main',
                 boxShadow: `0 0 0 1px ${theme.vars.palette.primary.main}`
-              }
+              },
+              ...(chat && {
+                borderRadius: '22px',
+                '& .ProseMirror': { maxHeight: 120, overflowY: 'auto' }
+              })
             }
       }
     >
@@ -520,7 +527,7 @@ export function RichTextEditor({
           {label}
         </Typography>
       )}
-      {!bare && bar}
+      {!bare && !chat && bar}
       <Box
         id={`${tabsId}-panel`}
         role="tabpanel"
@@ -556,8 +563,8 @@ export function RichTextEditor({
           hidden={source !== null}
           sx={theme => ({
             ...prose(theme),
-            px: bare ? 1 : 1.5,
-            py: 1,
+            px: bare ? 1 : chat ? 2 : 1.5,
+            py: chat ? 1.25 : 1,
             cursor: 'text',
             // Bare, a line under the text says where the focus is.
             ...(bare && {
@@ -565,7 +572,10 @@ export function RichTextEditor({
                 boxShadow: `inset 0 -2px 0 ${theme.vars.palette.primary.main}`
               }
             }),
-            '& .ProseMirror': { outline: 'none', minHeight }
+            '& .ProseMirror': {
+              outline: 'none',
+              minHeight: chat ? 0 : minHeight
+            }
           })}
           onClick={() => editor.commands.focus()}
           onKeyDownCapture={submitOnCtrlEnter}
@@ -596,6 +606,7 @@ export function RichTextEditor({
           label={suggestions?.[open.source]?.label ?? ''}
           state={open}
           active={active}
+          above={chat}
         />
       )}
       {footer && (

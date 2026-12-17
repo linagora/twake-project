@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, type ReactElement } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { ApiError } from '@/application/boards'
-import { DockedComposer } from '@/ds/DockedComposer'
 import { EditIcon } from '@/ds/EditIcon'
 import { Highlight } from '@/ds/Highlight'
 import { RichText, RichTextEditor } from '@/ds/RichText'
@@ -15,6 +14,7 @@ import { CommentReactions, ReactButton } from '@/ui/boards/CommentReactions'
 import { matchingPeople, suggestionOrder } from '@/ui/boards/people'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
 import { CommentByline, CommentHistory } from '@/ui/boards/CommentHistory'
+import { CommentComposer } from '@/ui/boards/CommentComposer'
 import { DeleteCommentDialog } from '@/ui/boards/DeleteCommentDialog'
 import {
   useAddComment,
@@ -331,55 +331,19 @@ export function Comments({
         </Typography>
       )}
       {!archived && (
-        <DockedComposer
-          label={t('task.comment')}
-          placeholder={t('editor.commentDockPlaceholder')}
-          open={composing}
-          onOpen={() => {
+        <CommentComposer
+          me={me}
+          tools={tools}
+          draft={draft}
+          composing={composing}
+          onCompose={() => {
             setComposing(true)
           }}
-        >
-          <form
-            className="u-mt-1"
-            onSubmit={event => {
-              event.preventDefault()
-              send()
-            }}
-          >
-            <RichTextEditor
-              key={draft}
-              label={t('task.comment')}
-              initial=""
-              placeholder={t('editor.commentPlaceholder')}
-              onChange={setBody}
-              onSubmit={send}
-              focusOnOpen={draft > 0 || composing}
-              {...tools}
-              footer={
-                <>
-                  <Typography
-                    variant="caption"
-                    color="textSecondary"
-                    className="u-mr-auto u-ml-half"
-                  >
-                    {t('editor.sendHint')}
-                  </Typography>
-                  <Button type="submit" size="small" disabled={!sendable}>
-                    {t('task.send')}
-                  </Button>
-                </>
-              }
-            />
-            {add.isError && (
-              <Typography role="alert" variant="caption">
-                {add.error instanceof ApiError &&
-                add.error.code === 'too_many_mentions'
-                  ? t('task.tooManyMentions')
-                  : t('task.commentFailed')}
-              </Typography>
-            )}
-          </form>
-        </DockedComposer>
+          onChange={setBody}
+          sendable={sendable}
+          onSend={send}
+          error={add.error}
+        />
       )}
       {drive.dialog}
       {deletingId && (

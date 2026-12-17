@@ -13,16 +13,23 @@ import { Icon } from '@/ds/Icon'
 
 const DOCK_HEIGHT = 70
 
+/** True where the composer docks, and writes as a chat. */
+export function useDocked(): boolean {
+  return useMediaQuery(useTheme().breakpoints.down('md'), { noSsr: true })
+}
+
 /**
  * A phone's comment box, docked at the bottom of the screen as the design: one
- * line until tapped, then the full editor in its place. Wider screens keep the
- * editor where it is.
+ * line until tapped, then the editor between the writer and a round send, as a
+ * chat's. Wider screens keep the editor where it is.
  */
 export function DockedComposer({
   label,
   placeholder,
   open,
   onOpen,
+  avatar,
+  send,
   children
 }: {
   /** What the editor writes, such as Comment. */
@@ -30,11 +37,11 @@ export function DockedComposer({
   placeholder: string
   open: boolean
   onOpen: () => void
+  avatar: ReactNode
+  send: { label: string; disabled: boolean; onSend: () => void }
   children: ReactNode
 }): ReactElement {
-  const phone = useMediaQuery(useTheme().breakpoints.down('md'), {
-    noSsr: true
-  })
+  const phone = useDocked()
   const [dock, setDock] = useState<HTMLElement | null>(null)
   const [height, setHeight] = useState(DOCK_HEIGHT)
   useEffect(() => {
@@ -70,7 +77,38 @@ export function DockedComposer({
         }}
       >
         {open ? (
-          children
+          <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1 }}>
+            <Box
+              sx={{
+                flex: 'none',
+                display: 'flex',
+                height: 44,
+                alignItems: 'center'
+              }}
+            >
+              {avatar}
+            </Box>
+            <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
+            <IconButton
+              aria-label={send.label}
+              disabled={send.disabled}
+              onClick={send.onSend}
+              sx={{
+                flex: 'none',
+                width: 44,
+                height: 44,
+                bgcolor: 'primary.main',
+                color: 'primary.contrastText',
+                '&:hover': { bgcolor: 'primary.dark' },
+                '&.Mui-disabled': {
+                  bgcolor: 'action.disabledBackground',
+                  color: 'action.disabled'
+                }
+              }}
+            >
+              <Icon icon={Right} size={16} />
+            </IconButton>
+          </Box>
         ) : (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <IconButton

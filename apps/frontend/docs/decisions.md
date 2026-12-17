@@ -1116,3 +1116,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone card menu and board menu mockups, light and dark, draw them so.
 - Scope: `ds/Menu` `heading` `MenuHeading`, `CardMenu`, `BoardMenu`.
+
+## 2026-12-17, [UI] A phone writes a comment as a chat
+
+- Decision: where the comment box docks, the open box is one row: the writer's avatar, a pill that grows with the text up to 120 px, and a round send button; no tabs, no toolbar, no Ctrl+Enter hint. People to mention list over the whole width above it, in 52 px rows. Wider screens keep the full editor.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Mention mockup, light and dark, draws it so; Markdown and the toolbar stay on wider screens.
+- Scope: `ds/DockedComposer` `avatar` `send` `useDocked`, `ds/RichText` `chat`, `ds/Suggestions` `above`, `ui/boards/CommentComposer`.
