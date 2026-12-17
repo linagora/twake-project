@@ -12,7 +12,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { ICON } from '@/ds/BoardIcon'
 import { useContrast } from '@/ds/contrast'
 import { COVER_RADIUS } from '@/ds/Pictures'
-import { tonal } from '@/ds/SettingsSection'
+import { pill } from '@/ds/SettingsSection'
 
 const CARD = {
   display: 'flex',
@@ -237,14 +237,7 @@ export function BoardCard({
               borderTop: 1,
               borderColor: 'divider',
               '& .MuiTypography-caption': { fontSize: 13 },
-              '&& .MuiButton-root': {
-                ...tonal(theme),
-                height: 32,
-                px: 1.5,
-                borderRadius: '100px',
-                fontSize: 13,
-                fontWeight: 500
-              }
+              '&& .MuiButton-root': pill(theme)
             }
           })
         })}
