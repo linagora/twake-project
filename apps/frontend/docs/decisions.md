@@ -934,3 +934,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the desktop notification settings mockups, light and dark, draw the card; the phone ones draw the flush list.
 - Scope: `ds/SettingsSection` `SwitchTable` `SwitchRow`.
+
+## 2026-12-17, [UI] Desktop search follows its design
+
+- Decision: past a phone, search filters on chips, lists the boards it finds as 96 px cards with their open and late counts, and heads the tasks "Tasks" with a count pill. A found task shows a done circle, its title in the text colour with the match in bold, and its labels before its priority and due date. Status keeps All, Open and Done, as the phone design, rather than the desktop design's single Include done chip, which could not list done tasks alone. A group's heading is 16 px medium beside a count pill, over a 12 px card. A board card names its project and key, as the design, without the Space chip: a space's board shows the space's name there. A phone keeps its tinted matches and rows.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the desktop search mockups, light and dark, draw it so.
+- Scope: `ds/TaskList` `TaskGroup` `TaskRow`, `ds/FoundBoardCard`, `SearchScreen`, `SearchScope`, `AgendaScreen` `AgendaRow`.

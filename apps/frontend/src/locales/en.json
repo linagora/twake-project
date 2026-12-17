@@ -941,7 +941,6 @@
   },
   "search": {
     "label": "Search",
-    "results": "Results for “%{text}”",
     "empty": "No tasks match",
     "noResults": "No results",
     "emptyHint": "Try another word, or check the spelling.",

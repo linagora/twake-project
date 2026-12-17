@@ -43,7 +43,7 @@ import { Highlight } from '@/ds/Highlight'
 import { Icon } from '@/ds/Icon'
 import { SegmentedToggleGroup, ViewToggleGroup } from '@/ds/PageHeader'
 import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
-import { TaskGroup, TaskRow } from '@/ds/TaskList'
+import { TaskGroup, TaskRow, TaskStatusIcon } from '@/ds/TaskList'
 import { StatCards } from '@/ds/StatCards'
 import { TaskTable, TaskTableGroup, TaskTableRow } from '@/ds/TaskTable'
 import {
@@ -138,23 +138,37 @@ const AgendaRow = memo(function AgendaRow({
   highlight: string
 }): ReactElement {
   const { t } = useI18n()
+  const phone = useNarrowScreen()
   const match = 'match' in task ? task.match : null
   const comment = match?.field === 'comment' ? match : null
+  // Past a phone, a search result reads as its design: plain, the match in
+  // bold. A phone's design keeps the tinted matches.
+  const found = highlight !== '' && !phone
+  const tone = found ? 'bold' : 'mark'
+  const priority = task.priority !== null && (
+    <PriorityChip priority={task.priority} />
+  )
+  const labels = task.labels.map(label => (
+    <LabelChip key={label.id} name={label.name} color={label.color} />
+  ))
 
   return (
     <TaskRow
       label={`${task.key} ${task.title}`}
+      icon={found && <TaskStatusIcon done={task.category === 'completed'} />}
       title={
         <>
           <Link
             component="button"
             variant="body2"
             className="u-ta-left"
+            color={found ? 'textPrimary' : 'primary'}
+            underline={found ? 'hover' : 'always'}
             onClick={() => {
               onShow(task.key, comment?.commentId)
             }}
           >
-            <Highlight text={task.title} query={highlight} />
+            <Highlight text={task.title} query={highlight} tone={tone} />
           </Link>
           {open && <AgendaTaskPanel task={task} />}
         </>
@@ -164,21 +178,29 @@ const AgendaRow = memo(function AgendaRow({
         comment ? (
           <>
             {t('search.match.comment', { name: displayName(comment.author) })}{' '}
-            <Highlight text={comment.text} query={highlight} />
+            <Highlight text={comment.text} query={highlight} tone={tone} />
           </>
         ) : (
           'excerpt' in task &&
-          task.excerpt && <Highlight text={task.excerpt} query={highlight} />
+          task.excerpt && (
+            <Highlight text={task.excerpt} query={highlight} tone={tone} />
+          )
         )
       }
       facts={
-        <>
-          {task.priority !== null && <PriorityChip priority={task.priority} />}
-          <DueChip task={task} />
-          {task.labels.map(label => (
-            <LabelChip key={label.id} name={label.name} color={label.color} />
-          ))}
-        </>
+        found ? (
+          <>
+            {labels}
+            {priority}
+            <DueChip task={task} />
+          </>
+        ) : (
+          <>
+            {priority}
+            <DueChip task={task} />
+            {labels}
+          </>
+        )
       }
       trailing={
         task.assignees.length > 0 && <Assignees people={task.assignees} />

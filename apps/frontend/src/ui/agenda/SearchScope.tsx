@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router'
 
 import type { SearchScope } from '@/application/boards'
 import { FilterBar, FilterChip } from '@/ds/FilterBar'
-import { ChipToggleGroup, ViewToggleGroup } from '@/ds/PageHeader'
+import { ChipToggleGroup } from '@/ds/PageHeader'
 import { useNarrowScreen } from '@/ds/PhoneShell'
 import { useFilterBoards } from '@/ui/agenda/filterBoards'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -66,9 +66,8 @@ export function ScopeBar({
   const { t } = useI18n()
   const boards = useFilterBoards()
   const board = scope.board
-  // A phone searches everything, and filters on chips.
+  // A phone searches everything; every screen filters on chips.
   const phone = useNarrowScreen()
-  const StatusGroup = phone ? ChipToggleGroup : ViewToggleGroup
   return (
     <FilterBar
       role="group"
@@ -76,7 +75,7 @@ export function ScopeBar({
       onEscape={() => undefined}
     >
       {!phone && (
-        <ViewToggleGroup
+        <ChipToggleGroup
           exclusive
           size="small"
           value={scope.kind ?? 'all'}
@@ -91,10 +90,10 @@ export function ScopeBar({
               {t(`search.kinds.${kind}`)}
             </ToggleButton>
           ))}
-        </ViewToggleGroup>
+        </ChipToggleGroup>
       )}
       {scope.kind !== 'boards' && (
-        <StatusGroup
+        <ChipToggleGroup
           exclusive
           size="small"
           value={scope.status ?? 'all'}
@@ -112,7 +111,7 @@ export function ScopeBar({
               {t(`search.statuses.${status}`)}
             </ToggleButton>
           ))}
-        </StatusGroup>
+        </ChipToggleGroup>
       )}
       {scope.kind !== 'boards' && (
         <FilterChip
