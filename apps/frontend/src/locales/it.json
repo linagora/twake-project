@@ -488,6 +488,7 @@
     "write": "Scrivi",
     "markdown": "Markdown",
     "commentPlaceholder": "Scrivi un commento…",
+    "commentDockPlaceholder": "Scrivi un commento, @ per menzionare",
     "descriptionPlaceholder": "Aggiungi dettagli, passaggi o link…",
     "sendHint": "Ctrl+Invio per inviare",
     "mentionsLabel": "Persone da menzionare",

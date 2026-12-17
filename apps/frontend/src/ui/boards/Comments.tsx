@@ -333,7 +333,7 @@ export function Comments({
       {!archived && (
         <DockedComposer
           label={t('task.comment')}
-          placeholder={t('editor.commentPlaceholder')}
+          placeholder={t('editor.commentDockPlaceholder')}
           open={composing}
           onOpen={() => {
             setComposing(true)

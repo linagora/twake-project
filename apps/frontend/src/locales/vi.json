@@ -488,6 +488,7 @@
     "write": "Soạn",
     "markdown": "Markdown",
     "commentPlaceholder": "Viết bình luận…",
+    "commentDockPlaceholder": "Viết bình luận, @ để nhắc đến",
     "descriptionPlaceholder": "Thêm chi tiết, các bước hoặc liên kết…",
     "sendHint": "Ctrl+Enter để gửi",
     "mentionsLabel": "Người có thể nhắc đến",

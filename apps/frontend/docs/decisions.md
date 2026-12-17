@@ -1067,3 +1067,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone task mockups, light and dark, draw it so.
 - Scope: `ds/SidePanel` `SidePanel` `TitleInput` `ProgressLine`, `ds/Columns` `Checklist` `LabelChip` `PersonChip`.
+
+## 2026-12-17, [UI] A phone's docked comment box shows its send button and says @ mentions
+
+- Decision: the comment box docked at the bottom of a phone's task reads "Write a comment, @ to mention" in a pill with a stronger outline, and shows the send button at its end, resting, in a 52 px segment of its own. A tap anywhere on it opens the editor, as before. The editor itself and wider screens keep "Write a comment…".
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone task mockups, light and dark, draw it so, and the prompt tells a person on a phone that @ mentions someone.
+- Scope: `ds/DockedComposer`, `Comments`, `editor.commentDockPlaceholder` in every locale.
