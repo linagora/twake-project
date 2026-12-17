@@ -65,7 +65,7 @@ export function SettingsSection({
             variant="body2"
             color="textSecondary"
             component="p"
-            sx={{ mt: 0.5 }}
+            sx={{ mt: 0.5, fontSize: { xs: 13, sm: 14 } }}
           >
             {hint}
           </Typography>
@@ -138,7 +138,16 @@ export function SettingsTabs<T extends string>({
           letterSpacing: 0
         },
         '& .MuiTab-icon': { flexShrink: 0, m: 0 },
-        '&& .MuiTab-root.Mui-selected': { color: 'primary.main' }
+        // The phone design shares the row out and greys the tabs not chosen.
+        '&& .MuiTab-root:not(.Mui-selected)': {
+          flexGrow: { xs: 1, sm: 0 },
+          color: { xs: 'text.secondary', sm: 'text.primary' },
+          fontWeight: { xs: 400, sm: 500 }
+        },
+        '&& .MuiTab-root.Mui-selected': {
+          flexGrow: { xs: 1, sm: 0 },
+          color: 'primary.main'
+        }
       }}
     >
       {tabs.map(tab => (

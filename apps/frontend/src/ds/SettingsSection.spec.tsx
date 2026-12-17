@@ -30,16 +30,27 @@ describe('SettingsTabs', () => {
     expect(scroller && getComputedStyle(scroller).overflow).toBe('visible')
   })
 
-  it('writes every tab in medium, 36 px high, without spacing out its letters', async () => {
+  it('writes every tab 36 px high, without spacing out its letters', async () => {
     renderTabs()
 
     for (const name of ['Notifications', 'Templates']) {
       expect(await screen.findByRole('tab', { name })).toHaveStyle({
-        fontWeight: '500',
         height: '36px',
         letterSpacing: '0'
       })
     }
+  })
+
+  it('shares the row out on a phone and greys the tabs not chosen', async () => {
+    renderTabs()
+    await screen.findByRole('tablist', { name: 'Sections' })
+
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /\.MuiTab-root:not\(\.Mui-selected\)\{[^}]*;flex-grow:1;color:[^;]*text-secondary\);font-weight:400;/
+    )
   })
 })
 

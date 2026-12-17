@@ -1158,3 +1158,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: between 544 and 600 px a dialog was a phone sheet over the wider layout, and a picker inside it was a popover.
 - Scope: `ds/theme` `phoneSheets`.
+
+## 2026-12-17, [UI] A phone's settings tabs share their row, and its account is 32 px
+
+- Decision: on a phone, the settings tabs share the row out, the ones not chosen regular and grey, and a section's hint is 13 px; the account in the phone bar is a 32 px avatar. Wider screens keep medium tabs in the text colour and a 24 px avatar.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Settings mockups, light and dark, draw them so, and every phone mockup's bar has a 32 px account.
+- Scope: `ds/SettingsSection` `SettingsTabs` `SettingsSection`, `ds/TopBar`.
