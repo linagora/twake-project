@@ -1123,3 +1123,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Mention mockup, light and dark, draws it so; Markdown and the toolbar stay on wider screens.
 - Scope: `ds/DockedComposer` `avatar` `send` `useDocked`, `ds/RichText` `chat`, `ds/Suggestions` `above`, `ui/boards/CommentComposer`.
+
+## 2026-12-17, [UI] A phone reads a task's history as a timeline
+
+- Decision: on a phone, a task's history reads from its creation down, 32 px avatars joined by a line; wider screens keep the newest change first.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone History mockup, light and dark, draws a timeline from the creation; the desktop one lists the newest first.
+- Scope: `ds/SidePanel` `Feed` `timeline`, `ui/boards/History`.

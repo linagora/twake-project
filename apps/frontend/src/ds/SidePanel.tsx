@@ -825,23 +825,44 @@ export function Property({
 
 export function Feed({
   label,
+  timeline = false,
   children
 }: {
   label: string
+  /** On a phone, the avatars joined by a line, as the history's design. */
+  timeline?: boolean
   children: ReactNode
 }): ReactElement {
   return (
     <Box
       component="ul"
       aria-label={label}
-      sx={{
+      sx={theme => ({
         listStyle: 'none',
         m: 0,
         p: 0,
         display: 'flex',
         flexDirection: 'column',
-        gap: 2
-      }}
+        gap: 2,
+        ...(timeline && {
+          [theme.breakpoints.down('sm')]: {
+            gap: 0,
+            py: 0.5,
+            '& > li': { position: 'relative', py: 1 },
+            '& > li:not(:last-of-type)::after': {
+              content: '""',
+              position: 'absolute',
+              left: 15,
+              top: 44,
+              bottom: -4,
+              width: 2,
+              bgcolor: 'divider'
+            },
+            '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 12 },
+            '& .MuiTypography-body2': { pt: '6px' }
+          }
+        })
+      })}
     >
       {children}
     </Box>
