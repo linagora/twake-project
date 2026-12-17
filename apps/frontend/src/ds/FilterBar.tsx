@@ -15,7 +15,15 @@ import {
   Tooltip,
   type Theme
 } from '@linagora/twake-mui'
-import { useState, type ReactElement, type ReactNode, type Ref } from 'react'
+import {
+  createContext,
+  use,
+  useState,
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+  type Ref
+} from 'react'
 
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
@@ -23,6 +31,16 @@ import { Menu } from '@/ds/Menu'
 const tinted = (theme: Theme) => ({
   bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.08)
 })
+
+// In a panel, the field and the criteria are 44 px high, as a form's fields.
+const PanelContext = createContext(false)
+
+const TALL = {
+  height: 44,
+  borderRadius: '8px',
+  fontSize: 14,
+  bgcolor: 'background.paper'
+} as const
 
 /**
  * An icon, beside the view switch, tinted while the filter bar is open or a
@@ -98,7 +116,8 @@ export function FilterBar({
   onEscape,
   children,
   actions,
-  role = 'search'
+  role = 'search',
+  panel = false
 }: {
   label: string
   onEscape: () => void
@@ -106,30 +125,40 @@ export function FilterBar({
   actions?: ReactNode
   /** A group narrows results a search already found. */
   role?: 'search' | 'group'
+  /** On a tinted panel, its field and criteria 44 px high. */
+  panel?: boolean
 }): ReactElement {
   return (
-    <Box
-      role={role}
-      aria-label={label}
-      onKeyDown={event => {
-        // A menu is portalled: its Escape bubbles here from outside the bar.
-        if (
-          event.key === 'Escape' &&
-          event.currentTarget.contains(event.target as Node)
-        )
-          onEscape()
-      }}
-      sx={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 1,
-        mb: 2
-      }}
-    >
-      {children}
-      <Box sx={{ display: 'flex', gap: 1, ml: 'auto' }}>{actions}</Box>
-    </Box>
+    <PanelContext value={panel}>
+      <Box
+        role={role}
+        aria-label={label}
+        onKeyDown={event => {
+          // A menu is portalled: its Escape bubbles here from outside the bar.
+          if (
+            event.key === 'Escape' &&
+            event.currentTarget.contains(event.target as Node)
+          )
+            onEscape()
+        }}
+        sx={theme => ({
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 1,
+          mb: 2,
+          ...(panel && {
+            p: 1.5,
+            borderRadius: '12px',
+            bgcolor: 'background.default',
+            ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' })
+          })
+        })}
+      >
+        {children}
+        <Box sx={{ display: 'flex', gap: 1, ml: 'auto' }}>{actions}</Box>
+      </Box>
+    </PanelContext>
   )
 }
 
@@ -144,6 +173,7 @@ export function FilterField({
   onChange: (value: string) => void
   inputRef?: Ref<HTMLInputElement> | undefined
 }): ReactElement {
+  const tall = use(PanelContext)
   return (
     <TextField
       size="small"
@@ -155,8 +185,8 @@ export function FilterField({
       }}
       // The height of the chips beside it.
       sx={{
-        flex: { xs: '1 1 100%', sm: '0 1 16rem' },
-        '& .MuiInputBase-root': { height: 32 }
+        flex: { xs: '1 1 100%', sm: tall ? '0 1 320px' : '0 1 16rem' },
+        '& .MuiInputBase-root': tall ? TALL : { height: 32 }
       }}
       slotProps={{
         htmlInput: { 'aria-label': label },
@@ -192,7 +222,8 @@ export function FilterChip<T extends string | number>({
   options,
   value,
   onChange,
-  single = false
+  single = false,
+  icon
 }: {
   name: string
   shown: string
@@ -201,7 +232,10 @@ export function FilterChip<T extends string | number>({
   value: T[]
   onChange: (value: T[]) => void
   single?: boolean
+  /** Before the name, in a panel. */
+  icon?: ComponentProps<typeof Icon>['icon'] | undefined
 }): ReactElement {
+  const tall = use(PanelContext)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const active = value.length > 0
   const toggle = (each: T) => {
@@ -231,8 +265,20 @@ export function FilterChip<T extends string | number>({
           ) : (
             <Box
               component="span"
-              sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: tall ? 1 : 0.5
+              }}
             >
+              {tall && icon && (
+                <Box
+                  component="span"
+                  sx={{ display: 'flex', color: 'text.secondary' }}
+                >
+                  <Icon icon={icon} size={16} />
+                </Box>
+              )}
               {name}
               <Icon icon={Bottom} size={12} />
             </Box>
@@ -255,7 +301,11 @@ export function FilterChip<T extends string | number>({
             />
           )
         })}
-        sx={theme => ({ maxWidth: '20rem', ...(active && tinted(theme)) })}
+        sx={theme => ({
+          maxWidth: '20rem',
+          ...(tall && { ...TALL, px: 0.5 }),
+          ...(active && tinted(theme))
+        })}
       />
       <Menu
         anchorEl={anchor}
