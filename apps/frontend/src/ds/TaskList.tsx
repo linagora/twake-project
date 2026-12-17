@@ -2,6 +2,8 @@ import { CheckCircle } from '@linagora/twake-icons'
 import { Box, ButtonBase, styled, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
+import { toned } from '@/ds/Columns'
+import { useContrast } from '@/ds/contrast'
 import { Icon } from '@/ds/Icon'
 
 /** A task's status before its title: a check once done, else a ring. */
@@ -134,11 +136,12 @@ export function TaskRow({
   leading?: ReactNode
   trailing?: ReactNode
 }): ReactElement {
+  const { high } = useContrast()
   return (
     <Box
       component="li"
       aria-label={label}
-      sx={{
+      sx={theme => ({
         position: 'relative',
         display: 'flex',
         alignItems: { xs: 'flex-start', md: 'center' },
@@ -153,8 +156,14 @@ export function TaskRow({
         '& a': { color: 'text.primary', textDecoration: 'none' },
         '& a::after': { content: '""', position: 'absolute', inset: 0 },
         '& button, & [title]': { position: 'relative', zIndex: 1 },
-        '& a:focus-visible': { outline: 'none' }
-      }}
+        '& a:focus-visible': { outline: 'none' },
+        // A board card's phone design writes an ordinary date bare, a list's
+        // on a grey chip.
+        '& .MetaChip-plainDate': {
+          ...toned(theme, 'plain', high),
+          [theme.breakpoints.down('sm')]: { color: 'text.secondary' }
+        }
+      })}
     >
       {check && (
         <Box sx={{ position: 'relative', zIndex: 1, flexShrink: 0 }}>
@@ -197,12 +206,38 @@ export function TaskRow({
           rowGap: 0.5
         }}
       >
-        <Box sx={{ flex: '1 1 14rem', minWidth: 0 }}>
-          <Typography variant="body1" noWrap>
+        <Box
+          sx={theme => ({
+            flex: '1 1 14rem',
+            minWidth: 0,
+            // The phone design lets the title and the excerpt wrap, the title
+            // 15 px and never underlined.
+            [theme.breakpoints.down('sm')]: {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0.5,
+              '& .TaskRow-title, & .TaskRow-excerpt': {
+                whiteSpace: 'normal'
+              },
+              '& .TaskRow-title': { fontSize: 15, lineHeight: '21px' },
+              '& .TaskRow-title .MuiLink-root': {
+                fontSize: 'inherit',
+                textDecoration: 'none'
+              },
+              '& .TaskRow-excerpt': { fontSize: 13 }
+            }
+          })}
+        >
+          <Typography className="TaskRow-title" variant="body1" noWrap>
             {title}
           </Typography>
           {excerpt && (
-            <Typography variant="body2" color="textSecondary" noWrap>
+            <Typography
+              className="TaskRow-excerpt"
+              variant="body2"
+              color="textSecondary"
+              noWrap
+            >
               {excerpt}
             </Typography>
           )}
