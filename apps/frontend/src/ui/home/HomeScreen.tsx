@@ -1,5 +1,5 @@
 import { Button, Link, Typography } from '@linagora/twake-mui'
-import { Home, Plus } from '@linagora/twake-icons'
+import { Plus } from '@linagora/twake-icons'
 import type { ReactElement } from 'react'
 import { Link as RouterLink } from 'react-router'
 
@@ -14,6 +14,7 @@ import {
 } from '@/ds/Home'
 import { ActivityRow, HomeTaskRow } from '@/ds/HomeRows'
 import { Icon } from '@/ds/Icon'
+import { HomeIcon } from '@/ds/OutlineIcons'
 import { PageMain } from '@/ds/PhoneShell'
 import { CardGrid } from '@/ds/TileGrid'
 import { displayName } from '@/domain/person'
@@ -67,7 +68,7 @@ export function HomeScreen(): ReactElement {
   const shown = all.find(task => panels.isOpen(task.key))
   const notifications = useNotifications()
   const markRead = useMarkNotificationRead()
-  const origin: Origin = { icon: Home, label: t('home.title'), to: '/' }
+  const origin: Origin = { icon: HomeIcon, label: t('home.title'), to: '/' }
   const boards = listBoards(
     (useBoards().data ?? []).filter(board => !board.archived)
   ).slice(0, BOARDS)

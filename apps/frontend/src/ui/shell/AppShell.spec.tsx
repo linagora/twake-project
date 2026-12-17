@@ -546,6 +546,17 @@ describe('AppShell', () => {
         await screen.findByRole('dialog', { name: 'New task' })
       ).toBeInTheDocument()
     })
+
+    it('draws Home as an outline in the text colour, as the other entries', async () => {
+      renderRoute('/', { boardsApi: fakeBoardsApi() })
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Main menu' }))
+      const menu = within(
+        await screen.findByRole('dialog', { name: 'Main menu' })
+      )
+      const home = menu.getByRole('link', { name: 'Home' })
+      expect(home.querySelector('svg')).toHaveAttribute('fill', 'currentColor')
+    })
   })
 
   it('follows the UI language in the header, page language and title', async () => {
