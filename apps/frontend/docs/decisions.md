@@ -1025,3 +1025,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone boards mockups, light and dark, draw the card so.
 - Scope: `ds/TileGrid` `BoardCard`, `BoardsScreen`.
+
+## 2026-12-17, [UI] A phone board's columns and title take the phone design's sizes
+
+- Decision: on a phone, a kanban column is 320 px wide with its cards 12 px in from its sides and bottom, a card's key is 13 px, and a board's title in the phone header is 17 px, 10 px from its icon. Wider screens keep their sizes.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone kanban mockups, light and dark, draw them so.
+- Scope: `ds/Columns` `Column` `SelectableKey`, `ds/PhoneTitle`.
