@@ -1200,3 +1200,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Archives mockups, light and dark, draw it so.
 - Scope: `ds/TileGrid` `BoardCard`, `ui/boards/BoardsScreen`; `TileGrid` and `Tile` move to `ds/Tiles`, `BoardMembers` to its own file, to keep both files under 400 lines.
+
+## 2026-12-17, [UI] A phone's Bin and archived-task cards follow the Bin design
+
+- Decision: below md, a shelf card is padded 14 px with 12 px between its parts, its title 15 px, when 13 px, its board icon 36 px; Restore is a tinted 32 px pill and Delete for good a 44 px button. A binned board shows no days left, as no job purges binned boards. On a phone, a page's subtitle sits 4 px under its title, 19 px high.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Bin, Archives and Filters mockups, light and dark, draw it so.
+- Scope: `ds/ShelfList`, `ds/CrumbBar` `CrumbRow`, `ui/boards/BinnedBoards`.

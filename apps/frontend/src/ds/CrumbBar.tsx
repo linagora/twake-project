@@ -93,7 +93,14 @@ export function CrumbRow({
       >
         {children}
         {subtitle && (
-          <Typography variant="body2" color="textSecondary">
+          <Typography
+            variant="body2"
+            color="textSecondary"
+            sx={{
+              mt: { xs: 0.5, sm: 0 },
+              lineHeight: { xs: '19px', sm: undefined }
+            }}
+          >
             {subtitle}
           </Typography>
         )}

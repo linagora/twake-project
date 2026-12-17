@@ -1,6 +1,8 @@
 import { Box, Checkbox, Tooltip, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
+import { tonal } from '@/ds/SettingsSection'
+
 // Room for Restore and Delete for good side by side.
 const WHEN_AND_ACTION = '11rem 9.5rem'
 const SELECT = '1.5rem'
@@ -16,7 +18,7 @@ function shelfGrid(selectable: boolean) {
       xs: 'minmax(0, 1fr) auto',
       md: `${selectable ? `${SELECT} ` : ''}5rem minmax(0, 1fr) 6rem 4rem 10rem ${WHEN_AND_ACTION}`
     },
-    px: { xs: 2, md: 1.5 }
+    px: { xs: '14px', md: 1.5 }
   } as const
 }
 
@@ -170,8 +172,9 @@ export function ShelfRow({
         ...shelfGrid(select !== undefined),
         ...rowLook(selected),
         minHeight: 52,
-        py: { xs: 1.5, md: 0.75 },
-        rowGap: 1,
+        py: { xs: '14px', md: 0.75 },
+        rowGap: { xs: 1.5, md: 1 },
+        '& .ShelfRow-title': { fontSize: { xs: 15, md: 'inherit' } },
         '& .ShelfRow-title button': {
           display: { xs: '-webkit-box', md: 'block' },
           WebkitLineClamp: 2,
@@ -266,15 +269,15 @@ export function ShelfBoardRow({
         ...rowLook(selected),
         display: 'grid',
         alignItems: 'center',
-        columnGap: 2,
-        rowGap: 1,
+        columnGap: { xs: 1.5, md: 2 },
+        rowGap: { xs: 1.5, md: 1 },
         gridTemplateColumns: {
           xs: 'auto minmax(0, 1fr) auto',
           md: `${select === undefined ? '' : `${SELECT} `}auto minmax(0, 1fr) ${action === undefined ? '11rem' : WHEN_AND_ACTION}`
         },
         minHeight: 56,
-        px: { xs: 2, md: 1.5 },
-        py: { xs: 1.5, md: 0.75 },
+        px: { xs: '14px', md: 1.5 },
+        py: { xs: '14px', md: 0.75 },
         '& .ShelfRow-title a::after': {
           content: '""',
           position: 'absolute',
@@ -288,7 +291,11 @@ export function ShelfBoardRow({
         className="ShelfRow-title"
         sx={{ minWidth: 0, gridColumn: { xs: 'span 2', md: 'auto' } }}
       >
-        <Typography variant="body2" noWrap>
+        <Typography
+          variant="body2"
+          noWrap
+          sx={{ fontSize: { xs: 15, md: 14 } }}
+        >
           {title}
         </Typography>
         {subtitle && (
@@ -325,7 +332,11 @@ export function ShelfWhen({
   return (
     <Tooltip title={date}>
       <Box className="ShelfRow-above" sx={{ minWidth: 0 }}>
-        <Typography variant="body2" noWrap>
+        <Typography
+          variant="body2"
+          noWrap
+          sx={{ fontSize: { xs: 13, md: 14 } }}
+        >
           {ago}
         </Typography>
         {note && (
@@ -363,12 +374,23 @@ function RowAction({ children }: { children: ReactNode }): ReactElement {
   return (
     <Box
       className="ShelfRow-above"
-      sx={{
+      sx={theme => ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'flex-end',
-        gap: 0.5
-      }}
+        gap: 0.5,
+        [theme.breakpoints.down('md')]: {
+          '&& .MuiButton-root': {
+            ...tonal(theme),
+            height: 32,
+            px: 1.5,
+            borderRadius: '100px',
+            fontSize: 13,
+            fontWeight: 500
+          },
+          '& .MuiIconButton-root': { width: 44, height: 44 }
+        }
+      })}
     >
       {children}
     </Box>

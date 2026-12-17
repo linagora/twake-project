@@ -1,9 +1,16 @@
 import { Restore, Trash } from '@linagora/twake-icons'
-import { Alert, Button, IconButton, Tooltip } from '@linagora/twake-mui'
+import {
+  Alert,
+  Button,
+  IconButton,
+  Tooltip,
+  useMediaQuery,
+  useTheme
+} from '@linagora/twake-mui'
 import { useId, useState, type ReactElement } from 'react'
 import { useNavigate } from 'react-router'
 
-import { BoardIcon } from '@/ds/BoardIcon'
+import { BoardIcon, ICON } from '@/ds/BoardIcon'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { Icon } from '@/ds/Icon'
 import {
@@ -121,6 +128,9 @@ function BinnedBoardRow({
   const purge = useBinChange('purge')
   const [purging, setPurging] = useState(false)
   const only = { boards: [board.id], tasks: [] }
+  const card = useMediaQuery(useTheme().breakpoints.down('md'), {
+    noSsr: true
+  })
 
   return (
     <ShelfBoardRow
@@ -140,7 +150,7 @@ function BinnedBoardRow({
           name={board.name}
           icon={board.icon}
           cover={cover}
-          size={32}
+          size={card ? ICON.width : 32}
         />
       }
       title={board.name}
