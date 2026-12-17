@@ -20,8 +20,8 @@ export function useDocked(): boolean {
 
 /**
  * A phone's comment box, docked at the bottom of the screen as the design: one
- * line until tapped, then the full editor in its place. Wider screens keep the
- * editor where it is.
+ * line until tapped, then the editor between the writer and a round send, as a
+ * chat's. Wider screens keep the editor where it is.
  */
 export function DockedComposer({
   label,
@@ -37,7 +37,6 @@ export function DockedComposer({
   placeholder: string
   open: boolean
   onOpen: () => void
-  /** The writer, beside the open editor. */
   avatar: ReactNode
   send: { label: string; disabled: boolean; onSend: () => void }
   children: ReactNode
