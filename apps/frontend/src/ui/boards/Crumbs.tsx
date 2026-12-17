@@ -1,5 +1,5 @@
 import { Archive, Right } from '@linagora/twake-icons'
-import { IconButton, Tooltip, Typography } from '@linagora/twake-mui'
+import { Typography } from '@linagora/twake-mui'
 import { createContext, type ReactElement, type ReactNode } from 'react'
 import { Link as RouterLink } from 'react-router'
 
@@ -23,10 +23,10 @@ export interface Crumb {
   relative?: boolean
 }
 
-/** Where a page starts the breadcrumb from: All boards, Today, My tasks… */
+/** Where a page starts the breadcrumb from: Boards, Today, My tasks… */
 export interface Origin extends Crumb {
   icon: IconProps['icon']
-  /** Shown with its label in place of the icon: a board's project tile. */
+  /** Shown in place of the icon: a board's project tile. */
   badge?: ReactNode
 }
 
@@ -41,7 +41,7 @@ export const BoardStepsContext = createContext<Crumb[] | null>(null)
 
 export function useBoardsOrigin(): Origin {
   const { t } = useI18n()
-  return { icon: BoardNavIcon, label: t('boards.allBoards'), to: '/boards' }
+  return { icon: BoardNavIcon, label: t('boards.title'), to: '/boards' }
 }
 
 export function useArchivesOrigin(): Origin {
@@ -102,7 +102,7 @@ export function Crumbs({
     <CrumbTrail aria-label={label} separator={<Icon icon={Right} size={14} />}>
       {origin === undefined ? null : current === undefined ? (
         <Page heading={heading}>{origin.label}</Page>
-      ) : origin.badge ? (
+      ) : (
         <CrumbBadgeStep
           component={RouterLink}
           to={origin.to}
@@ -112,23 +112,9 @@ export function Crumbs({
           variant="body2"
           noWrap
         >
-          {origin.badge}
+          {origin.badge ?? <Icon icon={origin.icon} size={16} />}
           {origin.label}
         </CrumbBadgeStep>
-      ) : (
-        // As the root folder in Twake Drive's path: its icon alone.
-        <Tooltip title={origin.label}>
-          <IconButton
-            component={RouterLink}
-            to={origin.to}
-            relative={origin.relative ? 'path' : 'route'}
-            size="small"
-            aria-label={origin.label}
-            color="inherit"
-          >
-            <Icon icon={origin.icon} size={16} />
-          </IconButton>
-        </Tooltip>
       )}
       {steps.map(step => (
         <CutTooltip key={step.to}>

@@ -120,7 +120,7 @@ describe('BoardScreen', () => {
     expect(
       within(breadcrumb).getByRole('link', { name: 'Archives' })
     ).toHaveAttribute('href', '/archives')
-    expect(within(breadcrumb).queryByRole('link', { name: 'All boards' })).toBe(
+    expect(within(breadcrumb).queryByRole('link', { name: 'Boards' })).toBe(
       null
     )
   })
@@ -750,7 +750,7 @@ describe('BoardScreen', () => {
     expect(
       within(
         screen.getByRole('navigation', { name: 'Where the page is' })
-      ).getByRole('link', { name: 'All boards' })
+      ).getByRole('link', { name: 'Boards' })
     ).toHaveAttribute('href', '/boards')
   })
 
