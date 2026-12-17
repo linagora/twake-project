@@ -42,7 +42,8 @@ import {
   DialogNotice,
   DialogToolbar,
   SplitActions,
-  ToolbarSelect
+  ToolbarSelect,
+  ToolbarTitle
 } from '@/ds/DialogForm'
 import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
@@ -51,7 +52,14 @@ import { Menu } from '@/ds/Menu'
 import { useNarrowScreen, usePhoneScreen } from '@/ds/PhoneShell'
 import { EditorActions, EditorPopover } from '@/ds/EditorPopover'
 import { RichTextEditor } from '@/ds/RichText'
-import { Inline, PlainTitleInput, Properties, Property } from '@/ds/SidePanel'
+import {
+  FramedTitleInput,
+  FramedTitleLabel,
+  Inline,
+  PlainTitleInput,
+  Properties,
+  Property
+} from '@/ds/SidePanel'
 import { Toast } from '@/ds/Toast'
 import { isShareable, type Priority, type Template } from '@/domain/board'
 import { displayName } from '@/domain/person'
@@ -249,6 +257,8 @@ export function NewTaskDialog({
   const { t, lang } = useI18n()
   const narrow = useNarrowScreen()
   const phone = usePhoneScreen()
+  const TitleField = phone ? FramedTitleInput : PlainTitleInput
+  const titleFieldId = useId()
   const { user } = useSession()
   const navigate = useNavigate()
   const titleId = useId()
@@ -569,9 +579,9 @@ export function NewTaskDialog({
         <DialogToolbar
           start={
             narrow ? (
-              <Typography id={titleId} variant="h5" component="h2">
-                {t('newTask.title')}
-              </Typography>
+              <ToolbarTitle id={titleId}>
+                {t(phone ? 'newTask.sheetTitle' : 'newTask.title')}
+              </ToolbarTitle>
             ) : (
               selects
             )
@@ -598,8 +608,16 @@ export function NewTaskDialog({
           <Stack spacing={2} useFlexGap>
             {narrow && selects}
             <div>
-              <PlainTitleInput
-                placeholder={t('board.taskTitle')}
+              {phone && (
+                <FramedTitleLabel htmlFor={titleFieldId}>
+                  {t('board.taskTitle')}
+                </FramedTitleLabel>
+              )}
+              <TitleField
+                id={titleFieldId}
+                placeholder={t(
+                  phone ? 'newTask.titlePlaceholder' : 'board.taskTitle'
+                )}
                 value={title}
                 onChange={event => {
                   if (!create.isIdle && !create.isPending) create.reset()
@@ -669,8 +687,9 @@ export function NewTaskDialog({
               initial={description}
               placeholder={t('newTask.descriptionPlaceholder')}
               labels={richTextLabels}
-              minHeight={80}
-              bare
+              minHeight={phone ? 52 : 80}
+              bare={!phone}
+              split={phone}
               // Drive's own intent is untested from inside another app's intent
               linkPicker={request ? undefined : drive.linkPicker}
               emoji={emojiInput.emoji}
@@ -678,7 +697,7 @@ export function NewTaskDialog({
               onChange={setDescription}
               onSubmit={handleSubmit}
             />
-            <BodyDivider />
+            {!phone && <BodyDivider />}
             <Properties ownWidth>
               {board && !pickable && (
                 <Property

@@ -685,6 +685,8 @@
     "open": "Crea attività",
     "close": "Chiudi",
     "titleRequired": "Il titolo non può essere vuoto.",
+    "titlePlaceholder": "Cosa c'è da fare?",
+    "sheetTitle": "Nuova attività",
     "description": "Descrizione",
     "descriptionPlaceholder": "Aggiungi una descrizione, una checklist, dei link",
     "board": "Bacheca",

@@ -685,6 +685,8 @@
     "open": "Aufgabe erstellen",
     "close": "Schließen",
     "titleRequired": "Der Titel darf nicht leer sein.",
+    "titlePlaceholder": "Was ist zu tun?",
+    "sheetTitle": "Neue Aufgabe",
     "description": "Beschreibung",
     "descriptionPlaceholder": "Beschreibung, Checkliste, Links hinzufügen",
     "board": "Board",

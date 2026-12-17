@@ -685,6 +685,8 @@
     "open": "Tạo công việc",
     "close": "Đóng",
     "titleRequired": "Tiêu đề không được để trống.",
+    "titlePlaceholder": "Cần làm gì?",
+    "sheetTitle": "Công việc mới",
     "description": "Mô tả",
     "descriptionPlaceholder": "Thêm mô tả, danh sách việc, liên kết",
     "board": "Bảng",

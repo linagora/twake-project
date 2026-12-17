@@ -685,6 +685,8 @@
     "open": "Créer une tâche",
     "close": "Fermer",
     "titleRequired": "Le titre ne peut pas être vide.",
+    "titlePlaceholder": "Que faut-il faire ?",
+    "sheetTitle": "Nouvelle tâche",
     "description": "Description",
     "descriptionPlaceholder": "Ajouter une description, une checklist, des liens",
     "board": "Tableau",

@@ -686,6 +686,32 @@ export const PlainTitleInput = styled(TitleInput)(({ theme }) => ({
   }
 }))
 
+/** A title in an outlined field under its label, as a phone's new task. */
+export const FramedTitleInput = styled(InputBase)(({ theme }) => ({
+  width: '100%',
+  height: 48,
+  borderRadius: 8,
+  boxShadow: `inset 0 0 0 1px ${theme.alpha(theme.vars.palette.text.primary, 0.28)}`,
+  '& input': {
+    padding: theme.spacing(0, 1.75),
+    fontSize: theme.typography.pxToRem(16)
+  },
+  '&.Mui-focused': {
+    boxShadow: `inset 0 0 0 2px ${theme.vars.palette.primary.main}`
+  },
+  '&.Mui-error': {
+    boxShadow: `inset 0 0 0 2px ${theme.vars.palette.error.main}`
+  }
+}))
+
+/** The label above a `FramedTitleInput`. */
+export const FramedTitleLabel = styled('label')(({ theme }) => ({
+  display: 'block',
+  marginBottom: 6,
+  ...theme.typography.caption,
+  color: theme.vars.palette.text.secondary
+}))
+
 /** A property's text value, which wraps a long name rather than widen the row. */
 export const PropertyText = styled(Typography)({
   minWidth: 0,

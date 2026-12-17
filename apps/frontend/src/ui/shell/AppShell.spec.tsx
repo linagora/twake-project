@@ -517,7 +517,7 @@ describe('AppShell', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Create task' }))
 
       expect(
-        await screen.findByRole('dialog', { name: 'Create a task' })
+        await screen.findByRole('dialog', { name: 'New task' })
       ).toBeInTheDocument()
     })
 
@@ -543,7 +543,7 @@ describe('AppShell', () => {
       fireEvent.click(menu.getByRole('button', { name: 'Create task' }))
 
       expect(
-        await screen.findByRole('dialog', { name: 'Create a task' })
+        await screen.findByRole('dialog', { name: 'New task' })
       ).toBeInTheDocument()
     })
   })

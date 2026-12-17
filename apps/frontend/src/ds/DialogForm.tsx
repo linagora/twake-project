@@ -57,6 +57,14 @@ export function DialogToolbar({
   )
 }
 
+/** The title at the start of a `DialogToolbar`, 18 px medium as its design. */
+export const ToolbarTitle = styled('h2')(({ theme }) => ({
+  margin: 0,
+  fontSize: theme.typography.pxToRem(18),
+  fontWeight: 500,
+  lineHeight: '24px'
+}))
+
 /** An outlined select under its `label`, for a `DialogToolbar`. */
 export function ToolbarSelect({
   label,

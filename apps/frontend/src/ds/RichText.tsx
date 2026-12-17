@@ -235,6 +235,7 @@ export function RichTextEditor({
   footer,
   focusOnOpen = false,
   bare = false,
+  split = false,
   legend = false
 }: {
   label: string
@@ -255,6 +256,8 @@ export function RichTextEditor({
   focusOnOpen?: boolean
   /** No frame, the text flush with what is above it, the toolbar under it. */
   bare?: boolean
+  /** Framed, the tabs above the text and the toolbar under it. */
+  split?: boolean
   /** Past a phone, `label` written on the frame, as an outlined field's. */
   legend?: boolean
 }): ReactElement {
@@ -443,7 +446,24 @@ export function RichTextEditor({
       />
     </Tabs>
   )
-  const bar = (
+  const toolbar = source === null && (
+    <Toolbar
+      editor={editor}
+      labels={labels}
+      linkPicker={linkPicker}
+      emoji={emoji}
+    />
+  )
+  const row = {
+    display: 'flex',
+    alignItems: 'center',
+    minHeight: 44,
+    px: 0.5,
+    borderColor: 'divider'
+  }
+  const bar = split ? (
+    <Box sx={{ ...row, borderBottom: 1 }}>{tabs}</Box>
+  ) : (
     <Box
       sx={{
         display: 'flex',
@@ -453,14 +473,7 @@ export function RichTextEditor({
         ...(!bare && { borderBottom: 1, borderColor: 'divider' })
       }}
     >
-      {source === null && (
-        <Toolbar
-          editor={editor}
-          labels={labels}
-          linkPicker={linkPicker}
-          emoji={emoji}
-        />
-      )}
+      {toolbar}
       {tabs}
     </Box>
   )
@@ -561,6 +574,21 @@ export function RichTextEditor({
         </Box>
       </Box>
       {bare && bar}
+      {split && toolbar && (
+        <Box
+          sx={{
+            ...row,
+            borderTop: 1,
+            // One line that scrolls sideways; the touch targets past the
+            // buttons would scroll it up and down too.
+            overflowX: 'auto',
+            overflowY: 'hidden',
+            '& [role="toolbar"]': { flexWrap: 'nowrap', py: 0 }
+          }}
+        >
+          {toolbar}
+        </Box>
+      )}
       {open && (
         <SuggestionList
           editor={editor}
