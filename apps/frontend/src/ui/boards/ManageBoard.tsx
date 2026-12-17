@@ -17,6 +17,7 @@ import { useId, useState, type ReactElement } from 'react'
 
 import { AddReactionIcon } from '@/ds/AddReactionIcon'
 import { DialogHeader } from '@/ds/DialogHeader'
+import { dialogWidth } from '@/ds/dialogWidth'
 import { EmojiPicker } from '@/ds/EmojiPicker'
 import { Icon } from '@/ds/Icon'
 import { DayPopover } from '@/ds/Pickers'
@@ -58,7 +59,13 @@ export function ManageBoardDialog({
   const [section, setSection] = useState<Section>(cover ? 'general' : 'fields')
 
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="medium">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="medium"
+      slotProps={dialogWidth(640)}
+    >
       <DialogHeader
         id={titleId}
         title={t('manage.title', { name: board.name })}

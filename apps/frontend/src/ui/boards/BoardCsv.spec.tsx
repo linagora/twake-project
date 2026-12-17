@@ -46,6 +46,17 @@ async function openMenuItem(name: string) {
 }
 
 describe('a board in a CSV file', () => {
+  it.each([
+    ['Export to CSV', '440px'],
+    ['Import from CSV', '640px']
+  ])('opens %s as wide as its design', async (item, width) => {
+    aBoardWithTasks('admin')
+    await openMenuItem(item)
+
+    const paper = document.querySelector('.MuiDialog-paper')
+    expect(paper && getComputedStyle(paper).maxWidth).toBe(width)
+  })
+
   it('downloads the tasks, safe to open in a spreadsheet', async () => {
     const { board, boardsApi } = aBoardWithTasks('viewer')
     const { dialog, canImport } = await openMenuItem('Export to CSV')

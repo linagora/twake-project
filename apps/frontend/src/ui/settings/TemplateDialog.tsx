@@ -15,6 +15,7 @@ import { useId, useState, type ReactElement } from 'react'
 
 import { ApiError } from '@/application/boards'
 import { ClosableTitle } from '@/ds/ClosableTitle'
+import { dialogWidth } from '@/ds/dialogWidth'
 import { LabelChip } from '@/ds/Columns'
 import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
@@ -146,7 +147,13 @@ export function TemplateDialog({
   const owner = projects.find(project => project.id === projectId)
 
   return (
-    <Dialog open onClose={close} aria-labelledby={titleId} size="medium">
+    <Dialog
+      open
+      onClose={close}
+      aria-labelledby={titleId}
+      size="medium"
+      slotProps={dialogWidth(680)}
+    >
       <form
         noValidate
         onSubmit={event => {
