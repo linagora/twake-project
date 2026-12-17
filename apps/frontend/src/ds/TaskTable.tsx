@@ -16,6 +16,7 @@ export function TaskTable({ children }: { children: ReactNode }): ReactElement {
 
 export function TaskTableGroup({
   label,
+  detail,
   count,
   tone,
   add,
@@ -23,6 +24,8 @@ export function TaskTableGroup({
   children
 }: {
   label: string
+  /** Lighter text after the label. */
+  detail?: string | undefined
   count: number
   tone?: 'error' | undefined
   /** The "+" at the end of the group's header. */
@@ -35,7 +38,7 @@ export function TaskTableGroup({
   return (
     <Box
       component="section"
-      aria-label={label}
+      aria-label={detail ? `${label} ${detail}` : label}
       sx={{
         mb: 1.5,
         border: 1,
@@ -100,7 +103,20 @@ export function TaskTableGroup({
                 <Icon icon={CalendarToday} size={14} />
               </Box>
             )}
-            <span id={`${id}-label`}>{label}</span>
+            <span id={`${id}-label`}>
+              {label}
+              {detail && (
+                <>
+                  {' '}
+                  <Box
+                    component="span"
+                    sx={{ fontWeight: 400, color: 'text.secondary' }}
+                  >
+                    {detail}
+                  </Box>
+                </>
+              )}
+            </span>
             <Box
               component="span"
               id={`${id}-count`}

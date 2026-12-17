@@ -255,15 +255,13 @@ export function BoardsScreen({
   return (
     <PageMain>
       <PageCrumbs
-        // A phone's Archives is titled alone, reached from the menu drawer.
         origin={
           phoneBoards
             ? { ...boardsOrigin, label: t('boards.title') }
-            : narrow
+            : archives
               ? origin
               : boardsOrigin
         }
-        current={archives && !narrow ? origin.label : undefined}
         heading
         subtitle={
           archives

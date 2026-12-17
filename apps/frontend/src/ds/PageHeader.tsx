@@ -219,12 +219,21 @@ export const ChipToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     padding: theme.spacing(0, 1.5),
     border: 0,
     borderRadius: 8,
+    fontSize: 13,
+    fontWeight: 400,
+    textTransform: 'none',
     color: theme.vars.palette.text.primary,
-    backgroundColor: theme.vars.palette.action.hover
+    backgroundColor: theme.vars.palette.action.hover,
+    ...theme.applyStyles('dark', {
+      backgroundColor: 'rgba(255,255,255,.072)'
+    })
   },
   '&& .MuiToggleButton-root.Mui-selected': {
     color: theme.vars.palette.primary.main,
-    backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.12)
+    backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.12),
+    ...theme.applyStyles('dark', {
+      backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.16)
+    })
   },
   ...markedInHighContrast(theme)
 }))
