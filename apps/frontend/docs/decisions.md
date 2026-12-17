@@ -1018,3 +1018,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the custom field and notification settings mockups, light and dark, draw the menus so, and the custom field dialog 600 px wide.
 - Scope: `ds/theme`, `DueFields` `unitName`, `CustomFieldDialog`.
+
+## 2026-12-17, [UI] A board card on a phone takes the phone design's sizes
+
+- Decision: on a touch screen a board card's star and menu are 36 px buttons, 8 px from the card's edge; on a phone its name is 15 px; below the large breakpoint its members are 28 px avatars.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone boards mockups, light and dark, draw the card so.
+- Scope: `ds/TileGrid` `BoardCard`, `BoardsScreen`.

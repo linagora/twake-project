@@ -140,7 +140,7 @@ export function BoardCard({
               // keeps the row; only what always shows takes its room.
               pr: star && starred ? 3 : 0,
               '@media (hover: none)': {
-                pr: menu && star ? 6.5 : menu || star ? 3 : 0
+                pr: menu && star ? 9 : menu || star ? 4 : 0
               }
             }}
           >
@@ -149,7 +149,11 @@ export function BoardCard({
                 variant="body2"
                 component={heading}
                 noWrap
-                sx={{ minWidth: 0, fontWeight: 500 }}
+                sx={{
+                  minWidth: 0,
+                  fontWeight: 500,
+                  fontSize: { xs: 15, sm: 14 }
+                }}
               >
                 {title}
               </Typography>
@@ -175,7 +179,12 @@ export function BoardCard({
                 '& .MuiIconButton-root': { p: 0.25 },
                 '& > [data-card-menu]': { bgcolor: 'background.paper' },
                 // Where the menu always shows, it keeps the corner.
-                '@media (hover: none)': { flexDirection: 'row-reverse' }
+                '@media (hover: none)': {
+                  flexDirection: 'row-reverse',
+                  height: 36,
+                  right: (theme: Theme) => theme.spacing(1),
+                  '& .MuiIconButton-root': { p: 1 }
+                }
               }}
             >
               {menu && <Box data-card-menu="">{menu}</Box>}

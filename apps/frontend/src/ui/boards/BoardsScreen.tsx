@@ -178,6 +178,7 @@ export function BoardItem({
 
 function BoardMembers({ board }: { board: BoardSummary }): ReactElement | null {
   const { t } = useI18n()
+  const narrow = useNarrowScreen()
   if (board.memberCount === 0) return null
   const label = t('members.count', { smart_count: board.memberCount })
   return (
@@ -186,7 +187,7 @@ function BoardMembers({ board }: { board: BoardSummary }): ReactElement | null {
         <PeopleAvatars
           members={board.members}
           total={board.memberCount}
-          size={20}
+          size={narrow ? 28 : 20}
           named={false}
         />
       </div>
