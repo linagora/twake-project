@@ -59,7 +59,7 @@ export function GanttRow({
           alignItems: 'center',
           gap: 1,
           px: 1.5,
-          pl: grip ? 0.25 : 1.5,
+          pl: { xs: 2, sm: grip ? 0.25 : 1.5 },
           minWidth: 0
         }}
       >
@@ -141,7 +141,7 @@ export function GanttGrip({
       className="GanttRow-grip"
       aria-label={label}
       title={label}
-      sx={{
+      sx={theme => ({
         flexShrink: 0,
         display: 'flex',
         alignItems: 'center',
@@ -155,8 +155,10 @@ export function GanttGrip({
         opacity: 0,
         transition: 'opacity 120ms',
         '&:focus-visible': { outline: 2, outlineColor: 'primary.main' },
-        '@media (hover: none)': { opacity: 1 }
-      }}
+        '@media (hover: none)': { opacity: 1 },
+        // A phone's timeline lists its tasks bare, as its design.
+        [theme.breakpoints.down('sm')]: { display: 'none' }
+      })}
     >
       <svg
         viewBox="0 0 8 14"

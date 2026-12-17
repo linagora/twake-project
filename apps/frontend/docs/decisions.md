@@ -1039,3 +1039,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone list mockups, light and dark, draw it so.
 - Scope: `ds/ListSection`, `ds/ListView` `ListRow`, `ds/PhoneShell` `usePhoneScreen`, `TaskListRow`.
+
+## 2026-12-17, [UI] A phone's calendar runs its day and tray from edge to edge
+
+- Decision: on a phone, the calendar's picked day and its "No date" tray run from one edge of the screen to the other, with one line between each part and no gap. The day's title sits 14 px under its line, and a line runs over its first task. The tray's row is 44 px high, its name 15 px, and its count is written bare in grey. The previous, today and next buttons are 36 px high. Wider screens keep their layout.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone calendar mockups, light and dark, draw it so.
+- Scope: `ds/Calendar` `CalendarToolbar` `CalendarBody` `CalendarTray` `DayAgenda`.
+
+## 2026-12-17, [UI] A phone's timeline lists its tasks bare
+
+- Decision: on a phone, the timeline shows no drag grip before a task and no add button in a section's title; its tasks sit 16 px in. A task is added from the floating button; the timeline's rows are reordered from a wider screen. Wider screens keep the grips and the add buttons.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone timeline mockups, light and dark, draw neither, and the add button cut the section's name short.
+- Scope: `ds/GanttRow` `GanttRow` `GanttGrip`, `ds/Gantt` `GanttSection`.
