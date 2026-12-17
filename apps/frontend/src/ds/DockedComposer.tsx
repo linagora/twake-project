@@ -5,6 +5,7 @@ import {
   useMediaQuery,
   useTheme
 } from '@linagora/twake-mui'
+import { Right } from '@linagora/twake-icons'
 import { useEffect, useState, type ReactElement, type ReactNode } from 'react'
 
 import { EditIcon } from '@/ds/EditIcon'
@@ -86,20 +87,49 @@ export function DockedComposer({
             </IconButton>
             <ButtonBase
               onClick={onOpen}
-              sx={{
+              sx={theme => ({
                 flex: 1,
                 minWidth: 0,
                 height: 44,
-                px: 2,
-                justifyContent: 'flex-start',
+                alignItems: 'stretch',
+                overflow: 'hidden',
                 borderRadius: 100,
-                border: 1,
-                borderColor: 'divider',
+                border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.28)}`,
                 color: 'text.secondary',
                 typography: 'body2'
-              }}
+              })}
             >
-              {placeholder}
+              <Box
+                component="span"
+                sx={{
+                  flex: 1,
+                  minWidth: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  pl: 2,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                {placeholder}
+              </Box>
+              {/* The send button the open editor offers, shown resting, as
+                  the design. */}
+              <Box
+                component="span"
+                aria-hidden
+                sx={theme => ({
+                  width: 52,
+                  flex: 'none',
+                  display: 'grid',
+                  placeItems: 'center',
+                  borderLeft: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.28)}`,
+                  bgcolor: 'action.hover'
+                })}
+              >
+                <Icon icon={Right} size={12} />
+              </Box>
             </ButtonBase>
           </Box>
         )}
