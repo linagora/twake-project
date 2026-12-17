@@ -48,7 +48,7 @@ import { DiscardDialog } from '@/ds/DiscardDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
-import { useNarrowScreen } from '@/ds/PhoneShell'
+import { useNarrowScreen, usePhoneScreen } from '@/ds/PhoneShell'
 import { EditorActions, EditorPopover } from '@/ds/Pickers'
 import { RichTextEditor } from '@/ds/RichText'
 import { Inline, PlainTitleInput, Properties, Property } from '@/ds/SidePanel'
@@ -248,6 +248,7 @@ export function NewTaskDialog({
 }): ReactElement {
   const { t, lang } = useI18n()
   const narrow = useNarrowScreen()
+  const phone = usePhoneScreen()
   const { user } = useSession()
   const navigate = useNavigate()
   const titleId = useId()
@@ -542,9 +543,9 @@ export function NewTaskDialog({
       )}
     </>
   )
-  // A phone gives the whole screen to the form, as the design: the title in
-  // the toolbar, the board and section as the first fields.
-  const full = request !== undefined || narrow
+  // A narrow screen titles the form and puts the board and section first, as
+  // the design; a tablet gives it the whole screen, a phone a sheet.
+  const full = request !== undefined || (narrow && !phone)
 
   return (
     <Dialog

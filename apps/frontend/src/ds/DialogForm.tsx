@@ -35,9 +35,11 @@ export function DialogToolbar({
           flex: 'none',
           alignItems: 'center',
           flexWrap: 'wrap',
-          pl: { xs: 2, md: 3 },
+          // A phone's sheet keeps the 24 px gutters of the content, under
+          // its grab handle.
+          pl: { xs: 3, sm: 2, md: 3 },
           pr: 2,
-          pt: 2,
+          pt: { xs: 1, sm: 2 },
           pb: 1.75
         }}
       >
@@ -129,7 +131,7 @@ export function DialogBody({
 
 /** A divider across the whole width of a `DialogBody`, past its padding. */
 export function BodyDivider(): ReactElement {
-  return <Divider sx={{ mx: { xs: -2, md: -3 } }} />
+  return <Divider sx={{ mx: { xs: -3, sm: -2, md: -3 } }} />
 }
 
 /**

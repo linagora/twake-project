@@ -147,4 +147,23 @@ describe('theme', () => {
       fontWeight: '600'
     })
   })
+
+  it('docks a dialog to the bottom of a phone as a sheet with a grab handle', async () => {
+    renderWithProviders(
+      <Dialog open size="medium">
+        <p>Body</p>
+      </Dialog>
+    )
+    await screen.findByRole('dialog')
+
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    const phone = /@media \(max-width:\s*599\.95px\)\{(.*?)\}\}/s
+      .exec(styles)
+      ?.at(1)
+    expect(phone).toMatch(/\.MuiDialog-container\{[^}]*;align-items:flex-end;/)
+    expect(phone).toMatch(/border-radius:16px 16px 0 0/)
+    expect(phone).toMatch(/::before\{content:"";display:block;/)
+  })
 })
