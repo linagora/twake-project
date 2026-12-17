@@ -775,12 +775,16 @@ export function LabelChip({
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
-        // A removable one sits in a field row, a size up, as on the designs.
+        // A removable one sits in a field row, a size up past a phone, as on
+        // the designs.
         ...(remove && {
           ...FIELD_PILL,
+          height: { xs: 24, sm: FIELD_PILL.height },
+          gap: { xs: '2px', sm: FIELD_PILL.gap },
+          fontSize: { xs: 12, sm: FIELD_PILL.fontSize },
           pl: '10px',
-          pr: '6px',
-          fontWeight: 400
+          pr: { xs: '4px', sm: '6px' },
+          fontWeight: { xs: 500, sm: 400 }
         })
       })}
     >
@@ -791,7 +795,7 @@ export function LabelChip({
       >
         <Highlight text={name} query={highlight} />
       </Box>
-      {remove && <ChipRemove {...remove} size={16} />}
+      {remove && <ChipRemove {...remove} phone={{ size: 18, cross: 7 }} />}
     </Box>
   )
 }
@@ -856,13 +860,14 @@ export function Checklist({
         listStyle: 'none',
         m: 0,
         p: 0,
-        // A row is 32 px, its box on the section's edge, as the designs.
+        // A row is 32 px, 44 on a phone, its box on the section's edge, as
+        // the designs.
         '& > li': {
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
-          columnGap: '10px',
-          minHeight: 32
+          columnGap: { xs: '12px', sm: '10px' },
+          minHeight: { xs: 44, sm: 32 }
         },
         '& > li > .MuiCheckbox-root': { p: 0 },
         // A zero basis, or a long title wraps below its box.
@@ -934,8 +939,11 @@ function ChipRemove({
   label,
   onClick,
   disabled = false,
-  size
-}: ChipRemoval & { size: number }): ReactElement {
+  phone
+}: ChipRemoval & {
+  /** The button and its cross on a phone, smaller ones past it. */
+  phone: { size: number; cross: number }
+}): ReactElement {
   return (
     <ButtonBase
       aria-label={label}
@@ -943,13 +951,17 @@ function ChipRemove({
       disabled={disabled}
       onClick={onClick}
       sx={{
-        width: size,
-        height: size,
+        width: { xs: phone.size, sm: 16 },
+        height: { xs: phone.size, sm: 16 },
         flex: 'none',
         borderRadius: '50%',
         color: 'inherit',
         opacity: 0.75,
-        '&:hover, &:focus-visible': { opacity: 1, bgcolor: 'action.selected' }
+        '&:hover, &:focus-visible': { opacity: 1, bgcolor: 'action.selected' },
+        '& svg': {
+          width: { xs: phone.cross, sm: 12 },
+          height: { xs: phone.cross, sm: 12 }
+        }
       }}
     >
       <Icon icon={Cross} size={12} />
@@ -971,6 +983,11 @@ export function PersonChip({
       component="span"
       sx={{
         ...FIELD_PILL,
+        // A phone's is 32 px, its avatar 28, as its design.
+        height: { xs: 32, sm: FIELD_PILL.height },
+        borderRadius: { xs: '16px', sm: FIELD_PILL.borderRadius },
+        gap: { xs: '6px', sm: FIELD_PILL.gap },
+        fontSize: { xs: 14, sm: FIELD_PILL.fontSize },
         display: 'inline-flex',
         alignItems: 'center',
         maxWidth: '100%',
@@ -978,7 +995,11 @@ export function PersonChip({
         pr: remove ? '6px' : '10px',
         bgcolor: 'action.hover',
         whiteSpace: 'nowrap',
-        '& > .MuiAvatar-root': { width: 22, height: 22, fontSize: 9 }
+        '& > .MuiAvatar-root': {
+          width: { xs: 28, sm: 22 },
+          height: { xs: 28, sm: 22 },
+          fontSize: { xs: 12, sm: 9 }
+        }
       }}
     >
       {avatar}
@@ -990,7 +1011,7 @@ export function PersonChip({
           {name}
         </Box>
       </Tooltip>
-      {remove && <ChipRemove {...remove} size={16} />}
+      {remove && <ChipRemove {...remove} phone={{ size: 20, cross: 8 }} />}
     </Box>
   )
 }

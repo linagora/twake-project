@@ -268,7 +268,7 @@ function Panel({
         <Box
           sx={{
             ...CRUMB_BAR,
-            minHeight: 56,
+            minHeight: { xs: 52, sm: 56 },
             px: 1.5,
             borderBottom: 1,
             borderColor: 'divider',
@@ -330,7 +330,9 @@ function Panel({
               sx={{
                 ...gutter,
                 ...column,
-                pt: 2,
+                // A phone's title sits close to its header and its
+                // properties, as its design.
+                pt: { xs: 1, sm: 2 },
                 [WIDE]: { ...centred, pt: 5 }
               }}
             >
@@ -341,7 +343,8 @@ function Panel({
               sx={{
                 ...gutter,
                 ...column,
-                py: 2,
+                pt: { xs: 0, sm: 2 },
+                pb: { xs: 1, sm: 2 },
                 // As thin and light as the header's line: widths only, since
                 // a `border` shorthand in a query resets the colour.
                 borderStyle: 'solid',
@@ -630,7 +633,8 @@ export function ProgressLine({
       role="img"
       aria-label={label}
       sx={theme => ({
-        display: 'block',
+        // A phone counts the items in the section's title alone, as its design.
+        display: { xs: 'none', sm: 'block' },
         height: 4,
         mb: 0.75,
         borderRadius: 100,
@@ -648,6 +652,9 @@ export const TitleInput = styled(InputBase)(({ theme }) => ({
   width: '100%',
   borderRadius: theme.shape.borderRadius,
   '& textarea, & input': { ...TITLE_FONT, padding: theme.spacing(0.5, 1) },
+  [theme.breakpoints.down('sm')]: {
+    '& textarea, & input': { lineHeight: '26px' }
+  },
   marginLeft: theme.spacing(-1),
   '&:hover': { backgroundColor: theme.vars.palette.action.hover },
   '&.Mui-focused': {

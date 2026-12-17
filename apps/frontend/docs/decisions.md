@@ -1060,3 +1060,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone progress mockups, light and dark, draw it so.
 - Scope: `ds/Progress` `ProgressGrid` `StatTiles` `ShareBar` `ShareBars` `WeekBars`, `ds/LoadList`, `ProgressLayout`.
+
+## 2026-12-17, [UI] A phone's task sits its title close and sizes its chips as its design
+
+- Decision: on a phone, a task's header bar is 52 px high, its title 12 px under it with 26 px lines, and its properties start right under the title. An assignee is a 32 px pill with a 28 px avatar, its name 14 px and its cross 8 px; a removable label is a 24 px pill, 12 px medium, with a 7 px cross. A sub-task row is 44 px, its box 12 px from its title, and the sub-tasks show no progress line: the count in their title says it. Wider screens keep their layout.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone task mockups, light and dark, draw it so.
+- Scope: `ds/SidePanel` `SidePanel` `TitleInput` `ProgressLine`, `ds/Columns` `Checklist` `LabelChip` `PersonChip`.

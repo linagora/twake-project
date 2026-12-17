@@ -8,6 +8,7 @@ import {
   Card,
   CardTitle,
   Column,
+  LabelChip,
   labelTone,
   MetaChip
 } from '@/ds/Columns'
@@ -171,5 +172,33 @@ describe('a date chip on a phone', () => {
     const rule = phoneRuleOf(await screen.findByLabelText('Due Dec 24'))
     expect(rule).toContain('font-size:13px')
     expect(rule).toContain('background-color:transparent')
+  })
+})
+
+// A responsive value's smallest step is emitted from a zero width up.
+function xsRuleOf(element: HTMLElement): string {
+  const classes = [...element.classList]
+  return [...document.querySelectorAll('style')]
+    .map(style => style.textContent)
+    .filter(text => text.startsWith('@media (min-width:0px)'))
+    .filter(text => classes.some(name => text.includes(`.${name}`)))
+    .join('')
+}
+
+describe('a removable label on a phone', () => {
+  it('is 24 px with a 7 px cross, as the phone task design', async () => {
+    renderWithProviders(
+      <LabelChip
+        name="Marketing"
+        color={null}
+        remove={{ label: 'Remove Marketing', onClick: () => undefined }}
+      />
+    )
+
+    const remove = await screen.findByRole('button', {
+      name: 'Remove Marketing'
+    })
+    expect(xsRuleOf(remove)).toContain('width:7px')
+    expect(xsRuleOf(remove.parentElement ?? remove)).toContain('height:24px')
   })
 })
