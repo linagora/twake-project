@@ -95,11 +95,9 @@ export function EmptyState({
         '& .Empty-icon': {
           display: 'flex',
           height: badge,
-          mb: compact ? 1 : 2
+          mb: illustrated === true ? 4 : compact ? 1 : 2
         },
-        // The large tile of a page that is only this state, as its design.
         ...(illustrated === true && {
-          '& .Empty-icon': { display: 'flex', height: badge, mb: 4 },
           '& .MuiButton-root': { height: 44, px: '18px' }
         })
       }}
