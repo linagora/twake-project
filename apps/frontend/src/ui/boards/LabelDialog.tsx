@@ -6,7 +6,6 @@ import {
   DialogContent,
   Divider,
   InputAdornment,
-  Stack,
   TextField,
   Typography
 } from '@linagora/twake-mui'
@@ -16,6 +15,7 @@ import { ApiError } from '@/application/boards'
 import { ColorField, leastUsedColor, swatchName } from '@/ds/ColorPicker'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { dialogWidth } from '@/ds/dialogWidth'
+import { FieldRow } from '@/ds/LabeledField'
 import { DialogHeader } from '@/ds/DialogHeader'
 import { Icon } from '@/ds/Icon'
 import { labelName, type Label } from '@/domain/board'
@@ -99,7 +99,7 @@ export function LabelDialog({
           close={{ label: t('labelDialog.close'), onClick: onClose }}
         />
         <DialogContent className="u-pb-1-half">
-          <Stack direction="row" spacing={2} className="u-flex-items-start">
+          <FieldRow>
             <TextField
               label={t('labelDialog.editName')}
               placeholder={t('labelDialog.name')}
@@ -142,7 +142,7 @@ export function LabelDialog({
               value={color}
               onChange={setColor}
             />
-          </Stack>
+          </FieldRow>
           {save.isError && !taken && (
             <Typography role="alert" color="error" className="u-mt-1">
               {t(label ? 'labelDialog.editFailed' : 'board.labelFailed')}

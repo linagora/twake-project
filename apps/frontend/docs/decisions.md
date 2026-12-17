@@ -822,3 +822,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the dialog mockups draw them at these widths.
 - Scope: `ds/dialogWidth` and the dialogs it sizes.
+
+## 2026-12-17, [UI] A label's name and colour fields are 48 px high
+
+- Decision: the label dialog's name field, a custom field's options and every colour button are 48 px high, the button 56 px wide.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the label and custom field mockups draw them so, within Swann's 44 to 48 px rule for inputs.
+- Scope: `ds/LabeledField`, `ds/ColorPicker`, `ui/boards/LabelDialog`, `ui/boards/CustomFieldDialog`.

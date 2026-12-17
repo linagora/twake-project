@@ -76,3 +76,35 @@ export const hintId = (id: string): string => `${id}-hint`
 export const DIALOG_FIELD = {
   '& .MuiOutlinedInput-input:not(textarea)': { py: '10.5px' }
 } as const
+
+// One-line fields 48 px high, level with a colour button, as a label's and a
+// custom field's on the designs.
+const TALL_FIELD = {
+  '&& .MuiOutlinedInput-input:not(textarea)': { py: '12.5px' }
+} as const
+
+/** Fields side by side, their labels on their borders, 48 px high. */
+export function FieldRow({ children }: { children: ReactNode }): ReactElement {
+  return (
+    <Stack
+      direction="row"
+      spacing={2}
+      sx={{ alignItems: 'flex-start', ...TALL_FIELD }}
+    >
+      {children}
+    </Stack>
+  )
+}
+
+/** Rows of fields, one under the other, each 48 px high. */
+export function TallFields({
+  children
+}: {
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Stack spacing={1} sx={{ mt: 0.5, ...TALL_FIELD }}>
+      {children}
+    </Stack>
+  )
+}

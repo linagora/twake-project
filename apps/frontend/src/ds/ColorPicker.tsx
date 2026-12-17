@@ -103,7 +103,7 @@ export function ColorField({
         sx={{
           flex: 'none',
           width: 56,
-          height: 56,
+          height: 48,
           border: 1,
           borderColor: 'divider',
           borderRadius: 1,
