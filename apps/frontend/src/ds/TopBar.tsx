@@ -19,7 +19,13 @@ export function TopBar({ children }: { children: ReactNode }): ReactElement {
         flex: '0 0 auto',
         height: { xs: PHONE_BAR_HEIGHT, lg: TOP_BAR_HEIGHT },
         px: { xs: 1, lg: 3 },
-        bgcolor: { xs: 'background.paper', lg: 'background.default' }
+        bgcolor: { xs: 'background.paper', lg: 'background.default' },
+        // The phone design's account is 32 px, twake-mui's small avatar 24.
+        '& > .MuiIconButton-root:last-child .MuiAvatar-root': {
+          width: { xs: 32, lg: 24 },
+          height: { xs: 32, lg: 24 },
+          fontSize: { xs: 12, lg: 11 }
+        }
       }}
     >
       {children}
