@@ -386,9 +386,11 @@ describe('archive and trash', () => {
     fireEvent.click(
       (await boardMenu()).getByRole('menuitem', { name: 'Archive board' })
     )
-    const dialog = within(
-      await screen.findByRole('dialog', { name: 'Archive “Design”?' })
-    )
+    const archiving = await screen.findByRole('dialog', {
+      name: 'Archive “Design”?'
+    })
+    expect(archiving).toHaveStyle({ width: '440px' })
+    const dialog = within(archiving)
     expect(
       dialog.getByText(
         'It becomes read only for everyone on it. You can unarchive it at any time from Archives.'

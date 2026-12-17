@@ -9,6 +9,7 @@ import {
 } from '@linagora/twake-mui'
 import { useId, type ReactElement } from 'react'
 
+import { SMALL_DIALOG } from '@/ds/ConfirmDialog'
 import { Toast } from '@/ds/Toast'
 import type { Board } from '@/domain/board'
 import { focusOnMount } from '@/ui/focusOnMount'
@@ -27,7 +28,13 @@ export function ArchiveBoardDialog({
   const { t } = useI18n()
   const titleId = useId()
   return (
-    <Dialog open onClose={onCancel} aria-labelledby={titleId} size="small">
+    <Dialog
+      open
+      onClose={onCancel}
+      aria-labelledby={titleId}
+      size="small"
+      slotProps={SMALL_DIALOG}
+    >
       <DialogTitle id={titleId}>
         {t('archive.confirmBoardTitle', { name })}
       </DialogTitle>

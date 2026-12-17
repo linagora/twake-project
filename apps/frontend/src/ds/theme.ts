@@ -1,3 +1,4 @@
+import { theme as twakeTheme } from '@linagora/twake-mui'
 import type { ThemeOptions } from '@mui/material/styles'
 
 const noFocusRipple = { defaultProps: { disableFocusRipple: true } }
@@ -91,6 +92,44 @@ const typography: ThemeOptions['typography'] = {
   caption: { fontWeight: 400 }
 }
 
+// A `root` override replaces the whole of twake-mui's (a field's hover, focus
+// and error borders), so twake-mui's is called and extended.
+const extendRoot =
+  (twakeRoot: unknown, extra: object) =>
+  (props: object): object => ({
+    ...(typeof twakeRoot === 'function'
+      ? (twakeRoot as (props: object) => object)(props)
+      : (twakeRoot as object | undefined)),
+    ...extra
+  })
+
+// The designs round every outlined field 8 px; twake-mui rounds them 4 px.
+const roundFields: NonNullable<ThemeOptions['components']>['MuiOutlinedInput'] =
+  {
+    styleOverrides: {
+      root: extendRoot(
+        twakeTheme.components?.MuiOutlinedInput?.styleOverrides?.root,
+        { borderRadius: 8 }
+      )
+    }
+  }
+
+// twake-mui rounds an autocomplete's field from the autocomplete, over the
+// field's own radius.
+const roundAutocompletes: NonNullable<
+  ThemeOptions['components']
+>['MuiAutocomplete'] = {
+  styleOverrides: {
+    root: extendRoot(
+      twakeTheme.components?.MuiAutocomplete?.styleOverrides?.root,
+      {
+        '&& .MuiOutlinedInput-root, && .MuiOutlinedInput-root fieldset.MuiOutlinedInput-notchedOutline':
+          { borderRadius: 8 }
+      }
+    )
+  }
+}
+
 const components: ThemeOptions['components'] = {
   MuiCssBaseline: { styleOverrides: baseline },
   MuiButtonBase: ringOnButtons,
@@ -98,7 +137,9 @@ const components: ThemeOptions['components'] = {
   MuiIconButton: noFocusRipple,
   MuiToggleButton: noFocusRipple,
   MuiCheckbox: noFocusRipple,
-  MuiSelect: secondaryChevron
+  MuiSelect: secondaryChevron,
+  MuiOutlinedInput: roundFields,
+  MuiAutocomplete: roundAutocompletes
 }
 
 // One focus ring for every control in place of MUI's faint focus ripple, and

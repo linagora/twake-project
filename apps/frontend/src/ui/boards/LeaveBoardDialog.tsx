@@ -11,7 +11,7 @@ import { useEffect, useId, useState, type ReactElement } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import { ApiError } from '@/application/boards'
-import { ConfirmDialog } from '@/ds/ConfirmDialog'
+import { ConfirmDialog, SMALL_DIALOG } from '@/ds/ConfirmDialog'
 import { Toast } from '@/ds/Toast'
 import { isAdmin, isLastAdmin, type Board, type Person } from '@/domain/board'
 import { focusOnMount } from '@/ui/focusOnMount'
@@ -101,7 +101,13 @@ function LastAdminDialog({
   const { t } = useI18n()
   const titleId = useId()
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="small">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="small"
+      slotProps={SMALL_DIALOG}
+    >
       <DialogTitle id={titleId}>{t('leave.cannotTitle', { name })}</DialogTitle>
       <DialogContent>
         <Typography>{t('sharing.lastAdmin')}</Typography>

@@ -194,7 +194,7 @@ export function NewBoardDialog({
         <DialogContent className="u-pb-1-half">
           <FormRows>
             {!copying && (
-              <Typography variant="body1" color="textSecondary">
+              <Typography variant="body2" color="textSecondary">
                 {t('newBoard.intro')}
               </Typography>
             )}
