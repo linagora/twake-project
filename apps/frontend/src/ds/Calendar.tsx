@@ -308,9 +308,18 @@ function DayNumber({
   )
 }
 
-const dayTone = (outside: boolean) => ({
+// Dark, a day outside the month is lighter than the others, as its design.
+// Not under a drag, whose tint its dark rule would outweigh.
+const dayTone = (theme: Theme, outside: boolean, highlighted: boolean) => ({
   bgcolor: outside ? 'background.default' : 'background.paper',
-  color: outside ? 'text.disabled' : 'text.secondary'
+  color: outside ? 'text.disabled' : 'text.secondary',
+  ...(outside &&
+    !highlighted &&
+    theme.applyStyles('dark', {
+      bgcolor: 'background.paper',
+      backgroundImage:
+        'linear-gradient(rgba(255,255,255,.072), rgba(255,255,255,.072))'
+    }))
 })
 
 // Laid over the day's own background: the grid's lines show through a
@@ -361,7 +370,7 @@ export function DayCell({
         })
       }
       sx={theme => ({
-        ...dayTone(outside),
+        ...dayTone(theme, outside, highlighted),
         minHeight: weekday ? { xs: '3.5rem', md: '24rem' } : '7rem',
         minWidth: 0,
         p: weekday ? 1 : 0.5,
@@ -553,6 +562,9 @@ export function CalendarChip({
         px: 0.75,
         borderRadius: '4px',
         ...toned(theme, tone, high),
+        // An open task reads in the text colour, its box alone in the tone.
+        ...(tone === 'info' &&
+          !high && { '& .CalendarChip-title': { color: 'text.primary' } }),
         textDecoration: done ? 'line-through' : 'none',
         typography: 'caption',
         fontSize: 12,

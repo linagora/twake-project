@@ -363,7 +363,11 @@ export function ListRow({
             <Typography
               variant="body2"
               color="textSecondary"
-              sx={{ display: 'none', [COLUMNS]: { display: 'block' } }}
+              sx={{
+                display: 'none',
+                fontSize: 13,
+                [COLUMNS]: { display: 'block' }
+              }}
             >
               {nobody}
             </Typography>
