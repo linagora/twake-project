@@ -982,8 +982,6 @@ export function PersonChip({
     <Box
       component="span"
       sx={{
-        ...FIELD_PILL,
-        // A phone's is 32 px, its avatar 28, as its design.
         height: { xs: 32, sm: FIELD_PILL.height },
         borderRadius: { xs: '16px', sm: FIELD_PILL.borderRadius },
         gap: { xs: '6px', sm: FIELD_PILL.gap },
