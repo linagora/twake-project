@@ -808,3 +808,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the desktop and phone board progress mockups draw them so.
 - Scope: `ds/Progress`.
+
+## 2026-12-17, [UI] The day under a narrow month lists its tasks as rows
+
+- Decision: under a narrow calendar month, the picked day's tasks are list rows, with their key, chips and people, rather than chips. They are not dragged onto another day from there; the task's date field, or a drag in the week view, moves them.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone board calendar mockup lists the day so.
+- Scope: `ds/Calendar`, `ui/boards/Layouts`, `ui/boards/BoardCalendar`.

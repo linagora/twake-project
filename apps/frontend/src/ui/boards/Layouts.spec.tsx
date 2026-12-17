@@ -551,6 +551,8 @@ describe('board layouts', () => {
 
     expect(await screen.findByText('Today · 1 task')).toBeVisible()
     expect(screen.getByText('Mon')).toBeVisible()
+    const row = screen.getByText('Logo').closest('li')
+    expect(row && within(row).getByText('DES-1')).toBeVisible()
   })
 
   describe('rescheduling from the keyboard', () => {

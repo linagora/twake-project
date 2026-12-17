@@ -16,6 +16,7 @@ import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 import { toned, type Tone } from '@/ds/Columns'
 import { useContrast } from '@/ds/contrast'
 import { Icon } from '@/ds/Icon'
+import { ListView } from '@/ds/ListView'
 
 /** Creating an item in a day or a tray: what its button says, and does */
 export interface CalendarAdd {
@@ -730,6 +731,7 @@ export function DayAgenda({
   note,
   empty,
   add,
+  rows = false,
   children
 }: {
   label: string
@@ -737,6 +739,8 @@ export function DayAgenda({
   note: string
   empty: string
   add?: CalendarAdd | undefined
+  /** The day's tasks as list rows, its children each one, not chips. */
+  rows?: boolean
   children: ReactNode[]
 }): ReactElement {
   return (
@@ -754,7 +758,13 @@ export function DayAgenda({
         </Typography>
         {add && <AddButton add={add} />}
       </Box>
-      {children.length > 0 ? (
+      {children.length > 0 && rows ? (
+        <ListView>
+          <Box component="ul" aria-label={label} sx={{ m: 0, p: 0 }}>
+            {children}
+          </Box>
+        </ListView>
+      ) : children.length > 0 ? (
         <ChipList roomy>{children}</ChipList>
       ) : (
         <Typography variant="body2" color="textSecondary">
