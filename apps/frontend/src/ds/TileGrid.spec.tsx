@@ -2,7 +2,8 @@ import { Button } from '@linagora/twake-mui'
 import { screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { BoardCard, CardGrid, CreateCard } from '@/ds/TileGrid'
+import { CreateCard } from '@/ds/CreateCard'
+import { BoardCard, CardGrid } from '@/ds/TileGrid'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('CreateCard', () => {

@@ -14,7 +14,8 @@ import { BoardIcon } from '@/ds/BoardIcon'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
-import { BoardCard, CardGrid, CreateCard } from '@/ds/TileGrid'
+import { CreateCard } from '@/ds/CreateCard'
+import { BoardCard, CardGrid } from '@/ds/TileGrid'
 import { Toast } from '@/ds/Toast'
 import {
   isArchivable,
@@ -33,6 +34,7 @@ import {
   StarFocusContext,
   useStarFocus
 } from '@/ui/boards/FavoriteButton'
+import { useBoardCounts } from '@/ui/boards/boardCounts'
 import { BoardMembers } from '@/ui/boards/BoardMembers'
 import { NewBoardDialog } from '@/ui/boards/NewBoardDialog'
 import { useAgenda } from '@/ui/queries/agenda'
@@ -104,14 +106,7 @@ export function BoardItem({
   const { t } = useI18n()
   const name = useBoardName()(board)
   const subtitle = useBoardSubtitle(board)
-  const meta =
-    fresh && board.sharedBy
-      ? t('boards.sharedBy', {
-          name: board.sharedBy.name ?? board.sharedBy.email
-        })
-      : board.openTasks === 0
-        ? t('boards.noOpenTasks')
-        : t('boards.openTasks', { smart_count: board.openTasks })
+  const counts = useBoardCounts(board, fresh)
   return (
     <BoardCard
       heading={heading}
@@ -144,23 +139,8 @@ export function BoardItem({
           />
         )
       }
-      late={
-        board.lateTasks > 0 && !board.archived
-          ? t('boards.lateTasks', { smart_count: board.lateTasks })
-          : undefined
-      }
-      meta={meta}
-      forYou={
-        board.myOpenTasks > 0 && !board.archived
-          ? t('boards.forYou', { smart_count: board.myOpenTasks })
-          : undefined
-      }
+      {...counts}
       members={<BoardMembers board={board} />}
-      done={
-        board.totalTasks > 0
-          ? Math.round((100 * board.doneTasks) / board.totalTasks)
-          : 0
-      }
       footerAction={
         onUnarchive && (
           <Button
