@@ -1,7 +1,7 @@
 import { embedRoute, type TwakeSpaceConnection } from '@linagora/twake-embed'
 import { Compass } from '@linagora/twake-icons'
 import { Link, Typography } from '@linagora/twake-mui'
-import { useEffect, type ReactElement } from 'react'
+import { useEffect, useId, type ReactElement } from 'react'
 import {
   Navigate,
   Outlet,
@@ -11,10 +11,15 @@ import {
   useParams
 } from 'react-router'
 
-import { isEditable } from '@/domain/board'
+import { isEditable, type BoardSummary } from '@/domain/board'
 import { EmbedFrame } from '@/ds/AppFrame'
+import { BoardIcon } from '@/ds/BoardIcon'
+import { CountHeading } from '@/ds/CountHeading'
 import { EmptyState } from '@/ds/EmptyState'
-import { TileGrid, Tile } from '@/ds/Tiles'
+import { BoardCard, CardGrid } from '@/ds/TileGrid'
+import { useBoardBackground } from '@/ui/boards/Backgrounds'
+import { useBoardCounts } from '@/ui/boards/boardCounts'
+import { BoardMembers } from '@/ui/boards/BoardMembers'
 import { BoardScreen } from '@/ui/boards/BoardScreen'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { useBoards, useProjects } from '@/ui/queries/boards'
@@ -93,7 +98,7 @@ export function EmbedNewTask(): ReactElement | null {
 
 export function EmbedProjectScreen(): ReactElement {
   const { t } = useI18n()
-  const boardName = useBoardName()
+  const headingId = useId()
   const { projectId = '' } = useParams()
   const projects = useProjects()
   const { boards, shown } = useProjectBoards(projectId)
@@ -118,21 +123,49 @@ export function EmbedProjectScreen(): ReactElement {
         <Typography>{t('boards.empty')}</Typography>
       )}
       {shown.length > 0 && (
-        <TileGrid label={t('boards.allBoards')}>
-          {shown.map(board => (
-            <Tile key={board.id}>
-              <Link
-                component={RouterLink}
-                to={`boards/${board.id}`}
-                underline="none"
-                color="textPrimary"
-              >
-                {boardName(board)}
-              </Link>
-            </Tile>
-          ))}
-        </TileGrid>
+        <section aria-labelledby={headingId}>
+          <CountHeading
+            id={headingId}
+            title={t('boards.allBoards')}
+            count={shown.length}
+          />
+          <CardGrid label={t('boards.allBoards')}>
+            {shown.map(board => (
+              <EmbedBoardCard key={board.id} board={board} />
+            ))}
+          </CardGrid>
+        </section>
       )}
     </main>
+  )
+}
+
+function EmbedBoardCard({ board }: { board: BoardSummary }): ReactElement {
+  const name = useBoardName()(board)
+  const { meta, forYou, late } = useBoardCounts(board)
+  return (
+    <BoardCard
+      heading="h2"
+      icon={
+        <BoardIcon
+          name={name}
+          icon={board.icon}
+          cover={useBoardBackground(board)}
+        />
+      }
+      label={name}
+      title={
+        <Link component={RouterLink} to={`boards/${board.id}`} underline="none">
+          {name}
+        </Link>
+      }
+      subtitle={null}
+      chevron
+      meta={meta}
+      forYou={forYou}
+      late={late}
+      members={<BoardMembers board={board} />}
+      starred={false}
+    />
   )
 }

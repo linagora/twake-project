@@ -20,11 +20,11 @@ import { useI18n } from '@/ui/i18n/useI18n'
 type TitledBoard = Board | BoardSummary
 
 /**
- * Whether the board header takes a phone's layout. An embed keeps its own, as
- * does a board without a breadcrumb.
+ * Whether the board header takes a phone's layout: one with a breadcrumb, or
+ * in an embed, which goes back through its host.
  */
 export function usePhoneBoardLayout(back: boolean, embed: boolean): boolean {
-  return useMediaQuery(useTheme().breakpoints.down('sm')) && back && !embed
+  return useMediaQuery(useTheme().breakpoints.down('sm')) && (back || embed)
 }
 
 export function PhoneBoardTitle({
@@ -35,12 +35,13 @@ export function PhoneBoardTitle({
 }: {
   /** Null while the board's name is not known yet. */
   board: TitledBoard | null
-  origin: Origin
+  /** None in an embed, whose host goes back. */
+  origin: Origin | undefined
   title: ReactNode
   renaming: boolean
 }): ReactElement {
   const { t } = useI18n()
-  const back = (
+  const back = origin && (
     <Tooltip title={origin.label}>
       <IconButton
         component={RouterLink}

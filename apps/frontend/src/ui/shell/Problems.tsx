@@ -58,6 +58,7 @@ export function CrashScreen(): ReactElement {
     <main className="u-p-2">
       <EmptyState
         heading
+        illustrated
         tone="error"
         icon={WarningCircle}
         title={t('problems.crash')}
