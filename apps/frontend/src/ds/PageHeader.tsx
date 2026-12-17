@@ -171,9 +171,13 @@ export function PhoneIconButton({
   )
 }
 
-export const PageTitle = styled(Typography)({
-  fontWeight: 500
-}) as typeof Typography
+export const PageTitle = styled(Typography)(({ theme }) => ({
+  fontWeight: 500,
+  // Every phone page design titles its page 28 px.
+  [theme.breakpoints.down('sm')]: {
+    '&.MuiTypography-h3': { fontSize: 28, lineHeight: '34px' }
+  }
+})) as typeof Typography
 
 // A short title keeps its actions beside it on a phone, where 16rem would
 // leave them no room.

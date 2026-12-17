@@ -1144,3 +1144,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Drawer mockup, light and dark, draws it so, and the designs ask for outline icons; twake-icons' Home is filled and grey.
 - Scope: `ds/PhoneShell` `MenuDrawer` `DrawerTitle`, `ds/AppFrame` `CountPill`, `ds/OutlineIcons` `HomeIcon`, `AppShell`, `HomeScreen`.
+
+## 2026-12-17, [UI] A phone titles its pages 28 px
+
+- Decision: on a phone, a page's title (Today, My tasks, Archives, Settings, Notifications, Bin, Boards) is 28 px on a 34 px line, medium; wider screens keep twake-mui's h3.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: every phone page mockup, light and dark, titles its page so.
+- Scope: `ds/PageHeader` `PageTitle`.
