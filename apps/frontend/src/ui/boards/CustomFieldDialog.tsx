@@ -16,6 +16,7 @@ import { useId, useState, type ReactElement } from 'react'
 import { ApiError, type OptionDraft } from '@/application/boards'
 import { ColorField, leastUsedColor, swatchName } from '@/ds/ColorPicker'
 import { DialogHeader } from '@/ds/DialogHeader'
+import { TallFields } from '@/ds/LabeledField'
 import { dialogWidth } from '@/ds/dialogWidth'
 import { Icon } from '@/ds/Icon'
 import { labelName } from '@/domain/board'
@@ -309,7 +310,7 @@ function OptionRows({
       <Typography id={headingId} variant="subtitle2" component="h3">
         {t('fields.options')}
       </Typography>
-      <Stack spacing={1} className="u-mt-half">
+      <TallFields>
         {rows.map((row, at) => {
           const shown = row.name || t('fields.optionNumber', { number: at + 1 })
           return (
@@ -389,7 +390,7 @@ function OptionRows({
             {t('fields.addOption')}
           </Button>
         </div>
-      </Stack>
+      </TallFields>
     </section>
   )
 }

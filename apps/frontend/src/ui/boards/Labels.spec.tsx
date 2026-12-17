@@ -172,7 +172,21 @@ describe('Labels', () => {
     const dialog = within(
       await screen.findByRole('dialog', { name: 'New label' })
     )
-    expect(dialog.getByRole('textbox', { name: 'Label name' })).toHaveValue('')
+    const name = dialog.getByRole('textbox', { name: 'Label name' })
+    expect(name).toHaveValue('')
+    // 48 px high, as the design's name field. jsdom weighs no specificity,
+    // so this looks for the rule rather than the computed padding.
+    const rules = [...document.styleSheets].flatMap(sheet => [
+      ...sheet.cssRules
+    ])
+    expect(
+      rules.some(
+        rule =>
+          rule instanceof CSSStyleRule &&
+          rule.style.paddingTop === '12.5px' &&
+          name.matches(rule.selectorText)
+      )
+    ).toBe(true)
     expect(dialog.getByRole('button', { name: 'Create' })).toBeDisabled()
   })
 
