@@ -1,6 +1,7 @@
 import {
   Autocomplete,
   Dialog,
+  DialogContent,
   MenuItem,
   TextField,
   Typography
@@ -146,6 +147,27 @@ describe('theme', () => {
       fontSize: '20px',
       fontWeight: '600'
     })
+  })
+
+  it('closes a full screen dialog from its start, under a line', async () => {
+    renderWithProviders(
+      <Dialog open fullScreen aria-labelledby="page">
+        <DialogHeader
+          id="page"
+          title="New template"
+          close={{ label: 'Close', onClick: () => undefined, back: true }}
+        />
+        <DialogContent>Text</DialogContent>
+      </Dialog>
+    )
+
+    await screen.findByText('Text')
+    const css = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(css).toMatch(
+      /\.MuiDialog-paperFullScreen>\.css-[\w-]+,\.MuiDialog-paperFullScreen>form>\.css-[\w-]+\{[^}]*;flex-direction:row-reverse;height:56px;[^}]*border-bottom:1px solid/
+    )
   })
 
   it('docks a dialog to the bottom of a phone, at the phone layout breakpoint, as a sheet with a grab handle', async () => {

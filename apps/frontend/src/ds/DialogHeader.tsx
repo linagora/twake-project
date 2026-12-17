@@ -1,8 +1,9 @@
-import { CrossMedium } from '@linagora/twake-icons'
+import { CrossMedium, Left } from '@linagora/twake-icons'
 import { Box, IconButton, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
 import { Icon } from '@/ds/Icon'
+import { usePhoneScreen } from '@/ds/PhoneShell'
 
 /** Title and close on one row, as in the dialogs of Twake Space. */
 export function DialogHeader({
@@ -12,8 +13,10 @@ export function DialogHeader({
 }: {
   id: string
   title: ReactNode
-  close: { label: string; onClick: () => void }
+  /** `back` draws it as a way back, where a full screen phone page goes back. */
+  close: { label: string; onClick: () => void; back?: boolean }
 }): ReactElement {
+  const phone = usePhoneScreen()
   return (
     <Box
       sx={{
@@ -23,7 +26,19 @@ export function DialogHeader({
         pl: 3,
         pr: 2,
         pt: 2,
-        pb: 1
+        pb: 1,
+        // A phone's full screen dialog closes from its start, as a page goes back.
+        '.MuiDialog-paperFullScreen > &, .MuiDialog-paperFullScreen > form > &':
+          {
+            flexDirection: 'row-reverse',
+            height: 56,
+            flex: 'none',
+            px: 1,
+            py: 0,
+            borderBottom: 1,
+            borderColor: 'divider',
+            '& > h2': { ml: 0.5 }
+          }
       }}
     >
       <Typography
@@ -43,7 +58,7 @@ export function DialogHeader({
         onClick={close.onClick}
         sx={{ color: 'text.secondary' }}
       >
-        <Icon icon={CrossMedium} />
+        <Icon icon={close.back && phone ? Left : CrossMedium} />
       </IconButton>
     </Box>
   )

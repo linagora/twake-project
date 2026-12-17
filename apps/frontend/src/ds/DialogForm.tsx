@@ -40,7 +40,12 @@ export function DialogToolbar({
           pl: { xs: 3, sm: 2, md: 3 },
           pr: 2,
           pt: { xs: 1, sm: 2 },
-          pb: 1.75
+          pb: { xs: 0, sm: 1.75 },
+          // A phone's form sheet stands as high as its design, whatever it
+          // holds, and runs on from its title without a line.
+          '@media (max-width: 543.95px)': {
+            '.MuiDialog-paper:has(&)': { height: 'calc(100% - 96px)' }
+          }
         }}
       >
         {start}
@@ -52,7 +57,7 @@ export function DialogToolbar({
           {end}
         </Stack>
       </Stack>
-      <Divider />
+      <Divider sx={{ display: { xs: 'none', sm: 'block' } }} />
     </>
   )
 }

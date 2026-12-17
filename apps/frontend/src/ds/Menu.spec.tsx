@@ -12,12 +12,13 @@ function paperOf(menu: HTMLElement): HTMLElement {
   return paper
 }
 
-function renderMenu(): void {
+function renderMenu(anchored = false): void {
   const anchor = document.createElement('button')
   document.body.append(anchor)
   renderWithProviders(
     <Menu
       anchorEl={anchor}
+      anchored={anchored}
       open
       heading={<MenuHeading above="LCH-7" title="Réunion finale" />}
       slotProps={{ list: { 'aria-label': 'Do' } }}
@@ -53,6 +54,15 @@ describe('Menu', () => {
     const menu = await screen.findByRole('menu', { name: 'Do' })
     expect(paperOf(menu).style.top).toBe('')
     expect(screen.getByRole('menuitem', { name: 'Rename' })).toBeVisible()
+  })
+
+  it('drops from its anchor on a phone when anchored, as a pick in a sheet', async () => {
+    phoneScreen()
+    renderMenu(true)
+
+    const menu = await screen.findByRole('menu', { name: 'Do' })
+    expect(paperOf(menu).style.top).not.toBe('')
+    expect(screen.queryByText('Réunion finale')).toBe(null)
   })
 
   it('names what it acts on above its items on a phone only', async () => {

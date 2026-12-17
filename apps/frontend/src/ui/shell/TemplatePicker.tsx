@@ -47,7 +47,7 @@ export function TemplatePicker({
       >
         {t('newTask.useTemplate')}
       </ToolbarMenuButton>
-      <Menu anchorEl={anchor} open={anchor !== null} onClose={close}>
+      <Menu anchored anchorEl={anchor} open={anchor !== null} onClose={close}>
         {templates.map(template => (
           <MenuItem
             key={template.id}

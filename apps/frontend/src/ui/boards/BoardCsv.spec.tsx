@@ -95,8 +95,8 @@ describe('a board in a CSV file', () => {
   it('imports the tasks of a file, and offers the rows it skipped', async () => {
     const { board, boardsApi } = aBoardWithTasks()
     const { dialog } = await openMenuItem('Import from CSV')
-    const csv =
-      'Card Name;List Name;Priority\nFonts;In progress;P2\n;Done;\nIcons;Nowhere;\n'
+    const year = new Date().getFullYear()
+    const csv = `Card Name;List Name;Priority;Due\nFonts;In progress;P2;${String(year)}-03-04\n;Done;;\nIcons;Nowhere;;\n`
     fireEvent.change(dialog.getByLabelText('Choose a CSV file'), {
       target: { files: [new File([csv], 'trello.csv', { type: 'text/csv' })] }
     })
@@ -107,7 +107,7 @@ describe('a board in a CSV file', () => {
     expect(dialog.getByRole('combobox', { name: 'Section' })).toHaveValue('1')
     const preview = within(dialog.getByRole('list', { name: 'Preview' }))
     expect(preview.getAllByRole('listitem')).toHaveLength(2)
-    expect(preview.getByText('In progress · P2')).toBeVisible()
+    expect(preview.getByText('In progress · P2 · Mar 4')).toBeVisible()
     expect(preview.getByText('Nowhere')).toBeVisible()
     expect(dialog.getByText('1 row will be skipped.')).toBeVisible()
 
@@ -117,7 +117,12 @@ describe('a board in a CSV file', () => {
       '2 tasks imported. 1 row skipped.'
     )
     expect(boardsApi.importTasks).toHaveBeenCalledWith(board.id, [
-      { title: 'Fonts', section: 'In progress', priority: 2 },
+      {
+        title: 'Fonts',
+        section: 'In progress',
+        priority: 2,
+        dueDate: `${String(year)}-03-04`
+      },
       { title: 'Icons', section: 'Nowhere' }
     ])
     fireEvent.click(
@@ -126,7 +131,7 @@ describe('a board in a CSV file', () => {
     const text = await downloads[0]?.blob.text()
     expect(downloads[0]?.name).toBe('trello skipped.csv')
     expect(text).toContain(
-      'Card Name,List Name,Priority,Reason\r\n,Done,,"No title, or a title'
+      'Card Name,List Name,Priority,Due,Reason\r\n,Done,,,"No title, or a title'
     )
     expect(await screen.findByText('Fonts')).toBeVisible()
   })
