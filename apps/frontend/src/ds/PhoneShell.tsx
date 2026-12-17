@@ -133,7 +133,7 @@ export function DrawerTitle({
         alignItems: 'center',
         justifyContent: 'space-between',
         pt: 2,
-        pl: 2,
+        pl: 2.5,
         pr: 1
       }}
     >
@@ -168,12 +168,16 @@ export function MenuDrawer({
             width: 332,
             maxWidth: 'calc(100% - 56px)',
             pb: PHONE_BOTTOM,
+            borderRadius: '0 16px 16px 0',
             bgcolor: 'background.default',
             // The phone design: 44px rows a thumb hits, the page's entry in
             // the text color on its grey, and a count at the row's end.
             '& :is(a, button) > [role="presentation"]': {
               position: 'relative',
-              minHeight: 44
+              minHeight: 44,
+              pl: 1.5,
+              '& > .MuiListItemIcon-root': { mr: '14px' },
+              '& > :not(.MuiListItemIcon-root) > span': { fontSize: 15 }
             },
             // Outranks twake-mui's, which paints the item and its spans.
             '&&& a .active, &&& a .active *': { color: 'text.primary' },

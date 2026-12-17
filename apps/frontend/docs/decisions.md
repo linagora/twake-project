@@ -1137,3 +1137,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: every phone sheet mockup with actions (move to another board, new board, archive) draws them so.
 - Scope: `ds/theme` `phoneSheets`.
+
+## 2026-12-17, [UI] The phone drawer spaces its entries as its design, with a red count
+
+- Decision: the phone drawer is rounded 16 px on its right, its entries start 12 px in with 14 px between icon and 15 px text, its title 20 px in; Home is the outline house in the text colour; the unread count is a 20 px red pill, red as an unread count wherever it shows.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Drawer mockup, light and dark, draws it so, and the designs ask for outline icons; twake-icons' Home is filled and grey.
+- Scope: `ds/PhoneShell` `MenuDrawer` `DrawerTitle`, `ds/AppFrame` `CountPill`, `ds/OutlineIcons` `HomeIcon`, `AppShell`, `HomeScreen`.

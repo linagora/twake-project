@@ -7,7 +7,6 @@ import {
   Check,
   Filter,
   HelpOutlined,
-  Home,
   Logout,
   Plus,
   Profile,
@@ -61,6 +60,7 @@ import { useContrast } from '@/ds/contrast'
 import { BoardNavIcon } from '@/ds/BoardNavIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
+import { HomeIcon } from '@/ds/OutlineIcons'
 import {
   DrawerTitle,
   MenuButton,
@@ -444,7 +444,7 @@ function AppNav({ boardsLit }: { boardsLit: boolean }): ReactElement {
 
   return (
     <SidebarNav aria-label={t('app.mainMenu')}>
-      <AppNavLink to="/" icon={Home} label={t('home.title')} />
+      <AppNavLink to="/" icon={HomeIcon} label={t('home.title')} />
       <BoardsNav boardsLit={boardsLit} />
       <AppNavLink to="/today" icon={CalendarToday} label={t('agenda.today')} />
       <AppNavLink
