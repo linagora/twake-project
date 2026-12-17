@@ -1130,3 +1130,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone History mockup, light and dark, draws a timeline from the creation; the desktop one lists the newest first.
 - Scope: `ds/SidePanel` `Feed` `timeline`, `ui/boards/History`.
+
+## 2026-12-17, [UI] A phone sheet keeps its buttons at its end
+
+- Decision: on a phone, a dialog docked as a sheet keeps its buttons at the end of their row, each as wide as its text and 44 px high, instead of twake-mui's buttons stretched over the row.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: every phone sheet mockup with actions (move to another board, new board, archive) draws them so.
+- Scope: `ds/theme` `phoneSheets`.
