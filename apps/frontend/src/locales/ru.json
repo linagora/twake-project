@@ -685,6 +685,8 @@
     "open": "Создать задачу",
     "close": "Закрыть",
     "titleRequired": "Название не может быть пустым.",
+    "titlePlaceholder": "Что нужно сделать?",
+    "sheetTitle": "Новая задача",
     "description": "Описание",
     "descriptionPlaceholder": "Добавьте описание, чек-лист, ссылки",
     "board": "Доска",

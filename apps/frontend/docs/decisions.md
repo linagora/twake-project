@@ -1088,3 +1088,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Dates mockup, light and dark, draws it so; a popover anchored to a row is cramped at a phone's width.
 - Scope: `ds/EditorPopover` `EditorPopover` `EditorActions`, `ds/Pickers` `DayCalendar` `QuickPicks`, `Dates`, `Reminders`, `NewTaskDialog`, `editor.back` in every locale.
+
+## 2026-12-17, [UI] A phone's new task asks what needs to be done in a framed form
+
+- Decision: on a phone, the new task sheet is titled "New task" in 18 px medium; the title is an outlined 48 px field under a "Task title" label, asking "What needs to be done?"; the description sits in a frame with Write and Markdown above the text and the formatting tools under it, on one line that scrolls sideways; no line separates it from the properties. Wider screens keep the plain title and the bare description.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone New task mockups, light and dark, draw it so.
+- Scope: `ds/SidePanel` `FramedTitleInput` `FramedTitleLabel`, `ds/RichText` `split`, `ds/DialogForm` `ToolbarTitle`, `NewTaskDialog`, `newTask.titlePlaceholder` and `newTask.sheetTitle` in every locale.

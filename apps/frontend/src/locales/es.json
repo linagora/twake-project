@@ -685,6 +685,8 @@
     "open": "Crear tarea",
     "close": "Cerrar",
     "titleRequired": "El título no puede estar vacío.",
+    "titlePlaceholder": "¿Qué hay que hacer?",
+    "sheetTitle": "Nueva tarea",
     "description": "Descripción",
     "descriptionPlaceholder": "Añadir una descripción, una lista de control, enlaces",
     "board": "Tablero",

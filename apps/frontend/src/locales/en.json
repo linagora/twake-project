@@ -685,6 +685,8 @@
     "open": "Create task",
     "close": "Close",
     "titleRequired": "The title can't be empty.",
+    "titlePlaceholder": "What needs to be done?",
+    "sheetTitle": "New task",
     "description": "Description",
     "descriptionPlaceholder": "Add a description, checklist, links",
     "board": "Board",

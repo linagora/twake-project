@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { inDays, localToday, localZone } from '@/ui/boards/dueLabel'
 import { aBoard, fakeBoardsApi } from '@/testing/fakeBoardsApi'
 import { fakeSession, fakeUser } from '@/testing/fakeSession'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 import { typeRichText } from '@/testing/richText'
 
@@ -53,6 +54,22 @@ describe('NewTaskDialog', () => {
     expect(
       await screen.findByRole('button', { name: 'Logo' })
     ).toBeInTheDocument()
+  })
+
+  it('asks what needs to be done under a title label on a phone', async () => {
+    phoneScreen()
+    const design = aBoard({ name: 'Product Design', keyPrefix: 'DES' })
+    renderRoute(`/boards/${design.id}?new=task`, {
+      boardsApi: fakeBoardsApi([design])
+    })
+
+    const dialog = within(
+      await screen.findByRole('dialog', { name: 'New task' })
+    )
+    const title = dialog.getByRole('textbox', { name: 'Task title' })
+    expect(title).toHaveAttribute('placeholder', 'What needs to be done?')
+    expect(dialog.getByText('Task title', { selector: 'label' })).toBeVisible()
+    vi.unstubAllGlobals()
   })
 
   it('shows the board, the section, the description and every property at once', async () => {
