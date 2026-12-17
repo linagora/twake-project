@@ -1,9 +1,10 @@
-import { People } from '@linagora/twake-icons'
+import { CalendarToday, Flag, Label, People } from '@linagora/twake-icons'
 import { Alert, Avatar, Button } from '@linagora/twake-mui'
 import {
   useEffect,
   useEffectEvent,
   useState,
+  type ComponentProps,
   type ReactElement,
   type Ref
 } from 'react'
@@ -266,6 +267,7 @@ export function BoardFilterBar({
 
   return (
     <FilterBar
+      panel
       label={t('boardFilter.label')}
       onEscape={onClose}
       actions={
@@ -306,6 +308,7 @@ export function BoardFilterBar({
       />
       {shown('assignees') && (
         <Criterion
+          icon={People}
           name={t('filters.assignee')}
           value={filter.assignee}
           onChange={set('assignee')}
@@ -314,6 +317,7 @@ export function BoardFilterBar({
       )}
       {shown('labels') && labelNames.length > 0 && (
         <Criterion
+          icon={Label}
           name={t('filters.label')}
           value={pickedLabels}
           onChange={set('label')}
@@ -331,6 +335,7 @@ export function BoardFilterBar({
       )}
       {shown('priority') && (
         <Criterion
+          icon={Flag}
           name={t('filters.priority')}
           value={filter.priority}
           onChange={set('priority')}
@@ -342,6 +347,7 @@ export function BoardFilterBar({
       )}
       {shown('dates') && (
         <Criterion
+          icon={CalendarToday}
           name={t('filters.due')}
           value={filter.due}
           onChange={set('due')}
@@ -395,6 +401,7 @@ function Criterion<T extends string | number>(props: {
   options: FilterOption<T>[]
   value: T[]
   onChange: (value: T[]) => void
+  icon?: ComponentProps<typeof FilterChip>['icon']
 }): ReactElement {
   const { t, lang } = useI18n()
   const { name, options, value } = props

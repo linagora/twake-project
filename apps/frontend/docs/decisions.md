@@ -948,3 +948,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: twake-mui's 16 px padding squeezed the icon to 8 px, and the dark phone mockups draw both buttons so.
 - Scope: `ds/PhoneShell` `MenuButton` `PhoneFab`.
+
+## 2026-12-17, [UI] A board's filters sit on a panel
+
+- Decision: a board's filters sit on a tinted 12 px panel: the text field is 320 px wide and the criteria are 44 px high, 8 px round, each named after its icon (person, label, flag, calendar). Search keeps its 32 px criteria.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the board filter mockups, light and dark, draw them so.
+- Scope: `ds/FilterBar` `FilterBar` `FilterField` `FilterChip`, `BoardFilter`.
