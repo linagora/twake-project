@@ -87,6 +87,23 @@ describe('the progress layout', () => {
     expect(getComputedStyle(count).fontWeight).toBe('500')
   })
 
+  it('lightens a dark tile over its page, as its design', async () => {
+    const board = launchBoard()
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    const classes = [...(await tile(/^Open: 5\./)).classList]
+    const dark = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .filter(text => text.includes('[data-theme="dark"]'))
+    expect(
+      dark.some(
+        text =>
+          classes.some(name => text.includes(`.${name}`)) &&
+          text.includes('rgba(255,255,255,.072)')
+      )
+    ).toBe(true)
+  })
+
   it('shows the load of each person, and of nobody', async () => {
     const board = launchBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })

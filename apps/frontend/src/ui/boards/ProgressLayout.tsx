@@ -8,7 +8,6 @@ import { Icon } from '@/ds/Icon'
 import { LoadList, LoadRow } from '@/ds/LoadList'
 import {
   ProgressCard,
-  ProgressFailure,
   ProgressGrid,
   ShareBar,
   ShareBars,
@@ -17,6 +16,7 @@ import {
   WeekBars,
   WeekBarsSkeleton
 } from '@/ds/Progress'
+import { ProgressFailure } from '@/ds/ProgressFailure'
 import type { Board } from '@/domain/board'
 import { displayName } from '@/domain/person'
 import { useBoardFilter } from '@/ui/boards/BoardFilter'

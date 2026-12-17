@@ -1,11 +1,11 @@
 import {
   Box,
-  Button,
   ButtonBase,
   LinearProgress,
   Skeleton,
   Tooltip,
-  Typography
+  Typography,
+  type Theme
 } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
@@ -31,27 +31,6 @@ export function ProgressGrid({
       }}
     >
       {children}
-    </Box>
-  )
-}
-
-export function ProgressFailure({
-  message,
-  retry,
-  onRetry
-}: {
-  message: string
-  retry: string
-  onRetry: () => void
-}): ReactElement {
-  return (
-    <Box sx={{ py: 2 }}>
-      <Typography role="alert" variant="body2" sx={{ mb: 1 }}>
-        {message}
-      </Typography>
-      <Button variant="secondary" size="small" onClick={onRetry}>
-        {retry}
-      </Button>
     </Box>
   )
 }
@@ -118,36 +97,36 @@ export function StatTile({
       </Typography>
     </>
   )
-  const tile = {
+  const tile = (theme: Theme) => ({
     width: '100%',
     height: '100%',
     display: 'flex',
-    flexDirection: 'column',
+    flexDirection: 'column' as const,
     alignItems: 'flex-start',
     gap: 0.5,
     p: { xs: '12px 14px', sm: '16px 20px' },
     borderRadius: '12px',
     bgcolor: 'background.default',
-    textAlign: 'start'
-  } as const
+    ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' }),
+    textAlign: 'start' as const
+  })
   return (
     <li>
       {action ? (
         <ButtonBase
           aria-label={action.label}
           onClick={action.onClick}
-          sx={{
-            ...tile,
+          sx={theme => ({
+            ...tile(theme),
             '&:hover': {
-              boxShadow: theme =>
-                `inset 0 0 0 1px ${theme.vars.palette.primary.main}`
+              boxShadow: `inset 0 0 0 1px ${theme.vars.palette.primary.main}`
             },
             '&.Mui-focusVisible': {
               outline: 2,
               outlineColor: 'primary.main',
               outlineOffset: 2
             }
-          }}
+          })}
         >
           {content}
         </ButtonBase>
@@ -248,12 +227,13 @@ export function ShareBar({
       </Box>
       <Box
         aria-hidden
-        sx={{
+        sx={theme => ({
           height: 6,
           borderRadius: 999,
           bgcolor: 'background.default',
+          ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.1)' }),
           overflow: 'hidden'
-        }}
+        })}
       >
         <Box
           sx={{
