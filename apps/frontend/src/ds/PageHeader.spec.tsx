@@ -28,4 +28,23 @@ describe('ViewToggleGroup', () => {
     ).toBe(true)
     expect(getComputedStyle(group).padding).toBe('4px')
   })
+
+  it('keeps an icon button its width once a click has left its ripple', async () => {
+    renderWithProviders(
+      <ViewToggleGroup exclusive value="list" aria-label="Layout">
+        <ToggleButton value="list" aria-label="List">
+          <svg />
+          <span className="MuiTouchRipple-root" />
+        </ToggleButton>
+        <ToggleButton value="month">Month</ToggleButton>
+      </ViewToggleGroup>
+    )
+
+    const icon = await screen.findByRole('button', { name: 'List' })
+    expect(getComputedStyle(icon).paddingLeft).toBe('0px')
+    expect(
+      getComputedStyle(screen.getByRole('button', { name: 'Month' }))
+        .paddingLeft
+    ).toBe('14px')
+  })
 })
