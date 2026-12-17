@@ -1081,3 +1081,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone mockups, light and dark, draw New task, New board, Export, Archive board, Members, Move task and Delete comment so, in reach of the thumb.
 - Scope: `ds/theme` `phoneSheets`, `ds/DialogForm` `DialogToolbar` `BodyDivider`, `NewTaskDialog`.
+
+## 2026-12-17, [UI] On a phone, a task's dates open on a page of their own
+
+- Decision: on a phone, the dates of a task (and a reminder, and a new task's dates) open as a page under the app bar instead of a popover: a back button, the title, the task's key and title under it, the fields with 24 px gutters, and Cancel and Save at its foot. The quick picks are 32 px high, the calendar spreads 40 px days across the page, and the start date, deadline and duration show without "More options".
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Dates mockup, light and dark, draws it so; a popover anchored to a row is cramped at a phone's width.
+- Scope: `ds/EditorPopover` `EditorPopover` `EditorActions`, `ds/Pickers` `DayCalendar` `QuickPicks`, `Dates`, `Reminders`, `NewTaskDialog`, `editor.back` in every locale.

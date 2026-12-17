@@ -14,7 +14,9 @@ import { useState, type ReactElement } from 'react'
 import { FieldChip, Row, type Tone } from '@/ds/Columns'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
-import { DayField, EditorActions, EditorPopover, FieldRow } from '@/ds/Pickers'
+import { usePhoneScreen } from '@/ds/PhoneShell'
+import { EditorActions, EditorPopover } from '@/ds/EditorPopover'
+import { DayField, FieldRow } from '@/ds/Pickers'
 import {
   deadlineBeforeDue,
   dueBeforeStart,
@@ -160,9 +162,12 @@ export function DatesEditor({
   const [draft, setDraft] = useState(() => draftOf(task))
   // The start date, the deadline and the duration stay behind "More
   // options" until set.
-  const [more, setMore] = useState(
+  const [opened, setMore] = useState(
     task.startDate !== null || task.deadline !== null || task.duration !== null
   )
+  // A phone's page has the room to show them all, as its design.
+  const phone = usePhoneScreen()
+  const more = opened || phone
   const zone = task.dueZone ?? localZone()
   const save = useBoardChange(boardId, (api, next: Draft) =>
     api.editTask(boardId, task.id, {
@@ -186,6 +191,8 @@ export function DatesEditor({
   return (
     <EditorPopover
       label={t('task.dates')}
+      subtitle={`${task.key} · ${task.title}`}
+      back={t('editor.back')}
       anchor={anchor}
       onClose={onClose}
       onSubmit={() => {
