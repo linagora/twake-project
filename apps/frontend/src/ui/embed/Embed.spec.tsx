@@ -87,7 +87,7 @@ describe('the embedded view', () => {
       await screen.findByRole('heading', { name: 'Roadmap' })
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole('link', { name: 'All boards' })
+      screen.queryByRole('link', { name: 'Boards' })
     ).not.toBeInTheDocument()
   })
 
@@ -123,7 +123,7 @@ describe('the embedded view', () => {
       await findEmptyState("This board doesn't exist, or you can't open it.")
     ).toBeVisible()
     expect(screen.queryByRole('heading', { name: 'Private C' })).toBeNull()
-    expect(screen.getByRole('link', { name: 'All boards' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Boards' })).toBeInTheDocument()
   })
 
   it('leaves the recent boards of the app as they are', async () => {
@@ -179,7 +179,7 @@ describe('the embedded view', () => {
       await screen.findByRole('heading', { name: 'Roadmap' })
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole('link', { name: 'All boards' })
+      screen.queryByRole('link', { name: 'Boards' })
     ).not.toBeInTheDocument()
   })
 
@@ -195,7 +195,7 @@ describe('the embedded view', () => {
       'The board could not be loaded.'
     )
     expect(
-      screen.queryByRole('link', { name: 'All boards' })
+      screen.queryByRole('link', { name: 'Boards' })
     ).not.toBeInTheDocument()
   })
 

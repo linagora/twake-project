@@ -74,9 +74,18 @@ export function EmptyState({
       componentsProps={{
         title: {
           variant: compact ? 'body2' : 'h5',
-          component: heading ? 'h1' : 'p'
+          component: heading ? 'h1' : 'p',
+          ...(illustrated === true && {
+            sx: { m: 0, fontSize: 20, lineHeight: '28px', fontWeight: 500 }
+          })
         },
-        text: { variant: compact ? 'caption' : 'body2', component: 'p' }
+        text: {
+          variant: compact ? 'caption' : 'body2',
+          component: 'p',
+          ...(illustrated === true && {
+            sx: { mt: 1, mb: 0, lineHeight: '20px' }
+          })
+        }
       }}
       // Empty sizes itself for its own padding, so ours must not add to it.
       sx={{
@@ -87,10 +96,15 @@ export function EmptyState({
           display: 'flex',
           height: badge,
           mb: compact ? 1 : 2
-        }
+        },
+        // The large tile of a page that is only this state, as its design.
+        ...(illustrated === true && {
+          '& .Empty-icon': { display: 'flex', height: badge, mb: 4 },
+          '& .MuiButton-root': { height: 44, px: '18px' }
+        })
       }}
     >
-      {action && <Box sx={{ mt: 2 }}>{action}</Box>}
+      {action && <Box sx={{ mt: illustrated === true ? 3 : 2 }}>{action}</Box>}
     </Empty>
   )
 }

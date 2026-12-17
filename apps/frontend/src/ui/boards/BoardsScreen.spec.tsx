@@ -24,7 +24,7 @@ describe('BoardsScreen', () => {
       await screen.findByRole('navigation', { name: 'Where the page is' })
     )
     expect(
-      crumbs.getByRole('heading', { level: 1, name: 'All boards' })
+      crumbs.getByRole('heading', { level: 1, name: 'Boards' })
     ).toHaveAttribute('aria-current', 'page')
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(
@@ -56,7 +56,7 @@ describe('BoardsScreen', () => {
     const { router } = renderRoute('/boards', { boardsApi })
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'All boards' })
+      await screen.findByRole('heading', { level: 1, name: 'Boards' })
     ).toBeInTheDocument()
     expect(
       boardNames(await screen.findByRole('list', { name: 'Boards' }))
@@ -77,7 +77,7 @@ describe('BoardsScreen', () => {
     expect(
       within(
         screen.getByRole('navigation', { name: 'Where the page is' })
-      ).queryByRole('link', { name: 'All boards' })
+      ).queryByRole('link', { name: 'Boards' })
     ).toBeNull()
     const archived = screen.getByRole('list', { name: 'Archives' })
     expect(boardNames(archived)).toEqual(['Old plans'])

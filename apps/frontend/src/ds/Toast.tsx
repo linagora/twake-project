@@ -1,4 +1,10 @@
-import { capitalize, Snackbar, styled } from '@linagora/twake-mui'
+import { WarningCircle } from '@linagora/twake-icons'
+import { Alert, capitalize, Snackbar, styled } from '@linagora/twake-mui'
+import type { ReactElement, ReactNode } from 'react'
+
+import { toned } from '@/ds/Columns'
+import { useContrast } from '@/ds/contrast'
+import { Icon } from '@/ds/Icon'
 
 // twake-mui's alert severities; `primary` is the default one.
 const SEVERITIES = [
@@ -35,3 +41,48 @@ export const Toast = styled(Snackbar)(({ theme }) => ({
     ])
   )
 }))
+
+/** A warning that stays while its cause lasts, as being offline. */
+export function WarningToast({
+  open,
+  children
+}: {
+  open: boolean
+  children: ReactNode
+}): ReactElement {
+  const { high } = useContrast()
+  return (
+    <Toast
+      open={open}
+      sx={theme => ({
+        [theme.breakpoints.down('sm')]: {
+          left: theme.spacing(2),
+          right: theme.spacing(2),
+          bottom: `calc(var(${FAB_ROOM}, 0px) + ${PHONE_BOTTOM} + ${theme.spacing(3)})`
+        }
+      })}
+    >
+      <Alert
+        severity="warning"
+        role="status"
+        icon={<Icon icon={WarningCircle} size={16} />}
+        sx={theme => ({
+          // Its text in the designs' amber; the toast mixes its own ground.
+          ...toned(theme, 'warning', high),
+          width: '100%',
+          alignItems: 'flex-start',
+          gap: 1.5,
+          py: '14px',
+          px: 2,
+          borderRadius: '12px',
+          fontSize: 14,
+          lineHeight: '20px',
+          '& .MuiAlert-icon': { m: 0, p: 0, pt: '2px', color: 'inherit' },
+          '& .MuiAlert-message': { p: 0 }
+        })}
+      >
+        {children}
+      </Alert>
+    </Toast>
+  )
+}

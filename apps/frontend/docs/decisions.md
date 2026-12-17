@@ -1207,3 +1207,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Bin, Archives and Filters mockups, light and dark, draw it so.
 - Scope: `ds/ShelfList`, `ds/CrumbBar` `CrumbRow`, `ui/boards/BinnedBoards`.
+
+## 2026-12-17, [UI] A breadcrumb names its origin; Not found, Offline and Sign in follow their designs
+
+- Decision: a breadcrumb starts with its origin's icon and name ("Boards", not the icon alone, and not "All boards"). A page that is only an empty state titles it 20 px, 32 px under its tile, with a 44 px button. The offline warning is a 12 px rounded banner in the designs' amber with a circled warning icon, 16 px from a phone's sides and 24 px from its bottom. On a phone, the sign-in screen has a 96 px icon, a 24 px title, a 15 px hint and a 44 px button.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Not found, Offline and Sign in mockups, desktop and phone, light and dark, draw them so; this replaces the icon-only origin taken from Twake Drive's path.
+- Scope: `ui/boards/Crumbs`, `ds/EmptyState`, `ds/Toast` `WarningToast`, `ui/shell/Offline`, `index.html`. The sign-in screen stays light in dark mode: it shows before the app knows the user's theme.

@@ -85,7 +85,7 @@
         margin: 8px 0 0;
         font-size: 14px;
         line-height: 20px;
-        color: rgba(66, 66, 68, 0.64);
+        color: #5d6169;
       }
       .splash-actions {
         display: flex;
@@ -93,6 +93,32 @@
         justify-content: center;
         gap: 8px;
         margin-top: 24px;
+      }
+      /* The phone design: a larger title and finger sized buttons */
+      @media (max-width: 543.95px) {
+        .splash-icon {
+          width: 96px;
+          height: 96px;
+        }
+        .splash-title {
+          margin-top: 32px;
+          font-size: 24px;
+          line-height: 32px;
+        }
+        .splash-hint {
+          font-size: 15px;
+          line-height: 22px;
+        }
+        .splash-actions {
+          margin-top: 32px;
+        }
+        .splash-actions .MuiButton-root {
+          height: 44px;
+          padding: 0 22px;
+        }
+        .splash-workplace {
+          bottom: 40px;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .splash {
