@@ -196,22 +196,27 @@ export const HEADER_ACTIONS = {
 // across the page, the one chosen raised on the paper.
 const SegmentedGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   flex: '1 1 100%',
-  padding: 3,
-  borderRadius: 8,
+  gap: 2,
+  padding: 2,
+  borderRadius: 10,
   backgroundColor: theme.vars.palette.action.hover,
+  ...theme.applyStyles('dark', { backgroundColor: 'rgba(255,255,255,.072)' }),
   '&& .MuiToggleButton-root': {
     flex: 1,
-    height: 30,
+    height: 32,
     margin: 0,
     border: 0,
-    borderRadius: 6,
+    borderRadius: 8,
+    fontSize: 13,
+    fontWeight: 400,
+    textTransform: 'none',
     color: theme.vars.palette.text.secondary,
     backgroundColor: 'transparent'
   },
   '&& .MuiToggleButton-root.Mui-selected': {
     color: theme.vars.palette.text.primary,
     backgroundColor: theme.vars.palette.background.paper,
-    boxShadow: theme.shadows[1]
+    boxShadow: '0 1px 3px rgba(28,27,31,.12)'
   },
   ...markedInHighContrast(theme)
 }))
