@@ -1032,3 +1032,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone kanban mockups, light and dark, draw them so.
 - Scope: `ds/Columns` `Column` `SelectableKey`, `ds/PhoneTitle`.
+
+## 2026-12-17, [UI] A phone's list runs from edge to edge and shows every label
+
+- Decision: on a phone, a list's sections and rows run from one edge of the screen to the other, 16 px in, the key 8 px from the title; a section's header is 44 px high, its name 15 px and its count in a 20 px chip. A row shows every label, wrapping to a new line, and its blocked, subtask and comment chips after its due date. Wider screens keep their layout and still fit the labels on one line with a "+n" chip.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone list mockups, light and dark, draw it so.
+- Scope: `ds/ListSection`, `ds/ListView` `ListRow`, `ds/PhoneShell` `usePhoneScreen`, `TaskListRow`.

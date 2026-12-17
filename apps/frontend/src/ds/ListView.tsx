@@ -1,4 +1,4 @@
-import { ArrowUp, Bottom, Right } from '@linagora/twake-icons'
+import { ArrowUp } from '@linagora/twake-icons'
 import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
@@ -112,101 +112,6 @@ export function ListHeader({
   )
 }
 
-export function ListSection({
-  label,
-  count,
-  expanded,
-  onToggle,
-  footer,
-  ref,
-  highlighted = false,
-  children
-}: {
-  label: string
-  count: number | string
-  expanded: boolean
-  onToggle: () => void
-  footer?: ReactNode
-  ref?: Ref<HTMLElement>
-  /** A task dragged over it would land in it. */
-  highlighted?: boolean
-  children: ReactNode
-}): ReactElement {
-  return (
-    <Box
-      component="section"
-      aria-label={label}
-      ref={ref}
-      sx={theme => ({
-        mb: 2,
-        borderRadius: 1,
-        transition: 'background-color 120ms',
-        ...(highlighted && {
-          bgcolor: theme.alpha(theme.vars.palette.primary.main, 0.08)
-        })
-      })}
-    >
-      <Typography
-        component="h2"
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          minHeight: 56,
-          ...(expanded && { borderBottom: 1, borderColor: 'divider' })
-        }}
-      >
-        <ButtonBase
-          aria-expanded={expanded}
-          onClick={onToggle}
-          sx={{
-            gap: 0.75,
-            px: 1,
-            py: 0.5,
-            borderRadius: 1,
-            font: 'inherit',
-            fontSize: 16,
-            fontWeight: 500,
-            '&:hover': { bgcolor: 'action.hover' }
-          }}
-        >
-          <Box
-            component="span"
-            sx={{ display: 'flex', color: 'text.secondary' }}
-          >
-            <Icon icon={expanded ? Bottom : Right} size={12} />
-          </Box>
-          {label}{' '}
-          <Box
-            component="span"
-            sx={{
-              display: 'grid',
-              placeItems: 'center',
-              minWidth: 16,
-              height: 16,
-              px: 0.5,
-              boxSizing: 'border-box',
-              borderRadius: 999,
-              bgcolor: 'action.selected',
-              fontSize: 11,
-              fontWeight: 400
-            }}
-          >
-            {count}
-          </Box>
-        </ButtonBase>
-      </Typography>
-      {expanded && (
-        <>
-          <Box component="ul" aria-label={label} sx={{ m: 0, p: 0 }}>
-            {children}
-          </Box>
-          {footer}
-        </>
-      )}
-    </Box>
-  )
-}
-
 export function ListRow({
   label,
   taskKey,
@@ -223,9 +128,12 @@ export function ListRow({
   drag = 'none',
   highlighted = false,
   select,
+  phone = false,
   ...rest
 }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   select?: KeySelect | undefined
+  /** Every label shown, wrapping, and the badge among the facts, as the phone design. */
+  phone?: boolean
   label: string
   taskKey: string
   title: ReactNode
@@ -255,7 +163,11 @@ export function ListRow({
       sx={theme => ({
         ...rowGrid,
         rowGap: 0.5,
-        py: 1,
+        py: { xs: 1.25, sm: 1 },
+        // A phone's row runs from edge to edge.
+        columnGap: { xs: 1, sm: 2 },
+        mx: { xs: -2, sm: 0 },
+        px: { xs: 2, sm: 1.5 },
         [COLUMNS]: { ...columnGrid, py: 0.5 },
         position: 'relative',
         listStyle: 'none',
@@ -305,20 +217,7 @@ export function ListRow({
         >
           {title}
         </Box>
-        {badge && (
-          <Box
-            sx={{
-              position: 'relative',
-              flex: '0 1 auto',
-              minWidth: 0,
-              overflow: 'hidden',
-              display: 'flex',
-              gap: 1
-            }}
-          >
-            {badge}
-          </Box>
-        )}
+        {badge && !phone && <Badge>{badge}</Badge>}
       </Box>
       <Box
         sx={{
@@ -327,7 +226,8 @@ export function ListRow({
           gridColumn: '2 / 3',
           minHeight: 24,
           alignItems: 'center',
-          gap: 1,
+          gap: phone ? 0.75 : 1,
+          ...(phone && { flexWrap: 'wrap' }),
           '&:empty': { display: 'none' },
           '& > *': { minWidth: 0 },
           [COLUMNS]: { display: 'contents' }
@@ -335,17 +235,26 @@ export function ListRow({
       >
         <Cell column={5}>{priority}</Cell>
         <Cell column={4}>{due}</Cell>
-        <Box
-          sx={{
-            flex: '1 1 0',
-            minWidth: 0,
-            [COLUMNS]: { gridColumn: 6, gridRow: 1 }
-          }}
-        >
-          {labels.length > 0 && (
-            <FittingChips chips={labels} moreLabel={moreLabels} />
-          )}
-        </Box>
+        {badge && phone && <Badge>{badge}</Badge>}
+        {phone ? (
+          labels.map(each => (
+            <Box key={each.key} component="span" sx={{ display: 'flex' }}>
+              {each.chip}
+            </Box>
+          ))
+        ) : (
+          <Box
+            sx={{
+              flex: '1 1 0',
+              minWidth: 0,
+              [COLUMNS]: { gridColumn: 6, gridRow: 1 }
+            }}
+          >
+            {labels.length > 0 && (
+              <FittingChips chips={labels} moreLabel={moreLabels} />
+            )}
+          </Box>
+        )}
       </Box>
       <Box
         sx={{
@@ -373,6 +282,23 @@ export function ListRow({
             </Typography>
           ))}
       </Box>
+    </Box>
+  )
+}
+
+function Badge({ children }: { children: ReactNode }): ReactElement {
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        flex: '0 1 auto',
+        minWidth: 0,
+        overflow: 'hidden',
+        display: 'flex',
+        gap: 1
+      }}
+    >
+      {children}
     </Box>
   )
 }

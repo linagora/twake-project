@@ -5,6 +5,7 @@ import type { ComponentProps, ReactElement } from 'react'
 import { LabelChip, MetaChip } from '@/ds/Columns'
 import { Icon } from '@/ds/Icon'
 import { ListRow } from '@/ds/ListView'
+import { usePhoneScreen } from '@/ds/PhoneShell'
 import { SortableListRow } from '@/ds/Sortable'
 import { isDone, type Board, type Task } from '@/domain/board'
 import { shows, type FieldDisplays } from '@/domain/fields'
@@ -60,10 +61,12 @@ export function TaskListRow({
   const subtasks = useSubtasks(board.id, task.id)
   const subtasksDone = subtasks.filter(each => each.completedAt !== null).length
   const blocked = shown('dependencies') && !done && task.blockers.length > 0
+  const phone = usePhoneScreen()
 
   return (
     <Row
       sortable={sortable}
+      phone={phone}
       id={task.id}
       description={t('drag.card')}
       label={`${task.key} ${task.title}`}
