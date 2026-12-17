@@ -98,12 +98,25 @@ const greySelection = {
   }
 }
 
+const offSwitch = '.MuiSwitch-switchBase:not(.Mui-checked):not(.Mui-disabled)'
+const switchColors = {
+  [`${offSwitch} + .MuiSwitch-track`]: { backgroundColor: '#E1E3E6' },
+  [`:where([data-theme="dark"]) ${offSwitch} + .MuiSwitch-track`]: {
+    backgroundColor: 'rgba(255,255,255,.16)',
+    opacity: 1
+  },
+  [`:where([data-theme="dark"]) ${offSwitch} .switchThumb`]: {
+    backgroundColor: '#4E5052'
+  }
+}
+
 const baseline = {
   ...forcedColors,
   ...fingerTargets,
   ...roundDialogs,
   ...fieldHeights,
-  ...greySelection
+  ...greySelection,
+  ...switchColors
 }
 
 // The ring is set on ButtonBase alone: a function override on MenuItem, Tab

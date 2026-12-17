@@ -64,6 +64,19 @@ describe('theme', () => {
     )
   })
 
+  it('draws an off switch in the design colours, light and dark', async () => {
+    renderWithProviders(<TextField label="Name" />)
+
+    expect(await screen.findByRole('textbox', { name: 'Name' })).toBeVisible()
+    const off = '.MuiSwitch-switchBase:not(.Mui-checked):not(.Mui-disabled)'
+    expect(pageRules()).toContain(
+      `${off}+.MuiSwitch-track{background-color:#E1E3E6;}`
+    )
+    expect(pageRules()).toContain(
+      `:where([data-theme="dark"]) ${off} .switchThumb{background-color:#4E5052;}`
+    )
+  })
+
   it('keeps twake-mui’s own field styles beside the 8 px', async () => {
     renderWithProviders(<TextField label="Name" multiline />)
 
