@@ -14,6 +14,7 @@ const searches = () => ['search'] as const
 const keyPrefixes = () => ['keyPrefixes'] as const
 
 export const keys = {
+  platformInstance: () => ['platform', 'instance'] as const,
   boards,
   board,
   sharing,
