@@ -1,3 +1,4 @@
+import { Button } from '@linagora/twake-mui'
 import { screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -51,6 +52,31 @@ describe('BoardCard', () => {
     expect(
       screen.getByRole('button', { name: 'Désarchiver' }).parentElement
     ).toHaveStyle({ flexShrink: '0' })
+  })
+
+  it('sets an archived footer apart under a line on a phone, its action a pill', async () => {
+    renderWithProviders(
+      <ul>
+        <BoardCard
+          label="test"
+          title="test"
+          icon={null}
+          meta="No open tasks"
+          starred={false}
+          footerAction={<Button>Unarchive</Button>}
+        />
+      </ul>
+    )
+    await screen.findByRole('button', { name: 'Unarchive' })
+
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /@media \(max-width:[\d.]+px\)\{[^}]*padding-top:10px;border-top:1px solid/
+    )
+    expect(styles).toMatch(/\.MuiButton-root\{[^}]*height:32px;/)
+    expect(styles).toMatch(/\.MuiButton-root\{[^}]*border-radius:100px;/)
   })
 
   it('gives its star and menu finger sized buttons on a touch screen', async () => {

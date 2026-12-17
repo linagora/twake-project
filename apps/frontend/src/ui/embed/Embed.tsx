@@ -14,7 +14,7 @@ import {
 import { isEditable } from '@/domain/board'
 import { EmbedFrame } from '@/ds/AppFrame'
 import { EmptyState } from '@/ds/EmptyState'
-import { TileGrid, Tile } from '@/ds/TileGrid'
+import { TileGrid, Tile } from '@/ds/Tiles'
 import { BoardScreen } from '@/ui/boards/BoardScreen'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { useBoards, useProjects } from '@/ui/queries/boards'

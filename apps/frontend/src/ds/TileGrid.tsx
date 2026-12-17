@@ -12,6 +12,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { ICON } from '@/ds/BoardIcon'
 import { useContrast } from '@/ds/contrast'
 import { COVER_RADIUS } from '@/ds/Pictures'
+import { tonal } from '@/ds/SettingsSection'
 
 const CARD = {
   display: 'flex',
@@ -223,13 +224,30 @@ export function BoardCard({
         />
       )}
       <Box
-        sx={{
+        sx={theme => ({
           display: 'flex',
           alignItems: 'center',
           gap: 0.5,
           minHeight: 24,
-          mt: 'auto'
-        }}
+          mt: 'auto',
+          // Only an archived card has a footer action, Unarchive.
+          ...(footerAction && {
+            [theme.breakpoints.down('sm')]: {
+              pt: '10px',
+              borderTop: 1,
+              borderColor: 'divider',
+              '& .MuiTypography-caption': { fontSize: 13 },
+              '&& .MuiButton-root': {
+                ...tonal(theme),
+                height: 32,
+                px: 1.5,
+                borderRadius: '100px',
+                fontSize: 13,
+                fontWeight: 500
+              }
+            }
+          })
+        })}
       >
         <Box
           sx={{
@@ -261,7 +279,8 @@ export function BoardCard({
               display: 'flex',
               alignItems: 'center',
               flexShrink: 0,
-              '& .MuiButton-root': { minWidth: 0, px: 0.5 }
+              '& .MuiButton-root': { minWidth: 0, px: 0.5, gap: 0.75 },
+              '& .MuiButton-startIcon': { m: 0 }
             }}
           >
             {footerAction}
@@ -370,52 +389,6 @@ export function CreateCard({
           </Typography>
         </Box>
       </ButtonBase>
-    </Box>
-  )
-}
-
-export function TileGrid({
-  label,
-  children
-}: {
-  label: string
-  children: ReactNode
-}): ReactElement {
-  return (
-    <Box
-      component="ul"
-      aria-label={label}
-      sx={{
-        listStyle: 'none',
-        m: 0,
-        p: 0,
-        display: 'grid',
-        gap: 2,
-        gridTemplateColumns: 'repeat(auto-fill, minmax(14rem, 1fr))'
-      }}
-    >
-      {children}
-    </Box>
-  )
-}
-
-export function Tile({ children }: { children: ReactNode }): ReactElement {
-  return (
-    <Box
-      component="li"
-      sx={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 1,
-        p: 2,
-        borderRadius: 2,
-        border: 1,
-        borderColor: 'divider',
-        bgcolor: 'background.paper',
-        '&:focus-within, &:hover': { borderColor: 'primary.main' }
-      }}
-    >
-      {children}
     </Box>
   )
 }
