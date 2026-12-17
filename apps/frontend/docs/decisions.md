@@ -962,3 +962,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the full task page mockups, light and dark, draw it so; the properties took a third of the page from its top.
 - Scope: `ds/SidePanel`.
+
+## 2026-12-17, [UI] Fields are 44 px high, and a chosen option is grey
+
+- Decision: every outlined field other than a small one is 44 px high, its label centred in it, and the chosen option of a select is marked grey (8 % black light, 16 % white dark), not blue.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the dialog and settings mockups, light and dark, draw their fields 44 px high and their chosen option grey; MUI's are 56 px and blue.
+- Scope: `ds/theme`.

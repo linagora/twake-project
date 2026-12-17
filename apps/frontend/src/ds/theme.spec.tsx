@@ -37,6 +37,33 @@ describe('theme', () => {
     expect(field).toHaveStyle({ borderRadius: '8px' })
   })
 
+  // jsdom weighs no selector, so the page's rules are read instead.
+  const pageRules = () =>
+    [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+
+  it('draws a field other than a small one 44 px high', async () => {
+    renderWithProviders(<TextField label="Name" />)
+
+    expect(await screen.findByRole('textbox', { name: 'Name' })).toBeVisible()
+    expect(pageRules()).toMatch(
+      /\.MuiOutlinedInput-root:not\(\.MuiInputBase-sizeSmall\)[^{]*\.MuiOutlinedInput-input\{padding-top:10\.5px;padding-bottom:10\.5px;\}/
+    )
+  })
+
+  it('marks the chosen option of a select grey, light and dark', async () => {
+    renderWithProviders(<TextField label="Name" />)
+
+    expect(await screen.findByRole('textbox', { name: 'Name' })).toBeVisible()
+    expect(pageRules()).toContain(
+      '.MuiMenuItem-root.Mui-selected.Mui-selected{background-color:rgba(29,29,31,.08);}'
+    )
+    expect(pageRules()).toContain(
+      ':where([data-theme="dark"]) .MuiMenuItem-root.Mui-selected.Mui-selected{background-color:rgba(255,255,255,.16);}'
+    )
+  })
+
   it('keeps twake-mui’s own field styles beside the 8 px', async () => {
     renderWithProviders(<TextField label="Name" multiline />)
 

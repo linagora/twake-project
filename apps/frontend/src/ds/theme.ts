@@ -54,7 +54,39 @@ const roundDialogs = {
     { marginLeft: 24, marginRight: 24 }
 }
 
-const baseline = { ...forcedColors, ...fingerTargets, ...roundDialogs }
+// The designs draw a field 44 px high; MUI's are 56. Its 14 px text sits on a
+// 23 px line, so 10.5 px above and below. Small fields keep their 40.
+const medium = ':not(.MuiInputBase-sizeSmall)'
+const fieldHeights = {
+  [`.MuiOutlinedInput-root${medium}:not(.MuiInputBase-multiline):not(.MuiAutocomplete-inputRoot) .MuiOutlinedInput-input`]:
+    { paddingTop: 10.5, paddingBottom: 10.5 },
+  [`.MuiOutlinedInput-root.MuiInputBase-multiline${medium}`]: {
+    paddingTop: 10.5,
+    paddingBottom: 10.5
+  },
+  [`.MuiAutocomplete-root .MuiOutlinedInput-root.MuiAutocomplete-inputRoot${medium}`]:
+    { paddingTop: 3, paddingBottom: 3 },
+  '.MuiInputLabel-outlined:not(.MuiInputLabel-sizeSmall):not(.MuiInputLabel-shrink)':
+    { transform: 'translate(14px, 11px) scale(1)' }
+}
+
+// The designs mark a select's chosen option grey, not blue.
+const greySelection = {
+  '.MuiMenuItem-root.Mui-selected.Mui-selected': {
+    backgroundColor: 'rgba(29,29,31,.08)'
+  },
+  ':where([data-theme="dark"]) .MuiMenuItem-root.Mui-selected.Mui-selected': {
+    backgroundColor: 'rgba(255,255,255,.16)'
+  }
+}
+
+const baseline = {
+  ...forcedColors,
+  ...fingerTargets,
+  ...roundDialogs,
+  ...fieldHeights,
+  ...greySelection
+}
 
 // The ring is set on ButtonBase alone: a function override on MenuItem, Tab
 // or ListItemButton would replace twake-mui's own instead of merging with it.
