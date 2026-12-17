@@ -230,8 +230,7 @@ export function BoardCard({
           gap: 0.5,
           minHeight: 24,
           mt: 'auto',
-          // The phone design sets an archived card's footer apart under a
-          // line, its action a tinted pill.
+          // Only an archived card has a footer action, Unarchive.
           ...(footerAction && {
             [theme.breakpoints.down('sm')]: {
               pt: '10px',
