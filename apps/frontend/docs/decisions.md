@@ -1102,3 +1102,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Assign mockup, light and dark, draws it so; rows a thumb can tap.
 - Scope: `ds/Picker` `PickerPopover` `PickerOption` `PickerGroup`, `ds/PickerSheet`, every caller of `PickerPopover`, `picker.done` in every locale.
+
+## 2026-12-17, [UI] A phone's label picker closes from a cross and marks a choice with a check
+
+- Decision: on a phone, the labels sheet closes from a cross and marks a chosen label with a check in 52 px rows, with "Create a label" under a line; the people, dependency and field sheets keep Done and checkboxes. Every picker sheet has a filled 44 px search and opens without raising the keyboard.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Labels mockup draws it so, and the Assign one draws Done and boxes; neither draws the search focused.
+- Scope: `ds/PickerSheet` `SheetClose`, `ds/Picker` `PickerCreate`, every caller of `PickerPopover`, `picker.close` in every locale.

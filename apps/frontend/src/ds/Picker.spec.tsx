@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { PickerOption, PickerPopover } from '@/ds/Picker'
@@ -16,7 +16,7 @@ describe('PickerPopover', () => {
     renderWithProviders(
       <PickerPopover
         label="Assignees"
-        done="Done"
+        closeWith={{ done: 'Done' }}
         anchor={document.body}
         onClose={onClose}
         searchLabel="Search people"
@@ -40,6 +40,39 @@ describe('PickerPopover', () => {
       screen.getByText('Picking a contact shares the board with them.')
     ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('closes from a cross when asked, and leaves the keyboard down', async () => {
+    phoneScreen()
+    const onClose = vi.fn()
+    renderWithProviders(
+      <PickerPopover
+        label="Labels"
+        closeWith={{ close: 'Close' }}
+        anchor={document.body}
+        onClose={onClose}
+        searchLabel="Search labels"
+        search=""
+        onSearch={() => undefined}
+        countLabel={count => `${String(count)} options`}
+      >
+        <PickerOption checked onToggle={() => undefined}>
+          Marketing
+        </PickerOption>
+      </PickerPopover>
+    )
+
+    const sheet = await screen.findByRole('dialog', { name: 'Labels' })
+    // The sheet holds the focus, so Escape closes it and not the page under it.
+    await waitFor(() => {
+      expect(sheet).toContainElement(document.activeElement as HTMLElement)
+    })
+    expect(
+      screen.getByRole('textbox', { name: 'Search labels' })
+    ).not.toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Done' })).toBe(null)
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(onClose).toHaveBeenCalled()
   })
 })

@@ -22,7 +22,7 @@ import {
 } from 'react'
 
 import { Icon } from '@/ds/Icon'
-import { PickerSheet } from '@/ds/PickerSheet'
+import { PickerSheet, type SheetClose } from '@/ds/PickerSheet'
 import { SearchBar } from '@/ds/SearchBar'
 
 function SearchStatus({
@@ -88,7 +88,7 @@ export function PickerPopover({
   searchRef: givenSearchRef,
   countLabel,
   footer,
-  done,
+  closeWith,
   children
 }: {
   label: string
@@ -103,8 +103,8 @@ export function PickerPopover({
   /** Read out once typing in the search pauses, as "2 options". */
   countLabel: (count: number) => string
   footer?: ReactNode
-  /** On a phone, the button that closes the sheet. */
-  done: string
+  /** On a phone, what closes the sheet. */
+  closeWith: SheetClose
   children: ReactNode
 }): ReactElement {
   const phone = useMediaQuery(useTheme().breakpoints.down('sm'))
@@ -127,7 +127,10 @@ export function PickerPopover({
   }
 
   const searchBar = (
-    <Box sx={{ p: 1.5, pb: 0.5, ...(phone && { px: 2, pt: 0, pb: 1 }) }}>
+    <Box
+      className="picker-search"
+      sx={{ p: 1.5, pb: 0.5, ...(phone && { pt: 0, pb: 1 }) }}
+    >
       <SearchBar
         size="small"
         elevation={0}
@@ -175,10 +178,9 @@ export function PickerPopover({
     return (
       <PickerSheet
         label={label}
-        done={done}
+        closeWith={closeWith}
         open={anchor !== null}
         onClose={onClose}
-        onOpened={() => searchRef.current?.focus()}
         search={searchBar}
         footer={footer}
       >
@@ -238,26 +240,10 @@ export function PickerOption({
         '@media (hover: hover)': { '& .picker-action': { opacity: 0 } },
         '&:hover .picker-action, &.Mui-focusVisible .picker-action, & .picker-action:focus-within':
           { opacity: 1 },
-        // A phone's sheet: rows a thumb can tap, a box that shows the choice.
         [theme.breakpoints.down('sm')]: {
-          minHeight: 56,
           px: 3,
           '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 12 },
-          '& .MuiTypography-body2': { fontSize: 15, lineHeight: '20px' },
-          '& .picker-check': {
-            width: 20,
-            height: 20,
-            justifyContent: 'center',
-            alignItems: 'center',
-            borderRadius: '4px',
-            border: `2px solid ${theme.vars.palette.text.secondary}`,
-            '& svg': { width: 12, height: 12 }
-          },
-          '&[aria-checked="true"] .picker-check': {
-            border: 0,
-            bgcolor: 'primary.main',
-            color: 'primary.contrastText'
-          }
+          '& .MuiTypography-body2': { fontSize: 15, lineHeight: '20px' }
         }
       })}
     >
@@ -362,7 +348,21 @@ export function PickerCreate({
   children: ReactNode
 }): ReactElement {
   return (
-    <MenuItem onClick={onCreate} sx={{ gap: 1.5, color: 'primary.main' }}>
+    <MenuItem
+      onClick={onCreate}
+      sx={theme => ({
+        gap: 1.5,
+        color: 'primary.main',
+        [theme.breakpoints.down('sm')]: {
+          px: 3,
+          mt: 0.5,
+          borderTop: 1,
+          borderColor: 'divider',
+          fontSize: 15,
+          fontWeight: 500
+        }
+      })}
+    >
       <Icon icon={Plus} size={16} />
       <Box sx={{ flex: 1, minWidth: 0 }} className="u-ellipsis">
         {children}

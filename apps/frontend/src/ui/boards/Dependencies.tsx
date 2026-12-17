@@ -278,7 +278,7 @@ function Picker({
   return (
     <PickerPopover
       label={t(`dependencies.${kind}Choice`)}
-      done={t('picker.done')}
+      closeWith={{ done: t('picker.done') }}
       anchor={anchor}
       onClose={onClose}
       searchLabel={t('dependencies.search')}

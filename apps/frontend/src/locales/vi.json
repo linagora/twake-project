@@ -984,7 +984,8 @@
   },
   "picker": {
     "count": "%{smart_count} lựa chọn",
-    "done": "Xong"
+    "done": "Xong",
+    "close": "Đóng"
   },
   "notifications": {
     "title": "Thông báo",

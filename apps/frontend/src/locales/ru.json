@@ -984,7 +984,8 @@
   },
   "picker": {
     "count": "%{smart_count} вариант |||| %{smart_count} варианта |||| %{smart_count} вариантов",
-    "done": "Готово"
+    "done": "Готово",
+    "close": "Закрыть"
   },
   "notifications": {
     "title": "Уведомления",
