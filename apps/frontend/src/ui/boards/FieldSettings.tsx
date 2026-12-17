@@ -32,7 +32,12 @@ import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { CheckBoxIcon } from '@/ds/OutlineIcons'
-import { SettingsRow } from '@/ds/SettingsTable'
+import {
+  SettingsControls,
+  SettingsHeading,
+  SettingsRow,
+  TonalButton
+} from '@/ds/SettingsTable'
 import type { Board } from '@/domain/board'
 import {
   BUILT_IN_FIELDS,
@@ -148,11 +153,15 @@ function BuiltInRow({
       label={t(`fields.names.${field}`)}
       labelId={labelId}
     >
-      <DisplaySelect
-        labelId={labelId}
-        value={display}
-        displays={displaysOf(field)}
-        onChange={onChange}
+      <SettingsControls
+        select={
+          <DisplaySelect
+            labelId={labelId}
+            value={display}
+            displays={displaysOf(field)}
+            onChange={onChange}
+          />
+        }
       />
     </SettingsRow>
   )
@@ -168,9 +177,7 @@ export function FieldSettings({ board }: { board: Board }): ReactElement {
 
   return (
     <>
-      <Typography variant="h6" component="h3">
-        {t('manage.builtIn')}
-      </Typography>
+      <SettingsHeading first>{t('manage.builtIn')}</SettingsHeading>
       {BUILT_IN_FIELDS.map(field => (
         <BuiltInRow
           key={field}
@@ -187,9 +194,7 @@ export function FieldSettings({ board }: { board: Board }): ReactElement {
           if (save.variables) save.mutate(save.variables)
         }}
       />
-      <Typography variant="h6" component="h3" className="u-mt-2">
-        {t('manage.custom')}
-      </Typography>
+      <SettingsHeading>{t('manage.custom')}</SettingsHeading>
       <Typography variant="body2" color="textSecondary">
         {t('manage.customHint', { max: MAX_CUSTOM_FIELDS })}
       </Typography>
@@ -211,8 +216,7 @@ export function FieldSettings({ board }: { board: Board }): ReactElement {
         describeChild
       >
         <span>
-          <Button
-            variant="secondary"
+          <TonalButton
             className="u-mt-1"
             startIcon={<Icon icon={Plus} />}
             disabled={full}
@@ -221,7 +225,7 @@ export function FieldSettings({ board }: { board: Board }): ReactElement {
             }}
           >
             {t('fields.new')}
-          </Button>
+          </TonalButton>
         </span>
       </Tooltip>
       {editing && (
@@ -271,34 +275,42 @@ function CustomFieldRow({
       labelId={labelId}
       hint={t(`fields.types.${field.type}`)}
     >
-      <DisplaySelect
-        labelId={labelId}
-        value={shown}
-        displays={customDisplaysOf(field.type)}
-        onChange={display => {
-          save.mutate(display)
-        }}
+      <SettingsControls
+        select={
+          <DisplaySelect
+            labelId={labelId}
+            value={shown}
+            displays={customDisplaysOf(field.type)}
+            onChange={display => {
+              save.mutate(display)
+            }}
+          />
+        }
+        actions={
+          <>
+            <Tooltip title={t('fields.edit', { name: field.name })}>
+              <IconButton
+                size="small"
+                aria-label={t('fields.edit', { name: field.name })}
+                aria-haspopup="dialog"
+                onClick={onEdit}
+              >
+                <Icon icon={EditIcon} size={16} />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title={t('fields.delete', { name: field.name })}>
+              <IconButton
+                size="small"
+                aria-label={t('fields.delete', { name: field.name })}
+                aria-haspopup="dialog"
+                onClick={onDelete}
+              >
+                <Icon icon={Trash} size={16} />
+              </IconButton>
+            </Tooltip>
+          </>
+        }
       />
-      <Tooltip title={t('fields.edit', { name: field.name })}>
-        <IconButton
-          size="small"
-          aria-label={t('fields.edit', { name: field.name })}
-          aria-haspopup="dialog"
-          onClick={onEdit}
-        >
-          <Icon icon={EditIcon} size={16} />
-        </IconButton>
-      </Tooltip>
-      <Tooltip title={t('fields.delete', { name: field.name })}>
-        <IconButton
-          size="small"
-          aria-label={t('fields.delete', { name: field.name })}
-          aria-haspopup="dialog"
-          onClick={onDelete}
-        >
-          <Icon icon={Trash} size={16} />
-        </IconButton>
-      </Tooltip>
       {save.isError && (
         <Typography role="alert" variant="caption" color="error">
           {t('manage.failed')}

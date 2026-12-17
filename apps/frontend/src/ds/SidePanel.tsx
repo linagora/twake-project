@@ -577,6 +577,13 @@ export const ActivityTabs = styled(Tabs)(({ theme }) => ({
   }
 }))
 
+// A dialog's tabs are 48 px, a 16 px inset from its edges, as on the designs.
+export const DialogTabs = styled(ActivityTabs)(({ theme }) => ({
+  minHeight: 48,
+  paddingInline: theme.spacing(2),
+  '& .MuiTab-root': { minHeight: 48, height: 48 }
+}))
+
 /** A thin bar of the share of sub-tasks done. */
 export function ProgressLine({
   done,
