@@ -1,10 +1,6 @@
 import { Box, Button, Dialog, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
-/**
- * A picker on a phone, as its design: a sheet with the title and Done over
- * the search, then the options, and the footer under a line at its foot.
- */
 export function PickerSheet({
   label,
   done,
