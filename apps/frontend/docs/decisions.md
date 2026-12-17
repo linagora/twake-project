@@ -1179,3 +1179,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Search and My tasks mockups draw rows so, and the phone board mockups draw a card's ordinary date bare.
 - Scope: `ds/TaskList` `TaskRow`, `ds/Columns` `MetaChip`.
+
+## 2026-12-17, [UI] A phone's task list writes a group's date as its day, and keeps dates on a chip
+
+- Decision: in a stacked task list (My tasks on a phone), a group's heading is 15 px, its date as medium and white as its day, and an ordinary date keeps its grey chip with grey text. A label's text sits on a 16 px line, so its descenders are not cut.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone My tasks mockups, light and dark, draw them so; a label's "g" was cut on a 12 px line.
+- Scope: `ds/TaskTable` `TaskTableGroup` `TaskTableRow`, `ds/Columns` `LabelChip`.

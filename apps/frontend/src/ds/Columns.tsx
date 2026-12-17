@@ -792,7 +792,13 @@ export function LabelChip({
       {/* An inline-flex box puts no ellipsis on its own text. */}
       <Box
         component="span"
-        sx={{ overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}
+        // A line as tall as the text's, so its descenders are not cut.
+        sx={{
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          minWidth: 0,
+          lineHeight: '16px'
+        }}
       >
         <Highlight text={name} query={highlight} />
       </Box>

@@ -5,7 +5,7 @@ import { TaskTable, TaskTableGroup } from '@/ds/TaskTable'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('TaskTableGroup', () => {
-  it('lightens its detail after the name, keeping both in its name', async () => {
+  it('lightens its detail after the name in columns only, keeping both in its name', async () => {
     renderWithProviders(
       <TaskTable>
         <TaskTableGroup label="Sunday" detail="· Dec 20" count={1}>
@@ -20,8 +20,15 @@ describe('TaskTableGroup', () => {
     expect(
       screen.getByRole('button', { name: 'Sunday · Dec 20' })
     ).toBeInTheDocument()
-    expect(getComputedStyle(screen.getByText('· Dec 20')).fontWeight).toBe(
+    // jsdom leaves out container queries: this is the stacked, phone table.
+    expect(getComputedStyle(screen.getByText('· Dec 20')).fontWeight).not.toBe(
       '400'
+    )
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /@container table \(min-width: 52rem\)\{[^{}]*\{font-weight:400;/
     )
   })
 

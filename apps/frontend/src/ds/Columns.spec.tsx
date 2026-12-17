@@ -185,6 +185,16 @@ function xsRuleOf(element: HTMLElement): string {
     .join('')
 }
 
+describe('a label', () => {
+  it('sets its text on a line as tall as the text, so no descender is cut', async () => {
+    renderWithProviders(<LabelChip name="Marketing" />)
+
+    expect(await screen.findByText('Marketing')).toHaveStyle({
+      lineHeight: '16px'
+    })
+  })
+})
+
 describe('a removable label on a phone', () => {
   it('is 24 px with a 7 px cross, as the phone task design', async () => {
     renderWithProviders(
