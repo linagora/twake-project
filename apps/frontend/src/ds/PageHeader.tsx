@@ -106,7 +106,10 @@ export const ViewToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     fontWeight: 500,
     textTransform: 'none',
     color: theme.vars.palette.text.primary,
-    '&:has(> svg:only-child)': { padding: 0 },
+    // An icon alone. Not :only-child: a click adds a ripple span beside it.
+    '&:has(> svg):not(:has(> :not(svg, .MuiTouchRipple-root)))': {
+      padding: 0
+    },
     backgroundColor: 'transparent',
     '& svg': { color: 'inherit', width: 18, height: 18 },
     '&:hover': { backgroundColor: theme.vars.palette.action.hover }
