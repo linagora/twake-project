@@ -233,7 +233,6 @@ export function ShelfScreen({
   )
 }
 
-// A phone's board header, the board over the shelf, then the two shelves.
 function PhoneShelfHeader({
   board,
   shelf,
