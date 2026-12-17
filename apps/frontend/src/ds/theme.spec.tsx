@@ -1,4 +1,9 @@
-import { Dialog, Typography } from '@linagora/twake-mui'
+import {
+  Autocomplete,
+  Dialog,
+  TextField,
+  Typography
+} from '@linagora/twake-mui'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
@@ -22,6 +27,35 @@ describe('theme', () => {
     expect(weight('Body')).toBe('400')
     expect(weight('Caption')).toBe('400')
     expect(weight('Title')).toBe('500')
+  })
+
+  it('rounds an outlined field by 8 px, as the designs', async () => {
+    renderWithProviders(<TextField label="Name" />)
+
+    const field = (await screen.findByRole('textbox', { name: 'Name' }))
+      .parentElement
+    expect(field).toHaveStyle({ borderRadius: '8px' })
+  })
+
+  it('keeps twake-mui’s own field styles beside the 8 px', async () => {
+    renderWithProviders(<TextField label="Name" multiline />)
+
+    const field = (await screen.findByRole('textbox', { name: 'Name' }))
+      .parentElement
+    expect(field).toHaveStyle({ borderRadius: '8px', paddingLeft: '16px' })
+  })
+
+  it('rounds an autocomplete by 8 px, keeping twake-mui’s padding', async () => {
+    renderWithProviders(
+      <Autocomplete
+        options={['Alice']}
+        renderInput={params => <TextField {...params} label="People" />}
+      />
+    )
+
+    const field = (await screen.findByRole('combobox', { name: 'People' }))
+      .parentElement
+    expect(field).toHaveStyle({ borderRadius: '8px', paddingLeft: '16px' })
   })
 
   it('rounds a dialog by 12 px and titles it in 20 px, as its design', async () => {

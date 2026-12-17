@@ -499,7 +499,7 @@ describe('BoardsScreen', () => {
     const dialog = within(screen.getByRole('dialog', { name: 'New board' }))
     expect(
       dialog.getByText('A space to group the tasks of a project or a team.')
-    ).toBeVisible()
+    ).toHaveClass('MuiTypography-body2')
     const start = dialog.getByRole('combobox', { name: 'Starting point' })
     await waitFor(() => {
       expect(

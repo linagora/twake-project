@@ -105,10 +105,10 @@ export const ToolbarMenuButton = styled(Button)(({ theme }) => ({
   minWidth: 0,
   maxWidth: '100%',
   padding: theme.spacing(0, 1.75),
-  borderRadius: 4,
+  borderRadius: 8,
   borderColor: theme.vars.palette.divider,
   color: theme.vars.palette.text.primary,
-  fontSize: theme.typography.pxToRem(16),
+  fontSize: theme.typography.pxToRem(14),
   fontWeight: 400,
   '&:hover': { borderColor: theme.vars.palette.text.primary },
   '& .MuiButton-endIcon': { color: theme.vars.palette.text.secondary }

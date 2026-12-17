@@ -634,6 +634,14 @@ export const TitleInput = styled(InputBase)(({ theme }) => ({
  * under it, not a frame, says where the focus is.
  */
 export const PlainTitleInput = styled(TitleInput)(({ theme }) => ({
+  marginLeft: 0,
+  minHeight: 44,
+  fontSize: theme.typography.pxToRem(18),
+  '& textarea, & input': {
+    fontSize: theme.typography.pxToRem(18),
+    lineHeight: '24px',
+    padding: theme.spacing(1.25, 1)
+  },
   '&:hover': { backgroundColor: 'transparent' },
   '&.Mui-focused:not(.Mui-error)': {
     borderRadius: 0,
@@ -678,8 +686,16 @@ export function Properties({
       {children}
     </Box>
   )
+  // A dialog's rows are 40 px, as its designs; the side panel's stay 36 px.
   return ownWidth ? (
-    <Box sx={{ containerType: 'inline-size' }}>{list}</Box>
+    <Box
+      sx={{
+        containerType: 'inline-size',
+        [ROWS]: { '& dt, & dd': { minHeight: { md: 40 } } }
+      }}
+    >
+      {list}
+    </Box>
   ) : (
     list
   )

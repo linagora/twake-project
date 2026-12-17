@@ -913,3 +913,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Archives mockups, light and dark, draw it so.
 - Scope: `ui/boards/BoardsScreen`.
+
+## 2026-12-17, [UI] Fields round 8 px, and New task's title and rows follow its design
+
+- Decision: every outlined field rounds its corners 8 px, not twake-mui's 4 px. New task's title is a 44 px field in 18 px medium, set in from the dialog's edge as its line; a dialog's property rows are 40 px where the side panel's stay 36 px; the Template button is 14 px with 8 px corners, as the selects beside it. New board's intro is 14 px. Archive board, the last admin's notice and the discard question take the confirmation dialog's 440 px, 20 px title and 14 px text.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the New task, New board, custom field and settings mockups, light and dark, draw them so.
+- Scope: `ds/theme`, `ds/SidePanel` `PlainTitleInput` `Properties`, `ds/DialogForm` `ToolbarMenuButton`, `ds/DiscardDialog`, `ui/boards/NewBoardDialog`, `ui/boards/ArchiveBoardDialog`, `ui/boards/LeaveBoardDialog`.
