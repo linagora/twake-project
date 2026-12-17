@@ -983,3 +983,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the move and bulk mockups, light and dark, draw them so.
 - Scope: `ds/theme`, `TransferTask` `SectionSelect` `BoardSelect`, `BulkDialogs`.
+
+## 2026-12-17, [UI] Delete is red in the card and section menus
+
+- Decision: a card's and a section's Delete are in the error tone; a section's Delete sits under a line, and its moves take chevrons, as a card's.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the card menu and section mockups, light and dark, draw them so.
+- Scope: `ds/IconMenuItem`, `CardMenu`, `SectionControls`.

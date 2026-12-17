@@ -180,6 +180,7 @@ export function CardMenu({
         </IconMenuItem>
         <IconMenuItem
           icon={Trash}
+          danger
           onClick={choose(() => {
             remove.mutate('trash')
           })}

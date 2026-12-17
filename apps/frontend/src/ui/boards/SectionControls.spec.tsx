@@ -53,6 +53,22 @@ describe('section name', () => {
   })
 })
 
+describe('section menu', () => {
+  it('sets Delete apart, under a line', async () => {
+    const board = aBoard({ name: 'Design' })
+    renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Options for To do' })
+    )
+    const menu = within(screen.getByRole('menu'))
+    const line = menu.getByRole('separator')
+    expect(line.nextElementSibling).toBe(
+      menu.getByRole('menuitem', { name: 'Delete' })
+    )
+  })
+})
+
 describe('done section', () => {
   it('counts the tasks of a section as done, then as open again', async () => {
     const board = aBoard({ name: 'Design' })
