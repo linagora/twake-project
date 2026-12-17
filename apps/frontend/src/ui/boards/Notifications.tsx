@@ -183,6 +183,7 @@ export function NotificationsScreen(): ReactElement {
   return (
     <PageMain>
       <PageCrumbs
+        maxWidth={800}
         origin={{
           icon: Bell,
           label: t('notifications.title'),

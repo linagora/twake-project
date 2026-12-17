@@ -160,7 +160,8 @@ export function PageCrumbs({
   current,
   heading = false,
   subtitle,
-  actions
+  actions,
+  maxWidth
 }: {
   origin: Origin
   steps?: Crumb[] | undefined
@@ -170,11 +171,12 @@ export function PageCrumbs({
   /** A line right under the title. */
   subtitle?: ReactNode
   actions?: ReactNode
+  maxWidth?: number
 }): ReactElement {
   const { t } = useI18n()
   return (
     <CrumbSlot>
-      <CrumbRow actions={actions} subtitle={subtitle}>
+      <CrumbRow actions={actions} subtitle={subtitle} maxWidth={maxWidth}>
         <Crumbs
           label={t('page.breadcrumb')}
           origin={origin}

@@ -168,6 +168,7 @@ export function NotificationRow({
           '& .NotificationRow-actions': { opacity: 1 }
         },
         '& a': { color: 'inherit', textDecoration: 'none' },
+        '& > .MuiAvatar-root, & > * > .MuiAvatar-root': { fontSize: 12 },
         '& .NotificationRow-task a::after': {
           content: '""',
           position: 'absolute',
@@ -284,7 +285,14 @@ export function RowAction({
       sx={theme => ({
         ...(primary
           ? tonal(theme)
-          : { bgcolor: 'background.default', color: 'text.primary' }),
+          : {
+              bgcolor: 'background.default',
+              color: 'text.primary',
+              ...theme.applyStyles('dark', {
+                bgcolor: 'rgba(255,255,255,.072)',
+                '&:hover': { bgcolor: 'rgba(255,255,255,.12)' }
+              })
+            }),
         minWidth: 0,
         height: 32,
         px: 1.5,

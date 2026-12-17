@@ -54,10 +54,13 @@ export function CrumbSlot({ children }: { children: ReactNode }): ReactElement {
 export function CrumbRow({
   actions,
   subtitle,
+  maxWidth,
   children
 }: {
   actions?: ReactNode
   subtitle?: ReactNode
+  /** As wide as the page's content, when it keeps to a width. */
+  maxWidth?: number | undefined
   children: ReactNode
 }): ReactElement {
   // The same padding with or without actions, so that the title stays put
@@ -71,6 +74,7 @@ export function CrumbRow({
       sx={{
         flex: 1,
         minWidth: 0,
+        maxWidth,
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
