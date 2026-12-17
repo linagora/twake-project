@@ -85,7 +85,6 @@ export function EditorPopover({
         open={anchor !== null}
         onClose={onClose}
         fullScreen
-        // The app bar stays in view above the page, as the design.
         sx={{ top: PHONE_APP_BAR }}
         slotProps={{
           backdrop: { invisible: true },
@@ -164,8 +163,7 @@ export function EditorActions({
         display: 'flex',
         justifyContent: 'flex-end',
         gap: 1,
-        // A phone's page keeps them at its foot, outlined and filled, 44 px
-        // high, as its design.
+        // A phone's page keeps them at its foot, through the form's padding.
         [theme.breakpoints.down('sm')]: {
           position: 'sticky',
           bottom: -24,

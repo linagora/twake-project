@@ -267,7 +267,6 @@ export function QuickPicks({
         display: 'flex',
         flexWrap: 'wrap',
         gap: 0.5,
-        // A phone's page draws them 32 px high, in 14 px text.
         [theme.breakpoints.down('sm')]: {
           gap: 1,
           '& .MuiChip-root': { height: 32, fontSize: 14, px: 0.5 }
