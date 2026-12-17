@@ -1,6 +1,6 @@
+import { Right } from '@linagora/twake-icons'
 import {
   Box,
-  ButtonBase,
   Chip,
   LinearProgress,
   Tooltip,
@@ -9,12 +9,12 @@ import {
 } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 
-import { ICON } from '@/ds/BoardIcon'
 import { useContrast } from '@/ds/contrast'
+import { Icon } from '@/ds/Icon'
 import { COVER_RADIUS } from '@/ds/Pictures'
 import { pill } from '@/ds/SettingsSection'
 
-const CARD = {
+export const CARD = {
   display: 'flex',
   flexDirection: 'column',
   gap: 1.5,
@@ -73,7 +73,8 @@ export function BoardCard({
   starred,
   footerAction,
   done = 0,
-  heading = 'h2'
+  heading = 'h2',
+  chevron = false
 }: {
   /** The share of tasks done, from 0 to 100: a bar below lg once above 0. */
   done?: number
@@ -82,8 +83,10 @@ export function BoardCard({
   /** h3 under a section's own heading. */
   heading?: 'h2' | 'h3'
   icon: ReactNode
-  /** Where the board belongs; the line stays, empty, without it. */
-  subtitle?: string | undefined
+  /** Where the board belongs; the line stays, empty, without it, unless null. */
+  subtitle?: string | null | undefined
+  /** A phone's arrow at the end of the name's row, where the card only opens. */
+  chevron?: boolean
   /** A short word next to the title, such as "New". */
   flag?: string | undefined
   /** After `meta`, such as a template's. */
@@ -199,16 +202,29 @@ export function BoardCard({
               )}
             </Box>
           </Box>
-          <Typography
-            variant="caption"
-            component="p"
-            color="textSecondary"
-            noWrap
-            sx={{ minHeight: '1lh' }}
-          >
-            {subtitle}
-          </Typography>
+          {subtitle !== null && (
+            <Typography
+              variant="caption"
+              component="p"
+              color="textSecondary"
+              noWrap
+              sx={{ minHeight: '1lh' }}
+            >
+              {subtitle}
+            </Typography>
+          )}
         </Box>
+        {chevron && (
+          <Box
+            aria-hidden
+            sx={{
+              display: { xs: 'flex', sm: 'none' },
+              color: 'text.secondary'
+            }}
+          >
+            <Icon icon={Right} size={16} />
+          </Box>
+        )}
       </Box>
       {done > 0 && (
         <LinearProgress
@@ -310,78 +326,5 @@ function TintChip({
           theme.alpha(theme.vars.palette[tint].main, 0.12)
       }}
     />
-  )
-}
-
-export function CreateCard({
-  icon,
-  title,
-  text,
-  onClick
-}: {
-  icon: ReactNode
-  title: string
-  text: string
-  onClick: () => void
-}): ReactElement {
-  const { high } = useContrast()
-  return (
-    <Box component="li" sx={{ minWidth: 0, display: 'flex' }}>
-      <ButtonBase
-        onClick={onClick}
-        sx={{
-          ...CARD,
-          flex: 1,
-          minWidth: 0,
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'flex-start',
-          gap: 1.25,
-          textAlign: 'left',
-          bgcolor: 'background.default',
-          // High contrast wants a 3:1 edge, and in both schemes the grey is
-          // too close to the page to give one.
-          borderColor: high ? 'divider' : 'transparent',
-          '&:hover': { borderColor: 'primary.main' }
-        }}
-      >
-        <Box
-          sx={{
-            ...ICON,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'primary.main',
-            bgcolor: 'background.paper'
-          }}
-        >
-          {icon}
-        </Box>
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography
-            variant="body2"
-            component="span"
-            color="textPrimary"
-            noWrap
-            sx={{ display: 'block', fontWeight: 500 }}
-          >
-            {title}
-          </Typography>
-          <Typography
-            variant="caption"
-            component="span"
-            color="textSecondary"
-            sx={{
-              display: '-webkit-box',
-              WebkitBoxOrient: 'vertical',
-              WebkitLineClamp: 3,
-              overflow: 'hidden'
-            }}
-          >
-            {text}
-          </Typography>
-        </Box>
-      </ButtonBase>
-    </Box>
   )
 }
