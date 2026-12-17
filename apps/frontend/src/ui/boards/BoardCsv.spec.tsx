@@ -57,6 +57,19 @@ describe('a board in a CSV file', () => {
     expect(paper && getComputedStyle(paper).maxWidth).toBe(width)
   })
 
+  it.each([
+    ['Export to CSV', /^Download the board's tasks/],
+    ['Import from CSV', /^Bring in tasks/]
+  ])(
+    'writes the lead of %s in small text, as its design',
+    async (item, text) => {
+      aBoardWithTasks('admin')
+      const { dialog } = await openMenuItem(item)
+
+      expect(dialog.getByText(text)).toHaveClass('MuiTypography-body2')
+    }
+  )
+
   it('downloads the tasks, safe to open in a spreadsheet', async () => {
     const { board, boardsApi } = aBoardWithTasks('viewer')
     const { dialog, canImport } = await openMenuItem('Export to CSV')
