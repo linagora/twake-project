@@ -500,7 +500,6 @@ export function FilterForm({
   return (
     <Dialog open onClose={close} aria-labelledby={titleId} size="medium">
       <DialogForm
-        fullScreen={false}
         onSubmit={event => {
           event.preventDefault()
           if (save.isPending || !name.trim()) return

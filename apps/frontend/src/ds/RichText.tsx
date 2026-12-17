@@ -1,4 +1,11 @@
-import { Box, InputBase, Tab, Tabs, type Theme } from '@linagora/twake-mui'
+import {
+  Box,
+  InputBase,
+  Tab,
+  Tabs,
+  Typography,
+  type Theme
+} from '@linagora/twake-mui'
 import { Link } from '@tiptap/extension-link'
 import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { Placeholder } from '@tiptap/extensions'
@@ -227,7 +234,8 @@ export function RichTextEditor({
   emoji,
   footer,
   focusOnOpen = false,
-  bare = false
+  bare = false,
+  legend = false
 }: {
   label: string
   initial: string
@@ -247,6 +255,8 @@ export function RichTextEditor({
   focusOnOpen?: boolean
   /** No frame, the text flush with what is above it, the toolbar under it. */
   bare?: boolean
+  /** Past a phone, `label` written on the frame, as an outlined field's. */
+  legend?: boolean
 }): ReactElement {
   // The editor keeps the callbacks it was created with, so it reads the latest ones here.
   const latest = useRef({ onChange, onSubmit, mentions })
@@ -408,7 +418,9 @@ export function RichTextEditor({
       sx={{
         minHeight: 0,
         px: 0.5,
-        ...(bare && { ml: 'auto' }),
+        // After the toolbar, at the end; first on a phone, the toolbar under it.
+        ml: { xs: 0, sm: 'auto' },
+        order: { xs: -1, sm: 0 },
         '& .MuiTab-root': {
           minHeight: 40,
           minWidth: 0,
@@ -441,7 +453,6 @@ export function RichTextEditor({
         ...(!bare && { borderBottom: 1, borderColor: 'divider' })
       }}
     >
-      {!bare && tabs}
       {source === null && (
         <Toolbar
           editor={editor}
@@ -450,7 +461,7 @@ export function RichTextEditor({
           emoji={emoji}
         />
       )}
-      {bare && tabs}
+      {tabs}
     </Box>
   )
 
@@ -460,10 +471,13 @@ export function RichTextEditor({
         bare
           ? {}
           : {
-              border: 1,
-              borderColor: 'divider',
-              borderRadius: 1,
+              position: 'relative',
+              border: '1px solid rgba(66,66,68,.24)',
+              borderRadius: '8px',
               bgcolor: 'background.paper',
+              ...theme.applyStyles('dark', {
+                borderColor: 'rgba(255,255,255,.28)'
+              }),
               transition: theme.transitions.create([
                 'border-color',
                 'box-shadow'
@@ -475,6 +489,24 @@ export function RichTextEditor({
             }
       }
     >
+      {legend && (
+        <Typography
+          aria-hidden
+          variant="caption"
+          color="textSecondary"
+          sx={{
+            display: { xs: 'none', sm: 'block' },
+            position: 'absolute',
+            top: -8,
+            left: 10,
+            px: 0.5,
+            lineHeight: '16px',
+            bgcolor: 'background.paper'
+          }}
+        >
+          {label}
+        </Typography>
+      )}
       {!bare && bar}
       <Box
         id={`${tabsId}-panel`}
