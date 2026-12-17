@@ -18,8 +18,8 @@ const archivedBoards = () => [
 ]
 
 describe('Archives', () => {
-  it('starts its breadcrumb from All boards', async () => {
-    const { router } = renderRoute('/archives', {
+  it('is titled alone, as its design', async () => {
+    renderRoute('/archives', {
       boardsApi: fakeBoardsApi(archivedBoards())
     })
 
@@ -29,8 +29,7 @@ describe('Archives', () => {
     expect(
       crumbs.getByRole('heading', { level: 1, name: 'Archives' })
     ).toBeVisible()
-    fireEvent.click(crumbs.getByRole('link', { name: 'All boards' }))
-    expect(router.state.location.pathname).toBe('/boards')
+    expect(crumbs.queryByRole('link', { name: 'All boards' })).toBeNull()
   })
 
   it('restores every archived board the person administers, once confirmed', async () => {
