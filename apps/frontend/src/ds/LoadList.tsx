@@ -76,7 +76,6 @@ export function LoadRow({
           ...COLUMNS,
           width: '100%',
           minHeight: 44,
-          // A phone leaves its rows unruled, as its design.
           borderTop: { xs: 0, sm: 1 },
           borderColor: 'divider',
           textAlign: 'start',
