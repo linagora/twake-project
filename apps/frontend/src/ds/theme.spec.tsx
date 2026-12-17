@@ -165,7 +165,6 @@ describe('theme', () => {
     expect(phone).toMatch(/\.MuiDialog-container\{[^}]*;align-items:flex-end;/)
     expect(phone).toMatch(/border-radius:16px 16px 0 0/)
     expect(phone).toMatch(/::before\{content:"";display:block;/)
-    // Its buttons at the end, 44 px high, not stretched over the row.
     expect(phone).toMatch(
       /\.MuiDialogActions-root \.MuiButton-root\.MuiButton-root\{[^}]*flex:none;[^}]*min-height:44px;/
     )
