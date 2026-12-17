@@ -2,7 +2,7 @@ import { ToggleButton } from '@linagora/twake-mui'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { ViewToggleGroup } from '@/ds/PageHeader'
+import { PageTitle, ViewToggleGroup } from '@/ds/PageHeader'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('ViewToggleGroup', () => {
@@ -46,5 +46,23 @@ describe('ViewToggleGroup', () => {
       getComputedStyle(screen.getByRole('button', { name: 'Month' }))
         .paddingLeft
     ).toBe('14px')
+  })
+})
+
+describe('PageTitle', () => {
+  it('titles a page 28 px on a phone, as every phone page design', async () => {
+    renderWithProviders(
+      <PageTitle variant="h3" component="h1">
+        Today
+      </PageTitle>
+    )
+    await screen.findByRole('heading', { name: 'Today' })
+
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /@media \(max-width:[\d.]+px\)\{[^}]*\.MuiTypography-h3\{font-size:28px;line-height:34px;\}/
+    )
   })
 })
