@@ -100,33 +100,51 @@ export function SuggestionList({
   listId,
   label,
   state,
-  active
+  active,
+  above = false
 }: {
   editor: Editor
   listId: string
   label: string
   state: SuggestionState
   active: number
+  /** Over the whole width above the editor, as a docked chat box's. */
+  above?: boolean
 }): ReactElement {
   const anchor = useMemo(
     () => ({
-      getBoundingClientRect: () =>
-        state.clientRect?.() ?? editor.view.dom.getBoundingClientRect(),
+      getBoundingClientRect: () => {
+        if (!above)
+          return state.clientRect?.() ?? editor.view.dom.getBoundingClientRect()
+        // Clear of the frame around the text.
+        const top = editor.view.dom.getBoundingClientRect().top - 16
+        return new DOMRect(16, top, window.innerWidth - 32, 0)
+      },
       contextElement: editor.view.dom
     }),
-    [editor, state]
+    [editor, state, above]
   )
   return (
     <Popper
       open
       anchorEl={anchor}
       container={editor.view.dom.ownerDocument.body}
-      placement="bottom-start"
+      placement={above ? 'top-start' : 'bottom-start'}
       sx={theme => ({ zIndex: theme.zIndex.modal + 1 })}
     >
       <Paper
         elevation={8}
-        sx={{ minWidth: 240, maxWidth: 'calc(100vw - 32px)' }}
+        sx={
+          above
+            ? {
+                width: 'calc(100vw - 32px)',
+                borderRadius: '12px',
+                '& .MuiListItemButton-root': { minHeight: 52, px: 2 },
+                '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 12 },
+                '& .MuiTypography-body2': { fontSize: 15 }
+              }
+            : { minWidth: 240, maxWidth: 'calc(100vw - 32px)' }
+        }
       >
         <List
           id={listId}
