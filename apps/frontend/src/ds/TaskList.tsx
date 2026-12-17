@@ -1,5 +1,27 @@
+import { CheckCircle } from '@linagora/twake-icons'
 import { Box, ButtonBase, styled, Typography } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
+
+import { Icon } from '@/ds/Icon'
+
+/** A task's status before its title: a check once done, else a ring. */
+export function TaskStatusIcon({ done }: { done: boolean }): ReactElement {
+  return done ? (
+    <Icon icon={CheckCircle} size={16} />
+  ) : (
+    <Box
+      component="span"
+      sx={{
+        width: 14,
+        height: 14,
+        m: '1px',
+        borderRadius: '50%',
+        border: 1.5,
+        borderColor: 'text.secondary'
+      }}
+    />
+  )
+}
 
 /** A row's title that opens it in place, where a link would leave the page. */
 export const RowButton = styled(ButtonBase)(({ theme }) => ({
@@ -21,45 +43,71 @@ export function TaskGroup({
   count,
   tone = 'default',
   heading = 'h2',
+  bare = false,
   children
 }: {
   label: string
   count: number
   tone?: 'default' | 'error' | undefined
   heading?: 'h2' | 'h3'
+  /** Its own list in `children`, rather than rows in a bordered one. */
+  bare?: boolean
   children: ReactNode
 }): ReactElement {
   return (
-    <Box component="section" aria-label={label} sx={{ mb: 3 }}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, mb: 1 }}>
+    <Box component="section" aria-label={label} sx={{ mb: bare ? 2 : 3 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, height: 44 }}>
         <Typography
-          variant="subtitle1"
           component={heading}
           sx={{
-            fontWeight: 600,
+            m: 0,
+            fontSize: 16,
+            fontWeight: 500,
             color: tone === 'error' ? 'error.main' : 'text.primary'
           }}
         >
           {label}
         </Typography>
-        <Typography variant="caption" color="textSecondary">
+        <Box
+          component="span"
+          sx={theme => ({
+            display: 'inline-grid',
+            placeItems: 'center',
+            minWidth: 20,
+            height: 20,
+            px: 0.75,
+            boxSizing: 'border-box',
+            borderRadius: 10,
+            fontSize: 12,
+            fontWeight: 500,
+            color: 'text.primary',
+            bgcolor: 'rgba(29,29,31,.08)',
+            ...theme.applyStyles('dark', {
+              bgcolor: 'rgba(255,255,255,.16)'
+            })
+          })}
+        >
           {count}
-        </Typography>
+        </Box>
       </Box>
-      <Box
-        component="ul"
-        sx={{
-          listStyle: 'none',
-          m: 0,
-          p: 0,
-          border: 1,
-          borderColor: 'divider',
-          borderRadius: 2,
-          overflow: 'hidden'
-        }}
-      >
-        {children}
-      </Box>
+      {bare ? (
+        children
+      ) : (
+        <Box
+          component="ul"
+          sx={{
+            listStyle: 'none',
+            m: 0,
+            p: 0,
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: '12px',
+            overflow: 'hidden'
+          }}
+        >
+          {children}
+        </Box>
+      )}
     </Box>
   )
 }
@@ -71,6 +119,7 @@ export function TaskRow({
   excerpt,
   facts,
   check,
+  icon,
   leading,
   trailing
 }: {
@@ -80,6 +129,8 @@ export function TaskRow({
   excerpt?: ReactNode
   facts?: ReactNode
   check?: ReactNode
+  /** A bare 16 px icon before the title, such as a task's. */
+  icon?: ReactNode
   leading?: ReactNode
   trailing?: ReactNode
 }): ReactElement {
@@ -108,6 +159,14 @@ export function TaskRow({
       {check && (
         <Box sx={{ position: 'relative', zIndex: 1, flexShrink: 0 }}>
           {check}
+        </Box>
+      )}
+      {icon && (
+        <Box
+          aria-hidden
+          sx={{ display: 'flex', flexShrink: 0, color: 'text.secondary' }}
+        >
+          {icon}
         </Box>
       )}
       {leading && (
