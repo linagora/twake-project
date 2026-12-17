@@ -2,6 +2,7 @@ import { Typography } from '@linagora/twake-mui'
 import type { ReactElement } from 'react'
 
 import type { HistoryEntry } from '@/application/boards'
+import { usePhoneScreen } from '@/ds/PhoneShell'
 import { Feed, FeedItem } from '@/ds/SidePanel'
 import { useBoardName, type BoardName } from '@/ui/boards/BoardsScreen'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
@@ -176,36 +177,40 @@ export function History({
   const history = useHistory(boardId, task.id)
   const board = useBoard(boardId)
   const format = momentFormat(lang)
+  // A phone reads it as a timeline, from the task's creation down.
+  const phone = usePhoneScreen()
 
   return (
     <>
       {history.isError && (
         <Typography role="alert">{t('history.loadFailed')}</Typography>
       )}
-      <Feed label={t('history.heading')}>
-        {history.data?.map((entry, index) => (
-          <FeedItem
-            key={index}
-            avatar={
-              <PersonAvatar
-                email={entry.actor.email}
-                name={entry.actor.name}
-                avatar={entry.actor.avatar}
-              />
-            }
-          >
-            <Typography variant="body2">
-              {`${describe(entry, board.data, t, lang, boardName)} · `}
-              <Typography
-                component="span"
-                variant="caption"
-                color="textSecondary"
-              >
-                {format.format(new Date(entry.at))}
+      <Feed label={t('history.heading')} timeline>
+        {(phone ? history.data?.toReversed() : history.data)?.map(
+          (entry, index) => (
+            <FeedItem
+              key={index}
+              avatar={
+                <PersonAvatar
+                  email={entry.actor.email}
+                  name={entry.actor.name}
+                  avatar={entry.actor.avatar}
+                />
+              }
+            >
+              <Typography variant="body2">
+                {`${describe(entry, board.data, t, lang, boardName)} · `}
+                <Typography
+                  component="span"
+                  variant="caption"
+                  color="textSecondary"
+                >
+                  {format.format(new Date(entry.at))}
+                </Typography>
               </Typography>
-            </Typography>
-          </FeedItem>
-        ))}
+            </FeedItem>
+          )
+        )}
       </Feed>
     </>
   )

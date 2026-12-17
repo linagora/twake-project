@@ -1,7 +1,8 @@
 import { fireEvent, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { aBoard, aTask, fakeBoardsApi } from '@/testing/fakeBoardsApi'
+import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 
 const alice = { userId: 'alice', email: 'alice@example.com', name: 'Alice' }
@@ -92,5 +93,21 @@ describe('History', () => {
       'Alice created it (copied from OPS-7)',
       'Alice created it'
     ])
+  })
+
+  it('reads from the creation down on a phone, as a timeline', async () => {
+    phoneScreen()
+    const { board, boardsApi } = logoBoard()
+    renderRoute(`/boards/${board.id}?task=DES-1`, { boardsApi })
+
+    fireEvent.click(await screen.findByRole('tab', { name: 'History' }))
+    const history = within(await screen.findByRole('list', { name: 'History' }))
+    const lines = (await history.findAllByRole('listitem')).map(
+      item => within(item).getByRole('paragraph').textContent
+    )
+
+    expect(lines[0]).toMatch(/^Alice created it ·/)
+    expect(lines.at(-1)).toMatch(/^DES-2 is done/)
+    vi.unstubAllGlobals()
   })
 })
