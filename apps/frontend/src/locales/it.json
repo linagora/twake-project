@@ -983,7 +983,8 @@
     "close": "Chiudi la ricerca"
   },
   "picker": {
-    "count": "%{smart_count} opzione |||| %{smart_count} opzioni"
+    "count": "%{smart_count} opzione |||| %{smart_count} opzioni",
+    "done": "Fatto"
   },
   "notifications": {
     "title": "Notifiche",

@@ -136,6 +136,7 @@ export function AssigneeField({
       />
       <PickerPopover
         label={label}
+        done={t('picker.done')}
         anchor={anchor}
         onClose={() => {
           setAnchor(null)
