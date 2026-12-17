@@ -12,7 +12,8 @@ import { ApiError, type NewReminder, type Reminder } from '@/application/boards'
 import { AddButton } from '@/ds/AddButton'
 import { Row } from '@/ds/Columns'
 import { Icon } from '@/ds/Icon'
-import { EditorActions, EditorPopover, MomentField } from '@/ds/Pickers'
+import { EditorActions, EditorPopover } from '@/ds/EditorPopover'
+import { MomentField } from '@/ds/Pickers'
 import { Chips } from '@/ds/SidePanel'
 import type { Task } from '@/domain/board'
 import { localZone, momentFormat, zonedInstant } from '@/ui/boards/dueLabel'
@@ -172,6 +173,7 @@ export function ReminderControls({
       </Row>
       <EditorPopover
         label={t('reminders.add')}
+        back={t('editor.back')}
         anchor={addable ? anchor : null}
         onClose={close}
         onSubmit={() => {

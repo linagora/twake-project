@@ -49,7 +49,7 @@ import { EditIcon } from '@/ds/EditIcon'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
 import { useNarrowScreen, usePhoneScreen } from '@/ds/PhoneShell'
-import { EditorActions, EditorPopover } from '@/ds/Pickers'
+import { EditorActions, EditorPopover } from '@/ds/EditorPopover'
 import { RichTextEditor } from '@/ds/RichText'
 import { Inline, PlainTitleInput, Properties, Property } from '@/ds/SidePanel'
 import { Toast } from '@/ds/Toast'
@@ -934,6 +934,7 @@ export function NewTaskDialog({
       {menu?.name === 'due' && (
         <EditorPopover
           label={t('task.dates')}
+          back={t('editor.back')}
           anchor={menu.anchor}
           onClose={closeMenu}
           onSubmit={closeMenu}

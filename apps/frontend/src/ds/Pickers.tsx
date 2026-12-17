@@ -93,15 +93,30 @@ export function DayCalendar({
       onChange={(next: Dayjs | null) => {
         onChange(next?.format(DAY) ?? '')
       }}
-      sx={{
+      sx={theme => ({
         width: '100%',
         height: 'auto',
+        maxHeight: 'none',
         '& .MuiPickersCalendarHeader-root': { mt: 0, mb: 0.5, pl: 1.5 },
         '& .MuiDayCalendar-weekDayLabel': { width: 32, height: 32 },
         '& .MuiPickerDay-root': { '--PickerDay-size': '32px' },
         // Six weeks of 32px days and their 2px margins
-        '& .MuiDayCalendar-slideTransition': { minHeight: 6 * 36 }
-      }}
+        '& .MuiDayCalendar-slideTransition': { minHeight: 6 * 36 },
+        // A phone's page spreads 40 px days across its width, as its design.
+        [theme.breakpoints.down('sm')]: {
+          '& .MuiPickersCalendarHeader-root': { pl: 0.5 },
+          '& .MuiPickersCalendarHeader-label': {
+            fontSize: 15,
+            fontWeight: 500
+          },
+          '& .MuiDayCalendar-header, & .MuiDayCalendar-weekContainer': {
+            justifyContent: 'space-around'
+          },
+          '& .MuiDayCalendar-weekDayLabel': { width: 40, height: 24 },
+          '& .MuiPickerDay-root': { '--PickerDay-size': '40px' },
+          '& .MuiDayCalendar-slideTransition': { minHeight: 6 * 42 }
+        }
+      })}
     />
   )
 }
@@ -189,62 +204,6 @@ export function MomentField({
   )
 }
 
-export function EditorPopover({
-  label,
-  anchor,
-  onClose,
-  onSubmit,
-  children
-}: {
-  label: string
-  anchor: HTMLElement | null
-  onClose: () => void
-  onSubmit: () => void
-  children: ReactNode
-}): ReactElement {
-  return (
-    <Popover
-      open={anchor !== null}
-      anchorEl={anchor}
-      onClose={onClose}
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-      slotProps={{
-        paper: {
-          role: 'dialog',
-          'aria-label': label,
-          sx: { width: 320, maxWidth: 'calc(100vw - 32px)' }
-        }
-      }}
-    >
-      <Box
-        component="form"
-        onSubmit={event => {
-          event.preventDefault()
-          // React bubbles it out of the portal, into a form around the anchor.
-          event.stopPropagation()
-          onSubmit()
-        }}
-        sx={{
-          p: 1.5,
-          display: 'grid',
-          gap: 1,
-          // twake-mui makes small fields 48px high, MUI's own 40px fit here
-          '& .MuiInputBase-sizeSmall:not(.MuiInputBase-multiline) .MuiInputBase-input':
-            { py: '8.5px' },
-          '& .MuiInputLabel-sizeSmall:not(.MuiInputLabel-shrink)': {
-            transform: 'translate(14px, 9px) scale(1)'
-          },
-          '& .MuiFormControlLabel-label': { typography: 'body2' },
-          // A link or a text button opens more, from the start of its line.
-          '& > .MuiButton-text, & > .MuiLink-button': { justifySelf: 'start' }
-        }}
-      >
-        {children}
-      </Box>
-    </Popover>
-  )
-}
-
 /** A day picked in one click, among quick picks or on the calendar. */
 export function DayPopover({
   label,
@@ -297,25 +256,25 @@ export function DayPopover({
   )
 }
 
-export function EditorActions({
-  children
-}: {
-  children: ReactNode
-}): ReactElement {
-  return (
-    <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
-      {children}
-    </Box>
-  )
-}
-
 export function QuickPicks({
   children
 }: {
   children: ReactNode
 }): ReactElement {
   return (
-    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>{children}</Box>
+    <Box
+      sx={theme => ({
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 0.5,
+        [theme.breakpoints.down('sm')]: {
+          gap: 1,
+          '& .MuiChip-root': { height: 32, fontSize: 14, px: 0.5 }
+        }
+      })}
+    >
+      {children}
+    </Box>
   )
 }
 
