@@ -73,7 +73,22 @@ describe('theme', () => {
       `${off}+.MuiSwitch-track{background-color:#E1E3E6;}`
     )
     expect(pageRules()).toContain(
-      `:where([data-theme="dark"]) ${off} .switchThumb{background-color:#4E5052;}`
+      ':where([data-theme="dark"]) .MuiSwitch-switchBase:not(.Mui-disabled) .switchThumb{background-color:#4E5052;}'
+    )
+  })
+
+  it('draws a switch 40 by 24 px with an 18 px thumb that travels 16 px', async () => {
+    renderWithProviders(<TextField label="Name" />)
+
+    expect(await screen.findByRole('textbox', { name: 'Name' })).toBeVisible()
+    expect(pageRules()).toContain(
+      '.MuiSwitch-sizeMedium .MuiSwitch-track{width:40px;height:24px;}'
+    )
+    expect(pageRules()).toMatch(
+      /\.MuiSwitch-sizeMedium \.MuiSwitch-switchBase\.Mui-checked\{[^}]*;transform:translateX\(16px\);\}/
+    )
+    expect(pageRules()).toContain(
+      '.MuiSwitch-sizeMedium .MuiSwitch-switchBase .switchThumb{width:18px;height:18px;}'
     )
   })
 
