@@ -11,6 +11,7 @@ import {
 import { useId, useState, type ReactElement } from 'react'
 
 import { DialogHeader } from '@/ds/DialogHeader'
+import { dialogWidth } from '@/ds/dialogWidth'
 import type { Board } from '@/domain/board'
 import { download, exportCsv, exportFileName } from '@/ui/boards/boardCsv'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -29,7 +30,13 @@ export function ExportDialog({
   const exporting = useExportTasks(board.id)
 
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="small">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="small"
+      slotProps={dialogWidth(440)}
+    >
       <DialogHeader
         id={titleId}
         title={t('csv.exportTitle')}

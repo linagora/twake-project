@@ -815,3 +815,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone board calendar mockup lists the day so.
 - Scope: `ds/Calendar`, `ui/boards/Layouts`, `ui/boards/BoardCalendar`.
+
+## 2026-12-17, [UI] Dialogs take the widths of their designs
+
+- Decision: Export and Move board are 440 px wide, Labels 560 px, Manage, Import and a custom field 640 px, and a template 680 px. The others keep twake-mui's 480 px or 544 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the dialog mockups draw them at these widths.
+- Scope: `ds/dialogWidth` and the dialogs it sizes.

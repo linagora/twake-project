@@ -12,6 +12,7 @@ import { useId, useMemo, useState, type ReactElement } from 'react'
 import type { ImportResult } from '@/application/boards'
 import { defaultSection } from '@/application/newTask'
 import { DialogHeader } from '@/ds/DialogHeader'
+import { dialogWidth } from '@/ds/dialogWidth'
 import { FieldGrid, PreviewItem, PreviewList } from '@/ds/ImportPreview'
 import { isAdmin, type Board } from '@/domain/board'
 import {
@@ -55,7 +56,13 @@ export function ImportDialog({
   const [step, setStep] = useState<Step>({ kind: 'pick', refusal: null })
 
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="medium">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="medium"
+      slotProps={dialogWidth(640)}
+    >
       <DialogHeader
         id={titleId}
         title={t('csv.importTitle')}

@@ -10,6 +10,7 @@ import {
 import { useId, useState, type ReactElement } from 'react'
 
 import { ApiError, type Project } from '@/application/boards'
+import { dialogWidth } from '@/ds/dialogWidth'
 import { takesBoards, type Board } from '@/domain/board'
 import { useBoardChange, useProjects } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -39,7 +40,13 @@ export function MoveBoardDialog({
   )
 
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="small">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="small"
+      slotProps={dialogWidth(440)}
+    >
       <form
         onSubmit={event => {
           event.preventDefault()

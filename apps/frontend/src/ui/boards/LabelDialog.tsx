@@ -15,6 +15,7 @@ import { useId, useState, type ReactElement } from 'react'
 import { ApiError } from '@/application/boards'
 import { ColorField, leastUsedColor, swatchName } from '@/ds/ColorPicker'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
+import { dialogWidth } from '@/ds/dialogWidth'
 import { DialogHeader } from '@/ds/DialogHeader'
 import { Icon } from '@/ds/Icon'
 import { labelName, type Label } from '@/domain/board'
@@ -72,7 +73,13 @@ export function LabelDialog({
   }
 
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="medium">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="medium"
+      slotProps={dialogWidth(560)}
+    >
       <form
         onSubmit={event => {
           event.preventDefault()

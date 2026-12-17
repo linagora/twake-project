@@ -16,6 +16,7 @@ import { useId, useState, type ReactElement } from 'react'
 import { ApiError, type OptionDraft } from '@/application/boards'
 import { ColorField, leastUsedColor, swatchName } from '@/ds/ColorPicker'
 import { DialogHeader } from '@/ds/DialogHeader'
+import { dialogWidth } from '@/ds/dialogWidth'
 import { Icon } from '@/ds/Icon'
 import { labelName } from '@/domain/board'
 import {
@@ -134,7 +135,13 @@ export function CustomFieldDialog({
   }
 
   return (
-    <Dialog open onClose={onClose} aria-labelledby={titleId} size="medium">
+    <Dialog
+      open
+      onClose={onClose}
+      aria-labelledby={titleId}
+      size="medium"
+      slotProps={dialogWidth(640)}
+    >
       <form
         onSubmit={event => {
           event.preventDefault()
