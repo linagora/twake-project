@@ -555,7 +555,6 @@ export function NewTaskDialog({
       fullScreen={full}
     >
       <DialogForm
-        fullScreen={full}
         onSubmit={event => {
           event.preventDefault()
           handleSubmit()

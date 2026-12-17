@@ -67,7 +67,14 @@ const fieldHeights = {
   [`.MuiAutocomplete-root .MuiOutlinedInput-root.MuiAutocomplete-inputRoot${medium}`]:
     { paddingTop: 3, paddingBottom: 3 },
   '.MuiInputLabel-outlined:not(.MuiInputLabel-sizeSmall):not(.MuiInputLabel-shrink)':
-    { transform: 'translate(14px, 11px) scale(1)' }
+    { transform: 'translate(14px, 11px) scale(1)' },
+  // Upright and 12 px; twake-mui's are italic and 14 px.
+  '.MuiFormHelperText-root.MuiFormHelperText-root': {
+    fontStyle: 'normal',
+    fontSize: 12,
+    lineHeight: '16px',
+    marginTop: 4
+  }
 }
 
 // The designs mark a select's chosen option grey, not blue.

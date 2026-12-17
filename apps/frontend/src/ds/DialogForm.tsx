@@ -164,17 +164,15 @@ export function SplitActions({
 }
 
 /**
- * The form around the title, content and actions of a dialog. In a full screen
- * one (`fullScreen`) it takes no box of its own (`display: contents`): the
- * paper, a flex column, lays the three parts out itself, so the content scrolls
- * and the actions stay in view. Used by: `NewTaskDialog`.
+ * The form around the title, content and actions of a dialog. It takes no box
+ * of its own (`display: contents`): the paper, a flex column, lays the three
+ * parts out itself, so the content scrolls and the title and actions stay in
+ * view. Used by: `NewTaskDialog`, `TemplateDialog`.
  */
 export function DialogForm({
-  fullScreen,
   onSubmit,
   children
 }: {
-  fullScreen: boolean
   onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
   children: ReactNode
 }): ReactElement {
@@ -183,7 +181,7 @@ export function DialogForm({
       component="form"
       noValidate
       onSubmit={onSubmit}
-      sx={fullScreen ? { display: 'contents' } : {}}
+      sx={{ display: 'contents' }}
     >
       {children}
     </Box>

@@ -969,3 +969,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the dialog and settings mockups, light and dark, draw their fields 44 px high and their chosen option grey; MUI's are 56 px and blue.
 - Scope: `ds/theme`.
+
+## 2026-12-17, [UI] A dialog form keeps its title and actions in view
+
+- Decision: every dialog form scrolls its content alone, its title and actions staying in view; a field's hint is upright and 12 px; a framed editor sets its tools first and its Write and Markdown tabs at the end (the tabs first on a phone), in an 8 px frame of a field's outline colour; the template dialog writes "Description" on that frame.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the template dialog mockups, light and dark, draw it so, and every desktop mockup with an editor sets its tools first.
+- Scope: `ds/DialogForm`, `ds/RichText` `RichTextEditor`, `ds/theme`, `TemplateDialog`, `NewTaskDialog`, `FiltersScreen`.

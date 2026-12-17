@@ -285,6 +285,28 @@ describe('link tool', () => {
   })
 })
 
+describe('framed editor', () => {
+  it('writes its label on the frame, the tools before the tabs', async () => {
+    renderWithProviders(
+      <RichTextEditor
+        label="Description"
+        initial=""
+        labels={LABELS}
+        legend
+        onChange={vi.fn()}
+      />
+    )
+
+    await screen.findByRole('textbox', { name: 'Description' })
+    expect(screen.getByText('Description')).toBeInTheDocument()
+    const tools = screen.getByRole('toolbar', { name: 'Formatting' })
+    const tabs = screen.getByRole('tablist')
+    expect(
+      tools.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+  })
+})
+
 describe('markdown tab', () => {
   it('shows the markdown of the text, without the formatting tools', async () => {
     renderWithProviders(

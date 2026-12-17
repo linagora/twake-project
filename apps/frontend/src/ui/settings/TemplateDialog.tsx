@@ -15,6 +15,7 @@ import { useId, useState, type ReactElement } from 'react'
 
 import { ApiError } from '@/application/boards'
 import { ClosableTitle } from '@/ds/ClosableTitle'
+import { DialogForm } from '@/ds/DialogForm'
 import { dialogWidth } from '@/ds/dialogWidth'
 import { LabelChip } from '@/ds/Columns'
 import { DiscardDialog } from '@/ds/DiscardDialog'
@@ -154,8 +155,7 @@ export function TemplateDialog({
       size="medium"
       slotProps={dialogWidth(680)}
     >
-      <form
-        noValidate
+      <DialogForm
         onSubmit={event => {
           event.preventDefault()
           submit()
@@ -193,6 +193,7 @@ export function TemplateDialog({
               placeholder={t('templates.descriptionPlaceholder')}
               labels={richTextLabels}
               minHeight={120}
+              legend
               onChange={setDescription}
               onSubmit={submit}
             />
@@ -336,7 +337,7 @@ export function TemplateDialog({
             {t(template ? 'templates.save' : 'templates.create')}
           </Button>
         </DialogActions>
-      </form>
+      </DialogForm>
       {asking && (
         <DiscardDialog
           labels={{
