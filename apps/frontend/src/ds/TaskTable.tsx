@@ -3,6 +3,8 @@ import { Box, ButtonBase, Typography } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 
 import { AddButton } from '@/ds/AddButton'
+import { toned } from '@/ds/Columns'
+import { useContrast } from '@/ds/contrast'
 import { GroupCount } from '@/ds/GroupCount'
 import { Icon } from '@/ds/Icon'
 
@@ -68,7 +70,7 @@ export function TaskTableGroup({
         <Typography
           variant="subtitle1"
           component="h2"
-          sx={{ flex: 1, [COLUMNS]: { fontSize: 16 } }}
+          sx={{ flex: 1, fontSize: 15, [COLUMNS]: { fontSize: 16 } }}
         >
           <ButtonBase
             aria-expanded={expanded}
@@ -111,7 +113,10 @@ export function TaskTableGroup({
                   {' '}
                   <Box
                     component="span"
-                    sx={{ fontWeight: 400, color: 'text.secondary' }}
+                    // The phone design writes the group's date as its day.
+                    sx={{
+                      [COLUMNS]: { fontWeight: 400, color: 'text.secondary' }
+                    }}
                   >
                     {detail}
                   </Box>
@@ -179,6 +184,7 @@ export function TaskTableRow({
   people: ReactNode
   actions?: ReactNode
 }): ReactElement {
+  const { high } = useContrast()
   // An empty cell keeps its column in the table, but no gap on a phone.
   const cell = (content: ReactNode, className?: string) => (
     <Box
@@ -230,6 +236,14 @@ export function TaskTableRow({
         '& .TaskTableRow-subtasks': { order: 4 },
         '& .TaskTableRow-actions': { order: 5, opacity: 0 },
         '& .TaskTableRow-people': { gridColumn: 3 },
+        // A list's phone design keeps an ordinary date on a grey chip, where
+        // a board card's is bare.
+        [STACKED]: {
+          '& .MetaChip-plainDate': {
+            ...toned(theme, 'plain', high),
+            color: 'text.secondary'
+          }
+        },
         '&:hover, &:focus-within': { bgcolor: 'action.hover' },
         '&:hover .TaskTableRow-actions, &:focus-within .TaskTableRow-actions': {
           opacity: 1
