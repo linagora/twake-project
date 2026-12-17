@@ -1193,3 +1193,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Future mockups, light and dark, draw it so.
 - Scope: `ds/PageHeader` `SegmentedToggleGroup`.
+
+## 2026-12-17, [UI] A phone's archived board card sets its footer apart, Unarchive a pill
+
+- Decision: on a phone, an archived board card's footer sits under a line, its count 13 px, and Unarchive is a tinted 32 px pill with the restore icon.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Archives mockups, light and dark, draw it so.
+- Scope: `ds/TileGrid` `BoardCard`, `ui/boards/BoardsScreen`; `TileGrid` and `Tile` move to `ds/Tiles`, `BoardMembers` to its own file, to keep both files under 400 lines.

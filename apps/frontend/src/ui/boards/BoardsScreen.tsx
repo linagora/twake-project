@@ -2,11 +2,10 @@ import {
   Alert,
   Button,
   Link,
-  Tooltip,
   Typography,
   useBreakpoints
 } from '@linagora/twake-mui'
-import { Archive, Mosaic, Plus } from '@linagora/twake-icons'
+import { Archive, Mosaic, Plus, Restore } from '@linagora/twake-icons'
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router'
 
@@ -34,8 +33,8 @@ import {
   StarFocusContext,
   useStarFocus
 } from '@/ui/boards/FavoriteButton'
+import { BoardMembers } from '@/ui/boards/BoardMembers'
 import { NewBoardDialog } from '@/ui/boards/NewBoardDialog'
-import { PeopleAvatars } from '@/ui/boards/MembersDialog'
 import { useAgenda } from '@/ui/queries/agenda'
 import { useBoards, useSetBoardArchived } from '@/ui/queries/boards'
 import {
@@ -164,7 +163,12 @@ export function BoardItem({
       }
       footerAction={
         onUnarchive && (
-          <Button variant="text" size="small" onClick={onUnarchive}>
+          <Button
+            variant="text"
+            size="small"
+            startIcon={<Icon icon={Restore} />}
+            onClick={onUnarchive}
+          >
             {t('archive.unarchive')}
           </Button>
         )
@@ -173,25 +177,6 @@ export function BoardItem({
       starred={board.favorite}
       menu={<BoardCardMenu board={board} />}
     />
-  )
-}
-
-function BoardMembers({ board }: { board: BoardSummary }): ReactElement | null {
-  const { t } = useI18n()
-  const narrow = useNarrowScreen()
-  if (board.memberCount === 0) return null
-  const label = t('members.count', { smart_count: board.memberCount })
-  return (
-    <Tooltip title={label}>
-      <div role="img" aria-label={label} className="u-flex">
-        <PeopleAvatars
-          members={board.members}
-          total={board.memberCount}
-          size={narrow ? 28 : 20}
-          named={false}
-        />
-      </div>
-    </Tooltip>
   )
 }
 
