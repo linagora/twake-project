@@ -102,7 +102,7 @@ export function useInPeek(): boolean {
 const WIDE = '@container (min-width: 960px)'
 // Wide enough for a column of labels beside the values.
 const ROWS = '@container (min-width: 360px)'
-const ASIDE_WIDTH = 'max(280px, 100% / 3)'
+const ASIDE_WIDTH = 'clamp(280px, 100% / 3, 440px)'
 // 800px of text between the gutters.
 const READING_WIDTH = 848
 
@@ -261,7 +261,7 @@ function Panel({
           overflowY: 'auto',
           // A sheet over the page scrolls without a bar of its own.
           ...(peek && { scrollbarWidth: 'none' }),
-          [WIDE]: { overflowY: 'hidden', mr: ASIDE_WIDTH }
+          [WIDE]: { overflowY: 'hidden' }
         }}
       >
         {/* Pinned, so Close stays in reach while a narrow panel scrolls. */}
@@ -304,43 +304,73 @@ function Panel({
           )}
           {header}
         </Box>
-        <Box sx={{ [WIDE]: { flex: 1, minHeight: 0, overflowY: 'auto' } }}>
-          <Box sx={{ ...gutter, ...column, pt: 2, [WIDE]: centred }}>
-            {lead}
-          </Box>
+        {/* Wide, the header spans the page and the properties start under it. */}
+        <Box
+          sx={{
+            [WIDE]: {
+              position: 'relative',
+              flex: 1,
+              minHeight: 0,
+              display: 'flex',
+              flexDirection: 'column'
+            }
+          }}
+        >
           <Box
-            component="aside"
             sx={{
-              ...gutter,
-              ...column,
-              py: 2,
-              // As thin and light as the header's line: widths only, since
-              // a `border` shorthand in a query resets the colour.
-              borderStyle: 'solid',
-              borderColor: 'divider',
-              borderWidth: '0 0 1px',
               [WIDE]: {
-                position: 'absolute',
-                top: 0,
-                right: 0,
-                bottom: 0,
-                width: ASIDE_WIDTH,
+                flex: 1,
+                minHeight: 0,
                 overflowY: 'auto',
-                borderWidth: '0 0 0 1px'
+                mr: ASIDE_WIDTH
               }
             }}
           >
-            {aside}
-          </Box>
-          <Box
-            sx={{
-              ...gutter,
-              ...column,
-              py: 2,
-              [WIDE]: { ...centred, pt: 1 }
-            }}
-          >
-            {children}
+            <Box
+              sx={{
+                ...gutter,
+                ...column,
+                pt: 2,
+                [WIDE]: { ...centred, pt: 5 }
+              }}
+            >
+              {lead}
+            </Box>
+            <Box
+              component="aside"
+              sx={{
+                ...gutter,
+                ...column,
+                py: 2,
+                // As thin and light as the header's line: widths only, since
+                // a `border` shorthand in a query resets the colour.
+                borderStyle: 'solid',
+                borderColor: 'divider',
+                borderWidth: '0 0 1px',
+                [WIDE]: {
+                  position: 'absolute',
+                  top: 0,
+                  right: 0,
+                  bottom: 0,
+                  width: ASIDE_WIDTH,
+                  overflowY: 'auto',
+                  p: 4,
+                  borderWidth: '0 0 0 1px'
+                }
+              }}
+            >
+              {aside}
+            </Box>
+            <Box
+              sx={{
+                ...gutter,
+                ...column,
+                py: 2,
+                [WIDE]: { ...centred, pt: 1 }
+              }}
+            >
+              {children}
+            </Box>
           </Box>
         </Box>
       </Box>

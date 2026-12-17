@@ -955,3 +955,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the board filter mockups, light and dark, draw them so.
 - Scope: `ds/FilterBar` `FilterBar` `FilterField` `FilterChip`, `BoardFilter`.
+
+## 2026-12-17, [UI] A task's full page spans its header across the page
+
+- Decision: on a wide task page, the header spans the whole width and the properties start under it, in a column at most 440 px wide with 32 px of padding; the content starts 40 px under the header. The peek keeps its layout.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the full task page mockups, light and dark, draw it so; the properties took a third of the page from its top.
+- Scope: `ds/SidePanel`.

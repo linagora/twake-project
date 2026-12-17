@@ -977,6 +977,26 @@ describe('TaskPanel', () => {
       })
     })
 
+    it('starts the properties of a wide page under its header, 440 px at most', async () => {
+      const { board, boardsApi } = logoBoard()
+      renderRoute(`/boards/${board.id}?task=DES-1&panel=full`, { boardsApi })
+
+      const panel = await screen.findByRole('dialog', { name: /Logo/ })
+      const aside = panel.querySelector('aside')
+      const rules = [...document.querySelectorAll('style')]
+        .map(style => style.textContent)
+        .filter(text =>
+          [...(aside?.classList ?? [])].some(name => text.includes(`.${name}`))
+        )
+        .join('')
+      expect(rules).toContain('clamp(280px, 100% / 3, 440px)')
+      // The header is not in the box the properties are placed in.
+      const header = panel.querySelector(
+        'button[aria-label="Open in side peek"]'
+      )
+      expect(aside?.parentElement?.parentElement?.contains(header)).toBe(false)
+    })
+
     it('opens a full page link expanded, and closes back to a peek', async () => {
       const writeText = vi.fn(() => Promise.resolve())
       Object.defineProperty(navigator, 'clipboard', {
