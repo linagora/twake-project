@@ -52,4 +52,30 @@ describe('BoardCard', () => {
       screen.getByRole('button', { name: 'Désarchiver' }).parentElement
     ).toHaveStyle({ flexShrink: '0' })
   })
+
+  it('gives its star and menu finger sized buttons on a touch screen', async () => {
+    renderWithProviders(
+      <ul>
+        <BoardCard
+          label="Hiring"
+          title="Hiring"
+          icon={null}
+          meta=""
+          starred={false}
+          star={<button type="button">Star</button>}
+          menu={<button type="button">Menu</button>}
+        />
+      </ul>
+    )
+
+    expect(
+      await screen.findByRole('button', { name: 'Menu' })
+    ).toBeInTheDocument()
+    const rules = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(rules).toMatch(
+      /hover: none\)\{\.(css-\w+)\{[^}]*height:36px;right:var\(--twake-spacing\);\}\.\1 \.MuiIconButton-root\{padding:var\(--twake-spacing\);\}/
+    )
+  })
 })
