@@ -1197,7 +1197,14 @@
       "board": "Bảng",
       "priority": "Ưu tiên"
     },
-    "showCompleted": "Hiện đã hoàn thành (%{count})"
+    "showCompleted": "Hiện đã hoàn thành (%{count})",
+    "assignedTo": "Người được giao",
+    "assignment": {
+      "all": "Tất cả",
+      "mine": "Của tôi",
+      "unassigned": "Chưa giao"
+    },
+    "lateFailed": "Không thể chuyển một số công việc quá hạn sang hôm nay."
   },
   "members": {
     "count": "%{smart_count} thành viên",

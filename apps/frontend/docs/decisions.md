@@ -892,3 +892,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Bin mockups, light and dark, draw it so; a line saying boards are purged would be false.
 - Scope: `ui/boards/Bin`.
+
+## 2026-12-17, [UX] Today filters by assignee and moves its late tasks to today
+
+- Decision: Today's header offers three chips, All, Mine and Unassigned, then New task on a desktop. All lists every task of Today, Mine those assigned to the signed-in person, Unassigned those with no assignee; the choice is kept on the device. The Late group's header has a light blue Move to today button, moving every late task listed on a board the person can edit to today, as each row's quick action does. The design's note "Tasks with a date also show in Twake Calendar" is left out: the calendar feed is removed (backend decision of 2026-12-09), so it would be false.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Today mockups, light and dark, draw them so.
+- Scope: `ui/agenda/AgendaScreen`, `ui/agenda/TodayActions`, `ds/TaskTable`, `ds/SettingsTable`.

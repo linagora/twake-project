@@ -54,6 +54,13 @@ import {
 import { useFilterBoards } from '@/ui/agenda/filterBoards'
 import { QuickActions, QuickComplete } from '@/ui/agenda/QuickActions'
 import { FilterForm } from '@/ui/agenda/FiltersScreen'
+import {
+  ASSIGNMENTS,
+  AssignmentToggle,
+  MoveLateToToday,
+  useAssignment,
+  type Assignment
+} from '@/ui/agenda/TodayActions'
 import { useBoardName } from '@/ui/boards/BoardsScreen'
 import { OriginContext, PageCrumbs, type Origin } from '@/ui/boards/Crumbs'
 import { formatDay, localDay, localToday, shortDay } from '@/ui/boards/dueLabel'
@@ -216,6 +223,9 @@ const useFilterLayout = (filterId: string) =>
 
 const useUpcomingSpan = () =>
   useStoredChoice<UpcomingSpan>('twake-tasks:upcoming-days', UPCOMING_SPANS)
+
+const useTodayAssignment = () =>
+  useStoredChoice<Assignment>('twake-tasks:today-assignment', ASSIGNMENTS)
 
 export function FilterScreen(): ReactElement {
   const { filterId = '' } = useParams()
@@ -428,12 +438,19 @@ export function AgendaScreen(
   const { openNewTask } = useNewTaskParam()
   const [span, setSpan] = useUpcomingSpan()
   const agenda = useAgenda(view, span)
+  const [assignment, setAssignment] = useTodayAssignment()
+  const assigned = useAssignment()
   const title = 'title' in props ? props.title : t(`agenda.${props.view}`)
   // A phone creates tasks from its floating button.
   const phone = useNarrowScreen()
   const actions =
     'actions' in props ? (
       props.actions
+    ) : view === 'today' ? (
+      <>
+        <AssignmentToggle value={assignment} onChange={setAssignment} />
+        {!phone && <NewTaskButton view={view} />}
+      </>
     ) : view === 'mine' ? (
       !phone && <NewTaskButton view={view} />
     ) : view === 'upcoming' ? (
@@ -454,7 +471,8 @@ export function AgendaScreen(
         }
   useDocumentTitle(title || null)
 
-  const tasks = agenda.data?.tasks ?? []
+  const all = agenda.data?.tasks ?? []
+  const tasks = view === 'today' ? all.filter(assigned(assignment)) : all
   const empty = agenda.isSuccess && tasks.length === 0
 
   return (
@@ -473,7 +491,7 @@ export function AgendaScreen(
         )}
         {agenda.isPending && <ListSkeleton label={t('app.loading')} />}
         {empty &&
-          (typeof view === 'string' ? (
+          (typeof view === 'string' && all.length === 0 ? (
             <AgendaEmpty view={view} />
           ) : 'empty' in props && props.empty ? (
             props.empty
@@ -494,6 +512,7 @@ export function AgendaScreen(
             <ByDue
               today={agenda.data.today}
               tasks={tasks}
+              moveLate={view === 'today'}
               onAdd={
                 typeof view === 'string'
                   ? day => {
@@ -511,16 +530,25 @@ export function AgendaScreen(
 function ByDue({
   today,
   tasks,
+  moveLate,
   onAdd
 }: {
   today: string
   tasks: AgendaTask[]
+  moveLate: boolean
   onAdd: ((day: string) => void) | undefined
 }): ReactElement {
   const byDue = useByDue()
   return (
     <TaskTableList
-      groups={byDue(tasks, today)}
+      groups={byDue(tasks, today).map(group =>
+        moveLate && group.tone === 'error'
+          ? {
+              ...group,
+              action: <MoveLateToToday tasks={group.tasks} today={today} />
+            }
+          : group
+      )}
       tasks={tasks}
       quick={false}
       onAdd={onAdd}
@@ -657,6 +685,7 @@ interface TableGroup {
   tone?: 'error'
   /** The day its tasks are due on, where a task can be added. */
   day?: string
+  action?: ReactNode
 }
 
 // A done task is never late: a filter of any status lists it under its day.
@@ -757,6 +786,7 @@ function TaskTableList({
             label={group.label}
             count={group.tasks.length}
             tone={group.tone}
+            action={group.action}
             add={
               day !== undefined && onAdd
                 ? {

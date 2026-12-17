@@ -1197,7 +1197,14 @@
       "board": "Доска",
       "priority": "Приоритет"
     },
-    "showCompleted": "Показать выполненные (%{count})"
+    "showCompleted": "Показать выполненные (%{count})",
+    "assignedTo": "Исполнитель",
+    "assignment": {
+      "all": "Все",
+      "mine": "Мои",
+      "unassigned": "Без исполнителя"
+    },
+    "lateFailed": "Не удалось перенести на сегодня некоторые просроченные задачи."
   },
   "members": {
     "count": "%{smart_count} участник |||| %{smart_count} участника |||| %{smart_count} участников",

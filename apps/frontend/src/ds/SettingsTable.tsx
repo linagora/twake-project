@@ -118,7 +118,10 @@ export function SettingsControls({
   )
 }
 
-/** A light blue pill that adds a row, as "New field". */
+/**
+ * A light blue pill, as "New field"; small in a group's header, as
+ * "Move to today".
+ */
 export const TonalButton = styled(Button)(({ theme }) => ({
   height: 40,
   padding: theme.spacing(0, 2.5, 0, 2),
@@ -130,6 +133,13 @@ export const TonalButton = styled(Button)(({ theme }) => ({
   '&:hover': {
     border: 0,
     backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.2)
+  },
+  '&.MuiButton-sizeSmall': {
+    height: 32,
+    minWidth: 0,
+    padding: theme.spacing(0, 1.75),
+    fontSize: 13,
+    '& .MuiButton-startIcon': { marginLeft: 0, marginRight: 6 }
   }
 }))
 

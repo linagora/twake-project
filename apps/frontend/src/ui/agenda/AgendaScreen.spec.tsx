@@ -395,6 +395,158 @@ describe('AgendaScreen', () => {
     expect(router.state.location.search).toBe(`?new=task&due=${day(1)}`)
   })
 
+  it('offers a new task due today from Today', async () => {
+    const { router } = renderRoute('/today', {
+      boardsApi: boards().boardsApi
+    })
+
+    fireEvent.click(await screen.findByRole('button', { name: 'New task' }))
+
+    expect(
+      await screen.findByRole('dialog', { name: 'Create a task' })
+    ).toBeVisible()
+    expect(router.state.location.search).toBe(`?new=task&due=${day(0)}`)
+  })
+
+  it('shows all of Today, mine or the unassigned, and keeps the choice', async () => {
+    const { design, boardsApi } = boards()
+    const alice = {
+      userId: 'alice',
+      email: 'Alice@example.com',
+      name: 'Alice Martin'
+    }
+    const bob = { userId: 'bob', email: 'bob@example.com', name: null }
+    design.tasks = [
+      aTask(null, {
+        key: 'DES-1',
+        title: 'Logo',
+        dueDate: day(0),
+        assignees: [bob, alice]
+      }),
+      aTask(null, {
+        key: 'DES-2',
+        title: 'Poster',
+        dueDate: day(-2),
+        assignees: [bob]
+      }),
+      aTask(null, { key: 'DES-3', title: 'Banner', dueDate: day(0) })
+    ]
+    const { unmount } = renderRoute('/today', { boardsApi })
+
+    const chips = within(
+      await screen.findByRole('group', { name: 'Assigned to' })
+    )
+    expect(chips.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+    expect(await screen.findByText('Poster')).toBeVisible()
+    expect(screen.getByText('Logo')).toBeVisible()
+    expect(screen.getByText('Banner')).toBeVisible()
+
+    fireEvent.click(chips.getByRole('button', { name: 'Mine' }))
+    expect(screen.getByText('Logo')).toBeVisible()
+    expect(screen.queryByText('Poster')).not.toBeInTheDocument()
+    expect(screen.queryByText('Banner')).not.toBeInTheDocument()
+
+    fireEvent.click(chips.getByRole('button', { name: 'Unassigned' }))
+    expect(screen.getByText('Banner')).toBeVisible()
+    expect(screen.queryByText('Logo')).not.toBeInTheDocument()
+    expect(screen.queryByText('Poster')).not.toBeInTheDocument()
+    unmount()
+
+    renderRoute('/today', { boardsApi })
+    expect(
+      within(
+        await screen.findByRole('group', { name: 'Assigned to' })
+      ).getByRole('button', { name: 'Unassigned' })
+    ).toHaveAttribute('aria-pressed', 'true')
+    expect(await screen.findByText('Banner')).toBeVisible()
+    expect(screen.queryByText('Logo')).not.toBeInTheDocument()
+  })
+
+  it('says no task matches when the chosen chip leaves none', async () => {
+    const { boardsApi } = boards()
+    renderRoute('/today', { boardsApi })
+
+    fireEvent.click(
+      within(
+        await screen.findByRole('group', { name: 'Assigned to' })
+      ).getByRole('button', { name: 'Mine' })
+    )
+
+    expect(
+      await findEmptyState('No task matches this filter')
+    ).toBeInTheDocument()
+  })
+
+  it('moves the late tasks of the boards I can edit to today', async () => {
+    const { design } = boards()
+    const archive = aBoard({
+      name: 'Archive',
+      keyPrefix: 'ARC',
+      role: 'viewer'
+    })
+    archive.tasks = [
+      aTask(null, { key: 'ARC-1', title: 'Report', dueDate: day(-1) })
+    ]
+    design.tasks.push(
+      aTask(null, {
+        key: 'DES-4',
+        title: 'Banner',
+        dueDate: day(-3),
+        deadline: day(-1)
+      })
+    )
+    const boardsApi = fakeBoardsApi([design, archive])
+    renderRoute('/today', { boardsApi })
+
+    const late = within(await screen.findByRole('region', { name: 'Late' }))
+    fireEvent.click(late.getByRole('button', { name: 'Move to today' }))
+
+    const today = within(
+      await screen.findByRole('region', { name: /^Today · / })
+    )
+    expect(await today.findByText('Poster')).toBeVisible()
+    expect(today.getByText('Banner')).toBeVisible()
+    expect(boardsApi.editTask).toHaveBeenCalledTimes(2)
+    expect(boardsApi.editTask).toHaveBeenCalledWith(
+      design.id,
+      design.tasks[1]?.id,
+      { dueDate: day(0) }
+    )
+    expect(boardsApi.editTask).toHaveBeenCalledWith(
+      design.id,
+      design.tasks[3]?.id,
+      { dueDate: day(0), deadline: day(2) }
+    )
+    const report = within(screen.getByRole('region', { name: 'Late' }))
+    expect(report.getByText('Report')).toBeVisible()
+    expect(
+      report.queryByRole('button', { name: 'Move to today' })
+    ).not.toBeInTheDocument()
+  })
+
+  it('says when the late tasks could not be moved', async () => {
+    const { boardsApi } = boards()
+    boardsApi.editTask.mockRejectedValueOnce(new Error('down'))
+    renderRoute('/today', { boardsApi })
+
+    fireEvent.click(
+      within(await screen.findByRole('region', { name: 'Late' })).getByRole(
+        'button',
+        { name: 'Move to today' }
+      )
+    )
+
+    expect(
+      await screen.findByText('Some late tasks could not be moved to today.')
+    ).toBeVisible()
+    expect(
+      within(screen.getByRole('region', { name: 'Late' })).getByText('Poster')
+    ).toBeVisible()
+  })
+
   it('shows the next seven days on Future', async () => {
     const { boardsApi } = boards()
     renderRoute('/today', { boardsApi })
