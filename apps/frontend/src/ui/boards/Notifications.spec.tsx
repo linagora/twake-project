@@ -363,6 +363,26 @@ describe('notifications', () => {
     ).toBe(true)
   })
 
+  it('keeps the title row for the settings on a phone, mark all on the row under it', async () => {
+    phoneScreen()
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const { boardsApi } = anInbox({})
+    renderRoute('/notifications', { boardsApi })
+
+    const markAll = await screen.findByRole('button', {
+      name: 'Mark all as read'
+    })
+    const settings = screen.getByRole('link', {
+      name: 'Notification settings'
+    })
+    expect(
+      settings.compareDocumentPosition(markAll) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+  })
+
   it('leaves the whole row to the text on a phone, the task opening from it', async () => {
     phoneScreen()
     onTestFinished(() => {

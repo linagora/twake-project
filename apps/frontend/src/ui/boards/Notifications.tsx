@@ -18,13 +18,14 @@ import emptyBell from '@/assets/notifications-empty.svg'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { ListSection } from '@/ds/ListSection'
-import { PageMain } from '@/ds/PhoneShell'
+import { PageMain, usePhoneScreen } from '@/ds/PhoneShell'
 import {
   FilterChips,
   NotificationList,
   NotificationRow,
   RowAction,
-  TonalButton
+  TonalButton,
+  UnreadBar
 } from '@/ds/NotificationList'
 import type { Task } from '@/domain/board'
 import { displayName } from '@/domain/person'
@@ -158,6 +159,22 @@ export function NotificationsScreen(): ReactElement {
   const [filter, setFilter] = useState<Filter>('all')
   const everyone = notifications.data ?? []
   const unread = everyone.filter(each => each.readAt === null)
+  // The phone design keeps the title row for the settings alone.
+  const phone = usePhoneScreen()
+  const unreadCount = t('notifications.unreadCount', {
+    smart_count: unread.length
+  })
+  const markAll = (
+    <TonalButton
+      startIcon={<Icon icon={Check} />}
+      disabled={markAllRead.isPending}
+      onClick={() => {
+        markAllRead.mutate(unread.map(({ id }) => id))
+      }}
+    >
+      {t('notifications.markAllRead')}
+    </TonalButton>
+  )
   const all = everyone.filter(FILTERS[filter])
   const today = localDay(new Date())
   const isToday = (each: Notification) =>
@@ -192,22 +209,12 @@ export function NotificationsScreen(): ReactElement {
         heading
         actions={
           <>
-            {unread.length > 0 && (
+            {unread.length > 0 && !phone && (
               <>
                 <Typography variant="body2" color="textSecondary">
-                  {t('notifications.unreadCount', {
-                    smart_count: unread.length
-                  })}
+                  {unreadCount}
                 </Typography>
-                <TonalButton
-                  startIcon={<Icon icon={Check} />}
-                  disabled={markAllRead.isPending}
-                  onClick={() => {
-                    markAllRead.mutate(unread.map(({ id }) => id))
-                  }}
-                >
-                  {t('notifications.markAllRead')}
-                </TonalButton>
+                {markAll}
               </>
             )}
             <Tooltip title={t('notificationSettings.open')}>
@@ -222,6 +229,9 @@ export function NotificationsScreen(): ReactElement {
           </>
         }
       />
+      {unread.length > 0 && phone && (
+        <UnreadBar count={unreadCount} action={markAll} />
+      )}
       {notifications.isError && (
         <Typography role="alert">{t('notifications.loadFailed')}</Typography>
       )}

@@ -1165,3 +1165,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone Settings mockups, light and dark, draw them so, and every phone mockup's bar has a 32 px account.
 - Scope: `ds/SettingsSection` `SettingsTabs` `SettingsSection`, `ds/TopBar`.
+
+## 2026-12-17, [UI] A phone's notifications put mark all under the title
+
+- Decision: on a phone, the notifications title shares its row with the settings alone; the unread count and Mark all as read sit on the row under it. A row tops its avatar and cross with its sentence, and its task and excerpt are 13 px, the task grey.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone Notifications mockups, light and dark, draw them so.
+- Scope: `ds/NotificationList` `NotificationRow` `UnreadBar`, `ui/boards/Notifications`.
