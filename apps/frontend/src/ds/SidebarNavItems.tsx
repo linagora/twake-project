@@ -20,7 +20,3 @@ export const FoldingNavItem = styled(NavItem)({
   },
   '& > div:last-child': { zIndex: 1 }
 })
-
-// One step in from its parent entry, where twake-mui's secondary level sits
-// two steps in.
-export const SubNavItem = styled(NavItem)({ '&&': { paddingLeft: 16 } })

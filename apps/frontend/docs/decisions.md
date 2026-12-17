@@ -990,3 +990,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the card menu and section mockups, light and dark, draw them so.
 - Scope: `ds/IconMenuItem`, `CardMenu`, `SectionControls`.
+
+## 2026-12-17, [UI] An off switch takes the design colours
+
+- Decision: an off switch has a `#E1E3E6` track in light; in dark, a `rgba(255,255,255,.16)` track and a `#4E5052` thumb. Checked and disabled switches keep twake-mui's colours.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the New task mockups, light and dark, draw the "Create another" switch so; twake-mui's white thumb glares on the dark paper.
+- Scope: `ds/theme`.
