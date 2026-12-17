@@ -1004,3 +1004,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the desktop settings and New task mockups, light and dark, draw the switch so.
 - Scope: `ds/theme`.
+
+## 2026-12-17, [UI] A new task's description lines up with its title
+
+- Decision: the bare description editor sets its text 8 px in, as the title field does.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the New task mockups, light and dark, start the description under the title's first letter.
+- Scope: `ds/RichText`.

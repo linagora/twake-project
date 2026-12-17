@@ -383,6 +383,24 @@ describe('markdown tab', () => {
     }
   })
 
+  it('sets the text in by 8 px when bare, as a field’s', async () => {
+    renderWithProviders(
+      <RichTextEditor
+        label="Description"
+        initial=""
+        labels={LABELS}
+        bare
+        onChange={vi.fn()}
+      />
+    )
+
+    const text = await screen.findByRole('textbox', { name: 'Description' })
+    const box = text.closest('[role="tabpanel"] > div')
+    expect(box && getComputedStyle(box).paddingLeft).toBe(
+      'var(--twake-spacing)'
+    )
+  })
+
   it('reports the markdown typed, and formats it back on the write tab', async () => {
     const onChange = vi.fn()
     renderWithProviders(
