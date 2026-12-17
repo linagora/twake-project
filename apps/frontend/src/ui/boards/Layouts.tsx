@@ -145,11 +145,13 @@ const markOf = (task: Task): DayMark => {
 /**
  * With `onAdd`, each day and the tray of tasks without a date add one. With
  * `onMove`, a task dropped on a day or on the tray gets that day, or none.
- * `item` shows a task, with its time where the day has room for it.
+ * `item` shows a task, with its time where the day has room for it; `row`,
+ * when given, shows one in the day listed under a narrow month.
  */
 export function CalendarLayout({
   tasks,
   item,
+  row,
   period,
   onPeriod,
   onAdd,
@@ -160,6 +162,7 @@ export function CalendarLayout({
   /** A filter hides some tasks, so an empty tray does not mean all are dated. */
   filtered?: boolean
   item: (task: Task, showTime: boolean) => ReactElement
+  row?: ((task: Task) => ReactElement) | undefined
   period: CalendarPeriod
   onPeriod: (period: CalendarPeriod) => void
   onAdd?: ((dueDate: string | null) => void) | undefined
@@ -351,6 +354,7 @@ export function CalendarLayout({
         )}
         {compact && period === 'month' && (
           <DayAgenda
+            rows={row !== undefined}
             label={new Intl.DateTimeFormat(lang, {
               weekday: 'long',
               day: 'numeric',
@@ -364,7 +368,7 @@ export function CalendarLayout({
             empty={t('layout.nothingDue')}
             add={addOn(picked)}
           >
-            {dueOn(picked).map(task => item(task, true))}
+            {dueOn(picked).map(task => (row ? row(task) : item(task, true)))}
           </DayAgenda>
         )}
       </CalendarBody>
