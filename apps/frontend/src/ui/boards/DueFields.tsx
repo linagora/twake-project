@@ -21,6 +21,7 @@ import {
   QuickPicks,
   TimeField
 } from '@/ds/Pickers'
+import { selectMenu } from '@/ds/theme'
 import type { Recurrence } from '@/domain/board'
 import { inDays, untilNextMonday } from '@/ui/boards/dueLabel'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -82,7 +83,10 @@ export const unitName = (name: string) => {
   const named = { 'aria-labelledby': undefined, 'aria-label': name }
   return {
     SelectDisplayProps: named,
-    MenuProps: { slotProps: { list: named } }
+    MenuProps: {
+      ...selectMenu,
+      slotProps: { ...selectMenu.slotProps, list: named }
+    }
   }
 }
 

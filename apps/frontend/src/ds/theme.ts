@@ -122,7 +122,12 @@ const switchSize = {
   }
 }
 
+const selectMenuPaper = {
+  '.MuiPaper-root.selectMenu': { marginTop: 8, borderRadius: 12 }
+}
+
 const baseline = {
+  ...selectMenuPaper,
   ...forcedColors,
   ...fingerTargets,
   ...roundDialogs,
@@ -152,7 +157,16 @@ const ringOnButtons: NonNullable<ThemeOptions['components']>['MuiButtonBase'] =
 
 // A select's chevron in the secondary text colour. Set from the root: an
 // `icon` override would replace the whole of twake-mui's, which places it.
+// The designs open a select's options under its field, not over it. A caller's
+// own MenuProps replace these whole, so they spread them.
+export const selectMenu = {
+  anchorOrigin: { vertical: 'bottom', horizontal: 'left' },
+  transformOrigin: { vertical: 'top', horizontal: 'left' },
+  slotProps: { paper: { className: 'selectMenu' } }
+} as const
+
 const secondaryChevron: NonNullable<ThemeOptions['components']>['MuiSelect'] = {
+  defaultProps: { MenuProps: selectMenu },
   styleOverrides: {
     root: ({ theme }) => ({
       '& .MuiSelect-icon:not(.Mui-disabled), & .MuiNativeSelect-icon:not(.Mui-disabled)':

@@ -141,7 +141,7 @@ export function CustomFieldDialog({
       onClose={onClose}
       aria-labelledby={titleId}
       size="medium"
-      slotProps={dialogWidth(640)}
+      slotProps={dialogWidth(600)}
     >
       <form
         onSubmit={event => {

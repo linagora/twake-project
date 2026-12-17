@@ -1,10 +1,11 @@
 import {
   Autocomplete,
   Dialog,
+  MenuItem,
   TextField,
   Typography
 } from '@linagora/twake-mui'
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { DialogHeader } from '@/ds/DialogHeader'
@@ -61,6 +62,21 @@ describe('theme', () => {
     )
     expect(pageRules()).toContain(
       ':where([data-theme="dark"]) .MuiMenuItem-root.Mui-selected.Mui-selected{background-color:rgba(255,255,255,.16);}'
+    )
+  })
+
+  it('opens a select’s options under its field, 8 px down, round 12 px', async () => {
+    renderWithProviders(
+      <TextField select label="Type" value="text">
+        <MenuItem value="text">Text</MenuItem>
+      </TextField>
+    )
+
+    fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Type' }))
+    const paper = (await screen.findByRole('listbox')).closest('.MuiPaper-root')
+    expect(paper).toHaveClass('selectMenu')
+    expect(pageRules()).toContain(
+      '.MuiPaper-root.selectMenu{margin-top:8px;border-radius:12px;}'
     )
   })
 
