@@ -836,3 +836,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the dark and light board Kanban, list and calendar mockups draw them so.
 - Scope: `ds/Columns`, `ds/Calendar`, `ds/ListView`.
+
+## 2026-12-17, [UI] Dark progress tiles and timeline bars follow the designs
+
+- Decision: dark, a progress tile is 7.2 % white over the page and a share bar's track 10 % white, lighter than the page rather than darker. On every theme, a timeline bar is 26 px high with a 6 px radius.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the dark board progress mockup and both board timeline mockups draw them so.
+- Scope: `ds/Progress`, `ds/GanttBar`.
