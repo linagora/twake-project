@@ -792,7 +792,7 @@
   },
   "sharing": {
     "share": "Compartir",
-    "title": "Compartir %{name}",
+    "title": "Compartir «%{name}»",
     "email": "Correo electrónico",
     "roles": {
       "viewer": "Lector",

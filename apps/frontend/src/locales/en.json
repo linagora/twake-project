@@ -792,7 +792,7 @@
   },
   "sharing": {
     "share": "Share",
-    "title": "Share %{name}",
+    "title": "Share “%{name}”",
     "email": "Email",
     "roles": {
       "viewer": "Viewer",

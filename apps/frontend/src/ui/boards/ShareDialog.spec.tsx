@@ -45,7 +45,9 @@ async function openSharing(
   return {
     boardsApi,
     board,
-    dialog: within(await screen.findByRole('dialog', { name: 'Share Design' }))
+    dialog: within(
+      await screen.findByRole('dialog', { name: 'Share “Design”' })
+    )
   }
 }
 
@@ -165,7 +167,7 @@ describe('sharing a board', () => {
     renderRoute(`/boards/${board.id}`, { boardsApi })
     fireEvent.click(await screen.findByRole('button', { name: 'Share' }))
     const dialog = within(
-      await screen.findByRole('dialog', { name: 'Share Design' })
+      await screen.findByRole('dialog', { name: 'Share “Design”' })
     )
 
     type(dialog, 'love')
@@ -193,7 +195,7 @@ describe('sharing a board', () => {
     renderRoute(`/boards/${board.id}`, { boardsApi })
     fireEvent.click(await screen.findByRole('button', { name: 'Share' }))
     const dialog = within(
-      await screen.findByRole('dialog', { name: 'Share Design' })
+      await screen.findByRole('dialog', { name: 'Share “Design”' })
     )
 
     type(dialog, 'grace')
@@ -316,12 +318,12 @@ describe('sharing a board', () => {
     expect(boardsApi.cancelInvite).not.toHaveBeenCalled()
   })
 
-  it('names the dialog after its title only', async () => {
+  it('names the dialog after the project it shares, its title only', async () => {
     await openSharing()
     const label = document.getElementById(
       screen.getByRole('dialog').getAttribute('aria-labelledby') ?? ''
     )
-    expect(label).toHaveTextContent(/^Share Design$/)
+    expect(label).toHaveTextContent(/^Share “Design”$/)
     expect(label?.querySelector('button')).toBeNull()
   })
 
@@ -452,7 +454,7 @@ describe('sharing a board', () => {
       renderRoute(`/boards/${board.id}`, { boardsApi })
       fireEvent.click(await screen.findByRole('button', { name: 'Share' }))
       const dialog = within(
-        await screen.findByRole('dialog', { name: 'Share Design' })
+        await screen.findByRole('dialog', { name: 'Share “Website”' })
       )
 
       expect(
