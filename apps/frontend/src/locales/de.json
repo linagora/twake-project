@@ -1197,7 +1197,14 @@
       "board": "Board",
       "priority": "Priorität"
     },
-    "showCompleted": "Erledigte anzeigen (%{count})"
+    "showCompleted": "Erledigte anzeigen (%{count})",
+    "assignedTo": "Zugewiesen an",
+    "assignment": {
+      "all": "Alle",
+      "mine": "Meine",
+      "unassigned": "Nicht zugewiesen"
+    },
+    "lateFailed": "Einige überfällige Aufgaben konnten nicht auf heute verschoben werden."
   },
   "members": {
     "count": "%{smart_count} Mitglied |||| %{smart_count} Mitglieder",

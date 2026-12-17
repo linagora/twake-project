@@ -1197,7 +1197,14 @@
       "board": "Bacheca",
       "priority": "Priorità"
     },
-    "showCompleted": "Mostra completate (%{count})"
+    "showCompleted": "Mostra completate (%{count})",
+    "assignedTo": "Assegnate a",
+    "assignment": {
+      "all": "Tutte",
+      "mine": "Mie",
+      "unassigned": "Non assegnate"
+    },
+    "lateFailed": "Alcune attività in ritardo non sono state spostate a oggi."
   },
   "members": {
     "count": "%{smart_count} membro |||| %{smart_count} membri",

@@ -19,6 +19,7 @@ export function TaskTableGroup({
   count,
   tone,
   add,
+  action,
   children
 }: {
   label: string
@@ -26,6 +27,7 @@ export function TaskTableGroup({
   tone?: 'error' | undefined
   /** The "+" at the end of the group's header. */
   add?: { label: string; onClick: () => void } | undefined
+  action?: ReactNode
   children: ReactNode
 }): ReactElement {
   const [expanded, setExpanded] = useState(true)
@@ -130,6 +132,7 @@ export function TaskTableGroup({
             </Box>
           </ButtonBase>
         </Typography>
+        {action}
         {add && <AddButton label={add.label} onClick={add.onClick} />}
       </Box>
       {/* Folded rows stay mounted: the open task's panel is drawn from its row. */}

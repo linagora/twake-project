@@ -1197,7 +1197,14 @@
       "board": "Board",
       "priority": "Priority"
     },
-    "showCompleted": "Show completed (%{count})"
+    "showCompleted": "Show completed (%{count})",
+    "assignedTo": "Assigned to",
+    "assignment": {
+      "all": "All",
+      "mine": "Mine",
+      "unassigned": "Unassigned"
+    },
+    "lateFailed": "Some late tasks could not be moved to today."
   },
   "members": {
     "count": "%{smart_count} member |||| %{smart_count} members",

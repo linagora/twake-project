@@ -1197,7 +1197,14 @@
       "board": "Tablero",
       "priority": "Prioridad"
     },
-    "showCompleted": "Mostrar terminadas (%{count})"
+    "showCompleted": "Mostrar terminadas (%{count})",
+    "assignedTo": "Asignadas a",
+    "assignment": {
+      "all": "Todas",
+      "mine": "Mías",
+      "unassigned": "Sin asignar"
+    },
+    "lateFailed": "Algunas tareas atrasadas no se pudieron pasar a hoy."
   },
   "members": {
     "count": "%{smart_count} miembro |||| %{smart_count} miembros",
