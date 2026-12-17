@@ -2,7 +2,7 @@ import { Bell, Mosaic } from '@linagora/twake-icons'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { SettingsTabs } from '@/ds/SettingsSection'
+import { SettingsTabs, SwitchRow, SwitchTable } from '@/ds/SettingsSection'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 function renderTabs() {
@@ -40,5 +40,31 @@ describe('SettingsTabs', () => {
         letterSpacing: '0'
       })
     }
+  })
+})
+
+describe('SwitchTable', () => {
+  it('frames the events in a 12 px card past a phone, rows 64 px high', async () => {
+    renderWithProviders(
+      <SwitchTable columns={['Event', 'In app']}>
+        <SwitchRow
+          icon={Bell}
+          label="Mentioned"
+          hint="When someone mentions you"
+          switches={[{ key: 'inApp', control: <input type="checkbox" /> }]}
+        />
+      </SwitchTable>
+    )
+
+    const table = await screen.findByRole('table')
+    const rules = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .filter(text =>
+        [...table.classList].some(name => text.includes(`.${name}`))
+      )
+      .join('')
+    expect(rules).toMatch(/@media \(min-width:\s*\d+px\)/)
+    expect(rules).toContain('border-radius:12px')
+    expect(rules).toContain('height:64px')
   })
 })
