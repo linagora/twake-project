@@ -74,6 +74,11 @@ describe('BoardsScreen', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Archives' })
     ).toBeInTheDocument()
+    expect(
+      within(
+        screen.getByRole('navigation', { name: 'Where the page is' })
+      ).queryByRole('link', { name: 'All boards' })
+    ).toBeNull()
     const archived = screen.getByRole('list', { name: 'Archives' })
     expect(boardNames(archived)).toEqual(['Old plans'])
     expect(

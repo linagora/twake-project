@@ -899,3 +899,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Today mockups, light and dark, draw them so.
 - Scope: `ui/agenda/AgendaScreen`, `ui/agenda/TodayActions`, `ds/TaskTable`, `ds/SettingsTable`.
+
+## 2026-12-17, [UI] Day headers lighten their date, and chips are 13 px
+
+- Decision: on Future and My tasks, a day group's name is medium weight and its date after it ("· Dec 20") regular in the secondary text colour; Today keeps both alike, as its design. Show completed is 14 px. A filter chip (Today's All, Mine, Unassigned; search's scope) is 13 px regular, and dark, 7.2 % white, or 16 % primary when picked. Task rows stay 44 px: Today's design draws 38 px, but My tasks and Future draw 44 px with the same table.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Today, Future and My tasks mockups, light and dark, draw them so.
+- Scope: `ds/TaskTable` `TaskTableGroup`, `ds/PageHeader` `ChipToggleGroup`, `ui/agenda/AgendaScreen`.
+
+## 2026-12-17, [UI] Archives is titled alone
+
+- Decision: on a desktop as on a phone, Archives is titled alone, with no All boards crumb before it. The design's note that boards in the bin are deleted after 30 days is left out, since only binned tasks are purged.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Archives mockups, light and dark, draw it so.
+- Scope: `ui/boards/BoardsScreen`.

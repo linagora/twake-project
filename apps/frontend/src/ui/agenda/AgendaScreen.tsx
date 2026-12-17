@@ -541,7 +541,7 @@ function ByDue({
   const byDue = useByDue()
   return (
     <TaskTableList
-      groups={byDue(tasks, today).map(group =>
+      groups={byDue(tasks, today, !moveLate).map(group =>
         moveLate && group.tone === 'error'
           ? {
               ...group,
@@ -681,6 +681,8 @@ interface TableGroup {
   /** Two boards of different projects can share a name. */
   id?: string
   label: string
+  /** Lighter text after the label, as a day's date after its name. */
+  detail?: string
   tasks: AgendaTask[]
   tone?: 'error'
   /** The day its tasks are due on, where a task can be added. */
@@ -694,25 +696,37 @@ const isLate = (task: AgendaTask, today: string) =>
 
 const isOpen = (task: AgendaTask) => task.completedAt === null
 
-function useDayLabel(): (day: string, today: string) => string {
+function useDayLabel(): (
+  day: string,
+  today: string
+) => { label: string; detail: string } {
   const { t, lang } = useI18n()
   return (day, today) => {
     const weekday = new Intl.DateTimeFormat(lang, {
       weekday: 'long',
       timeZone: 'UTC'
     }).format(new Date(day))
-    const name =
+    const label =
       day === today
         ? t('agenda.today')
         : weekday.charAt(0).toLocaleUpperCase(lang) + weekday.slice(1)
-    return `${name} · ${shortDay(day, lang)}`
+    return { label, detail: `· ${shortDay(day, lang)}` }
   }
 }
 
-function useByDue(): (tasks: AgendaTask[], today: string) => TableGroup[] {
+// Today's design draws a day's name and date alike; the others lighten the date.
+function useByDue(): (
+  tasks: AgendaTask[],
+  today: string,
+  split?: boolean
+) => TableGroup[] {
   const { t } = useI18n()
   const dayLabel = useDayLabel()
-  return (tasks, today) => {
+  const groupOf = (day: string, today: string, split: boolean) => {
+    const { label, detail } = dayLabel(day, today)
+    return split ? { label, detail } : { label: `${label} ${detail}` }
+  }
+  return (tasks, today, split = true) => {
     const late = tasks.filter(task => isLate(task, today))
     const onTime = tasks.filter(task => !isLate(task, today))
     const days = [
@@ -724,7 +738,7 @@ function useByDue(): (tasks: AgendaTask[], today: string) => TableGroup[] {
         ? [{ label: t('agenda.overdue'), tasks: late, tone: 'error' as const }]
         : []),
       ...days.map(day => ({
-        label: dayLabel(day, today),
+        ...groupOf(day, today, split),
         tasks: onTime.filter(task => task.dueDate === day),
         // Completed tasks list past days, where no task is added.
         ...(day >= today && { day })
@@ -780,17 +794,19 @@ function TaskTableList({
     <TaskTable>
       {groups.map(group => {
         const { day } = group
+        const name = [group.label, group.detail].filter(Boolean).join(' ')
         return (
           <TaskTableGroup
-            key={group.id ?? group.label}
+            key={group.id ?? name}
             label={group.label}
+            detail={group.detail}
             count={group.tasks.length}
             tone={group.tone}
             action={group.action}
             add={
               day !== undefined && onAdd
                 ? {
-                    label: t('agenda.addOn', { day: group.label }),
+                    label: t('agenda.addOn', { day: name }),
                     onClick: () => {
                       onAdd(day)
                     }
@@ -986,6 +1002,7 @@ function MyTasks({
             />
           }
           label={t('agenda.showCompleted', { count: completed })}
+          slotProps={{ typography: { variant: 'body2' } }}
         />
       </div>
       {listed.length === 0 ? (
