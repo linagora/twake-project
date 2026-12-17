@@ -210,8 +210,6 @@ export function TaskRow({
           sx={theme => ({
             flex: '1 1 14rem',
             minWidth: 0,
-            // The phone design lets the title and the excerpt wrap, the title
-            // 15 px and never underlined.
             [theme.breakpoints.down('sm')]: {
               display: 'flex',
               flexDirection: 'column',
