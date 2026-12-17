@@ -1,6 +1,8 @@
 import { theme as twakeTheme } from '@linagora/twake-mui'
 import type { ThemeOptions } from '@mui/material/styles'
 
+import { PHONE_BOTTOM } from '@/ds/Toast'
+
 const noFocusRipple = { defaultProps: { disableFocusRipple: true } }
 
 // Forced colours drop backgrounds and shadows: the focus, the current page and
@@ -63,6 +65,41 @@ const roundDialogs = {
   // MUI drops the content's top padding under a title, but not past a form.
   [`${floatingPaper} > .MuiDialogTitle-root + form > .MuiDialogContent-root.MuiDialogContent-root`]:
     { paddingTop: 0 }
+}
+
+// On a phone the designs dock every floating dialog to the bottom of the
+// screen as a sheet, with a grab handle above its title. Paper selectors weigh
+// more than a dialog's own `&&` width (dialogWidth).
+const sheetPaper =
+  '.MuiDialog-root .MuiDialog-container > .MuiDialog-paper.MuiPaper-root.MuiPaper-root:not(.MuiDialog-paperFullScreen)'
+const phoneSheets = {
+  '@media (max-width: 599.95px)': {
+    '.MuiDialog-root .MuiDialog-container': { alignItems: 'flex-end' },
+    [sheetPaper]: {
+      margin: 0,
+      width: '100%',
+      maxWidth: '100%',
+      maxHeight: 'calc(100% - 96px)',
+      borderRadius: '16px 16px 0 0',
+      paddingBottom: PHONE_BOTTOM,
+      boxShadow: '0 -4px 24px rgba(28,27,31,.16)',
+      '&::before': {
+        content: '""',
+        display: 'block',
+        flex: 'none',
+        width: 32,
+        height: 4,
+        borderRadius: 100,
+        margin: '8px auto 0',
+        backgroundColor: 'rgba(66,66,68,.24)'
+      }
+    },
+    [`:where([data-theme="dark"]) ${sheetPaper}::before`]: {
+      backgroundColor: 'rgba(255,255,255,.28)'
+    },
+    [`${floatingPaper} > .MuiDialogTitle-root.MuiDialogTitle-root, ${floatingPaper} > form > .MuiDialogTitle-root.MuiDialogTitle-root`]:
+      { paddingTop: 12 }
+  }
 }
 
 // The designs draw a field 44 px high; MUI's are 56. Its 14 px text sits on a
@@ -131,6 +168,7 @@ const baseline = {
   ...forcedColors,
   ...fingerTargets,
   ...roundDialogs,
+  ...phoneSheets,
   ...fieldHeights,
   ...greySelection,
   ...switchColors,

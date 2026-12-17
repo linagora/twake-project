@@ -1074,3 +1074,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone task mockups, light and dark, draw it so, and the prompt tells a person on a phone that @ mentions someone.
 - Scope: `ds/DockedComposer`, `Comments`, `editor.commentDockPlaceholder` in every locale.
+
+## 2026-12-17, [UI] On a phone, dialogs rise from the bottom as sheets
+
+- Decision: on a phone, every dialog that is not full screen docks to the bottom edge, the width of the screen, rounded by 16 px at its top, with a grab handle above its title, and stops 96 px short of the top. New task is one of these sheets on a phone instead of taking the whole screen; a tablet still gives it the whole screen.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone mockups, light and dark, draw New task, New board, Export, Archive board, Members, Move task and Delete comment so, in reach of the thumb.
+- Scope: `ds/theme` `phoneSheets`, `ds/DialogForm` `DialogToolbar` `BodyDivider`, `NewTaskDialog`.
