@@ -43,10 +43,13 @@ export function ExportDialog({
         close={{ label: t('csv.close'), onClick: onClose }}
       />
       <DialogContent>
-        <Typography color="text.secondary">{t('csv.exportText')}</Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('csv.exportText')}
+        </Typography>
         <FormControlLabel
           className="u-mt-1"
           label={t('csv.includeArchived')}
+          slotProps={{ typography: { variant: 'body2' } }}
           control={
             <Checkbox
               checked={withArchived}

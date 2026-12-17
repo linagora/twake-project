@@ -864,3 +864,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Manage board mockups, light and dark, draw them so.
 - Scope: `ds/SidePanel`, `ds/SettingsTable`, `ui/boards/ManageBoard`, `ui/boards/FieldSettings`.
+
+## 2026-12-17, [UI] The CSV dialogs' text is 14 px
+
+- Decision: the lead text of Export to CSV and Import from CSV, the column step's lead and its missing-title note, and the Include archived tasks label are 14 px, not the theme's 16 px.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the export and import mockups, light and dark, draw them so.
+- Scope: `ui/boards/ExportDialog`, `ui/boards/ImportDialog`.

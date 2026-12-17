@@ -127,7 +127,9 @@ function PickStep({
   return (
     <>
       <DialogContent>
-        <Typography color="textSecondary">{t('csv.pickText')}</Typography>
+        <Typography variant="body2" color="textSecondary">
+          {t('csv.pickText')}
+        </Typography>
         <Button variant="contained" component="label" className="u-mt-1-half">
           {t('csv.pick')}
           <input
@@ -202,7 +204,11 @@ function MapStep({
   return (
     <>
       <DialogContent>
-        <Typography color="textSecondary" className="u-mb-1-half">
+        <Typography
+          variant="body2"
+          color="textSecondary"
+          className="u-mb-1-half"
+        >
           {t('csv.columnsText', { file: file.name })}
         </Typography>
         <FieldGrid>
@@ -232,7 +238,9 @@ function MapStep({
             ))}
           </PreviewList>
         ) : (
-          <Typography color="textSecondary">{t('csv.needTitle')}</Typography>
+          <Typography variant="body2" color="textSecondary">
+            {t('csv.needTitle')}
+          </Typography>
         )}
         {titled && rows.length > PREVIEWED && (
           <Typography
