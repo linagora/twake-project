@@ -131,6 +131,7 @@ export function SettingsTabs<T extends string>({
           height: 36,
           px: { xs: 0.75, sm: 2.25 },
           flexBasis: 'auto',
+          flexGrow: { xs: 1, sm: 0 },
           gap: { xs: 0.75, sm: 1 },
           color: 'text.primary',
           fontSize: 14,
@@ -138,16 +139,12 @@ export function SettingsTabs<T extends string>({
           letterSpacing: 0
         },
         '& .MuiTab-icon': { flexShrink: 0, m: 0 },
-        // The phone design shares the row out and greys the tabs not chosen.
+        // The phone design greys the tabs not chosen.
         '&& .MuiTab-root:not(.Mui-selected)': {
-          flexGrow: { xs: 1, sm: 0 },
           color: { xs: 'text.secondary', sm: 'text.primary' },
           fontWeight: { xs: 400, sm: 500 }
         },
-        '&& .MuiTab-root.Mui-selected': {
-          flexGrow: { xs: 1, sm: 0 },
-          color: 'primary.main'
-        }
+        '&& .MuiTab-root.Mui-selected': { color: 'primary.main' }
       }}
     >
       {tabs.map(tab => (

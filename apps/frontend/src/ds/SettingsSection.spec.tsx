@@ -49,8 +49,9 @@ describe('SettingsTabs', () => {
       .map(style => style.textContent)
       .join('')
     expect(styles).toMatch(
-      /\.MuiTab-root:not\(\.Mui-selected\)\{[^}]*;flex-grow:1;color:[^;]*text-secondary\);font-weight:400;/
+      /\.MuiTab-root:not\(\.Mui-selected\)\{color:[^;]*text-secondary\);font-weight:400;/
     )
+    expect(styles).toMatch(/\.MuiTab-root\{[^}]*flex-grow:1;/)
   })
 })
 
