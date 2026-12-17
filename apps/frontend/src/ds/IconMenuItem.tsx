@@ -16,7 +16,7 @@ export function IconMenuItem({
   ...props
 }: MenuItemProps & {
   icon?: ElementType | undefined
-  /** An action that undoes the person's own access, in the error tone. */
+  /** A delete, or an action that undoes the person's own access: in the error tone. */
   danger?: boolean
 }): ReactElement {
   return (

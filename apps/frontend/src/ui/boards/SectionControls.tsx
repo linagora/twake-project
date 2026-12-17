@@ -4,11 +4,12 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Divider,
   IconButton,
   TextField,
   Typography
 } from '@linagora/twake-mui'
-import { Check, Dots, Next, Plus, Previous, Trash } from '@linagora/twake-icons'
+import { Check, Dots, Left, Plus, Right, Trash } from '@linagora/twake-icons'
 import { useId, useState, type ReactElement } from 'react'
 
 import { ApiError } from '@/application/boards'
@@ -125,7 +126,7 @@ export function SectionMenu({
         </IconMenuItem>
         {previous && (
           <IconMenuItem
-            icon={Previous}
+            icon={Left}
             onClick={choose(() => {
               move.mutate({ beforeId: previous.id })
             })}
@@ -135,7 +136,7 @@ export function SectionMenu({
         )}
         {next && (
           <IconMenuItem
-            icon={Next}
+            icon={Right}
             onClick={choose(() => {
               move.mutate({ afterId: next.id })
             })}
@@ -143,8 +144,10 @@ export function SectionMenu({
             {t('section.moveRight')}
           </IconMenuItem>
         )}
+        <Divider />
         <IconMenuItem
           icon={Trash}
+          danger
           onClick={choose(() => {
             setDialog('delete')
           })}
