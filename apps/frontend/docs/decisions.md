@@ -857,3 +857,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the settings mockups, light and dark, draw it so.
 - Scope: `ds/SettingsSection`.
+
+## 2026-12-17, [UI] Manage board's tabs and fields follow the design
+
+- Decision: Manage board's tabs are as wide as their names, 48 px high over a full-width line. On Fields, a heading is 16 px semibold, each row at least 56 px, its select 184 by 44 px followed by a 76 px slot for the edit and delete buttons, and New field is a light blue pill.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the Manage board mockups, light and dark, draw them so.
+- Scope: `ds/SidePanel`, `ds/SettingsTable`, `ui/boards/ManageBoard`, `ui/boards/FieldSettings`.

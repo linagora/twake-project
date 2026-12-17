@@ -10,7 +10,6 @@ import {
   MenuItem,
   Select,
   Tab,
-  Tabs,
   Typography
 } from '@linagora/twake-mui'
 import { useId, useState, type ReactElement } from 'react'
@@ -22,6 +21,7 @@ import { EmojiPicker } from '@/ds/EmojiPicker'
 import { Icon } from '@/ds/Icon'
 import { DayPopover } from '@/ds/Pickers'
 import { SettingsRow, SettingsValue } from '@/ds/SettingsTable'
+import { DialogTabs } from '@/ds/SidePanel'
 import type { Board } from '@/domain/board'
 import { COLUMN_AGGREGATES, type ColumnAggregate } from '@/domain/fields'
 import { BackgroundPicker } from '@/ui/boards/Backgrounds'
@@ -71,13 +71,12 @@ export function ManageBoardDialog({
         title={t('manage.title', { name: board.name })}
         close={{ label: t('manage.close'), onClick: onClose }}
       />
-      <Tabs
+      <DialogTabs
         value={section}
         aria-label={t('manage.sections')}
         onChange={(_event, value: Section) => {
           setSection(value)
         }}
-        className="u-ph-2"
       >
         {sections.map(each => (
           <Tab
@@ -88,7 +87,7 @@ export function ManageBoardDialog({
             aria-controls={`${tabsId}-panel`}
           />
         ))}
-      </Tabs>
+      </DialogTabs>
       <DialogContent
         role="tabpanel"
         id={`${tabsId}-panel`}

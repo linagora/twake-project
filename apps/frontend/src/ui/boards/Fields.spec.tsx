@@ -98,6 +98,26 @@ async function boardMenu() {
 }
 
 describe('board fields', () => {
+  it('draws a field select 184 px wide and 44 px high, as its design', async () => {
+    logoBoard()
+
+    const manage = await openManage('Fields')
+    const select = manage.getByRole('combobox', { name: 'Assignees' })
+    const rules = [...document.styleSheets].flatMap(sheet => [
+      ...sheet.cssRules
+    ])
+    const matching = (test: (style: CSSStyleDeclaration) => boolean) =>
+      rules.some(
+        rule =>
+          rule instanceof CSSStyleRule &&
+          test(rule.style) &&
+          select.matches(rule.selectorText)
+      )
+    expect(matching(style => style.paddingTop === '10.5px')).toBe(true)
+    const slot = select.closest('.MuiInputBase-root')?.parentElement
+    expect(slot && getComputedStyle(slot).width).toBe('184px')
+  })
+
   it('offers Manage in the board menu of its admins, not in the header', async () => {
     logoBoard()
 

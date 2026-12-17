@@ -1,15 +1,17 @@
-import { Box, Button, Typography } from '@linagora/twake-mui'
+import { Box, Button, styled, Typography } from '@linagora/twake-mui'
 import type { MouseEvent, ReactElement, ReactNode } from 'react'
 
 import { EditIcon } from '@/ds/EditIcon'
 import { Icon, type IconProps } from '@/ds/Icon'
+import { DIALOG_FIELD } from '@/ds/LabeledField'
 
 const row = {
   display: 'flex',
   alignItems: 'center',
   columnGap: 1.5,
   rowGap: 1,
-  py: 1.25,
+  py: 0.75,
+  minHeight: 56,
   '& + &': { borderTop: 1, borderColor: 'divider' }
 } as const
 
@@ -56,6 +58,80 @@ export function SettingsRow({
     </Box>
   )
 }
+
+/** A heading over rows, 16 px semibold, as the designs. */
+export function SettingsHeading({
+  first = false,
+  children
+}: {
+  first?: boolean
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Typography
+      component="h3"
+      sx={{
+        fontSize: 16,
+        lineHeight: '24px',
+        fontWeight: 600,
+        mt: first ? 0 : 2.5,
+        mb: 0.5
+      }}
+    >
+      {children}
+    </Typography>
+  )
+}
+
+/** A row's select, 184 by 44 px, then its actions in a 76 px slot. */
+export function SettingsControls({
+  select,
+  actions
+}: {
+  select: ReactNode
+  actions?: ReactNode
+}): ReactElement {
+  return (
+    <>
+      <Box
+        sx={{
+          width: 184,
+          flex: 'none',
+          '& .MuiInputBase-root': { width: '100%' },
+          ...DIALOG_FIELD
+        }}
+      >
+        {select}
+      </Box>
+      <Box
+        sx={{
+          width: 76,
+          flex: 'none',
+          display: 'flex',
+          justifyContent: 'flex-end',
+          gap: 0.5
+        }}
+      >
+        {actions}
+      </Box>
+    </>
+  )
+}
+
+/** A light blue pill that adds a row, as "New field". */
+export const TonalButton = styled(Button)(({ theme }) => ({
+  height: 40,
+  padding: theme.spacing(0, 2.5, 0, 2),
+  borderRadius: 100,
+  border: 0,
+  backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.12),
+  color: theme.vars.palette.primary.main,
+  fontWeight: 500,
+  '&:hover': {
+    border: 0,
+    backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.2)
+  }
+}))
 
 /** A row's value, opening its picker; `empty` greys it, as "None". */
 export function SettingsValue({
