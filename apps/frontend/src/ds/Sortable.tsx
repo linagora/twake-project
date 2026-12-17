@@ -17,7 +17,8 @@ import {
 import { Card, Column, type CardProps, type ColumnProps } from '@/ds/Columns'
 import { GanttSection } from '@/ds/Gantt'
 import { GanttGrip, GanttRow } from '@/ds/GanttRow'
-import { ListRow, ListSection } from '@/ds/ListView'
+import { ListSection } from '@/ds/ListSection'
+import { ListRow } from '@/ds/ListView'
 
 export function SortableCard({
   id,

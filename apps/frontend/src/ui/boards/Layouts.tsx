@@ -13,7 +13,8 @@ import {
   WeekGrid,
   type DayMark
 } from '@/ds/Calendar'
-import { ListHeader, ListSection, ListView } from '@/ds/ListView'
+import { ListSection } from '@/ds/ListSection'
+import { ListHeader, ListView } from '@/ds/ListView'
 import { DropListSection, SortableList } from '@/ds/Sortable'
 import { ViewToggleGroup } from '@/ds/PageHeader'
 import { addDays } from '@/application/reschedule'

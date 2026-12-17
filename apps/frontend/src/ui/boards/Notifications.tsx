@@ -17,7 +17,7 @@ import type { Notification } from '@/application/boards'
 import emptyBell from '@/assets/notifications-empty.svg'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { ListSection } from '@/ds/ListView'
+import { ListSection } from '@/ds/ListSection'
 import { PageMain } from '@/ds/PhoneShell'
 import {
   FilterChips,

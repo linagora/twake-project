@@ -23,6 +23,10 @@ export function useNarrowScreen(): boolean {
   return useMediaQuery(useTheme().breakpoints.down('lg'), { noSsr: true })
 }
 
+export function usePhoneScreen(): boolean {
+  return useMediaQuery(useTheme().breakpoints.down('sm'), { noSsr: true })
+}
+
 // twake-mui turns its sidebar and nav items into a bottom bar below lg. In the
 // menu drawer they keep their wide screen look: lg starts at 0 there.
 function wideScreen(theme: Theme): Theme {
