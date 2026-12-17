@@ -1011,3 +1011,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the New task mockups, light and dark, start the description under the title's first letter.
 - Scope: `ds/RichText`.
+
+## 2026-12-17, [UI] A select opens its options under its field
+
+- Decision: a select opens its options 8 px under its field, as wide as the field, in a menu with 12 px corners, where MUI opens them over the field. The custom field dialog is 600 px wide. A property select of the task panel keeps its own menu.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the custom field and notification settings mockups, light and dark, draw the menus so, and the custom field dialog 600 px wide.
+- Scope: `ds/theme`, `DueFields` `unitName`, `CustomFieldDialog`.
