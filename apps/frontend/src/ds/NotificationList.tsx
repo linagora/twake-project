@@ -62,6 +62,27 @@ export function TonalButton(
   )
 }
 
+/** A phone's count of unread notifications, its action at the end. */
+export function UnreadBar({
+  count,
+  action
+}: {
+  count: string
+  action: ReactNode
+}): ReactElement {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pt: 1 }}>
+      <Typography
+        color="textSecondary"
+        sx={{ flex: 1, minWidth: 0, fontSize: 14 }}
+      >
+        {count}
+      </Typography>
+      {action}
+    </Box>
+  )
+}
+
 /** Toggles that narrow a list, one pressed at a time. */
 export function FilterChips<Key extends string>({
   label,
@@ -153,9 +174,11 @@ export function NotificationRow({
       sx={{
         position: 'relative',
         display: 'flex',
-        alignItems: 'center',
-        gap: 2,
-        px: 2,
+        // The phone design tops the avatar and the cross with the sentence.
+        alignItems: { xs: 'flex-start', sm: 'center' },
+        gap: { xs: 1.5, sm: 2 },
+        pl: 2,
+        pr: { xs: 1, sm: 2 },
         py: 1.5,
         listStyle: 'none',
         borderBottom: 1,
@@ -228,7 +251,11 @@ export function NotificationRow({
         <Typography
           className="NotificationRow-task"
           noWrap
-          sx={{ mt: 0.25, fontSize: 14 }}
+          sx={{
+            mt: 0.25,
+            fontSize: { xs: 13, sm: 14 },
+            color: { xs: 'text.secondary', sm: 'text.primary' }
+          }}
         >
           {task}
         </Typography>
@@ -236,7 +263,7 @@ export function NotificationRow({
           <Typography
             color="textSecondary"
             noWrap
-            sx={{ fontSize: 14, fontStyle: 'italic' }}
+            sx={{ fontSize: { xs: 13, sm: 14 }, fontStyle: 'italic' }}
           >
             {excerpt}
           </Typography>
