@@ -8,7 +8,15 @@ import { fakeSession, fakeUser } from '@/testing/fakeSession'
 import { phoneScreen } from '@/testing/phoneScreen'
 import { renderRoute } from '@/testing/renderWithProviders'
 
-const createSdk = vi.hoisted(() => vi.fn(() => ({ status: 'ready' })))
+const platform = vi.hoisted(() => ({
+  instance: {} as { public_name?: string }
+}))
+const createSdk = vi.hoisted(() =>
+  vi.fn(() => ({
+    status: 'ready',
+    getInstance: () => Promise.resolve(platform.instance)
+  }))
+)
 vi.mock('@linagora/twake-sdk', () => ({ createSdk }))
 
 // The bar is tested in its own package: only its wiring matters here
@@ -27,6 +35,19 @@ vi.mock('@linagora/twake-bar', () => ({
 describe('AppShell', () => {
   beforeEach(() => {
     createSdk.mockClear()
+    platform.instance = {}
+  })
+
+  it('greets the person by their platform profile name when the SSO gives none', async () => {
+    platform.instance = { public_name: 'Khaled Ferjani' }
+    const session = fakeSession(() =>
+      Promise.resolve({ ...fakeUser('id-token'), name: null })
+    )
+    renderRoute('/', { session, boardsApi: fakeBoardsApi() })
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Hello, Khaled' })
+    ).toBeVisible()
   })
 
   it.each(['/', '/boards/board-1'])(

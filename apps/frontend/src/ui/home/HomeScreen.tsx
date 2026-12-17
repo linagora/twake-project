@@ -29,6 +29,7 @@ import { DueChip, PriorityChip } from '@/ui/boards/TaskFacts'
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useAgenda } from '@/ui/queries/agenda'
 import { useBoards } from '@/ui/queries/boards'
+import { useProfileName } from '@/ui/queries/profile'
 import {
   useMarkNotificationRead,
   useNotifications
@@ -73,9 +74,10 @@ export function HomeScreen(): ReactElement {
     (useBoards().data ?? []).filter(board => !board.archived)
   ).slice(0, BOARDS)
   const boardName = useBoardName()
+  const fullName = useProfileName() ?? user.name
   const name =
-    user.name || user.email
-      ? displayName({ email: user.email ?? '', name: user.name }).split(' ')[0]
+    fullName || user.email
+      ? displayName({ email: user.email ?? '', name: fullName }).split(' ')[0]
       : undefined
 
   return (

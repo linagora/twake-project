@@ -1235,3 +1235,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the Embed home, Embed board, Problems and Home mockups, desktop and phone, light and dark, draw them so. The Embed task mockup draws a filled Complete and no board in the breadcrumb, where the Task mockup draws the same panel outlined and with its board; the embed keeps the Task mockup's.
 - Scope: `ui/embed/Embed`, `ds/TileGrid` `BoardCard` (`subtitle` null, `chevron`), `ds/CreateCard`, `ds/CountHeading`, `ui/boards/boardCounts`, `ui/boards/PhoneBoardHeader`, `ui/boards/BoardHeader`, `ui/shell/Problems`, `ui/home/HomeScreen`.
+
+## 2026-12-17, [UI] Home greets the person by their platform profile name
+
+- Decision: Home's greeting takes the first word of the name the person gave their platform profile, the one the platform bar shows; then the SSO's name; then the email.
+- Decided by: Khaled Ferjani
+- Why: Linagora's SSO sends no name claim, so Home greeted people by their email while the bar named them.
+- Scope: `ui/queries/profile`, `ui/home/HomeScreen`.
