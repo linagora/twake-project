@@ -3,7 +3,10 @@ import type { ReactElement, ReactNode } from 'react'
 
 const COLUMNS = {
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) 56px 72px 72px',
+  gridTemplateColumns: {
+    xs: 'minmax(0, 1fr) 48px 64px 72px',
+    sm: 'minmax(0, 1fr) 56px 72px 72px'
+  },
   alignItems: 'center',
   columnGap: 1
 } as const
@@ -27,6 +30,10 @@ export function LoadList({
             color="textSecondary"
             sx={{
               textAlign: index === 0 ? 'start' : 'end',
+              // A phone leaves the people's column unheaded, as its design.
+              ...(index === 0 && {
+                visibility: { xs: 'hidden', sm: 'visible' }
+              }),
               fontSize: 12,
               lineHeight: 1.2,
               // A long word, such as Russian's "Открытые", breaks in its column.
@@ -69,7 +76,7 @@ export function LoadRow({
           ...COLUMNS,
           width: '100%',
           minHeight: 44,
-          borderTop: 1,
+          borderTop: { xs: 0, sm: 1 },
           borderColor: 'divider',
           textAlign: 'start',
           '&:hover': { bgcolor: 'action.hover' },

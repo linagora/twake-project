@@ -1053,3 +1053,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, the approved Twake Project designs win
 - Why: the phone timeline mockups, light and dark, draw neither, and the add button cut the section's name short.
 - Scope: `ds/GanttRow` `GanttRow` `GanttGrip`, `ds/Gantt` `GanttSection`.
+
+## 2026-12-17, [UI] A phone's progress writes its shares plain
+
+- Decision: on a phone, the progress cards stand 12 px apart, as do the lines of a share. A share's count is written plain in grey, 14 px; priorities and labels are written as their names, not chips. The weeks under the chart read as "Oct 26", 12 px, as on wider screens. The people's table leaves its first column unheaded and its rows unruled, with 32 px avatars and 48, 64 and 72 px count columns. Wider screens keep the bold counts, the chips, the "Person" heading and the ruled rows.
+- Decided by: Khaled Ferjani, the approved Twake Project designs win
+- Why: the phone progress mockups, light and dark, draw it so.
+- Scope: `ds/Progress` `ProgressGrid` `StatTiles` `ShareBar` `ShareBars` `WeekBars`, `ds/LoadList`, `ProgressLayout`.
