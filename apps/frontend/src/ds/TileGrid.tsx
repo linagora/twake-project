@@ -55,6 +55,35 @@ export function CardGrid({
   )
 }
 
+export function CardGridTitle({
+  id,
+  children
+}: {
+  id: string
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Typography
+      id={id}
+      variant="subtitle2"
+      component="h2"
+      color="textSecondary"
+      sx={theme => ({
+        mb: 2,
+        [theme.breakpoints.down('sm')]: {
+          mb: 1,
+          fontSize: 12,
+          fontWeight: 500,
+          letterSpacing: 0.5,
+          lineHeight: '15.8px'
+        }
+      })}
+    >
+      {children}
+    </Typography>
+  )
+}
+
 // `title` is a link that stretches over the whole card; the controls sit
 // above that stretch so they keep their own click.
 export function BoardCard({
@@ -76,7 +105,7 @@ export function BoardCard({
   heading = 'h2',
   chevron = false
 }: {
-  /** The share of tasks done, from 0 to 100: a bar below lg once above 0. */
+  /** The share of tasks done, 0 to 100: a bar from sm to lg once above 0. */
   done?: number
   label: string
   title: ReactNode
@@ -153,11 +182,11 @@ export function BoardCard({
                 variant="body2"
                 component={heading}
                 noWrap
-                sx={{
+                sx={theme => ({
                   minWidth: 0,
                   fontWeight: 500,
-                  fontSize: { xs: 15, sm: 14 }
-                }}
+                  [theme.breakpoints.down('sm')]: { letterSpacing: 0.25 }
+                })}
               >
                 {title}
               </Typography>
@@ -232,7 +261,7 @@ export function BoardCard({
           value={done}
           aria-hidden
           sx={{
-            display: { lg: 'none' },
+            display: { xs: 'none', sm: 'block', lg: 'none' },
             height: 4,
             borderRadius: 2,
             bgcolor: 'action.hover'
@@ -273,7 +302,14 @@ export function BoardCard({
             noWrap
             // Keeps its width while the chip beside it shrinks, then ends in
             // an ellipsis rather than run under the footer action.
-            sx={{ flexShrink: 0, maxWidth: '100%' }}
+            sx={theme => ({
+              flexShrink: 0,
+              maxWidth: '100%',
+              [theme.breakpoints.down('sm')]: {
+                fontWeight: 500,
+                letterSpacing: 0.5
+              }
+            })}
           >
             {meta}
           </Typography>
