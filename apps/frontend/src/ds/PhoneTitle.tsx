@@ -54,8 +54,9 @@ export function PhoneTitle({
 }): ReactElement {
   return (
     <Box
-      component="nav"
-      aria-label={label}
+      // Without a way back, as in an embed, it is a title and no breadcrumb.
+      component={back ? 'nav' : 'div'}
+      aria-label={back ? label : undefined}
       sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}
     >
       {back && <Box sx={{ display: 'flex', mr: 0.875 }}>{back}</Box>}

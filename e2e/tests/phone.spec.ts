@@ -19,11 +19,10 @@ test('fits a phone screen, without scrolling sideways', async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole('main')).toBeVisible()
     expect(await overflow(page), path).toBe(0)
-    const search = page.getByRole('button', { name: 'Search', exact: true })
-    await expect(search).toBeVisible()
-    expect((await search.boundingBox())?.width, 'search field').toBeGreaterThan(
-      150
-    )
+    // A phone's top bar keeps the search as an icon, as Drive's and Space's.
+    await expect(
+      page.getByRole('button', { name: 'Search', exact: true })
+    ).toBeVisible()
   }
 })
 
@@ -52,13 +51,11 @@ test("keeps a project board's actions at the right edge on a phone", async ({
     const menu = await page
       .getByRole('button', { name: 'Board options' })
       .boundingBox()
-    const layouts = await page
-      .getByRole('group', { name: 'Layout' })
-      .boundingBox()
-    if (!title || !menu || !layouts) throw new Error('header not shown')
+    if (!title || !menu) throw new Error('header not shown')
     expect(right(menu)).toBeGreaterThan(right(title))
     expect(within(middle(menu), title)).toBe(true)
-    expect(Math.abs(right(menu) - right(layouts))).toBeLessThan(2)
+    // The layouts, the filter and Share wait in the menu.
+    expect(390 - right(menu)).toBeLessThan(24)
   }).toPass()
 })
 
@@ -68,8 +65,9 @@ test('shows the whole role in the share dialog on a phone', async ({
   await signIn(page, 'alice')
   const { name } = await newBoard(page)
 
-  await page.getByRole('button', { name: 'Share' }).click()
-  const share = page.getByRole('dialog', { name: `Share ${name}` })
+  await page.getByRole('button', { name: 'Board options' }).click()
+  await page.getByRole('menuitem', { name: 'Share' }).click()
+  const share = page.getByRole('dialog', { name: `Share “${name}”` })
   // The invite's: the person signed in has their role as text.
   const roles = share.getByRole('button', { name: /^Role\b/ })
   await expect(roles).toHaveCount(1)

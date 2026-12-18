@@ -137,7 +137,7 @@ test('suggests a contact who has no account and invites them by email', async ({
   await signIn(page, 'alice')
   const { name } = await newBoard(page)
   await page.getByRole('button', { name: 'Share' }).click()
-  const share = page.getByRole('dialog', { name: `Share ${name}` })
+  const share = page.getByRole('dialog', { name: `Share “${name}”` })
 
   await share.getByLabel('Email').fill('grace')
   await page.getByRole('option', { name: /Grace Hopper/ }).click()
