@@ -851,6 +851,7 @@
     "gantt": "Gantt",
     "calendar": "Lịch",
     "progress": "Tiến độ",
+    "current": "Bố cục: %{layout}",
     "useAsDefault": "Đặt làm bố cục mặc định",
     "previousMonth": "Tháng trước",
     "nextMonth": "Tháng sau",

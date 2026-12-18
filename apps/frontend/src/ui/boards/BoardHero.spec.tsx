@@ -274,7 +274,7 @@ describe('the board hero', () => {
     expect(within(hero).getByRole('button', { name: 'Filter' })).toBeDisabled()
   })
 
-  it('shows back, the board, share and its menu on a phone, the star and search in the menu', async () => {
+  it('keeps back, the board and its menu on a phone, the rest in the menu', async () => {
     phoneScreen()
     const board = launchBoard()
     board.project = aProject({ name: 'Marketing' })
@@ -294,27 +294,31 @@ describe('the board hero', () => {
     expect(
       crumbs.getByRole('heading', { level: 1, name: 'Launch' })
     ).toHaveAttribute('aria-current', 'page')
-    const labels = hero
-      .getAllByRole('button')
-      .map(button => button.getAttribute('aria-label') ?? button.textContent)
-    expect(labels.slice(labels.indexOf('Share'))).toEqual([
-      'Share',
-      'Board options',
-      'Layout: Kanban',
-      'Filter'
-    ])
+    expect(
+      hero
+        .getAllByRole('button')
+        .map(button => button.getAttribute('aria-label') ?? button.textContent)
+    ).toEqual(['Launch', 'Board options'])
+    expect(screen.queryByTestId('board-hero-cover')).toBeNull()
 
     fireEvent.click(hero.getByRole('button', { name: 'Board options' }))
     fireEvent.click(
       await screen.findByRole('menuitem', { name: 'Add Launch to favorites' })
     )
     fireEvent.click(hero.getByRole('button', { name: 'Board options' }))
+    const menu = within(await screen.findByRole('menu'))
     expect(
-      await screen.findByRole('menuitem', {
-        name: 'Remove Launch from favorites'
-      })
-    ).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Search the board' }))
+      menu
+        .getAllByRole('menuitem')
+        .slice(0, 4)
+        .map(item => item.textContent)
+    ).toEqual([
+      'Remove Launch from favorites',
+      'Layout: Kanban',
+      'Filter',
+      'Share'
+    ])
+    fireEvent.click(menu.getByRole('menuitem', { name: 'Filter' }))
     await waitFor(() => {
       expect(
         screen.getByRole('textbox', { name: 'Filter by title or key' })
@@ -325,41 +329,40 @@ describe('the board hero', () => {
     expect(router.state.location.pathname).toBe('/boards')
   })
 
-  it('tells a viewer their role on a phone, and lists the members', async () => {
+  it('lists the members a viewer cannot share with, from the menu on a phone', async () => {
     phoneScreen()
     const board = { ...launchBoard(), role: 'viewer' as const }
     board.members = [alice, bob]
     renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
 
-    const chip = await screen.findByRole('button', { name: 'Viewer' })
-    const hero = within(screen.getByTestId('board-hero'))
-    expect(hero.getByRole('button', { name: 'Viewer' })).toBe(chip)
-    expect(chip).toHaveAccessibleDescription(
-      'You can view tasks, comment and set your own reminders.'
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Board options' })
     )
-    fireEvent.click(chip)
-    expect(
-      await screen.findByRole('dialog', { name: 'People with access' })
-    ).toBeVisible()
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
-
-    fireEvent.click(hero.getByRole('button', { name: '2 members' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Share' }))
     expect(
       await screen.findByRole('dialog', { name: 'People with access' })
     ).toBeVisible()
   })
 
-  it('picks the layout from a menu on a phone', async () => {
+  it('shows the progress and picks the layout from the menu on a phone', async () => {
     phoneScreen()
     const board = launchBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi: fakeBoardsApi([board]) })
 
     fireEvent.click(
-      await screen.findByRole('button', { name: 'Layout: Kanban' })
+      await screen.findByRole('button', { name: 'Board options' })
     )
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'List' }))
     expect(
-      await screen.findByRole('button', { name: 'Layout: List' })
+      within(await screen.findByRole('menu')).getByRole('progressbar')
+    ).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Layout: Kanban' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'List' }))
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Board options' })
+    )
+    expect(
+      await screen.findByRole('menuitem', { name: 'Layout: List' })
     ).toBeInTheDocument()
   })
 

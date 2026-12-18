@@ -7,7 +7,6 @@ import {
   FolderMoveto,
   Left,
   List,
-  Magnifier,
   MosaicMin,
   Restore,
   Setting,
@@ -16,8 +15,14 @@ import {
   Trash,
   Upload
 } from '@linagora/twake-icons'
-import { Alert, Divider, IconButton } from '@linagora/twake-mui'
-import { useState, type ElementType, type ReactElement } from 'react'
+import { Divider, IconButton } from '@linagora/twake-mui'
+import {
+  useRef,
+  useState,
+  type ElementType,
+  type ReactElement,
+  type ReactNode
+} from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import type { Shelf } from '@/application/boards'
@@ -26,7 +31,7 @@ import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { BoardIcon } from '@/ds/BoardIcon'
 import { Menu, MenuHeading } from '@/ds/Menu'
-import { Toast } from '@/ds/Toast'
+import { NoticeToast } from '@/ds/Toast'
 import {
   isArchivable,
   isEditable,
@@ -55,6 +60,13 @@ import {
 import { useI18n } from '@/ui/i18n/useI18n'
 import { useSession } from '@/ui/session/SessionGate'
 
+export interface PhoneAction {
+  icon: ElementType
+  label: string
+  /** Given the menu's button, for a menu of its own to drop from. */
+  run: (button: HTMLElement) => void
+}
+
 export function BoardMenu({
   board,
   cover,
@@ -62,7 +74,8 @@ export function BoardMenu({
   onMove,
   onRename,
   phone = false,
-  onSearch
+  progress,
+  phoneActions = []
 }: {
   board: Board
   /** Off in an embed, whose settings then have no cover to choose. */
@@ -70,10 +83,12 @@ export function BoardMenu({
   onOpenShelf: (shelf: Shelf) => void
   onMove?: (() => void) | undefined
   onRename?: (() => void) | undefined
-  /** A phone's header leaves the star and the search to the menu. */
+  /** A phone's header leaves the star, its progress and its tools to the menu. */
   phone?: boolean
-  /** Where the board can be searched, on a phone. */
-  onSearch?: (() => void) | undefined
+  /** Under the menu's heading, on a phone. */
+  progress?: ReactNode
+  /** First in the menu, on a phone: each runs once the menu is gone. */
+  phoneActions?: readonly PhoneAction[]
 }): ReactElement {
   const { t } = useI18n()
   const picture = useBoardBackground(board, cover)
@@ -81,6 +96,7 @@ export function BoardMenu({
   const setFavorite = useSetFavorite()
   const name = useBoardName()(board)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  const button = useRef<HTMLButtonElement>(null)
   // The editor and the dialog open once the menu is gone, which gives the focus
   // back to its button first: the editor would lose the focus and close at once
   const [next, setNext] = useState<
@@ -91,7 +107,7 @@ export function BoardMenu({
     | 'copy'
     | 'leave'
     | 'manage'
-    | 'search'
+    | PhoneAction
     | null
   >(null)
   const [managing, setManaging] = useState(false)
@@ -126,6 +142,7 @@ export function BoardMenu({
     danger = false
   ) => (
     <IconMenuItem
+      key={label}
       icon={icon}
       danger={danger}
       onClick={() => {
@@ -141,6 +158,7 @@ export function BoardMenu({
     <>
       {/* As tall as the other actions, so that the breadcrumb strip keeps its height. */}
       <IconButton
+        ref={button}
         size="medium"
         aria-label={t('board.menu')}
         aria-haspopup="menu"
@@ -164,6 +182,7 @@ export function BoardMenu({
             }
             title={board.name}
             below={board.project.name}
+            footer={phone && progress}
           />
         }
         anchorEl={anchor}
@@ -180,7 +199,8 @@ export function BoardMenu({
               if (next === 'copy') setCopying(true)
               if (next === 'leave') setLeaving(true)
               if (next === 'manage') setManaging(true)
-              if (next === 'search') onSearch?.()
+              if (typeof next === 'object' && next && button.current)
+                next.run(button.current)
             }
           }
         }}
@@ -200,11 +220,12 @@ export function BoardMenu({
             }
           )}
         {phone &&
-          onSearch &&
-          item(Magnifier, t('board.search'), () => {
-            setNext('search')
-          })}
-        {phone && (summary !== undefined || onSearch !== undefined) && (
+          phoneActions.map(action =>
+            item(action.icon, action.label, () => {
+              setNext(action)
+            })
+          )}
+        {phone && (summary !== undefined || phoneActions.length > 0) && (
           <Divider />
         )}
         {isManageable(board) &&
@@ -332,28 +353,19 @@ export function BoardMenu({
         />
       )}
       {templateNotice && board.boardTemplate && (
-        <Toast
-          open
-          autoHideDuration={6000}
-          onClose={(_, reason) => {
-            if (reason !== 'clickaway') setTemplateNotice(false)
+        <NoticeToast
+          severity="info"
+          onClose={() => {
+            setTemplateNotice(false)
           }}
         >
-          <Alert severity="info" role="status">
-            {t('boardTemplate.on', { name: board.name })}
-          </Alert>
-        </Toast>
+          {t('boardTemplate.on', { name: board.name })}
+        </NoticeToast>
       )}
       {asTemplate.isError && (
-        <Toast
-          open
-          autoHideDuration={6000}
-          onClose={(_, reason) => {
-            if (reason !== 'clickaway') asTemplate.reset()
-          }}
-        >
-          <Alert severity="error">{t('boardTemplate.failed')}</Alert>
-        </Toast>
+        <NoticeToast severity="error" onClose={asTemplate.reset}>
+          {t('boardTemplate.failed')}
+        </NoticeToast>
       )}
       {confirming && (
         <ArchiveBoardDialog
@@ -385,15 +397,9 @@ export function BoardMenu({
         />
       ) : (
         archive.isError && (
-          <Toast
-            open
-            autoHideDuration={6000}
-            onClose={(_, reason) => {
-              if (reason !== 'clickaway') archive.reset()
-            }}
-          >
-            <Alert severity="error">{t('archive.failed')}</Alert>
-          </Toast>
+          <NoticeToast severity="error" onClose={archive.reset}>
+            {t('archive.failed')}
+          </NoticeToast>
         )
       )}
     </>

@@ -851,6 +851,7 @@
     "gantt": "Гант",
     "calendar": "Календарь",
     "progress": "Прогресс",
+    "current": "Вид: %{layout}",
     "useAsDefault": "Сделать видом по умолчанию",
     "previousMonth": "Предыдущий месяц",
     "nextMonth": "Следующий месяц",
