@@ -253,8 +253,35 @@ export const ChipToggleGroup = styled(ToggleButtonGroup)(({ theme }) => ({
       backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.16)
     })
   },
-  ...markedInHighContrast(theme)
+  ...markedInHighContrast(theme),
+  // After the high contrast mark, which would paint the label in the fill.
+  [theme.breakpoints.down('sm')]: phoneChips(theme, '.MuiToggleButton-root')
 }))
+
+// The TwakeProject phone frames: outlined chips, the chosen one filled.
+export function phoneChips(
+  theme: Theme,
+  chip: string
+): Record<string, Record<string, string | number>> {
+  return {
+    [`&& ${chip}`]: {
+      height: 32,
+      padding: theme.spacing(0, 1.5),
+      border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.16)}`,
+      fontSize: 12,
+      fontWeight: 500,
+      letterSpacing: 0.5,
+      color: theme.vars.palette.text.primary,
+      backgroundColor: 'transparent'
+    },
+    [`&& ${chip}.Mui-selected, && ${chip}[aria-pressed="true"], html[data-contrast="high"] && ${chip}.Mui-selected`]:
+      {
+        borderColor: theme.vars.palette.primary.main,
+        color: theme.vars.palette.primary.contrastText,
+        backgroundColor: theme.vars.palette.primary.main
+      }
+  }
+}
 
 /** A phone's page actions on their own row, the first at its start. */
 export function SpreadActions({

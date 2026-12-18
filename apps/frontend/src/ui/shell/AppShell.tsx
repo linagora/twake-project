@@ -148,8 +148,9 @@ export function AppShell(): ReactElement {
           // The boards page's one action is a new board.
           <PhoneFab
             label={t(
-              pathname === '/boards' ? 'newBoard.title' : 'newTask.open'
+              pathname === '/boards' ? 'newBoard.create' : 'newTask.open'
             )}
+            text={t('boards.create')}
             onClick={() => {
               if (pathname === '/boards') setCreatingBoard(true)
               else startNewTask()

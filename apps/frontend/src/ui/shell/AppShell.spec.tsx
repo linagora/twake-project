@@ -538,7 +538,9 @@ describe('AppShell', () => {
 
       const header = within(await screen.findByRole('banner'))
       expect(header.queryByRole('button', { name: 'Create task' })).toBe(null)
-      fireEvent.click(screen.getByRole('button', { name: 'Create task' }))
+      const fab = screen.getByRole('button', { name: 'Create task' })
+      expect(fab).toHaveTextContent('Create')
+      fireEvent.click(fab)
 
       expect(
         await screen.findByRole('dialog', { name: 'New task' })
@@ -548,7 +550,9 @@ describe('AppShell', () => {
     it('creates a board from the floating button of the boards page', async () => {
       renderRoute('/boards', { boardsApi: fakeBoardsApi([aBoard()]) })
 
-      fireEvent.click(await screen.findByRole('button', { name: 'New board' }))
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Create board' })
+      )
 
       expect(
         await screen.findByRole('dialog', { name: 'New board' })

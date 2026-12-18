@@ -1270,3 +1270,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani: Swann's visual details win
 - Why: #FFCA28 is Twake Mail's star, as clean in dark mode as in light; a settings button beside its title reads as the title's own, where alone at the row's end it reads as the page's.
 - Scope: `ds/StarIcon`, `ds/CrumbBar` `CrumbRow` (`titleAction`), `ui/boards/FavoriteButton`, `ui/agenda/FiltersScreen`, `ui/boards/Notifications`.
+
+## 2026-12-18, [UI] A phone's create button reads "Create", and its filter chips are outlined
+
+- Decision: below lg, the floating create button is extended: a + and "Create", 48px high, rounded 16px, 20px above the bottom. On a phone, the filter chips of Today, Future, search and the notifications are outlined, 12px medium, and the chosen one is filled with the primary color and white text. Wider screens keep their grey chips, the chosen one tinted.
+- Decided by: Khaled Ferjani: on a phone, Swann's TwakeProject mobile frames win
+- Why: the TwakeProject Today frames (234:2853, 234:2884) draw them so.
+- Scope: `ds/PhoneShell` `PhoneFab`, `ds/PageHeader` `ChipToggleGroup` `phoneChips`, `ds/NotificationList` `FilterChips`, `ui/shell/AppShell`.
