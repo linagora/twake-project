@@ -1,17 +1,17 @@
 import { CalendarToday, ListMin, MosaicMin, Stats } from '@linagora/twake-icons'
 import { ToggleButton, Tooltip } from '@linagora/twake-mui'
-import { useState, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 
 import { GanttIcon } from '@/ds/GanttIcon'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
-import { Menu } from '@/ds/Menu'
-import { ViewMenuButton, ViewToggleGroup } from '@/ds/PageHeader'
+import { Menu, MenuHeading } from '@/ds/Menu'
+import { ViewToggleGroup } from '@/ds/PageHeader'
 import { LAYOUTS, type Board, type Layout } from '@/domain/board'
 import { useSetLayout } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
 
-const LAYOUT_ICONS = {
+export const LAYOUT_ICONS = {
   board: MosaicMin,
   list: ListMin,
   gantt: GanttIcon,
@@ -19,66 +19,56 @@ const LAYOUT_ICONS = {
   progress: Stats
 } as const
 
-export function LayoutSwitch({
-  board,
-  phone = false
-}: {
-  board: Board
-  /** A phone's menu of the layouts, named, in place of the icon toggle. */
-  phone?: boolean
-}): ReactElement {
+function usePickLayout(board: Board): (layout: Layout) => void {
   const setLayout = useSetLayout(board.id)
-  const pick = (layout: Layout) => {
+  return layout => {
     setLayout.mutate({ layout, everyone: false })
   }
-  return phone ? (
-    <LayoutMenu value={board.layout} onChange={pick} />
-  ) : (
-    <LayoutToggle layouts={LAYOUTS} value={board.layout} onChange={pick} />
+}
+
+export function LayoutSwitch({ board }: { board: Board }): ReactElement {
+  return (
+    <LayoutToggle
+      layouts={LAYOUTS}
+      value={board.layout}
+      onChange={usePickLayout(board)}
+    />
   )
 }
 
-function LayoutMenu({
-  value,
-  onChange
+/** A phone's pick of the layouts, from its board menu. */
+export function LayoutMenu({
+  board,
+  anchor,
+  onClose
 }: {
-  value: Layout
-  onChange: (layout: Layout) => void
+  board: Board
+  anchor: HTMLElement | null
+  onClose: () => void
 }): ReactElement {
   const { t } = useI18n()
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  const pick = usePickLayout(board)
   return (
-    <>
-      <ViewMenuButton
-        icon={<Icon icon={LAYOUT_ICONS[value]} size={16} />}
-        label={t('layout.title')}
-        open={anchor !== null}
-        onOpen={setAnchor}
-      >
-        {t(`layout.${value}`)}
-      </ViewMenuButton>
-      <Menu
-        anchorEl={anchor}
-        open={anchor !== null}
-        onClose={() => {
-          setAnchor(null)
-        }}
-      >
-        {LAYOUTS.map(layout => (
-          <IconMenuItem
-            key={layout}
-            icon={LAYOUT_ICONS[layout]}
-            selected={layout === value}
-            onClick={() => {
-              setAnchor(null)
-              onChange(layout)
-            }}
-          >
-            {t(`layout.${layout}`)}
-          </IconMenuItem>
-        ))}
-      </Menu>
-    </>
+    <Menu
+      heading={<MenuHeading title={t('layout.title')} />}
+      anchorEl={anchor}
+      open={anchor !== null}
+      onClose={onClose}
+    >
+      {LAYOUTS.map(layout => (
+        <IconMenuItem
+          key={layout}
+          icon={LAYOUT_ICONS[layout]}
+          selected={layout === board.layout}
+          onClick={() => {
+            onClose()
+            pick(layout)
+          }}
+        >
+          {t(`layout.${layout}`)}
+        </IconMenuItem>
+      ))}
+    </Menu>
   )
 }
 

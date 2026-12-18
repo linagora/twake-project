@@ -1,5 +1,5 @@
-import { Share } from '@linagora/twake-icons'
-import { Alert, Button, Chip, IconButton, Tooltip } from '@linagora/twake-mui'
+import { Filter, Share } from '@linagora/twake-icons'
+import { Alert, Button, Chip, Tooltip } from '@linagora/twake-mui'
 import { useRef, useState, type ReactElement } from 'react'
 import { useNavigate } from 'react-router'
 
@@ -23,7 +23,7 @@ import {
   useFilterShortcut
 } from '@/ui/boards/BoardFilter'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
-import { BoardMenu } from '@/ui/boards/BoardMenu'
+import { BoardMenu, type PhoneAction } from '@/ui/boards/BoardMenu'
 import { BoardTitle } from '@/ui/boards/BoardTitle'
 import { Crumbs, type Origin } from '@/ui/boards/Crumbs'
 import { localToday } from '@/ui/boards/dueLabel'
@@ -34,7 +34,11 @@ import {
 } from '@/ui/boards/HeroBoardNumbers'
 import { boardNumbers } from '@/ui/boards/progress'
 import { criteriaCount } from '@/ui/boards/taskFilter'
-import { LayoutSwitch } from '@/ui/boards/LayoutSwitch'
+import {
+  LAYOUT_ICONS,
+  LayoutMenu,
+  LayoutSwitch
+} from '@/ui/boards/LayoutSwitch'
 import { MembersDialog, MemberStack } from '@/ui/boards/MembersDialog'
 import { MoveBoardDialog, useMoveTargets } from '@/ui/boards/MoveBoardDialog'
 import {
@@ -140,30 +144,42 @@ export function BoardHeader({
     if (shareable) setSharing(true)
     else setListing(true)
   }
-  const share =
-    shareButton &&
-    (phoneLayout ? (
-      <Tooltip title={whyNot ?? t('sharing.share')}>
-        <IconButton
-          aria-label={t('sharing.share')}
-          aria-haspopup="dialog"
-          onClick={openShare}
-        >
-          <Icon icon={Share} />
-        </IconButton>
-      </Tooltip>
-    ) : (
-      // Where the board cannot be shared, it lists its members and says why.
-      <Tooltip title={whyNot ?? ''} describeChild>
-        <PhoneIconButton
-          startIcon={<Icon icon={Share} />}
-          aria-haspopup="dialog"
-          onClick={openShare}
-        >
-          {t('sharing.share')}
-        </PhoneIconButton>
-      </Tooltip>
-    ))
+  const share = shareButton && !phoneLayout && (
+    // Where the board cannot be shared, it lists its members and says why.
+    <Tooltip title={whyNot ?? ''} describeChild>
+      <PhoneIconButton
+        startIcon={<Icon icon={Share} />}
+        aria-haspopup="dialog"
+        onClick={openShare}
+      >
+        {t('sharing.share')}
+      </PhoneIconButton>
+    </Tooltip>
+  )
+  // A phone keeps the essentials in its header and the rest in its menu.
+  const [layoutAnchor, setLayoutAnchor] = useState<HTMLElement | null>(null)
+  const phoneActions: PhoneAction[] = [
+    {
+      icon: LAYOUT_ICONS[board.layout],
+      label: t('layout.current', { layout: t(`layout.${board.layout}`) }),
+      run: setLayoutAnchor
+    },
+    ...(filterable
+      ? [
+          {
+            icon: Filter,
+            label:
+              activeCriteria > 0
+                ? t('boardFilter.buttonCount', { count: activeCriteria })
+                : t('boardFilter.button'),
+            run: startFiltering
+          }
+        ]
+      : []),
+    ...(shareButton
+      ? [{ icon: Share, label: t('sharing.share'), run: openShare }]
+      : [])
+  ]
 
   const numbers = boardNumbers(board, localToday())
   const title = (
@@ -178,7 +194,8 @@ export function BoardHeader({
   return (
     <>
       <BoardHero
-        picture={picture}
+        // A phone keeps the board's color to its icon.
+        picture={phoneLayout ? null : picture}
         phone={phoneLayout}
         title={
           phoneLayout ? (
@@ -202,33 +219,33 @@ export function BoardHeader({
         }
         // From the tasks the board has loaded.
         numbers={
-          numbers.counted > 0 &&
-          (phoneLayout ? (
-            <PhoneNumbers numbers={numbers} />
-          ) : (
-            <HeroNumbers numbers={numbers} />
-          ))
+          !phoneLayout &&
+          numbers.counted > 0 && <HeroNumbers numbers={numbers} />
         }
-        compact={numbers.counted > 0 && <CompactNumbers numbers={numbers} />}
-        // A phone leaves the members to Share for those who can share, and an
-        // embed to its host.
-        people={phoneLayout && (shareable || !shareButton) ? null : people}
+        compact={
+          !phoneLayout &&
+          numbers.counted > 0 && <CompactNumbers numbers={numbers} />
+        }
+        // A phone leaves the members to Share, and an embed to its host.
+        people={phoneLayout ? null : people}
         share={share}
         filter={
           // Kept, disabled, where it cannot filter: the buttons hold their place.
-          <BoardFilterButton
-            count={filterable ? activeCriteria : 0}
-            open={filtering && filterable}
-            shortcut={shareButton && filterable}
-            disabled={!filterable}
-            onClick={() => {
-              if (filtering) setFiltering(false)
-              else startFiltering()
-            }}
-          />
+          !phoneLayout && (
+            <BoardFilterButton
+              count={filterable ? activeCriteria : 0}
+              open={filtering && filterable}
+              shortcut={shareButton && filterable}
+              disabled={!filterable}
+              onClick={() => {
+                if (filtering) setFiltering(false)
+                else startFiltering()
+              }}
+            />
+          )
         }
         // After Share, as the list and grid switch of Twake Drive.
-        views={<LayoutSwitch board={board} phone={phoneLayout} />}
+        views={!phoneLayout && <LayoutSwitch board={board} />}
         menu={
           <>
             <BoardMenu
@@ -250,11 +267,23 @@ export function BoardHeader({
                   : undefined
               }
               phone={phoneLayout}
-              onSearch={filterable ? startFiltering : undefined}
+              progress={
+                numbers.counted > 0 && <PhoneNumbers numbers={numbers} />
+              }
+              phoneActions={phoneActions}
             />
           </>
         }
       />
+      {phoneLayout && (
+        <LayoutMenu
+          board={board}
+          anchor={layoutAnchor}
+          onClose={() => {
+            setLayoutAnchor(null)
+          }}
+        />
+      )}
       {filtering && filterable && (
         <BoardFilterBar
           board={board}

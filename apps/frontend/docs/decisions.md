@@ -1242,3 +1242,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani
 - Why: Linagora's SSO sends no name claim, so Home greeted people by their email while the bar named them.
 - Scope: `ui/queries/profile`, `ui/home/HomeScreen`.
+
+## 2026-12-18, [UI] A phone's board header keeps its essentials and puts the rest in its menu
+
+- Decision: on a phone, a board's header shows a round grey back button, the board's icon, its name over its project, and the ⋯ menu, with no cover. The menu's heading shows the board's progress, then come the star, the layout, the filter and Share, then the board's other actions. The archived tasks and the bin of a board take the same back button. Wider screens keep their header.
+- Decided by: Khaled Ferjani: on a phone, Swann's TwakeProject mobile frames and his Cards vs Lists rule win (issue [#1226](https://github.com/linagora/twake-project/issues/1226))
+- Why: the TwakeProject board view on a phone (frame 236:3766) draws the header so, and the toolbar crowded the screen above the board.
+- Scope: `ui/boards/BoardHeader`, `BoardMenu`, `LayoutSwitch` `LayoutMenu`, `PhoneBoardHeader`, `Archive`; `ds/PhoneTitle` `PhoneBackButton`, `ds/Menu` `MenuHeading` `footer`, `ds/Toast` `NoticeToast`, `ds/BoardHeroSkeleton`.

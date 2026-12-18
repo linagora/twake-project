@@ -851,6 +851,7 @@
     "gantt": "Gantt",
     "calendar": "Calendario",
     "progress": "Avanzamento",
+    "current": "Layout: %{layout}",
     "useAsDefault": "Usa come layout predefinito",
     "previousMonth": "Mese precedente",
     "nextMonth": "Mese successivo",
