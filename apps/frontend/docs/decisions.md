@@ -1256,3 +1256,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani: on a phone, Swann's TwakeProject mobile frames win (issues [#1224](https://github.com/linagora/twake-project/issues/1224), [#1225](https://github.com/linagora/twake-project/issues/1225), [#1228](https://github.com/linagora/twake-project/issues/1228))
 - Why: the TwakeProject top bar (frame 236:3898), Today (234:2709) and search (236:3899) frames draw them so, as Drive and Space do.
 - Scope: `ui/shell/AppShell`, `ui/agenda/SearchScreen`; `ds/AppFrame`, `ds/CrumbBar` `CrumbRow`, `ds/Home` `HomeHeader`, `ds/PageHeader` `PageTitle`, `ds/PhoneShell` (`MenuButton`, `PhoneSearchButton`, `DrawerTitle`).
+
+## 2026-12-18, [UI] A phone lists tasks and notifications open, without cards
+
+- Decision: on a phone, a run of independent items is an open list: the groups of Today, Future, My tasks and a saved filter, the days of the notifications, and Home's "Up next for you" and "Recent activity" have no border, corners nor fill, and span the screen's width, their rows split by the light dividers. A card stays where several facts belong to one thing: a Kanban card, a board, a saved filter, Home's counts. Tablets and wider screens keep their cards and tables.
+- Decided by: Khaled Ferjani: on a phone, Swann's Cards vs Lists rule wins (issue [#1228](https://github.com/linagora/twake-project/issues/1228))
+- Why: a list in a card in the screen frames the same items twice, weighs on a small screen, and narrows each row.
+- Scope: `ds/TaskTable` `TaskTableGroup`, `ds/NotificationList`, `ds/Home` `HomePanel`.

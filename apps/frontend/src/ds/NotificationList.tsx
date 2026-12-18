@@ -23,7 +23,8 @@ export function NotificationList({
     <Box
       sx={theme => ({
         maxWidth: 800,
-        // A phone shows each day as a card.
+        // A tablet shows each day as a card; a phone lists it open, from
+        // edge to edge, as the agenda.
         [theme.breakpoints.down('md')]: {
           '& > section': {
             border: 1,
@@ -32,6 +33,11 @@ export function NotificationList({
             overflow: 'hidden'
           },
           '& > section li:last-of-type': { borderBottom: 0 }
+        },
+        [theme.breakpoints.down('sm')]: {
+          '& > section': { mx: -2, border: 0, borderRadius: 0 },
+          // ListSection's title already reaches the edges by itself.
+          '& > section > h2': { mx: 0 }
         }
       })}
     >

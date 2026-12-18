@@ -42,14 +42,22 @@ export function TaskTableGroup({
     <Box
       component="section"
       aria-label={detail ? `${label} ${detail}` : label}
-      sx={{
+      sx={theme => ({
         mb: 1.5,
         border: 1,
         borderColor: 'divider',
         borderRadius: 2,
         bgcolor: 'background.paper',
+        // A phone lists its tasks open, from edge to edge, without the card
+        // a run of independent items does not need.
+        [theme.breakpoints.down('sm')]: {
+          mx: -2,
+          border: 0,
+          borderRadius: 0,
+          bgcolor: 'transparent'
+        },
         [COLUMNS]: { mb: 2, border: 0, borderRadius: 0, bgcolor: 'transparent' }
-      }}
+      })}
     >
       <Box
         sx={{
