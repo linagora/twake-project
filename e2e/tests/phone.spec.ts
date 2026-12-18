@@ -54,8 +54,8 @@ test("keeps a project board's actions at the right edge on a phone", async ({
     if (!title || !menu) throw new Error('header not shown')
     expect(right(menu)).toBeGreaterThan(right(title))
     expect(within(middle(menu), title)).toBe(true)
-    // The layouts, the filter and Share wait in the menu.
-    expect(390 - right(menu)).toBeLessThan(24)
+    // The layouts, the filter and Share wait in the menu: no button after it.
+    expect(390 - right(menu)).toBeLessThan(menu.width)
   }).toPass()
 })
 
