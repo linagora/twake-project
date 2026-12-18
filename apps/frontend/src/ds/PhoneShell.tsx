@@ -238,23 +238,35 @@ export function MenuDrawer({
  */
 export function PhoneFab({
   label,
+  text,
   onClick,
   children
 }: {
   label: string
+  /** Shown beside the icon; `label` stays the accessible name. */
+  text: string
   onClick: () => void
   children: ReactNode
 }): ReactElement {
   return (
     <Fab
       color="primary"
+      variant="extended"
       aria-label={label}
       onClick={onClick}
       sx={theme => ({
         position: 'absolute',
         zIndex: 'auto',
         right: 16,
-        bottom: `calc(${PHONE_BOTTOM} + 16px)`,
+        bottom: `calc(${PHONE_BOTTOM} + 20px)`,
+        height: 48,
+        gap: 1,
+        pl: 2,
+        pr: 2.5,
+        borderRadius: '16px',
+        fontSize: 14,
+        fontWeight: 500,
+        textTransform: 'none',
         ...theme.applyStyles('dark', {
           bgcolor: '#3F5269',
           color: 'primary.main',
@@ -266,6 +278,7 @@ export function PhoneFab({
       })}
     >
       {children}
+      {text}
     </Fab>
   )
 }

@@ -12,6 +12,7 @@ import type {
   ReactNode
 } from 'react'
 
+import { phoneChips } from '@/ds/PageHeader'
 import { tonal } from '@/ds/SettingsSection'
 
 export function NotificationList({
@@ -105,7 +106,13 @@ export function FilterChips<Key extends string>({
     <Box
       role="group"
       aria-label={label}
-      sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1 }}
+      sx={theme => ({
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 1,
+        mb: 1,
+        [theme.breakpoints.down('sm')]: phoneChips(theme, 'button')
+      })}
     >
       {chips.map(chip => {
         const pressed = chip.key === value
