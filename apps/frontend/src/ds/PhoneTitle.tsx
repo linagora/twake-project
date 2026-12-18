@@ -1,7 +1,32 @@
-import { Box, Typography } from '@linagora/twake-mui'
-import type { ReactElement, ReactNode } from 'react'
+import {
+  Box,
+  IconButton,
+  Typography,
+  type IconButtonProps
+} from '@linagora/twake-mui'
+import type { ElementType, ReactElement, ReactNode } from 'react'
 
 import { CutTooltip } from '@/ds/CutTooltip'
+
+/** A phone title's way back: a round grey button, as in the other apps. */
+export function PhoneBackButton<C extends ElementType>(
+  props: IconButtonProps<C, { component: C }>
+): ReactElement {
+  return (
+    <IconButton
+      {...props}
+      sx={theme => ({
+        flex: 'none',
+        width: 36,
+        height: 36,
+        p: 0,
+        color: 'text.primary',
+        bgcolor: 'background.default',
+        ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' })
+      })}
+    />
+  )
+}
 
 /**
  * A phone page's title: back, an icon, the name over a smaller line. It is the
@@ -33,7 +58,7 @@ export function PhoneTitle({
       aria-label={label}
       sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}
     >
-      {back && <Box sx={{ display: 'flex', ml: -1 }}>{back}</Box>}
+      {back && <Box sx={{ display: 'flex', mr: 0.875 }}>{back}</Box>}
       {icon}
       <Box sx={{ flex: 1, minWidth: 0 }}>
         {overline && (
@@ -53,7 +78,12 @@ export function PhoneTitle({
               component="h1"
               aria-current="page"
               noWrap
-              sx={{ fontWeight: 500, fontSize: 17, lineHeight: '24px' }}
+              sx={{
+                fontWeight: 500,
+                fontSize: 14,
+                lineHeight: '18px',
+                letterSpacing: '0.25px'
+              }}
             >
               {title}
             </Typography>
@@ -67,6 +97,7 @@ export function PhoneTitle({
             component="p"
             color="textSecondary"
             noWrap
+            sx={{ fontWeight: 500, letterSpacing: '0.5px' }}
           >
             {subtitle}
           </Typography>

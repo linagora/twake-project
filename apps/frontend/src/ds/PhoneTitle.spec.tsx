@@ -5,7 +5,7 @@ import { PhoneTitle } from '@/ds/PhoneTitle'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('PhoneTitle', () => {
-  it('writes the name 17 px, as the phone designs', async () => {
+  it('writes the name 14 px, as the phone designs', async () => {
     renderWithProviders(
       <PhoneTitle
         label="Breadcrumb"
@@ -18,6 +18,6 @@ describe('PhoneTitle', () => {
 
     expect(
       await screen.findByRole('heading', { name: 'Launch plan' })
-    ).toHaveStyle({ fontSize: '17px', lineHeight: '24px' })
+    ).toHaveStyle({ fontSize: '14px', lineHeight: '18px' })
   })
 })

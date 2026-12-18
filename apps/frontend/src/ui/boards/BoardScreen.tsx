@@ -3,8 +3,7 @@ import { Typography } from '@linagora/twake-mui'
 import { useEffect, type ReactElement } from 'react'
 import { useParams } from 'react-router'
 
-import { isShareable } from '@/domain/board'
-import { BoardHeroSkeleton } from '@/ds/BoardHero'
+import { BoardHeroSkeleton } from '@/ds/BoardHeroSkeleton'
 import { BoardIcon } from '@/ds/BoardIcon'
 import { ColumnsSkeleton } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
@@ -113,7 +112,6 @@ export function BoardScreen({
               }
               share={!flush}
               numbers={listed?.totalTasks !== 0}
-              people={!(phoneLayout && known && isShareable(known))}
             />
           ) : (
             // Once loaded, the board titles itself with its breadcrumb.
