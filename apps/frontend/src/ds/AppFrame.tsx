@@ -178,7 +178,8 @@ export function AppFrame({
                   }}
                 >
                   <ScrollHostContext value={scrollHost}>
-                    {children}
+                    {/* A page's title opens the menu below lg. */}
+                    <MenuContext value={menu}>{children}</MenuContext>
                   </ScrollHostContext>
                 </Box>
                 {narrow && fab}

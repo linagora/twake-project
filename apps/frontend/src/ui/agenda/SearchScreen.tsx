@@ -7,12 +7,7 @@ import {
   type ReactElement,
   type RefObject
 } from 'react'
-import {
-  Link as RouterLink,
-  useLocation,
-  useNavigate,
-  useSearchParams
-} from 'react-router'
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
 
 import type { BoardSummary } from '@/domain/board'
 import { listBoards } from '@/domain/boardList'
@@ -76,7 +71,6 @@ export function PhoneSearchBar({
 }): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
-  const { key } = useLocation()
   const [params, setParams] = useSearchParams()
   const [text, setText] = useState(params.get('q') ?? '')
   const timer = useRef<number>(undefined)
@@ -102,9 +96,8 @@ export function PhoneSearchBar({
     <PhoneSearchHeader
       backLabel={t('search.close')}
       onBack={() => {
-        // Opened by a link, the search has no page to go back to.
-        if (key === 'default') void navigate('/')
-        else void navigate(-1)
+        // Replace, so that Back from home does not reopen the search.
+        void navigate('/', { replace: true })
       }}
     >
       <SearchBar

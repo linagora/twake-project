@@ -63,8 +63,8 @@ import { IconMenuItem } from '@/ds/IconMenuItem'
 import { HomeIcon } from '@/ds/OutlineIcons'
 import {
   DrawerTitle,
-  MenuButton,
   PhoneFab,
+  PhoneSearchButton,
   useNarrowScreen
 } from '@/ds/PhoneShell'
 import { FoldingNavItem } from '@/ds/SidebarNavItems'
@@ -171,9 +171,15 @@ export function AppShell(): ReactElement {
         <>
           {narrow ? (
             <DrawerTitle
-              title={t('boards.title')}
+              title={t('app.shortName')}
               action={
-                <AddButton label={t('newTask.open')} onClick={startNewTask} />
+                <>
+                  <PhoneSearchButton
+                    label={t('search.label')}
+                    onClick={openSearch}
+                  />
+                  <AddButton label={t('newTask.open')} onClick={startNewTask} />
+                </>
               }
             />
           ) : (
@@ -256,10 +262,11 @@ function Header({
 
   if (narrow && onResults) return <PhoneSearchBar inputRef={phoneField} />
 
-  // Phones open the menu beside it.
-  const search = (
+  // Below lg, as the other apps, the search is an icon before their menus.
+  const search = narrow ? (
+    <PhoneSearchButton label={t('search.label')} onClick={onSearch} />
+  ) : (
     <TopBarSearch>
-      <MenuButton />
       <SearchButton
         label={t('search.label')}
         text={onResults ? (params.get('q') ?? '') : ''}
@@ -274,9 +281,11 @@ function Header({
   return sdk ? (
     <PlatformBar
       sdk={sdk}
-      slots={{
-        search: narrow ? search : <div className="u-mh-2">{search}</div>
-      }}
+      slots={
+        narrow
+          ? { right: search }
+          : { search: <div className="u-mh-2">{search}</div> }
+      }
     />
   ) : (
     <TopBar>

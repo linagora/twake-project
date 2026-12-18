@@ -73,7 +73,7 @@ describe('SegmentedToggleGroup', () => {
 })
 
 describe('PageTitle', () => {
-  it('titles a page 28 px on a phone, as every phone page design', async () => {
+  it('titles a page 22 px semibold on a phone, as every phone page design', async () => {
     renderWithProviders(
       <PageTitle variant="h3" component="h1">
         Today
@@ -85,7 +85,7 @@ describe('PageTitle', () => {
       .map(style => style.textContent)
       .join('')
     expect(styles).toMatch(
-      /@media \(max-width:[\d.]+px\)\{[^}]*\.MuiTypography-h3\{font-size:28px;line-height:34px;\}/
+      /@media \(max-width:[\d.]+px\)\{[^}]*\.MuiTypography-h3\{font-size:22px;font-weight:600;line-height:25.7px;\}/
     )
   })
 })

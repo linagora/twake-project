@@ -6,6 +6,8 @@ import {
   type ReactNode
 } from 'react'
 
+import { MenuButton } from '@/ds/PhoneShell'
+
 const LINE = 'divider'
 
 /** The day and the greeting at the top of Home, its action at the end. */
@@ -19,7 +21,14 @@ export function HomeHeader({
   action?: ReactNode
 }): ReactElement {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: { xs: 'center', md: 'flex-start' },
+        gap: 2
+      }}
+    >
+      <MenuButton />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography
           sx={{ m: 0, mb: 0.5, fontSize: 14, color: 'text.secondary' }}
