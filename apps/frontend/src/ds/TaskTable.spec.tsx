@@ -5,6 +5,24 @@ import { TaskTable, TaskTableGroup } from '@/ds/TaskTable'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
 describe('TaskTableGroup', () => {
+  it('lists its tasks open on a phone, from edge to edge, without a card', async () => {
+    renderWithProviders(
+      <TaskTable>
+        <TaskTableGroup label="Late" count={1}>
+          <li>Task</li>
+        </TaskTableGroup>
+      </TaskTable>
+    )
+    await screen.findByRole('region', { name: 'Late' })
+
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /@media \(max-width:[\d.]+px\)\{[^{}]*\{margin-left:[^;]+;margin-right:[^;]+;border:0px solid;border-radius:0;background-color:transparent;/
+    )
+  })
+
   it('lightens its detail after the name in columns only, keeping both in its name', async () => {
     renderWithProviders(
       <TaskTable>

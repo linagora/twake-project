@@ -162,13 +162,15 @@ export function HomePanel({
     <Box
       component="section"
       aria-labelledby={id}
-      sx={{
+      sx={theme => ({
         minWidth: 0,
         border: 1,
         borderColor: LINE,
         borderRadius: 3,
-        overflow: 'hidden'
-      }}
+        overflow: 'hidden',
+        // A phone lists it open, from edge to edge, as the agenda.
+        [theme.breakpoints.down('sm')]: { mx: -2, border: 0, borderRadius: 0 }
+      })}
     >
       <Box
         sx={{
