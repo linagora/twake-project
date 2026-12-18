@@ -25,7 +25,7 @@ import { LabelChip } from '@/ds/Columns'
 import { ConfirmDialog } from '@/ds/ConfirmDialog'
 import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
-import { HeaderToggleGroup, PhoneTabs, ToggleLabel } from '@/ds/PageHeader'
+import { PhoneTabs, ToggleLabel, ViewToggleGroup } from '@/ds/PageHeader'
 import { PageMain } from '@/ds/PhoneShell'
 import { PhoneBackButton, PhoneTitle } from '@/ds/PhoneTitle'
 import { ShelfHeader, ShelfList, ShelfRow, ShelfWhen } from '@/ds/ShelfList'
@@ -283,7 +283,7 @@ function ShelfSwitch({
 }): ReactElement {
   const { t } = useI18n()
   const navigate = useNavigate()
-  const Group = phone ? PhoneTabs : HeaderToggleGroup
+  const Group = phone ? PhoneTabs : ViewToggleGroup
   return (
     <Group
       exclusive
