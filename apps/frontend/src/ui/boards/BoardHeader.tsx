@@ -187,7 +187,8 @@ export function BoardHeader({
       board={board}
       renaming={renaming}
       onRename={setRenaming}
-      bare={Boolean(origin)}
+      // A breadcrumb or a phone's title is the heading already.
+      bare={Boolean(origin) || phoneLayout}
     />
   )
 

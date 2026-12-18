@@ -72,13 +72,11 @@ describe('the embedded view', () => {
       ])
     })
 
-    const heading = await screen.findByRole('heading', {
-      level: 1,
-      name: 'Plan'
-    })
-    const nav = heading.closest('nav')
-    expect(nav).toHaveAccessibleName('Where the page is')
-    expect(nav?.querySelector('a')).toBeNull()
+    expect(
+      await screen.findAllByRole('heading', { level: 1, name: 'Plan' })
+    ).toHaveLength(1)
+    // The host goes back: the title is no breadcrumb.
+    expect(screen.queryByRole('navigation')).toBeNull()
   })
 
   it('says so when the project cannot be found', async () => {

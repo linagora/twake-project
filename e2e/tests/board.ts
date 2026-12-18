@@ -9,7 +9,7 @@ export async function newBoard(page: Page) {
   // A phone has no "Create a board" card: its floating button creates the board.
   await page
     .getByRole('button', { name: /^Create a board/ })
-    .or(page.getByRole('button', { name: 'New board', exact: true }))
+    .or(page.getByRole('button', { name: 'Create board', exact: true }))
     .first()
     .click()
   const dialog = page.getByRole('dialog', { name: 'New board' })
@@ -33,7 +33,7 @@ export async function addTask(page: Page, title: string) {
 
 export async function invite(page: Page, board: string, email: string) {
   await page.getByRole('button', { name: 'Share' }).click()
-  const share = page.getByRole('dialog', { name: `Share ${board}` })
+  const share = page.getByRole('dialog', { name: `Share “${board}”` })
   await share.getByLabel('Email').fill(email)
   await share.getByRole('button', { name: /^Role: / }).click()
   await page.getByRole('menuitemradio', { name: 'Editor' }).click()

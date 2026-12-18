@@ -1291,3 +1291,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani: Swann's frames win on a phone, and his visual details on desktop (issue [#1224](https://github.com/linagora/twake-project/issues/1224))
 - Why: the phone frames draw the secondary text at 64%; one segmented control across the app reads as one design.
 - Scope: `ds/theme` baseline, `ds/PageHeader` (`HeaderToggleGroup` removed), `ui/boards/Archive` `ShelfSwitch`.
+
+## 2026-12-18, [UI] An embed's phone title is one heading and no breadcrumb
+
+- Decision: on a phone, in an embed, the board's title is a single h1 in a plain box: with no way back, it is no breadcrumb, and an embed keeps no navigation landmark, as its wider layout.
+- Decided by: Khaled Ferjani
+- Why: the board's name was an h1 inside an h1, and the title a navigation landmark with nothing to navigate to.
+- Scope: `ds/PhoneTitle`, `ui/boards/BoardHeader` (`BoardTitle` bare on a phone).
