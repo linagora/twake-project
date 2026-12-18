@@ -1263,3 +1263,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani: on a phone, Swann's Cards vs Lists rule wins (issue [#1228](https://github.com/linagora/twake-project/issues/1228))
 - Why: a list in a card in the screen frames the same items twice, weighs on a small screen, and narrows each row.
 - Scope: `ds/TaskTable` `TaskTableGroup`, `ds/NotificationList`, `ds/Home` `HomePanel`.
+
+## 2026-12-18, [UI] A star is #FFCA28, and the notification settings sit beside their title
+
+- Decision: a starred board or filter draws its star in #FFCA28, kept in the app and not in the design system for now. The notification settings button sits 8px after the "Notifications" title, at every width, and the page's actions keep the row's end.
+- Decided by: Khaled Ferjani: Swann's visual details win
+- Why: #FFCA28 is Twake Mail's star, as clean in dark mode as in light; a settings button beside its title reads as the title's own, where alone at the row's end it reads as the page's.
+- Scope: `ds/StarIcon`, `ds/CrumbBar` `CrumbRow` (`titleAction`), `ui/boards/FavoriteButton`, `ui/agenda/FiltersScreen`, `ui/boards/Notifications`.

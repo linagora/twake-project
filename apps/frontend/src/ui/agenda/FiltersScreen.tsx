@@ -9,8 +9,6 @@ import {
   Magnifier,
   Plus,
   Profile,
-  Star,
-  StarOutline,
   Target,
   Trash
 } from '@linagora/twake-icons'
@@ -60,6 +58,7 @@ import {
   PropertySelect,
   TitleInput
 } from '@/ds/SidePanel'
+import { StarIcon } from '@/ds/StarIcon'
 import { Toast } from '@/ds/Toast'
 import {
   AssigneeField,
@@ -331,7 +330,6 @@ function FavoriteButton({ filter }: { filter: SavedFilter }): ReactElement {
   return (
     <IconButton
       size="small"
-      color={filter.favorite ? 'warning' : 'default'}
       aria-label={t(filter.favorite ? 'filters.unstar' : 'filters.star', {
         name: filter.name
       })}
@@ -340,7 +338,7 @@ function FavoriteButton({ filter }: { filter: SavedFilter }): ReactElement {
         setFavorite.mutate({ filterId: filter.id, favorite: !filter.favorite })
       }}
     >
-      <Icon icon={filter.favorite ? Star : StarOutline} size={16} />
+      <StarIcon starred={filter.favorite} />
     </IconButton>
   )
 }

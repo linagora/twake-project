@@ -257,9 +257,14 @@ describe('notifications', () => {
     const { boardsApi } = anInbox({})
     const { router } = renderRoute('/notifications', { boardsApi })
 
-    fireEvent.click(
-      await screen.findByRole('link', { name: 'Notification settings' })
+    const settings = await screen.findByRole('link', {
+      name: 'Notification settings'
+    })
+    // Beside the title, not with the page's actions.
+    expect(settings.parentElement).toContainElement(
+      screen.getByRole('heading', { level: 1 })
     )
+    fireEvent.click(settings)
 
     await waitFor(() => {
       expect(router.state.location.pathname).toBe('/settings')
