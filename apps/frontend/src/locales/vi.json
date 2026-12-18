@@ -156,6 +156,7 @@
   },
   "app": {
     "name": "Twake Project",
+    "shortName": "Project",
     "loading": "Đang tải",
     "mainMenu": "Menu chính",
     "skipToContent": "Chuyển đến nội dung",

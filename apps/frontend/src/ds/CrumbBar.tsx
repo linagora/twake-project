@@ -8,6 +8,7 @@ import {
 import { createPortal } from 'react-dom'
 
 import { HEADER_ACTIONS, TITLE_FLEX } from '@/ds/PageHeader'
+import { MenuButton, usePhoneScreen } from '@/ds/PhoneShell'
 
 /**
  * The strip of the breadcrumb, at the top of the content: a page puts its
@@ -69,6 +70,8 @@ export function CrumbRow({
   // compact.
   const framed = useContext(CrumbHostContext) !== null
   const wide = (space: number) => (framed ? { xs: 0, md: space } : 0)
+  // A phone drops the subtitle: it does not fit the screen.
+  if (usePhoneScreen()) subtitle = undefined
   return (
     <Box
       sx={{
@@ -83,6 +86,7 @@ export function CrumbRow({
         py: wide(1)
       }}
     >
+      <MenuButton />
       <Box
         sx={{
           flex: TITLE_FLEX,

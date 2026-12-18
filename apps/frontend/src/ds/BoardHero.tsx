@@ -14,6 +14,7 @@ import { COVER_WIDTH, SOLID_UNTIL, toned, useCoverTone } from '@/ds/coverTone'
 import { CrumbHostContext, CrumbSlot, ScrollHostContext } from '@/ds/CrumbBar'
 import { motion, MOTION_MS } from '@/ds/motion'
 import { HEADER_ACTIONS, TITLE_FLEX } from '@/ds/PageHeader'
+import { MenuButton } from '@/ds/PhoneShell'
 import { backdropOf } from '@/ds/Pictures'
 import {
   hiddenBySelection,
@@ -275,6 +276,8 @@ export function BoardHero({
                 toned(shownTone)
               ]}
             >
+              {/* A phone's title goes back instead, to where the menu is. */}
+              {!phone && <MenuButton />}
               {picture && !phone && (
                 <Box
                   data-testid="board-hero-thumbnail"

@@ -1249,3 +1249,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani: on a phone, Swann's TwakeProject mobile frames and his Cards vs Lists rule win (issue [#1226](https://github.com/linagora/twake-project/issues/1226))
 - Why: the TwakeProject board view on a phone (frame 236:3766) draws the header so, and the toolbar crowded the screen above the board.
 - Scope: `ui/boards/BoardHeader`, `BoardMenu`, `LayoutSwitch` `LayoutMenu`, `PhoneBoardHeader`, `Archive`; `ds/PhoneTitle` `PhoneBackButton`, `ds/Menu` `MenuHeading` `footer`, `ds/Toast` `NoticeToast`, `ds/BoardHeroSkeleton`.
+
+## 2026-12-18, [UI] A phone's top bar holds the search icon, and each page its menu beside its title
+
+- Decision: replaces, in "Below lg, the boards page is titled Boards and its floating button creates a board" (2026-12-14), "the menu and the search sit on their own row under the top bar, the search filling it" and "The menu drawer starts with a Boards title". Below lg, the top bar is the platform's, as in the other apps, with a search icon before its menus. Each page's header starts with the round menu button, then its title, 22 px semibold on a phone, with no line under it. The menu drawer is titled "Project", with a search icon, which closes it and opens the search, and a + in the primary color that creates a task. The search page's back arrow goes home. Wide screens keep their header.
+- Decided by: Khaled Ferjani: on a phone, Swann's TwakeProject mobile frames win (issues [#1224](https://github.com/linagora/twake-project/issues/1224), [#1225](https://github.com/linagora/twake-project/issues/1225), [#1228](https://github.com/linagora/twake-project/issues/1228))
+- Why: the TwakeProject top bar (frame 236:3898), Today (234:2709) and search (236:3899) frames draw them so, as Drive and Space do.
+- Scope: `ui/shell/AppShell`, `ui/agenda/SearchScreen`; `ds/AppFrame`, `ds/CrumbBar` `CrumbRow`, `ds/Home` `HomeHeader`, `ds/PageHeader` `PageTitle`, `ds/PhoneShell` (`MenuButton`, `PhoneSearchButton`, `DrawerTitle`).

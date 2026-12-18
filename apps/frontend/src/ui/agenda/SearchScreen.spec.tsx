@@ -625,7 +625,7 @@ describe('search on a phone', () => {
     vi.unstubAllGlobals()
   })
 
-  it('takes the place of the top bar, and gives it back on leaving', async () => {
+  it('takes the place of the top bar, and goes home on leaving', async () => {
     const { router } = renderRoute('/today', {
       boardsApi: boards().boardsApi
     })
@@ -655,10 +655,10 @@ describe('search on a phone', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close search' }))
 
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/today')
+      expect(router.state.location.pathname).toBe('/')
     })
     expect(
-      await screen.findByRole('button', { name: 'Main menu' })
+      await screen.findByRole('button', { name: 'Search' })
     ).toBeInTheDocument()
   })
 })

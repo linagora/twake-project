@@ -1,4 +1,4 @@
-import { Burger, Left } from '@linagora/twake-icons'
+import { Burger, Left, Magnifier } from '@linagora/twake-icons'
 import {
   Box,
   createTheme,
@@ -59,17 +59,35 @@ export function MenuButton(): ReactElement | null {
         menu.setOpen(true)
       }}
       // twake-mui pads an icon button by 16 px, which would crush the icon.
-      sx={theme => ({
+      sx={{
         flex: 'none',
         width: 40,
         height: 40,
         p: 0,
         color: 'text.primary',
-        bgcolor: 'background.default',
-        ...theme.applyStyles('dark', { bgcolor: 'rgba(255,255,255,.072)' })
-      })}
+        bgcolor: 'action.hover'
+      }}
     >
       <Icon icon={Burger} size={16} />
+    </IconButton>
+  )
+}
+
+/** Below lg, the top bar's search: an icon that opens the search page. */
+export function PhoneSearchButton({
+  label,
+  onClick
+}: {
+  label: string
+  onClick: () => void
+}): ReactElement {
+  return (
+    <IconButton
+      aria-label={label}
+      onClick={onClick}
+      sx={{ color: 'text.secondary', ml: 'auto' }}
+    >
+      <Icon icon={Magnifier} size={16} />
     </IconButton>
   )
 }
@@ -137,10 +155,23 @@ export function DrawerTitle({
         pr: 1
       }}
     >
-      <Typography variant="h4" component="h2">
+      <Typography
+        variant="h4"
+        component="h2"
+        sx={{ fontSize: 24, fontWeight: 600, lineHeight: '32px' }}
+      >
         {title}
       </Typography>
-      {action}
+      {/* The phone design draws its last action, the +, in the primary color. */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          '& > .MuiIconButton-root:last-child': { color: 'primary.main' }
+        }}
+      >
+        {action}
+      </Box>
     </Box>
   )
 }

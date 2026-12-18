@@ -156,6 +156,7 @@
   },
   "app": {
     "name": "Twake Project",
+    "shortName": "Project",
     "loading": "Caricamento",
     "mainMenu": "Menu principale",
     "skipToContent": "Vai al contenuto",

@@ -496,15 +496,18 @@ describe('AppShell', () => {
       vi.unstubAllGlobals()
     })
 
-    it('puts the menu and the search in the platform bar, on one row', async () => {
+    it('puts the search in the platform bar, and the menu beside the page title', async () => {
       const session = fakeSession(() => Promise.resolve(fakeUser('id-token')))
-      renderRoute('/', { session, boardsApi: fakeBoardsApi() })
+      renderRoute('/today', { session, boardsApi: fakeBoardsApi() })
 
       const bar = within(await screen.findByRole('banner'))
-      const search = bar.getByRole('button', { name: 'Search' })
-      expect(search.parentElement).toContainElement(
-        bar.getByRole('button', { name: 'Main menu' })
-      )
+      expect(bar.getByRole('button', { name: 'Search' })).toBeInTheDocument()
+      expect(bar.queryByRole('button', { name: 'Main menu' })).toBe(null)
+      expect(
+        (
+          await screen.findByRole('heading', { level: 1, name: 'Today' })
+        ).closest('nav')?.parentElement?.parentElement
+      ).toContainElement(screen.getByRole('button', { name: 'Main menu' }))
     })
 
     it('keeps the navigation in a menu opened beside the search, closed by the next page', async () => {
@@ -553,19 +556,34 @@ describe('AppShell', () => {
       expect(screen.queryByRole('button', { name: 'Create task' })).toBe(null)
     })
 
-    it('titles the menu Boards, with a + that creates a task', async () => {
-      renderRoute('/', { boardsApi: fakeBoardsApi() })
+    it('titles the menu Project, with a search and a + that creates a task', async () => {
+      const { router } = renderRoute('/', { boardsApi: fakeBoardsApi() })
 
       fireEvent.click(await screen.findByRole('button', { name: 'Main menu' }))
       const menu = within(
         await screen.findByRole('dialog', { name: 'Main menu' })
       )
-      expect(menu.getByRole('heading', { name: 'Boards' })).toBeInTheDocument()
+      expect(menu.getByRole('heading', { name: 'Project' })).toBeInTheDocument()
       fireEvent.click(menu.getByRole('button', { name: 'Create task' }))
-
       expect(
         await screen.findByRole('dialog', { name: 'New task' })
       ).toBeInTheDocument()
+      fireEvent.keyDown(document.activeElement ?? document.body, {
+        key: 'Escape'
+      })
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Main menu' }))
+      fireEvent.click(
+        within(
+          await screen.findByRole('dialog', { name: 'Main menu' })
+        ).getByRole('button', { name: 'Search' })
+      )
+      await waitFor(() => {
+        expect(router.state.location.pathname).toBe('/search')
+      })
+      await waitFor(() => {
+        expect(screen.queryByRole('dialog', { name: 'Main menu' })).toBe(null)
+      })
     })
 
     it('draws Home as an outline in the text colour, as the other entries', async () => {
