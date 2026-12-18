@@ -45,14 +45,17 @@ export function MenuHeading({
   tile,
   above,
   title,
-  below
+  below,
+  footer
 }: {
   tile?: ReactNode
   above?: ReactNode
   title: string
   below?: string
+  /** Under the whole heading, as a board's progress. */
+  footer?: ReactNode
 }): ReactElement {
-  return (
+  const heading = (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
       {tile}
       <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -86,6 +89,12 @@ export function MenuHeading({
         )}
       </Box>
     </Box>
+  )
+  return (
+    <>
+      {heading}
+      {footer && <Box sx={{ mt: 1.5 }}>{footer}</Box>}
+    </>
   )
 }
 

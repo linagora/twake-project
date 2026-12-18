@@ -1,4 +1,4 @@
-import { Compass, Left, Restore, Stack, Trash } from '@linagora/twake-icons'
+import { Compass, Previous, Restore, Stack, Trash } from '@linagora/twake-icons'
 import {
   Alert,
   Button,
@@ -27,7 +27,7 @@ import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { HeaderToggleGroup, PhoneTabs, ToggleLabel } from '@/ds/PageHeader'
 import { PageMain } from '@/ds/PhoneShell'
-import { PhoneTitle } from '@/ds/PhoneTitle'
+import { PhoneBackButton, PhoneTitle } from '@/ds/PhoneTitle'
 import { ShelfHeader, ShelfList, ShelfRow, ShelfWhen } from '@/ds/ShelfList'
 import { Toast } from '@/ds/Toast'
 import { isAdmin, isEditable, type Board, type Task } from '@/domain/board'
@@ -248,16 +248,14 @@ function PhoneShelfHeader({
       <PhoneTitle
         label={t('page.breadcrumb')}
         back={
-          <IconButton
+          <PhoneBackButton
             component={RouterLink}
             to=".."
             relative="path"
-            size="small"
-            color="inherit"
             aria-label={board.name}
           >
-            <Icon icon={Left} />
-          </IconButton>
+            <Icon icon={Previous} size={14} />
+          </PhoneBackButton>
         }
         icon={
           <BoardIcon

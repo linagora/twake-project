@@ -42,6 +42,34 @@ export const Toast = styled(Snackbar)(({ theme }) => ({
   )
 }))
 
+/** A notice that leaves after a while, or once closed; a click away keeps it. */
+export function NoticeToast({
+  severity,
+  onClose,
+  children
+}: {
+  severity: 'info' | 'error'
+  onClose: () => void
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Toast
+      open
+      autoHideDuration={6000}
+      onClose={(_, reason) => {
+        if (reason !== 'clickaway') onClose()
+      }}
+    >
+      <Alert
+        severity={severity}
+        role={severity === 'info' ? 'status' : 'alert'}
+      >
+        {children}
+      </Alert>
+    </Toast>
+  )
+}
+
 /** A warning that stays while its cause lasts, as being offline. */
 export function WarningToast({
   open,

@@ -1,16 +1,11 @@
-import { Left } from '@linagora/twake-icons'
-import {
-  IconButton,
-  Tooltip,
-  useMediaQuery,
-  useTheme
-} from '@linagora/twake-mui'
+import { Previous } from '@linagora/twake-icons'
+import { Tooltip, useMediaQuery, useTheme } from '@linagora/twake-mui'
 import type { ReactElement, ReactNode } from 'react'
 import { Link as RouterLink } from 'react-router'
 
 import { BoardIcon, BoardIconSkeleton } from '@/ds/BoardIcon'
 import { Icon } from '@/ds/Icon'
-import { PhoneTitle } from '@/ds/PhoneTitle'
+import { PhoneBackButton, PhoneTitle } from '@/ds/PhoneTitle'
 import type { Board, BoardSummary } from '@/domain/board'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { useBoardName, useBoardSubtitle } from '@/ui/boards/BoardsScreen'
@@ -43,16 +38,14 @@ export function PhoneBoardTitle({
   const { t } = useI18n()
   const back = origin && (
     <Tooltip title={origin.label}>
-      <IconButton
+      <PhoneBackButton
         component={RouterLink}
         to={origin.to}
         relative={origin.relative ? 'path' : 'route'}
-        size="small"
-        color="inherit"
         aria-label={origin.label}
       >
-        <Icon icon={Left} />
-      </IconButton>
+        <Icon icon={Previous} size={14} />
+      </PhoneBackButton>
     </Tooltip>
   )
   return board ? (
