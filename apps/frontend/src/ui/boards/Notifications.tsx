@@ -207,26 +207,28 @@ export function NotificationsScreen(): ReactElement {
           to: '/notifications'
         }}
         heading
+        titleAction={
+          <Tooltip title={t('notificationSettings.open')}>
+            <IconButton
+              component={RouterLink}
+              to="/settings#notifications"
+              size="small"
+              aria-label={t('notificationSettings.open')}
+            >
+              <Icon icon={Setting} />
+            </IconButton>
+          </Tooltip>
+        }
         actions={
-          <>
-            {unread.length > 0 && !phone && (
-              <>
-                <Typography variant="body2" color="textSecondary">
-                  {unreadCount}
-                </Typography>
-                {markAll}
-              </>
-            )}
-            <Tooltip title={t('notificationSettings.open')}>
-              <IconButton
-                component={RouterLink}
-                to="/settings#notifications"
-                aria-label={t('notificationSettings.open')}
-              >
-                <Icon icon={Setting} />
-              </IconButton>
-            </Tooltip>
-          </>
+          unread.length > 0 &&
+          !phone && (
+            <>
+              <Typography variant="body2" color="textSecondary">
+                {unreadCount}
+              </Typography>
+              {markAll}
+            </>
+          )
         }
       />
       {unread.length > 0 && phone && (

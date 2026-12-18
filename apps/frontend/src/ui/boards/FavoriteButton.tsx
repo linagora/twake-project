@@ -1,4 +1,3 @@
-import { Star, StarOutline } from '@linagora/twake-icons'
 import { IconButton } from '@linagora/twake-mui'
 import {
   createContext,
@@ -9,7 +8,7 @@ import {
   type ReactElement
 } from 'react'
 
-import { Icon } from '@/ds/Icon'
+import { StarIcon } from '@/ds/StarIcon'
 import type { BoardSummary } from '@/domain/board'
 import { useSetFavorite } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -63,7 +62,6 @@ export function FavoriteButton({
     <IconButton
       ref={button}
       size="small"
-      color={board.favorite ? 'warning' : 'default'}
       aria-label={t(board.favorite ? 'boards.unstar' : 'boards.star', {
         name
       })}
@@ -82,7 +80,7 @@ export function FavoriteButton({
         )
       }}
     >
-      <Icon icon={board.favorite ? Star : StarOutline} size={16} />
+      <StarIcon starred={board.favorite} />
     </IconButton>
   )
 }

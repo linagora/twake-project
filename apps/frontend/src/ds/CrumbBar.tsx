@@ -54,11 +54,17 @@ export function CrumbSlot({ children }: { children: ReactNode }): ReactElement {
 /** A breadcrumb with the page's actions beside it, or under it when short of room. */
 export function CrumbRow({
   actions,
+  titleAction,
   subtitle,
   maxWidth,
   children
 }: {
   actions?: ReactNode
+  /**
+   * A small icon button beside the title. Its own padding is the gap, and it
+   * overlaps the title's line so the row keeps its usual height.
+   */
+  titleAction?: ReactNode
   subtitle?: ReactNode
   /** As wide as the page's content, when it keeps to a width. */
   maxWidth?: number | undefined
@@ -95,7 +101,20 @@ export function CrumbRow({
           pb: subtitle ? (framed ? { xs: 1, md: 1.5 } : 1) : wide(1.5)
         }}
       >
-        {children}
+        {titleAction ? (
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              '& > .MuiIconButton-root': { my: -0.5 }
+            }}
+          >
+            {children}
+            {titleAction}
+          </Box>
+        ) : (
+          children
+        )}
         {subtitle && (
           <Typography
             variant="body2"
