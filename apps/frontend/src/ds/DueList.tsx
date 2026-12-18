@@ -39,13 +39,15 @@ export function DueList({
     <Box
       component="section"
       aria-label={summary}
-      sx={{
+      sx={theme => ({
         mb: 3,
         border: 1,
         borderColor: 'divider',
         borderRadius: COVER_RADIUS,
-        overflow: 'hidden'
-      }}
+        overflow: 'hidden',
+        // A phone lists them open, from edge to edge, as the agenda.
+        [theme.breakpoints.down('sm')]: { mx: -2, border: 0, borderRadius: 0 }
+      })}
     >
       <Typography component="h2" variant="subtitle1">
         <ButtonBase

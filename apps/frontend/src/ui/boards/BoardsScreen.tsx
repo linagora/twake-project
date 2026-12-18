@@ -15,7 +15,7 @@ import { EmptyState, ListSkeleton } from '@/ds/EmptyState'
 import { Icon } from '@/ds/Icon'
 import { PageMain, useNarrowScreen } from '@/ds/PhoneShell'
 import { CreateCard } from '@/ds/CreateCard'
-import { BoardCard, CardGrid } from '@/ds/TileGrid'
+import { BoardCard, CardGrid, CardGridTitle } from '@/ds/TileGrid'
 import { Toast } from '@/ds/Toast'
 import {
   isArchivable,
@@ -370,15 +370,7 @@ function BoardSection({
   const id = useId()
   return (
     <section aria-labelledby={id} className="u-mb-2">
-      <Typography
-        id={id}
-        variant="subtitle2"
-        component="h2"
-        color="textSecondary"
-        className="u-mb-1"
-      >
-        {title}
-      </Typography>
+      <CardGridTitle id={id}>{title}</CardGridTitle>
       <CardGrid label={title}>{children}</CardGrid>
     </section>
   )

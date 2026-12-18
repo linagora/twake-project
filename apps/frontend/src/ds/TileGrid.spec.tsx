@@ -3,8 +3,25 @@ import { screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { CreateCard } from '@/ds/CreateCard'
-import { BoardCard, CardGrid } from '@/ds/TileGrid'
+import { BoardCard, CardGrid, CardGridTitle } from '@/ds/TileGrid'
 import { renderWithProviders } from '@/testing/renderWithProviders'
+
+describe('CardGridTitle', () => {
+  it('writes a phone section title as a 12px medium caption', async () => {
+    renderWithProviders(<CardGridTitle id="favorites">Favorites</CardGridTitle>)
+
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Favorites' })
+    ).toHaveAttribute('id', 'favorites')
+    const styles = [...document.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('')
+    expect(styles).toMatch(
+      /@media \(max-width:[\d.]+px\)\{[^{}]*\{[^{}]*font-size:12px;font-weight:500;letter-spacing:0\.5px;/
+    )
+    expect(styles).not.toMatch(/@media \(min-width:0px\)/)
+  })
+})
 
 describe('CreateCard', () => {
   it('sits on the page background, its title primary and its text secondary', async () => {

@@ -156,7 +156,7 @@ export function AppShell(): ReactElement {
               else startNewTask()
             }}
           >
-            <Icon icon={Plus} size={20} />
+            <Icon icon={Plus} size={16} />
           </PhoneFab>
         )
       }
