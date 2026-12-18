@@ -1280,7 +1280,14 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 
 ## 2026-12-18, [UI] A phone's boards page follows its frame's type
 
-- Decision: on a phone, the boards page's section titles (Favorites, All boards) are 12px medium captions with 0.5px tracking in the secondary text colour; a board card's name is 14px medium with 0.25px tracking, its open count 12px medium with 0.5px tracking, and it drops the progress bar; the due tasks above them are an open list. The floating create button's + is 16px. The secondary text keeps its 75% opacity, where the frame draws 64%: 64% reads at 3.6:1 on white, below the 4.5:1 the app keeps for text. Tablets and wider screens are unchanged.
+- Decision: on a phone, the boards page's section titles (Favorites, All boards) are 12px medium captions with 0.5px tracking in the secondary text colour; a board card's name is 14px medium with 0.25px tracking, its open count 12px medium with 0.5px tracking, and it drops the progress bar; the due tasks above them are an open list. The floating create button's + is 16px. Tablets and wider screens are unchanged.
 - Decided by: Khaled Ferjani: on a phone, Swann's TwakeProject mobile frames win (issue [#1224](https://github.com/linagora/twake-project/issues/1224))
 - Why: the TwakeProject boards frame (234:388) draws them so.
 - Scope: `ds/TileGrid` `BoardCard` `CardGridTitle`, `ds/DueList`, `ui/boards/BoardsScreen`, `ui/shell/AppShell`.
+
+## 2026-12-18, [UI] A phone's secondary text is 64 %, and a board's shelves switch on a segmented track
+
+- Decision: on a phone, in the light scheme out of high contrast, the secondary text is Grey 900 at 0.64, as the TwakeProject frames and the other Workplace apps; it reads at 3.6:1 on white. Wider screens keep 0.75, which reads at 4.5:1, and high contrast keeps its own colours. On a wide screen, a board's Archived and Bin switch is Future's segmented track, with its icons and labels.
+- Decided by: Khaled Ferjani: Swann's frames win on a phone, and his visual details on desktop (issue [#1224](https://github.com/linagora/twake-project/issues/1224))
+- Why: the phone frames draw the secondary text at 64%; one segmented control across the app reads as one design.
+- Scope: `ds/theme` baseline, `ds/PageHeader` (`HeaderToggleGroup` removed), `ui/boards/Archive` `ShelfSwitch`.

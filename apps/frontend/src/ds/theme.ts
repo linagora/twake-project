@@ -167,7 +167,18 @@ const selectMenuPaper = {
   '.MuiPaper-root.selectMenu': { marginTop: 8, borderRadius: 12 }
 }
 
+// A phone's secondary text at the TwakeProject frames' 0.64, as the other
+// Workplace apps; it reads at 3.6:1 on white, where wider screens keep 4.5:1.
+const phoneSecondaryText = {
+  ':root[data-theme="light"]:not([data-contrast="high"])': {
+    [twakeTheme.breakpoints.down('sm')]: {
+      '--twake-palette-text-secondary': 'rgba(66, 66, 68, 0.64)'
+    }
+  }
+}
+
 const baseline = {
+  ...phoneSecondaryText,
   ...selectMenuPaper,
   ...forcedColors,
   ...fingerTargets,
