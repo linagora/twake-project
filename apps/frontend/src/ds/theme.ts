@@ -167,18 +167,7 @@ const selectMenuPaper = {
   '.MuiPaper-root.selectMenu': { marginTop: 8, borderRadius: 12 }
 }
 
-// A phone's secondary text at the TwakeProject frames' 0.64, as the other
-// Workplace apps; it reads at 3.6:1 on white, where wider screens keep 4.5:1.
-const phoneSecondaryText = {
-  ':root[data-theme="light"]:not([data-contrast="high"])': {
-    [twakeTheme.breakpoints.down('sm')]: {
-      '--twake-palette-text-secondary': 'rgba(66, 66, 68, 0.64)'
-    }
-  }
-}
-
 const baseline = {
-  ...phoneSecondaryText,
   ...selectMenuPaper,
   ...forcedColors,
   ...fingerTargets,
@@ -285,15 +274,12 @@ const components: ThemeOptions['components'] = {
   MuiAutocomplete: roundAutocompletes
 }
 
-// One focus ring for every control in place of MUI's faint focus ripple, and
-// a secondary text that reads at 4.5:1 on white and on the grey columns.
+// One focus ring for every control in place of MUI's faint focus ripple. The
+// secondary text keeps the design system's 0.64, as the other Workplace apps:
+// the high contrast setting is where it reads at 4.5:1.
 export const accessibleTheme: ThemeOptions = {
   colorSchemes: {
-    light: {
-      // twake-css Grey 900 at 0.75 instead of 0.64
-      palette: { text: { secondary: 'rgba(66, 66, 68, 0.75)' } }
-    },
-    // twake-mui builds it from the light scheme above
+    // twake-mui builds it from its own light scheme
     contrast: {}
   },
   typography,

@@ -1298,3 +1298,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani
 - Why: the board's name was an h1 inside an h1, and the title a navigation landmark with nothing to navigate to.
 - Scope: `ds/PhoneTitle`, `ui/boards/BoardHeader` (`BoardTitle` bare on a phone).
+
+## 2026-12-21, [UI] The design system's 64 % secondary text, grey idle views, and the open card outlined
+
+- Decision: secondary text keeps the design system's rgba(66, 66, 68, 0.64) at every width, replacing Tasks' own 0.75; the high contrast setting is where it reads at 4.5:1. A view switch draws its idle icons in the secondary text colour. The card of the task open in the panel is outlined in blue, by one style rule rather than by each card.
+- Decided by: Khaled Ferjani, with Swann Maillard (designer)
+- Why: the other Workplace apps use 0.64, and a value changes in the design system, not in one app; grey idle views let the current one lead; the outline says which card the panel shows.
+- Scope: `ds/theme` (`accessibleTheme`, phone override removed), `ds/PageHeader` `ViewToggleGroup`, `ds/OpenCardMark`, `ui/boards/OpenCard`, `ui/boards/TaskCard` (`data-task`).

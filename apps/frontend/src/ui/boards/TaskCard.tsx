@@ -1,7 +1,6 @@
 import { Button, IconButton, Link } from '@linagora/twake-mui'
 import { CheckList, Comment, Dots } from '@linagora/twake-icons'
 import { memo, useState, type KeyboardEvent, type ReactElement } from 'react'
-
 import {
   Card,
   CardTitle,
@@ -155,6 +154,7 @@ export const TaskCard = memo(function TaskCard({
     label: `${task.key} ${task.title}`,
     highlighted: newTask.isNew,
     selected: select?.checked ?? false,
+    'data-task': task.key,
     menu: onMove && (
       <IconButton
         size="small"

@@ -108,6 +108,27 @@ describe('TaskCard', () => {
     expect(onOpen).toHaveBeenCalledWith('DES-1')
   })
 
+  it('outlines the card of the open task in blue', async () => {
+    const board = aBoard({ name: 'Design', keyPrefix: 'DES' })
+    board.tasks = [aTask(board.sections[0] ?? null, { key: 'DES-1' })]
+    renderRoute(`/boards/${board.id}?task=DES-1`, {
+      boardsApi: fakeBoardsApi([board])
+    })
+
+    const rules = () =>
+      [...document.querySelectorAll('style')]
+        .map(style => style.textContent)
+        .join('')
+    await waitFor(() => {
+      expect(rules()).toMatch(
+        /article\[data-task="DES-1"\]\{border-color:var\(--twake-palette-primary-main\);box-shadow:0 0 0 1px var\(--twake-palette-primary-main\);\}/
+      )
+      expect(rules()).toMatch(
+        /article\[data-task="DES-1"\]:hover\{border-color:var\(--twake-palette-primary-main\);/
+      )
+    })
+  })
+
   it('marks a past due date as overdue', async () => {
     const card = await cardOf({ dueDate: '2020-03-02' })
 

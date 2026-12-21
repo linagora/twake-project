@@ -9,6 +9,7 @@ import { ColumnsSkeleton } from '@/ds/Columns'
 import { EmptyState } from '@/ds/EmptyState'
 import { SelectionBarHost } from '@/ds/SelectionBar'
 import { BoardColumns } from '@/ui/boards/BoardColumns'
+import { OpenCard } from '@/ui/boards/OpenCard'
 import { BoardHeader } from '@/ui/boards/BoardHeader'
 import { useBoardName, useProjectName } from '@/ui/boards/BoardsScreen'
 import { BoardSelection } from '@/ui/boards/BulkActions'
@@ -145,6 +146,7 @@ export function BoardScreen({
               <BoardSelection board={shown}>
                 <BoardColumns board={shown} />
               </BoardSelection>
+              <OpenCard />
             </SelectionBarHost>
           )}
         </main>

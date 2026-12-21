@@ -115,7 +115,7 @@ describe('AppProviders in high contrast', () => {
     localStorage.setItem('twake-tasks:contrast', 'standard')
     renderInApp(<Palette />)
 
-    expect(shownPalette()[0]).toBe('rgba(66, 66, 68, 0.75)')
+    expect(shownPalette()[0]).toBe('rgba(66, 66, 68, 0.64)')
     expect(document.documentElement).not.toHaveAttribute('data-contrast')
   })
 
@@ -152,14 +152,10 @@ describe('AppProviders in high contrast', () => {
 })
 
 describe('AppProviders', () => {
-  it('draws secondary text at 4.5:1 on a card and on the grey columns', () => {
+  it("draws secondary text at the design system's 64 %", () => {
     renderInApp(<Palette />)
-    const [secondary = '', page = ''] = screen
-      .getAllByRole('listitem')
-      .map(item => item.textContent)
 
-    expect(contrastOn('#FFFFFF', secondary)).toBeGreaterThanOrEqual(4.5)
-    expect(contrastOn(page, secondary)).toBeGreaterThanOrEqual(4.5)
+    expect(shownPalette()[0]).toBe('rgba(66, 66, 68, 0.64)')
   })
 
   it('rings a button focused from the keyboard, with no focus ripple', async () => {

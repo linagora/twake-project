@@ -45,13 +45,14 @@ describe('theme', () => {
       .map(style => style.textContent)
       .join('')
 
-  it('lightens the secondary text to 64 % on a phone only, out of high contrast', async () => {
+  it("keeps the design system's 64 % secondary text at every width", async () => {
     renderWithProviders(<TextField label="Name" />)
     await screen.findByRole('textbox', { name: 'Name' })
 
-    expect(pageRules()).toMatch(
-      /@media \(max-width:[\d.]+px\)\{:root\[data-theme="light"\]:not\(\[data-contrast="high"\]\)\{--twake-palette-text-secondary:rgba\(66, 66, 68, 0\.64\);/
+    expect(pageRules()).toContain(
+      '--twake-palette-text-secondary:rgba(66, 66, 68, 0.64);'
     )
+    expect(pageRules()).not.toContain('rgba(66, 66, 68, 0.75)')
   })
 
   it('draws a field other than a small one 44 px high', async () => {
