@@ -239,10 +239,16 @@ export function RichTextEditor({
   split = false,
   legend = false,
   chat = false,
+  quiet = false,
   onLeave
 }: {
   /** The focus left the editor, as for a click outside it. */
   onLeave?: () => void
+  /**
+   * A line under the text, no frame; its tools and `footer` show on one row
+   * once it is written in, the formatting behind an "Aa" toggle.
+   */
+  quiet?: boolean
   label: string
   initial: string
   placeholder?: string
@@ -276,6 +282,9 @@ export function RichTextEditor({
   const [names] = useState(() => () => latest.current.mentions ?? {})
   // The Markdown being edited; null while the Write tab is shown.
   const [source, setSource] = useState<string | null>(null)
+  // A quiet editor shows its tools from its first focus until left empty.
+  const [engaged, setEngaged] = useState(focusOnOpen)
+  const [formatting, setFormatting] = useState(false)
   const listId = useId()
   const tabsId = useId()
   const [open, setOpen] = useState<OpenSuggestions | null>(null)
@@ -485,50 +494,81 @@ export function RichTextEditor({
     </Box>
   )
 
+  const quietTools = quiet && (
+    <Toolbar
+      editor={editor}
+      labels={labels}
+      linkPicker={linkPicker}
+      emoji={emoji}
+      quiet={{
+        formatting,
+        onFormatting: () => {
+          setFormatting(was => !was)
+        },
+        markdown: source !== null,
+        onMarkdown: () => {
+          showTab(source === null ? 'markdown' : 'write')
+        }
+      }}
+    />
+  )
+
   return (
     <Box
+      onFocus={() => {
+        setEngaged(true)
+      }}
       onBlur={(event: FocusEvent<HTMLElement>) => {
-        if (!onLeave) return
         const next = event.relatedTarget
-        if (!(next instanceof Element)) {
-          onLeave()
-          return
-        }
         // A menu or dialog the editor opens, as a link's, keeps it open; the
         // drawer or dialog the editor itself sits in does not.
-        const layer = next.closest('.MuiModal-root, .MuiPopper-root')
+        const layer =
+          next instanceof Element &&
+          next.closest('.MuiModal-root, .MuiPopper-root')
         if (
-          event.currentTarget.contains(next) ||
-          (layer && !layer.contains(event.currentTarget))
+          next instanceof Element &&
+          (event.currentTarget.contains(next) ||
+            (layer && !layer.contains(event.currentTarget)))
         ) {
           return
         }
-        onLeave()
+        if (editor.isEmpty && source === null) setEngaged(false)
+        onLeave?.()
       }}
       sx={theme =>
-        bare
-          ? {}
-          : {
+        quiet
+          ? {
               position: 'relative',
-              border: '1px solid rgba(66,66,68,.24)',
-              borderRadius: '8px',
-              bgcolor: 'background.paper',
-              ...theme.applyStyles('dark', {
-                borderColor: 'rgba(255,255,255,.28)'
-              }),
-              transition: theme.transitions.create([
-                'border-color',
-                'box-shadow'
-              ]),
+              borderBottom: '1px solid',
+              borderColor: 'divider',
               '&:focus-within': {
-                borderColor: 'primary.main',
-                boxShadow: `0 0 0 1px ${theme.vars.palette.primary.main}`
-              },
-              ...(chat && {
-                borderRadius: '22px',
-                '& .ProseMirror': { maxHeight: 120, overflowY: 'auto' }
-              })
+                boxShadow: `inset 0 -1px 0 ${theme.vars.palette.primary.main}`,
+                borderColor: 'primary.main'
+              }
             }
+          : bare
+            ? {}
+            : {
+                position: 'relative',
+                border: '1px solid rgba(66,66,68,.24)',
+                borderRadius: '8px',
+                bgcolor: 'background.paper',
+                ...theme.applyStyles('dark', {
+                  borderColor: 'rgba(255,255,255,.28)'
+                }),
+                transition: theme.transitions.create([
+                  'border-color',
+                  'box-shadow'
+                ]),
+                '&:focus-within': {
+                  borderColor: 'primary.main',
+                  boxShadow: `0 0 0 1px ${theme.vars.palette.primary.main}`
+                },
+                ...(chat && {
+                  borderRadius: '22px',
+                  '& .ProseMirror': { maxHeight: 120, overflowY: 'auto' }
+                })
+              }
       }
     >
       {legend && (
@@ -549,7 +589,7 @@ export function RichTextEditor({
           {label}
         </Typography>
       )}
-      {!bare && !chat && bar}
+      {!bare && !chat && !quiet && bar}
       <Box
         id={`${tabsId}-panel`}
         role="tabpanel"
@@ -585,7 +625,7 @@ export function RichTextEditor({
           hidden={source !== null}
           sx={theme => ({
             ...prose(theme),
-            px: bare ? 1 : chat ? 2 : 1.5,
+            px: quiet ? 0 : bare ? 1 : chat ? 2 : 1.5,
             py: chat ? 1.25 : 1,
             cursor: 'text',
             // Bare, a line under the text says where the focus is.
@@ -596,7 +636,7 @@ export function RichTextEditor({
             }),
             '& .ProseMirror': {
               outline: 'none',
-              minHeight: chat ? 0 : minHeight
+              minHeight: chat || quiet ? 0 : minHeight
             }
           })}
           onClick={() => editor.commands.focus()}
@@ -631,7 +671,21 @@ export function RichTextEditor({
           above={chat}
         />
       )}
-      {footer && (
+      {quiet && (engaged || !editor.isEmpty || source !== null) && (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            pb: 0.5,
+            '& [role="toolbar"]': { px: 0, ml: -0.5 }
+          }}
+        >
+          {quietTools}
+          {footer}
+        </Box>
+      )}
+      {footer && !quiet && (
         <Box
           sx={{
             display: 'flex',

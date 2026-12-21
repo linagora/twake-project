@@ -307,6 +307,40 @@ describe('framed editor', () => {
   })
 })
 
+describe('quiet editor', () => {
+  it('keeps its formatting behind Aa, and shows Markdown as a toggle in place of tabs', async () => {
+    renderWithProviders(
+      <RichTextEditor
+        label="Comment"
+        initial="Ship **today**"
+        labels={LABELS}
+        quiet
+        onChange={vi.fn()}
+        footer={<button type="button">Send</button>}
+      />
+    )
+
+    await screen.findByRole('textbox', { name: 'Comment' })
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Send' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Bold' })
+    ).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Formatting' }))
+    expect(screen.getByRole('button', { name: 'Bold' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Markdown' }))
+    expect(screen.getByRole('textbox', { name: 'Comment' })).toHaveValue(
+      'Ship **today**'
+    )
+    expect(screen.getByRole('button', { name: 'Markdown' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+  })
+})
+
 describe('markdown tab', () => {
   it('shows the markdown of the text, without the formatting tools', async () => {
     renderWithProviders(

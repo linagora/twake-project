@@ -76,16 +76,29 @@ export interface LinkPicker {
   pick: () => Promise<readonly { name: string; url: string }[]>
 }
 
+/**
+ * A quiet toolbar's state: its formatting tools behind an "Aa" toggle, and a
+ * Markdown toggle among them in place of the Write / Markdown tabs.
+ */
+export interface QuietTools {
+  formatting: boolean
+  onFormatting: () => void
+  markdown: boolean
+  onMarkdown: () => void
+}
+
 export function Toolbar({
   editor,
   labels,
   linkPicker,
-  emoji
+  emoji,
+  quiet
 }: {
   editor: Editor
   labels: RichTextLabels
   linkPicker?: LinkPicker | undefined
   emoji?: EmojiPickerOptions | undefined
+  quiet?: QuietTools
 }): ReactElement {
   const [linkAnchor, setLinkAnchor] = useState<HTMLElement | null>(null)
   const [emojiAnchor, setEmojiAnchor] = useState<HTMLElement | null>(null)
@@ -104,6 +117,8 @@ export function Toolbar({
     })
   })
   const chain = () => editor.chain().focus()
+  const formatting = !quiet || (quiet.formatting && !quiet.markdown)
+  const inserting = !quiet?.markdown
 
   return (
     <Box
@@ -119,90 +134,119 @@ export function Toolbar({
         py: 0.5
       }}
     >
-      <Tool
-        label={labels.bold}
-        pressed={active.bold}
-        onClick={() => chain().toggleBold().run()}
-      >
-        <Box component="span" sx={{ fontWeight: 700 }}>
-          B
-        </Box>
-      </Tool>
-      <Tool
-        label={labels.italic}
-        pressed={active.italic}
-        onClick={() => chain().toggleItalic().run()}
-      >
-        <Box
-          component="span"
-          sx={{ fontStyle: 'italic', fontFamily: 'Georgia, serif' }}
+      {quiet && (
+        <Tool
+          label={labels.toolbar}
+          pressed={quiet.formatting}
+          onClick={quiet.onFormatting}
         >
-          I
-        </Box>
-      </Tool>
-      <Tool
-        label={labels.strike}
-        pressed={active.strike}
-        onClick={() => chain().toggleStrike().run()}
-      >
-        <Box component="span" sx={{ textDecoration: 'line-through' }}>
-          S
-        </Box>
-      </Tool>
-      <Tool
-        label={labels.code}
-        pressed={active.code}
-        onClick={() => chain().toggleCode().run()}
-      >
-        <Box
-          component="span"
-          sx={{
-            fontFamily: 'ui-monospace, monospace',
-            fontSize: 12,
-            whiteSpace: 'nowrap'
-          }}
+          <Box component="span" sx={{ fontWeight: 600, fontSize: 13 }}>
+            Aa
+          </Box>
+        </Tool>
+      )}
+      {quiet?.formatting && (
+        <Tool
+          label={labels.markdown}
+          pressed={quiet.markdown}
+          onClick={quiet.onMarkdown}
         >
-          {'</>'}
-        </Box>
-      </Tool>
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.5 }} />
-      <Tool
-        label={labels.bulletList}
-        pressed={active.bulletList}
-        onClick={() => chain().toggleBulletList().run()}
-      >
-        <Icon icon={List} size={16} />
-      </Tool>
-      <Tool
-        label={labels.orderedList}
-        pressed={active.orderedList}
-        onClick={() => chain().toggleOrderedList().run()}
-      >
-        <Icon icon={NumberIcon} size={16} />
-      </Tool>
-      <Tool
-        label={labels.taskList}
-        pressed={active.taskList}
-        onClick={() => chain().toggleTaskList().run()}
-      >
-        <Icon icon={CheckSquare} size={16} />
-      </Tool>
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.5 }} />
-      <Tool
-        label={labels.link}
-        pressed={active.link}
-        onClick={event => {
-          if (active.link) {
-            chain().extendMarkRange('link').unsetLink().run()
-            return
-          }
-          setUrl('')
-          setLinkAnchor(event.currentTarget)
-        }}
-      >
-        <Icon icon={LinkIcon} size={16} />
-      </Tool>
-      {linkPicker && (
+          <Box
+            component="span"
+            sx={{ fontFamily: 'ui-monospace, monospace', fontSize: 12 }}
+          >
+            MD
+          </Box>
+        </Tool>
+      )}
+      {formatting && (
+        <>
+          <Tool
+            label={labels.bold}
+            pressed={active.bold}
+            onClick={() => chain().toggleBold().run()}
+          >
+            <Box component="span" sx={{ fontWeight: 700 }}>
+              B
+            </Box>
+          </Tool>
+          <Tool
+            label={labels.italic}
+            pressed={active.italic}
+            onClick={() => chain().toggleItalic().run()}
+          >
+            <Box
+              component="span"
+              sx={{ fontStyle: 'italic', fontFamily: 'Georgia, serif' }}
+            >
+              I
+            </Box>
+          </Tool>
+          <Tool
+            label={labels.strike}
+            pressed={active.strike}
+            onClick={() => chain().toggleStrike().run()}
+          >
+            <Box component="span" sx={{ textDecoration: 'line-through' }}>
+              S
+            </Box>
+          </Tool>
+          <Tool
+            label={labels.code}
+            pressed={active.code}
+            onClick={() => chain().toggleCode().run()}
+          >
+            <Box
+              component="span"
+              sx={{
+                fontFamily: 'ui-monospace, monospace',
+                fontSize: 12,
+                whiteSpace: 'nowrap'
+              }}
+            >
+              {'</>'}
+            </Box>
+          </Tool>
+          <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.5 }} />
+          <Tool
+            label={labels.bulletList}
+            pressed={active.bulletList}
+            onClick={() => chain().toggleBulletList().run()}
+          >
+            <Icon icon={List} size={16} />
+          </Tool>
+          <Tool
+            label={labels.orderedList}
+            pressed={active.orderedList}
+            onClick={() => chain().toggleOrderedList().run()}
+          >
+            <Icon icon={NumberIcon} size={16} />
+          </Tool>
+          <Tool
+            label={labels.taskList}
+            pressed={active.taskList}
+            onClick={() => chain().toggleTaskList().run()}
+          >
+            <Icon icon={CheckSquare} size={16} />
+          </Tool>
+          <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.5 }} />
+          <Tool
+            label={labels.link}
+            pressed={active.link}
+            onClick={event => {
+              if (active.link) {
+                chain().extendMarkRange('link').unsetLink().run()
+                return
+              }
+              setUrl('')
+              setLinkAnchor(event.currentTarget)
+            }}
+          >
+            <Icon icon={LinkIcon} size={16} />
+          </Tool>
+        </>
+      )}
+      {inserting && linkPicker && (
         <Tool
           label={linkPicker.label}
           onClick={() => {
@@ -283,7 +327,7 @@ export function Toolbar({
           </Button>
         </Box>
       </Popover>
-      {emoji && (
+      {inserting && emoji && (
         <>
           <Tool
             label={emoji.labels.open}
