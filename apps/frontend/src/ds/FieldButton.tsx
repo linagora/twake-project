@@ -12,7 +12,7 @@ export const FieldShortcut = styled(Link)({
 
 /**
  * Covers a property's whole value, so a click anywhere on it opens its editor
- * under the field. The value's own controls, as a chip's remove, stay above it.
+ * under the field.
  */
 export function FieldButton({
   label,

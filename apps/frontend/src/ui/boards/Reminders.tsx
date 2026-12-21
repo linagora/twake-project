@@ -9,6 +9,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { ApiError, type NewReminder, type Reminder } from '@/application/boards'
+import { AddButton } from '@/ds/AddButton'
 import { Row } from '@/ds/Columns'
 import { FieldButton } from '@/ds/FieldButton'
 import { Icon } from '@/ds/Icon'
@@ -46,6 +47,7 @@ export function Reminders({
 
   return (
     <ReminderControls
+      field
       reminders={reminders.data ?? []}
       due={task.dueDate !== null}
       addable={!archived}
@@ -88,8 +90,11 @@ export function ReminderControls({
   onAdd,
   adding,
   error,
-  onEdit
+  onEdit,
+  field = false
 }: {
+  /** In the task panel, the whole field opens the new reminder. */
+  field?: boolean
   reminders: ShownReminder[]
   due: boolean
   addable: boolean
@@ -159,18 +164,26 @@ export function ReminderControls({
           </Chips>
         ) : (
           <Typography variant="body2" color="textSecondary">
-            {t('task.empty')}
+            {t(field ? 'task.empty' : 'reminders.none')}
           </Typography>
         )}
-        {addable && (
-          <FieldButton
-            popup="dialog"
-            label={t('reminders.add')}
-            onClick={event => {
-              setAnchor(event.currentTarget)
-            }}
-          />
-        )}
+        {addable &&
+          (field ? (
+            <FieldButton
+              popup="dialog"
+              label={t('reminders.add')}
+              onClick={event => {
+                setAnchor(event.currentTarget)
+              }}
+            />
+          ) : (
+            <AddButton
+              label={t('reminders.add')}
+              onClick={event => {
+                setAnchor(event.currentTarget)
+              }}
+            />
+          ))}
       </Row>
       <EditorPopover
         label={t('reminders.add')}

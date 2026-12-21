@@ -261,6 +261,7 @@ function SectionRow({
     >
       {editable ? (
         <PropertySelect
+          field
           labelId={labelId}
           value={task.sectionId ?? ''}
           options={[
@@ -309,6 +310,7 @@ function PriorityRow({
     >
       {editable ? (
         <PropertySelect
+          field
           labelId={labelId}
           value={task.priority === null ? '' : String(task.priority)}
           options={[null, ...PRIORITIES].map(level => ({

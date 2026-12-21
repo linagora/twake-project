@@ -540,9 +540,6 @@ export function Inline({ children }: { children: ReactNode }): ReactElement {
 export const propertySelectSx = (theme: Theme) => ({
   ...theme.typography.body2,
   ml: -1,
-  // The whole field opens its menu, with no arrow, as the other fields.
-  flex: 1,
-  '& .MuiSelect-icon': { display: 'none' },
   '& .MuiSelect-select': { py: 0.75, pl: 1, minHeight: 'auto' },
   '&, &.Mui-disabled': {
     bgcolor: 'transparent',
@@ -560,7 +557,8 @@ export function PropertySelect({
   options,
   onChange,
   disabled,
-  inputRef
+  inputRef,
+  field = false
 }: {
   labelId: string
   value: string
@@ -568,6 +566,8 @@ export function PropertySelect({
   onChange: (value: string) => void
   disabled?: boolean
   inputRef?: Ref<{ focus: () => void }>
+  /** In the task panel, the whole field opens the menu, with no arrow. */
+  field?: boolean
 }): ReactElement {
   return (
     <Select
@@ -582,6 +582,7 @@ export function PropertySelect({
       }}
       sx={theme => ({
         ...propertySelectSx(theme),
+        ...(field && { flex: 1, '& .MuiSelect-icon': { display: 'none' } }),
         ...(value === '' && { color: 'text.secondary' })
       })}
     >
@@ -815,6 +816,8 @@ export function Property({
           m: 0,
           minWidth: 0,
           position: 'relative',
+          // Keeps the z-indexes below inside the field, under the sticky header.
+          isolation: 'isolate',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
