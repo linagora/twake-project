@@ -1,7 +1,18 @@
-import { ButtonBase, Link, styled } from '@linagora/twake-mui'
+import { Box, ButtonBase, Link, styled } from '@linagora/twake-mui'
 import type { MouseEvent, ReactElement } from 'react'
 
 export const FIELD_BUTTON = 'field-button'
+
+/** A block a `FieldButton` covers, its links staying above it. */
+export const FieldArea = styled(Box)({
+  position: 'relative',
+  isolation: 'isolate',
+  minHeight: 32,
+  display: 'flex',
+  alignItems: 'center',
+  [`& a, & button:not(.${FIELD_BUTTON})`]: { position: 'relative', zIndex: 2 },
+  [`& > :not(.${FIELD_BUTTON})`]: { flex: 1, minWidth: 0 }
+})
 
 /** A shortcut in a property's value, shown while the field is hovered. */
 export const FieldShortcut = styled(Link)({

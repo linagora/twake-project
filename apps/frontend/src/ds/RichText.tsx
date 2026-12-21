@@ -23,6 +23,7 @@ import {
   useId,
   useRef,
   useState,
+  type FocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactElement,
   type ReactNode
@@ -237,8 +238,11 @@ export function RichTextEditor({
   bare = false,
   split = false,
   legend = false,
-  chat = false
+  chat = false,
+  onLeave
 }: {
+  /** The focus left the editor, as for a click outside it. */
+  onLeave?: () => void
   label: string
   initial: string
   placeholder?: string
@@ -483,6 +487,19 @@ export function RichTextEditor({
 
   return (
     <Box
+      onBlur={(event: FocusEvent<HTMLElement>) => {
+        if (!onLeave) return
+        const next = event.relatedTarget
+        // A menu or dialog the editor opens, as a link's, keeps it open.
+        if (
+          next instanceof Element &&
+          (event.currentTarget.contains(next) ||
+            next.closest('.MuiModal-root, .MuiPopper-root'))
+        ) {
+          return
+        }
+        onLeave()
+      }}
       sx={theme =>
         bare
           ? {}

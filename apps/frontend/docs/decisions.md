@@ -1319,3 +1319,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: a calmer panel, with one way to change a field; the "×" stays so removing a chip takes no more clicks.
 - Scope: `ds/FieldButton`, `ds/SidePanel` (`Property`, `propertySelectSx`), `ds/Columns` (`StatusPill`), `ui/boards/TaskProperties`, `ui/boards/TaskTagRows`, `ui/boards/Nobody`, `ui/boards/Dates`, `ui/boards/TimeTracking`, `ui/boards/Dependencies`, `ui/boards/Reminders`, locales (`task.empty`).
+
+## 2026-12-21, [UI] A task's description is edited in place and saved once left
+
+- Decision: a click anywhere on the description opens its editor, which reads "Add a description…" when empty; leaving the editor saves it, with no Save or Cancel button. When someone else changed it meanwhile, nothing is overwritten: the editor stays open, says so, and a Save button replaces their text.
+- Decided by: Khaled Ferjani, with Swann Maillard (designer)
+- Why: one way to write a description, as the task's other fields, with no text lost to a forgotten Save.
+- Scope: `ui/boards/TaskPanel` (`Description`), `ds/RichText` (`onLeave`), `ds/FieldButton` (`FieldArea`), locales (`task.addDescription`).

@@ -404,6 +404,7 @@
     "template": "Modèle",
     "description": "Description",
     "editDescription": "Modifier la description",
+    "addDescription": "Ajouter une description…",
     "loadFailed": "La description n'a pas pu être chargée.",
     "saveFailed": "La description n'a pas pu être enregistrée.",
     "stale": "Quelqu'un d'autre a modifié la description. Votre texte est conservé : enregistrez à nouveau pour remplacer le sien.",
