@@ -83,7 +83,7 @@ describe('Comments', () => {
       await panel.findByRole('article', { name: 'Bob Durand' })
     ).toBeInTheDocument()
     expect(
-      panel.queryByRole('button', { name: 'Send' })
+      panel.queryByRole('textbox', { name: 'Comment' })
     ).not.toBeInTheDocument()
   })
 

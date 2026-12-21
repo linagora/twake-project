@@ -13,6 +13,42 @@ import { Icon } from '@/ds/Icon'
 
 const DOCK_HEIGHT = 70
 
+/** A round send, grey until there is something to send, then blue. */
+export function SendButton({
+  label,
+  disabled,
+  onSend,
+  size
+}: {
+  label: string
+  disabled: boolean
+  onSend: () => void
+  size: number
+}): ReactElement {
+  return (
+    <IconButton
+      aria-label={label}
+      disabled={disabled}
+      onClick={onSend}
+      sx={{
+        flex: 'none',
+        width: size,
+        height: size,
+        p: 0,
+        bgcolor: 'primary.main',
+        color: 'primary.contrastText',
+        '&:hover': { bgcolor: 'primary.dark' },
+        '&.Mui-disabled': {
+          bgcolor: 'action.disabledBackground',
+          color: 'action.disabled'
+        }
+      }}
+    >
+      <Icon icon={Right} size={size > 32 ? 16 : 14} />
+    </IconButton>
+  )
+}
+
 /** True where the composer docks, and writes as a chat. */
 export function useDocked(): boolean {
   return useMediaQuery(useTheme().breakpoints.down('md'), { noSsr: true })
@@ -54,7 +90,15 @@ export function DockedComposer({
       observer.disconnect()
     }
   }, [dock])
-  if (!phone) return <>{children}</>
+  // Wider, the writer's avatar beside a quiet editor, as the designs.
+  if (!phone) {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
+        <Box sx={{ flex: 'none', display: 'flex', pt: 0.75 }}>{avatar}</Box>
+        <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
+      </Box>
+    )
+  }
   return (
     <>
       {/* Keeps the end of the page clear of the dock, open or not. */}
@@ -89,25 +133,7 @@ export function DockedComposer({
               {avatar}
             </Box>
             <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
-            <IconButton
-              aria-label={send.label}
-              disabled={send.disabled}
-              onClick={send.onSend}
-              sx={{
-                flex: 'none',
-                width: 44,
-                height: 44,
-                bgcolor: 'primary.main',
-                color: 'primary.contrastText',
-                '&:hover': { bgcolor: 'primary.dark' },
-                '&.Mui-disabled': {
-                  bgcolor: 'action.disabledBackground',
-                  color: 'action.disabled'
-                }
-              }}
-            >
-              <Icon icon={Right} size={16} />
-            </IconButton>
+            <SendButton {...send} size={44} />
           </Box>
         ) : (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>

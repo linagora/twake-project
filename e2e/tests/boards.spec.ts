@@ -72,7 +72,9 @@ test('sends a comment written as Markdown', async ({ page }) => {
     name: `${prefix}-1 Write the press release`
   })
 
-  await panel.getByRole('tab', { name: 'Markdown' }).click()
+  await panel.getByRole('textbox', { name: 'Comment' }).click()
+  await panel.getByRole('button', { name: 'Formatting' }).click()
+  await panel.getByRole('button', { name: 'Markdown' }).click()
   await panel
     .getByRole('textbox', { name: 'Comment' })
     .fill('Draft by **Friday**')
