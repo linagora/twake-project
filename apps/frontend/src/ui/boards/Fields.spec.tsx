@@ -684,13 +684,13 @@ describe('board fields', () => {
       fireEvent.click(backdrop)
     }
 
-    it('reads None until days are set, then saves them on Enter', async () => {
+    it('reads Empty until days are set, then saves them on Enter', async () => {
       const { board, logo, boardsApi } = logoBoard()
 
       const panel = await openLogo()
       expect(
         panel.getByRole('button', { name: 'Edit time tracking' }).closest('dd')
-      ).toHaveTextContent('None')
+      ).toHaveTextContent('Empty')
       const editor = await editTime(panel)
       fireEvent.change(editor.getByRole('textbox', { name: 'Spent' }), {
         target: { value: '1.25' }

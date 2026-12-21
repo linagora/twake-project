@@ -98,7 +98,7 @@ describe('Dependencies', () => {
     expect(
       await within(
         panel.getByRole('region', { name: 'Dependencies' })
-      ).findByText('None')
+      ).findByText('Empty')
     ).toBeVisible()
   })
 

@@ -74,7 +74,7 @@ describe('Dates', () => {
 
     expect(
       panel.getByRole('button', { name: 'Edit dates' }).closest('dd')
-    ).toHaveTextContent('None')
+    ).toHaveTextContent('Empty')
   })
 
   it('picks a due day on the calendar, a time, a deadline and a duration', async () => {

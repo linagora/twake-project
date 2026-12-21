@@ -6,11 +6,15 @@ const TONES: Partial<Record<Section['category'], ColumnTone>> = {
   completed: 'done'
 }
 
+/** The tone a section's status gives it; no section stays neutral. */
+export const sectionTone = (section: Section | undefined): ColumnTone =>
+  (section && TONES[section.category]) ?? 'neutral'
+
 /** A column's title, and the tone its section's status gives it. */
 export const columnHeading = (column: {
   name: string
   section?: Section
 }): { title: string; tone: ColumnTone } => ({
   title: column.name,
-  tone: (column.section && TONES[column.section.category]) ?? 'neutral'
+  tone: sectionTone(column.section)
 })

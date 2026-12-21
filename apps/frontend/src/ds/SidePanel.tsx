@@ -32,6 +32,7 @@ import {
 import { createPortal } from 'react-dom'
 
 import { CRUMB_BAR } from '@/ds/CrumbBar'
+import { FIELD_BUTTON } from '@/ds/FieldButton'
 import { Icon, type IconProps } from '@/ds/Icon'
 
 function inField(element: Element | null): boolean {
@@ -539,6 +540,9 @@ export function Inline({ children }: { children: ReactNode }): ReactElement {
 export const propertySelectSx = (theme: Theme) => ({
   ...theme.typography.body2,
   ml: -1,
+  // The whole field opens its menu, with no arrow, as the other fields.
+  flex: 1,
+  '& .MuiSelect-icon': { display: 'none' },
   '& .MuiSelect-select': { py: 0.75, pl: 1, minHeight: 'auto' },
   '&, &.Mui-disabled': {
     bgcolor: 'transparent',
@@ -810,11 +814,17 @@ export function Property({
         sx={{
           m: 0,
           minWidth: 0,
+          position: 'relative',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           gap: '6px',
-          minHeight: 36
+          minHeight: 36,
+          // The value's own controls stay above a `FieldButton`, which covers it.
+          [`& a, & button:not(.${FIELD_BUTTON}), & .MuiInputBase-root`]: {
+            position: 'relative',
+            zIndex: 2
+          }
         }}
       >
         {children}

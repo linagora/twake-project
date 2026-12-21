@@ -9,8 +9,8 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { ApiError, type NewReminder, type Reminder } from '@/application/boards'
-import { AddButton } from '@/ds/AddButton'
 import { Row } from '@/ds/Columns'
+import { FieldButton } from '@/ds/FieldButton'
 import { Icon } from '@/ds/Icon'
 import { EditorActions, EditorPopover } from '@/ds/EditorPopover'
 import { MomentField } from '@/ds/Pickers'
@@ -159,11 +159,12 @@ export function ReminderControls({
           </Chips>
         ) : (
           <Typography variant="body2" color="textSecondary">
-            {t('reminders.none')}
+            {t('task.empty')}
           </Typography>
         )}
         {addable && (
-          <AddButton
+          <FieldButton
+            popup="dialog"
             label={t('reminders.add')}
             onClick={event => {
               setAnchor(event.currentTarget)

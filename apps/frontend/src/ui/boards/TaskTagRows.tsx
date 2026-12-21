@@ -2,8 +2,8 @@ import { Label, Profile } from '@linagora/twake-icons'
 import { Typography } from '@linagora/twake-mui'
 import { useState, type ReactElement } from 'react'
 
-import { AddButton } from '@/ds/AddButton'
 import { LabelChip, PersonChip } from '@/ds/Columns'
+import { FieldButton } from '@/ds/FieldButton'
 import { Icon } from '@/ds/Icon'
 import { Property } from '@/ds/SidePanel'
 import { isShareable, type Board, type Task } from '@/domain/board'
@@ -74,7 +74,7 @@ export function AssigneesRow({
         />
       )}
       {editable && board && (
-        <AddButton
+        <FieldButton
           label={t('task.addAssignees')}
           onClick={event => {
             setAssigning(event.currentTarget)
@@ -137,11 +137,11 @@ export function LabelsRow({
       ))}
       {task.labels.length === 0 && (
         <Typography variant="body2" color="textSecondary">
-          {t('task.noLabels')}
+          {t('task.empty')}
         </Typography>
       )}
       {editable && board && (
-        <AddButton
+        <FieldButton
           label={t('task.addLabels')}
           onClick={event => {
             setLabeling(event.currentTarget)

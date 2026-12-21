@@ -1,7 +1,6 @@
 import {
   Button,
   Divider,
-  IconButton,
   Link,
   MenuItem,
   TextField,
@@ -12,8 +11,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { FieldChip, Row, type Tone } from '@/ds/Columns'
-import { EditIcon } from '@/ds/EditIcon'
-import { Icon } from '@/ds/Icon'
+import { FieldButton } from '@/ds/FieldButton'
 import { usePhoneScreen } from '@/ds/PhoneShell'
 import { EditorActions, EditorPopover } from '@/ds/EditorPopover'
 import { DayField, FieldRow } from '@/ds/Pickers'
@@ -95,7 +93,7 @@ function Summary({ task }: { task: Task }): ReactElement {
   if (facts.length === 0) {
     return (
       <Typography variant="body2" color="textSecondary">
-        {t('dates.none')}
+        {t('task.empty')}
       </Typography>
     )
   }
@@ -123,15 +121,13 @@ export function Dates({
     <Row>
       <Summary task={task} />
       {editable && (
-        <IconButton
-          size="small"
-          aria-label={t('dates.edit')}
+        <FieldButton
+          popup="dialog"
+          label={t('dates.edit')}
           onClick={event => {
             setAnchor(event.currentTarget)
           }}
-        >
-          <Icon icon={EditIcon} size={16} />
-        </IconButton>
+        />
       )}
       {anchor && (
         <DatesEditor

@@ -1,6 +1,5 @@
 import { ClockOutline } from '@linagora/twake-icons'
 import {
-  IconButton,
   InputAdornment,
   Popover,
   TextField,
@@ -9,7 +8,7 @@ import {
 import { useState, type ReactElement } from 'react'
 
 import { MetaChip, Row } from '@/ds/Columns'
-import { EditIcon } from '@/ds/EditIcon'
+import { FieldButton } from '@/ds/FieldButton'
 import { Icon } from '@/ds/Icon'
 import { Property } from '@/ds/SidePanel'
 import type { Task } from '@/domain/board'
@@ -59,19 +58,16 @@ export function TimeTracking({
           variant="body2"
           color={parts.length === 0 ? 'textSecondary' : undefined}
         >
-          {parts.length === 0 ? t('dates.none') : parts.join('\u{a0}· ')}
+          {parts.length === 0 ? t('task.empty') : parts.join('\u{a0}· ')}
         </Typography>
         {editable && (
-          <IconButton
-            size="small"
-            aria-label={t('timeTracking.edit')}
-            aria-haspopup="dialog"
+          <FieldButton
+            popup="dialog"
+            label={t('timeTracking.edit')}
             onClick={event => {
               setAnchor(event.currentTarget)
             }}
-          >
-            <Icon icon={EditIcon} size={16} />
-          </IconButton>
+          />
         )}
       </Row>
       {edit.isError && (

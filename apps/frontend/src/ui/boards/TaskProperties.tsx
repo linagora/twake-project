@@ -19,7 +19,9 @@ import {
   TitleInput,
   TitleText
 } from '@/ds/SidePanel'
-import type { Board, Task } from '@/domain/board'
+import type { Board, Section, Task } from '@/domain/board'
+import { StatusPill } from '@/ds/Columns'
+import { sectionTone } from '@/ui/boards/columnHeading'
 import {
   DEFAULT_FIELD_DISPLAYS,
   shows,
@@ -238,13 +240,18 @@ function SectionRow({
   task: Task
   boardId: string
   editable: boolean
-  sections: { id: string; name: string }[]
+  sections: Section[]
 }): ReactElement | null {
   const { t } = useI18n()
   const labelId = useId()
   const move = useMoveTask(boardId)
   const current = sections.find(section => section.id === task.sectionId)
   if (sections.length === 0) return null
+  const pill = (section: Section | undefined) => (
+    <StatusPill tone={sectionTone(section)}>
+      {section?.name ?? t('board.noSection')}
+    </StatusPill>
+  )
 
   return (
     <Property
@@ -258,11 +265,11 @@ function SectionRow({
           value={task.sectionId ?? ''}
           options={[
             ...(task.sectionId === null
-              ? [{ value: '', label: t('board.noSection') }]
+              ? [{ value: '', label: pill(undefined) }]
               : []),
             ...sections.map(section => ({
               value: section.id,
-              label: section.name
+              label: pill(section)
             }))
           ]}
           onChange={(value: string) => {
@@ -273,12 +280,7 @@ function SectionRow({
           }}
         />
       ) : (
-        <PropertyText
-          variant="body2"
-          color={current ? undefined : 'textSecondary'}
-        >
-          {current?.name ?? t('board.noSection')}
-        </PropertyText>
+        pill(current)
       )}
     </Property>
   )
@@ -297,11 +299,7 @@ function PriorityRow({
   const labelId = useId()
   const edit = useTaskEdit(boardId, task.id)
   const name = (level: Task['priority']) =>
-    level === null ? (
-      t('task.noPriority')
-    ) : (
-      <PriorityChip priority={level} field />
-    )
+    level === null ? t('task.empty') : <PriorityChip priority={level} field />
 
   return (
     <Property
