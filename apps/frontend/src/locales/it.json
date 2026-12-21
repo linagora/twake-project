@@ -408,6 +408,7 @@
     "loadFailed": "Impossibile caricare la descrizione.",
     "saveFailed": "Impossibile salvare la descrizione.",
     "stale": "Qualcun altro ha modificato la descrizione. Il tuo testo è conservato: salva di nuovo per sostituire il suo.",
+    "descriptionTooLong": "Una descrizione ha al massimo 50 000 caratteri: accorciala per salvarla.",
     "discardTitle": "Annullare le modifiche?",
     "keepEditing": "Continua a modificare",
     "discard": "Annulla modifiche",

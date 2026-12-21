@@ -543,22 +543,25 @@ function Description({
   const save = useSetDescription(boardId, task.id)
   const [draft, setDraft] = useState<string | null>(null)
   const [draftVersion, setDraftVersion] = useState(0)
-  // A draft being saved, as when the panel's close takes the focus, is not lost.
-  useUnsaved(
-    draft !== null && draft !== description.data?.markdown && !save.isPending
-  )
+  // What the draft started from: a newer text someone else saved is no edit of ours.
+  const [draftStart, setDraftStart] = useState('')
+  // Still guarded while it saves, so a failed save is never closed over.
+  useUnsaved(draft !== null && draft !== draftStart)
   const stale =
     save.error instanceof ApiError && save.error.code === 'stale_version'
+  const tooLong = draft !== null && draft.length > MAX_DESCRIPTION
   const written = description.data?.markdown.trim() ?? ''
 
-  // Saved once the editor is left; a menu or dialog it opens keeps it open.
   const submit = (version: number) => {
     if (draft === null || draft.length > MAX_DESCRIPTION) return
     save.mutate(
       { markdown: draft, version },
       {
-        onSuccess: () => {
-          setDraft(null)
+        onSuccess: (saved, edit) => {
+          // Text typed back in the editor while this saved stays open for the next save.
+          setDraft(current => (current === edit.markdown ? null : current))
+          setDraftStart(edit.markdown)
+          setDraftVersion(saved.version)
         }
       }
     )
@@ -566,7 +569,7 @@ function Description({
   // A change someone else saved meanwhile is overwritten only when asked.
   const leave = () => {
     if (!description.data || draft === null || save.isPending || stale) return
-    if (draft === description.data.markdown) setDraft(null)
+    if (draft === draftStart) setDraft(null)
     else submit(draftVersion)
   }
 
@@ -590,6 +593,7 @@ function Description({
               label={t('task.editDescription')}
               onClick={() => {
                 setDraft(description.data.markdown)
+                setDraftStart(description.data.markdown)
                 setDraftVersion(description.data.version)
               }}
             />
@@ -611,27 +615,42 @@ function Description({
             emoji={emojiInput.emoji}
             suggestions={[emojiInput.suggestions]}
           />
-          {save.isError && (
+          {(save.isError || tooLong) && (
             <Typography
               role="alert"
               variant="body2"
               color="error"
               className="u-mt-half"
             >
-              {stale ? t('task.stale') : t('task.saveFailed')}
+              {tooLong
+                ? t('task.descriptionTooLong')
+                : stale
+                  ? t('task.stale')
+                  : t('task.saveFailed')}
             </Typography>
           )}
           {stale && (
-            <Button
-              size="small"
-              className="u-mt-half"
-              disabled={save.isPending || description.isFetching}
-              onClick={() => {
-                submit(description.data.version)
-              }}
-            >
-              {t('board.save')}
-            </Button>
+            <div className="u-mt-half">
+              <Button
+                variant="text"
+                size="small"
+                onClick={() => {
+                  save.reset()
+                  setDraft(null)
+                }}
+              >
+                {t('board.cancel')}
+              </Button>
+              <Button
+                size="small"
+                disabled={save.isPending || description.isFetching || tooLong}
+                onClick={() => {
+                  submit(description.data.version)
+                }}
+              >
+                {t('board.save')}
+              </Button>
+            </div>
           )}
         </div>
       )}

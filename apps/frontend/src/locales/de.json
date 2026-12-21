@@ -408,6 +408,7 @@
     "loadFailed": "Die Beschreibung konnte nicht geladen werden.",
     "saveFailed": "Die Beschreibung konnte nicht gespeichert werden.",
     "stale": "Jemand anderes hat die Beschreibung geändert. Ihr Text bleibt erhalten: Speichern Sie erneut, um die andere Fassung zu ersetzen.",
+    "descriptionTooLong": "Eine Beschreibung hat höchstens 50 000 Zeichen: Kürzen Sie sie, um sie zu speichern.",
     "discardTitle": "Änderungen verwerfen?",
     "keepEditing": "Weiter bearbeiten",
     "discard": "Verwerfen",

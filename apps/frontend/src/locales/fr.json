@@ -408,6 +408,7 @@
     "loadFailed": "La description n'a pas pu être chargée.",
     "saveFailed": "La description n'a pas pu être enregistrée.",
     "stale": "Quelqu'un d'autre a modifié la description. Votre texte est conservé : enregistrez à nouveau pour remplacer le sien.",
+    "descriptionTooLong": "Une description compte 50 000 caractères au plus : raccourcissez-la pour l'enregistrer.",
     "discardTitle": "Abandonner vos modifications ?",
     "keepEditing": "Continuer",
     "discard": "Abandonner",

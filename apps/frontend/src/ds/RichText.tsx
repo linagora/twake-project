@@ -490,11 +490,16 @@ export function RichTextEditor({
       onBlur={(event: FocusEvent<HTMLElement>) => {
         if (!onLeave) return
         const next = event.relatedTarget
-        // A menu or dialog the editor opens, as a link's, keeps it open.
+        if (!(next instanceof Element)) {
+          onLeave()
+          return
+        }
+        // A menu or dialog the editor opens, as a link's, keeps it open; the
+        // drawer or dialog the editor itself sits in does not.
+        const layer = next.closest('.MuiModal-root, .MuiPopper-root')
         if (
-          next instanceof Element &&
-          (event.currentTarget.contains(next) ||
-            next.closest('.MuiModal-root, .MuiPopper-root'))
+          event.currentTarget.contains(next) ||
+          (layer && !layer.contains(event.currentTarget))
         ) {
           return
         }
