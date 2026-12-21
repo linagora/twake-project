@@ -1326,3 +1326,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: one way to write a description, as the task's other fields, with no text lost to a forgotten Save.
 - Scope: `ui/boards/TaskPanel` (`Description`), `ds/RichText` (`onLeave`), `ds/FieldButton` (`FieldArea`), locales (`task.addDescription`).
+
+## 2026-12-21, [UI] A quiet comment box past a phone
+
+- Decision: past a phone, the comment box is the writer's avatar beside one line of text, with no frame. Once written in, a row under it shows "Aa", which opens the formatting tools, the Drive and emoji buttons, and a round send that turns from grey to blue once there is something to send. Markdown is a toggle among the formatting tools, in place of the Write / Markdown tabs. A phone keeps its docked composer.
+- Decided by: Khaled Ferjani, with Swann Maillard (designer)
+- Why: the box stays out of the way until used, as in the chat apps the designs follow.
+- Scope: `ds/RichText` (`quiet`), `ds/RichTextToolbar` (`QuietTools`), `ds/DockedComposer` (`SendButton`, wide layout), `ui/boards/CommentComposer`.

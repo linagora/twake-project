@@ -1,8 +1,8 @@
-import { Button, Typography } from '@linagora/twake-mui'
+import { Typography } from '@linagora/twake-mui'
 import type { ComponentProps, ReactElement } from 'react'
 
 import { ApiError } from '@/application/boards'
-import { DockedComposer, useDocked } from '@/ds/DockedComposer'
+import { DockedComposer, SendButton, useDocked } from '@/ds/DockedComposer'
 import { RichTextEditor } from '@/ds/RichText'
 import type { Person } from '@/domain/board'
 import { PersonAvatar } from '@/ui/boards/PersonAvatar'
@@ -49,13 +49,13 @@ export function CommentComposer({
           email={me.email}
           name={me.name}
           avatar={me.avatar}
-          size={32}
+          size={docked ? 32 : 24}
         />
       }
       send={{ label: t('task.send'), disabled: !sendable, onSend }}
     >
       <form
-        className={docked ? undefined : 'u-mt-1'}
+        className={docked ? undefined : 'u-mt-half'}
         onSubmit={event => {
           event.preventDefault()
           onSend()
@@ -71,20 +71,15 @@ export function CommentComposer({
           focusOnOpen={draft > 0 || composing}
           {...tools}
           chat={docked}
+          quiet={!docked}
           footer={
             !docked && (
-              <>
-                <Typography
-                  variant="caption"
-                  color="textSecondary"
-                  className="u-mr-auto u-ml-half"
-                >
-                  {t('editor.sendHint')}
-                </Typography>
-                <Button type="submit" size="small" disabled={!sendable}>
-                  {t('task.send')}
-                </Button>
-              </>
+              <SendButton
+                label={t('task.send')}
+                disabled={!sendable}
+                onSend={onSend}
+                size={28}
+              />
             )
           }
         />

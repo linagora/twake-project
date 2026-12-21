@@ -233,7 +233,7 @@ describe('archive and trash', () => {
     expect(
       panel.getByText('In the bin, deleted for good in 30 days.')
     ).toBeVisible()
-    expect(panel.queryByRole('button', { name: 'Send' })).toBeNull()
+    expect(panel.queryByRole('textbox', { name: 'Comment' })).toBeNull()
     expect(panel.queryByRole('button', { name: 'Add reminder' })).toBeNull()
     fireEvent.click(panel.getByRole('button', { name: 'Restore DES-1' }))
 
