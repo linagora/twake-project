@@ -115,6 +115,43 @@ const tint = (theme: Theme, tone: ColumnTone, alpha: number): string => {
   return `linear-gradient(${color}, ${color})`
 }
 
+/** A status's name in a pill of its tone, after a dot of it. */
+const statusPillSx = (theme: Theme, tone: ColumnTone) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 0.75,
+  minWidth: 0,
+  px: 1,
+  py: 0.25,
+  borderRadius: 3,
+  overflowWrap: 'anywhere' as const,
+  fontSize: 13,
+  fontWeight: 500,
+  bgcolor: theme.alpha(toneColor(theme, tone), 0.12),
+  '&::before': {
+    content: '""',
+    flexShrink: 0,
+    width: 8,
+    height: 8,
+    borderRadius: '50%',
+    bgcolor: toneColor(theme, tone)
+  }
+})
+
+export function StatusPill({
+  tone,
+  children
+}: {
+  tone: ColumnTone
+  children: ReactNode
+}): ReactElement {
+  return (
+    <Box component="span" sx={theme => statusPillSx(theme, tone)}>
+      {children}
+    </Box>
+  )
+}
+
 export interface ColumnProps {
   title: string
   tone?: ColumnTone
@@ -207,27 +244,7 @@ export function Column({
           component="h2"
           // Otherwise the heading takes the handle's name, count included.
           aria-label={handle ? title : undefined}
-          sx={theme => ({
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 0.75,
-            minWidth: 0,
-            px: 1,
-            py: 0.25,
-            borderRadius: 3,
-            overflowWrap: 'anywhere',
-            fontSize: 13,
-            fontWeight: 500,
-            bgcolor: theme.alpha(toneColor(theme, tone), 0.12),
-            '&::before': {
-              content: '""',
-              flexShrink: 0,
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              bgcolor: toneColor(theme, tone)
-            }
-          })}
+          sx={theme => statusPillSx(theme, tone)}
         >
           {handle ? (
             <Box

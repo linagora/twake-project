@@ -1097,7 +1097,7 @@ describe('TaskPanel', () => {
       renderRoute(`/boards/${board.id}`, { boardsApi })
 
       const panel = await openLogo()
-      fireEvent.click(panel.getByRole('button', { name: 'assign yourself' }))
+      fireEvent.click(panel.getByRole('button', { name: 'Assign yourself' }))
 
       await waitFor(() => {
         expect(boardsApi.setAssignees).toHaveBeenCalledWith(board.id, logo.id, [
@@ -1108,7 +1108,7 @@ describe('TaskPanel', () => {
         await panel.findByRole('button', { name: 'Unassign Alice Martin' })
       ).toBeVisible()
       expect(
-        panel.queryByRole('button', { name: 'assign yourself' })
+        panel.queryByRole('button', { name: 'Assign yourself' })
       ).not.toBeInTheDocument()
     })
 
@@ -1118,9 +1118,11 @@ describe('TaskPanel', () => {
 
       const panel = await openLogo()
 
-      expect(panel.getByText('Nobody')).toBeVisible()
       expect(
-        panel.queryByRole('button', { name: 'assign yourself' })
+        panel.getByRole('button', { name: 'Add assignees' }).closest('dd')
+      ).toHaveTextContent('Empty')
+      expect(
+        panel.queryByRole('button', { name: 'Assign yourself' })
       ).not.toBeInTheDocument()
     })
 

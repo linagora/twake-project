@@ -43,7 +43,7 @@ describe('Reminders', () => {
   it('keeps the reminder form closed until asked for', async () => {
     const { reminders, openEditor } = await openLogo('2026-11-02')
 
-    expect(reminders.getByText('None')).toBeVisible()
+    expect(reminders.getByText('Empty')).toBeVisible()
     expect(screen.queryByRole('dialog', { name: 'Add reminder' })).toBeNull()
 
     const editor = await openEditor()
@@ -70,7 +70,7 @@ describe('Reminders', () => {
     expect(await reminders.findByRole('listitem')).toHaveTextContent(
       '1 hour before'
     )
-    expect(reminders.queryByText('None')).not.toBeInTheDocument()
+    expect(reminders.queryByText('Empty')).not.toBeInTheDocument()
     await waitFor(() => {
       expect(screen.queryByRole('dialog', { name: 'Add reminder' })).toBeNull()
     })
@@ -176,7 +176,7 @@ describe('Reminders', () => {
   it('offers no new reminder on an archived board', async () => {
     const { reminders } = await openLogo('2026-11-02', true)
 
-    expect(reminders.getByText('None')).toBeVisible()
+    expect(reminders.getByText('Empty')).toBeVisible()
     expect(reminders.queryByRole('button', { name: 'Add reminder' })).toBeNull()
   })
 

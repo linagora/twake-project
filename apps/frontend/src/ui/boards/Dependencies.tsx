@@ -10,8 +10,8 @@ import { useContext, useState, type ReactElement } from 'react'
 import { Link as RouterLink, useParams } from 'react-router'
 
 import { ApiError, type LinkedTask, type LinkKind } from '@/application/boards'
-import { AddButton } from '@/ds/AddButton'
 import { Row } from '@/ds/Columns'
+import { FieldButton } from '@/ds/FieldButton'
 import { Icon } from '@/ds/Icon'
 import { Menu } from '@/ds/Menu'
 import { PickerEmpty, PickerPopover } from '@/ds/Picker'
@@ -107,16 +107,13 @@ export function Dependencies({
         <Row>
           {kinds.length === 0 && (
             <Typography variant="body2" color="textSecondary">
-              {links.isError
-                ? t('dependencies.loadFailed')
-                : t('dependencies.none')}
+              {links.isError ? t('dependencies.loadFailed') : t('task.empty')}
             </Typography>
           )}
           {editable && (
-            <AddButton
+            <FieldButton
               label={t('dependencies.add')}
-              aria-haspopup="menu"
-              aria-expanded={menu !== null}
+              expanded={menu !== null}
               onClick={event => {
                 setMenu(event.currentTarget)
               }}

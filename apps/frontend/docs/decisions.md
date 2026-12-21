@@ -1312,3 +1312,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: Swann's board design reads a column's status at a glance.
 - Scope: `ds/Columns` (`Column` `tone`, `EmptyColumn`, `ColumnAddButton`), `ui/boards/columnHeading`, `ui/boards/BoardColumns`.
+
+## 2026-12-21, [UI] A task's fields open on a click anywhere on them
+
+- Decision: in the task panel, a click anywhere on a field's value opens its menu or editor under it, and the field highlights on hover; the "+", pencil and arrow buttons go. An unset field reads "Empty". "Assign yourself" shows while the assignees field is hovered, and always on a touch screen. The section reads as its column's pill. The "×" that removes a label or an assignee stays, one click as before.
+- Decided by: Khaled Ferjani, with Swann Maillard (designer)
+- Why: a calmer panel, with one way to change a field; the "×" stays so removing a chip takes no more clicks.
+- Scope: `ds/FieldButton`, `ds/SidePanel` (`Property`, `propertySelectSx`), `ds/Columns` (`StatusPill`), `ui/boards/TaskProperties`, `ui/boards/TaskTagRows`, `ui/boards/Nobody`, `ui/boards/Dates`, `ui/boards/TimeTracking`, `ui/boards/Dependencies`, `ui/boards/Reminders`, locales (`task.empty`).

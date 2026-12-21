@@ -1,6 +1,7 @@
-import { Link, Typography } from '@linagora/twake-mui'
+import { Typography } from '@linagora/twake-mui'
 import type { ReactElement } from 'react'
 
+import { FieldShortcut } from '@/ds/FieldButton'
 import type { Board, Task } from '@/domain/board'
 import { useBoardChange } from '@/ui/queries/boards'
 import { useI18n } from '@/ui/i18n/useI18n'
@@ -31,24 +32,23 @@ export function Nobody({
   const me = board?.members.find(member => member.email.toLowerCase() === email)
 
   return (
-    <Typography variant="body2" color="textSecondary">
-      {t('task.nobody')}
+    <>
+      <Typography variant="body2" color="textSecondary">
+        {t('task.empty')}
+      </Typography>
       {editable && me && (
-        <>
-          {' — '}
-          <Link
-            component="button"
-            variant="body2"
-            underline="hover"
-            disabled={assign.isPending}
-            onClick={() => {
-              assign.mutate([me.userId])
-            }}
-          >
-            {t('task.assignYourself')}
-          </Link>
-        </>
+        <FieldShortcut
+          component="button"
+          variant="body2"
+          underline="hover"
+          disabled={assign.isPending}
+          onClick={() => {
+            assign.mutate([me.userId])
+          }}
+        >
+          {t('task.assignYourself')}
+        </FieldShortcut>
       )}
-    </Typography>
+    </>
   )
 }

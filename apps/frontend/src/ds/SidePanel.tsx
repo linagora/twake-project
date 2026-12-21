@@ -32,6 +32,7 @@ import {
 import { createPortal } from 'react-dom'
 
 import { CRUMB_BAR } from '@/ds/CrumbBar'
+import { FIELD_BUTTON } from '@/ds/FieldButton'
 import { Icon, type IconProps } from '@/ds/Icon'
 
 function inField(element: Element | null): boolean {
@@ -556,7 +557,8 @@ export function PropertySelect({
   options,
   onChange,
   disabled,
-  inputRef
+  inputRef,
+  field = false
 }: {
   labelId: string
   value: string
@@ -564,6 +566,8 @@ export function PropertySelect({
   onChange: (value: string) => void
   disabled?: boolean
   inputRef?: Ref<{ focus: () => void }>
+  /** In the task panel, the whole field opens the menu, with no arrow. */
+  field?: boolean
 }): ReactElement {
   return (
     <Select
@@ -578,6 +582,7 @@ export function PropertySelect({
       }}
       sx={theme => ({
         ...propertySelectSx(theme),
+        ...(field && { flex: 1, '& .MuiSelect-icon': { display: 'none' } }),
         ...(value === '' && { color: 'text.secondary' })
       })}
     >
@@ -810,11 +815,19 @@ export function Property({
         sx={{
           m: 0,
           minWidth: 0,
+          position: 'relative',
+          // Keeps the z-indexes below inside the field, under the sticky header.
+          isolation: 'isolate',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           gap: '6px',
-          minHeight: 36
+          minHeight: 36,
+          // The value's own controls stay above a `FieldButton`, which covers it.
+          [`& a, & button:not(.${FIELD_BUTTON}), & .MuiInputBase-root`]: {
+            position: 'relative',
+            zIndex: 2
+          }
         }}
       >
         {children}
