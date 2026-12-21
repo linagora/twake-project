@@ -52,13 +52,7 @@ export function EmptyColumn({ label }: { label: string }): ReactElement {
       role="status"
       variant="body2"
       color="textSecondary"
-      sx={{
-        py: 3,
-        textAlign: 'center',
-        border: '1px dashed',
-        borderColor: 'divider',
-        borderRadius: 1.5
-      }}
+      sx={{ py: 3, textAlign: 'center' }}
     >
       {label}
     </Typography>
@@ -98,8 +92,32 @@ export function ColumnsSkeleton({ label }: { label: string }): ReactElement {
   )
 }
 
+/** A column's status: its tint, and its label's dot. */
+export type ColumnTone = 'neutral' | 'progress' | 'done'
+
+const toneColor = (theme: Theme, tone: ColumnTone): string =>
+  ({
+    neutral: theme.vars.palette.text.secondary,
+    progress: theme.vars.palette.primary.main,
+    done: theme.vars.palette.success.main
+  })[tone]
+
+// Darker on light grounds, so the column's text in it reads.
+const toneText = (theme: Theme, tone: ColumnTone): string =>
+  ({
+    neutral: theme.vars.palette.text.secondary,
+    progress: theme.vars.palette.primary.dark,
+    done: theme.vars.palette.success.dark
+  })[tone]
+
+const tint = (theme: Theme, tone: ColumnTone, alpha: number): string => {
+  const color = theme.alpha(toneColor(theme, tone), alpha)
+  return `linear-gradient(${color}, ${color})`
+}
+
 export interface ColumnProps {
   title: string
+  tone?: ColumnTone
   /** What the header counts or sums; nothing shows for null. */
   count: ReactNode
   actions?: ReactNode
@@ -108,6 +126,7 @@ export interface ColumnProps {
 
 export function Column({
   title,
+  tone = 'neutral',
   count,
   actions,
   children,
@@ -143,16 +162,26 @@ export function Column({
         gap: 1,
         p: { xs: '8px 12px 12px', sm: 1 },
         borderRadius: COLUMN_RADIUS,
+        '--column-tone': toneText(theme, tone),
         bgcolor: highlighted
           ? theme.alpha(theme.vars.palette.primary.main, 0.08)
           : 'background.default',
-        // Dark, a column is lighter than the board under it, as its design.
+        // A status column is a faint tint over white, the others stay grey.
         // Opaque, so a lifted column hides the columns it passes over.
         ...(!highlighted &&
+          tone !== 'neutral' && {
+            bgcolor: 'background.paper',
+            backgroundImage: tint(theme, tone, 0.05)
+          }),
+        // Dark, a column is lighter than the board under it, as its design.
+        ...(!highlighted &&
           theme.applyStyles('dark', {
+            '--column-tone': toneColor(theme, tone),
             bgcolor: 'background.paper',
             backgroundImage:
-              'linear-gradient(rgba(255,255,255,.072), rgba(255,255,255,.072))'
+              tone === 'neutral'
+                ? 'linear-gradient(rgba(255,255,255,.072), rgba(255,255,255,.072))'
+                : tint(theme, tone, 0.1)
           })),
         transition: 'background-color 120ms',
         ...(drag === 'placeholder' && { opacity: 0.4 }),
@@ -177,7 +206,27 @@ export function Column({
           component="h2"
           // Otherwise the heading takes the handle's name, count included.
           aria-label={handle ? title : undefined}
-          sx={{ overflowWrap: 'anywhere', fontSize: 15 }}
+          sx={theme => ({
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 0.75,
+            minWidth: 0,
+            px: 1,
+            py: 0.25,
+            borderRadius: 3,
+            overflowWrap: 'anywhere',
+            fontSize: 13,
+            fontWeight: 500,
+            bgcolor: theme.alpha(toneColor(theme, tone), 0.12),
+            '&::before': {
+              content: '""',
+              flexShrink: 0,
+              width: 8,
+              height: 8,
+              borderRadius: '50%',
+              bgcolor: toneColor(theme, tone)
+            }
+          })}
         >
           {handle ? (
             <Box
@@ -215,18 +264,24 @@ export function Column({
   )
 }
 
+// A light full-width button in its column's status colour.
 export const ColumnAddButton = styled(Button)(({ theme }) => ({
   justifyContent: 'flex-start',
+  height: 40,
   fontSize: theme.typography.body2.fontSize,
-  color: theme.vars.palette.text.secondary,
-  '&:hover': { color: theme.vars.palette.text.primary }
+  color: `var(--column-tone, ${theme.vars.palette.text.secondary})`,
+  backgroundColor: theme.alpha(theme.vars.palette.background.paper, 0.6),
+  border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.08)}`,
+  borderRadius: theme.spacing(1),
+  '&:hover': { backgroundColor: theme.vars.palette.background.paper }
 }))
 
 export const NewColumnButton = styled(ColumnAddButton)(({ theme }) => ({
   flex: '0 0 12rem',
   height: 48,
+  backgroundColor: 'transparent',
   border: `1px dashed ${theme.vars.palette.divider}`,
-  borderRadius: theme.spacing(1)
+  '&:hover': { color: theme.vars.palette.text.primary }
 }))
 
 export interface CardProps {
