@@ -152,6 +152,7 @@ export function Column({
     <Box
       ref={ref}
       component="section"
+      data-column=""
       aria-labelledby={titleId}
       // eslint-disable-next-line no-restricted-syntax -- a drag's transform, every frame
       style={style}
@@ -264,24 +265,31 @@ export function Column({
   )
 }
 
-// A light full-width button in its column's status colour.
 export const ColumnAddButton = styled(Button)(({ theme }) => ({
   justifyContent: 'flex-start',
-  height: 40,
   fontSize: theme.typography.body2.fontSize,
-  color: `var(--column-tone, ${theme.vars.palette.text.secondary})`,
-  backgroundColor: theme.alpha(theme.vars.palette.background.paper, 0.6),
-  border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.08)}`,
-  borderRadius: theme.spacing(1),
-  '&:hover': { backgroundColor: theme.vars.palette.background.paper }
+  color: theme.vars.palette.text.secondary,
+  '&:hover': { color: theme.vars.palette.text.primary },
+  // Only a board's column takes its status colour; a list's section keeps the
+  // plain button.
+  '[data-column] &': {
+    height: 40,
+    color: 'var(--column-tone)',
+    backgroundColor: theme.alpha(theme.vars.palette.background.paper, 0.6),
+    border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.08)}`,
+    borderRadius: theme.spacing(1)
+  },
+  '[data-column] &:hover': {
+    color: 'var(--column-tone)',
+    backgroundColor: theme.vars.palette.background.paper
+  }
 }))
 
 export const NewColumnButton = styled(ColumnAddButton)(({ theme }) => ({
   flex: '0 0 12rem',
   height: 48,
-  backgroundColor: 'transparent',
   border: `1px dashed ${theme.vars.palette.divider}`,
-  '&:hover': { color: theme.vars.palette.text.primary }
+  borderRadius: theme.spacing(1)
 }))
 
 export interface CardProps {
