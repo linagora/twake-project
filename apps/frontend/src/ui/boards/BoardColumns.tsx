@@ -31,6 +31,7 @@ import { BoardCalendar } from '@/ui/boards/BoardCalendar'
 import { BoardDrag, columnSortId } from '@/ui/boards/BoardDrag'
 import { BoardGantt } from '@/ui/boards/BoardGantt'
 import { useColumnAggregate } from '@/ui/boards/columnAggregate'
+import { columnHeading } from '@/ui/boards/columnHeading'
 import { NoMatch, useShownTasks } from '@/ui/boards/BoardFilter'
 import { localToday } from '@/ui/boards/dueLabel'
 import { ListLayout } from '@/ui/boards/Layouts'
@@ -214,7 +215,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
           {columns.map(column => (
             <Column
               key={columnKey(column)}
-              title={column.name}
+              {...columnHeading(column)}
               count={aggregate.count(tasksIn(column), column.id)}
             >
               {tasksIn(column).map(task => card(task))}
@@ -246,7 +247,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
                     const tasks = tasksIn(column)
                     return (
                       <Column
-                        title={column.name}
+                        {...columnHeading(column)}
                         count={aggregate.count(tasks, column.id)}
                         drag="lifted"
                       >
@@ -266,6 +267,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
             const content = (column: (typeof columns)[number]) => {
               const ids = idsOf(laneKey(column))
               return {
+                ...columnHeading(column),
                 count: aggregate.count(tasksOf(ids), column.id),
                 actions: manageable && column.section && (
                   <SectionMenu board={board} section={column.section} />
@@ -296,7 +298,6 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
                   <DropColumn
                     key={columnKey(column)}
                     id={laneKey(column)}
-                    title={column.name}
                     {...content(column)}
                   />
                 ))}
@@ -316,14 +317,12 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
                           column.name,
                           tasksOf(idsOf(laneKey(column)))
                         )}
-                        title={column.name}
                         {...props}
                       />
                     ) : (
                       <DropColumn
                         key={columnKey(column)}
                         id={laneKey(column)}
-                        title={column.name}
                         {...props}
                       />
                     )

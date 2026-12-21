@@ -1305,3 +1305,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: the other Workplace apps use 0.64, and a value changes in the design system, not in one app; grey idle views let the current one lead; the outline says which card the panel shows.
 - Scope: `ds/theme` (`accessibleTheme`, phone override removed), `ds/PageHeader` `ViewToggleGroup`, `ds/OpenCardMark`, `ui/boards/OpenCard`, `ui/boards/TaskCard` (`data-task`).
+
+## 2026-12-21, [UI] A board's columns take their section's status
+
+- Decision: a started section's column is a faint blue tint over white, a completed one a faint green, the others stay grey. The title is a pill with a dot in that colour, the count beside it. An empty column says "No tasks" in grey with no dashed box, and "Add task" is a light full-width button in the column's colour.
+- Decided by: Khaled Ferjani, with Swann Maillard (designer)
+- Why: Swann's board design reads a column's status at a glance.
+- Scope: `ds/Columns` (`Column` `tone`, `EmptyColumn`, `ColumnAddButton`), `ui/boards/columnHeading`, `ui/boards/BoardColumns`.
