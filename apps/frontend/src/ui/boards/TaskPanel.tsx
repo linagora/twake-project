@@ -17,7 +17,6 @@ import {
   IconButton,
   Tab,
   TextField,
-  Tooltip,
   Typography,
   useAlert,
   useMediaQuery,
@@ -34,7 +33,7 @@ import {
 import { ApiError } from '@/application/boards'
 import { ChecklistAdd } from '@/ds/Columns'
 import { DiscardDialog } from '@/ds/DiscardDialog'
-import { EditIcon } from '@/ds/EditIcon'
+import { FieldArea, FieldButton } from '@/ds/FieldButton'
 import { Icon } from '@/ds/Icon'
 import { IconMenuItem } from '@/ds/IconMenuItem'
 import { Menu } from '@/ds/Menu'
@@ -544,62 +543,67 @@ function Description({
   const save = useSetDescription(boardId, task.id)
   const [draft, setDraft] = useState<string | null>(null)
   const [draftVersion, setDraftVersion] = useState(0)
-  useUnsaved(draft !== null && draft !== description.data?.markdown)
+  // What the draft started from: a newer text someone else saved is no edit of ours.
+  const [draftStart, setDraftStart] = useState('')
+  // Still guarded while it saves, so a failed save is never closed over.
+  useUnsaved(draft !== null && draft !== draftStart)
   const stale =
     save.error instanceof ApiError && save.error.code === 'stale_version'
+  const tooLong = draft !== null && draft.length > MAX_DESCRIPTION
+  const written = description.data?.markdown.trim() ?? ''
+
+  const submit = (version: number) => {
+    if (draft === null || draft.length > MAX_DESCRIPTION) return
+    save.mutate(
+      { markdown: draft, version },
+      {
+        onSuccess: (saved, edit) => {
+          // Text typed back in the editor while this saved stays open for the next save.
+          setDraft(current => (current === edit.markdown ? null : current))
+          setDraftStart(edit.markdown)
+          setDraftVersion(saved.version)
+        }
+      }
+    )
+  }
+  // A change someone else saved meanwhile is overwritten only when asked.
+  const leave = () => {
+    if (!description.data || draft === null || save.isPending || stale) return
+    if (draft === draftStart) setDraft(null)
+    else submit(draftVersion)
+  }
 
   return (
-    <PanelSection
-      title={t('task.description')}
-      action={
-        editable &&
-        description.data &&
-        draft === null && (
-          <Tooltip title={t('task.editDescription')}>
-            <IconButton
-              size="small"
-              aria-label={t('task.editDescription')}
-              onClick={() => {
-                setDraft(description.data.markdown)
-                setDraftVersion(description.data.version)
-              }}
-            >
-              <Icon icon={EditIcon} size={16} />
-            </IconButton>
-          </Tooltip>
-        )
-      }
-    >
+    <PanelSection title={t('task.description')}>
       {description.isError && (
         <Typography role="alert">{t('task.loadFailed')}</Typography>
       )}
-      {description.data &&
-        draft === null &&
-        (description.data.markdown.trim() ? (
-          <RichText markdown={description.data.markdown} />
-        ) : (
-          <Typography variant="body2" color="textSecondary">
-            {t('task.noDescription')}
-          </Typography>
-        ))}
+      {description.data && draft === null && (
+        <FieldArea>
+          {written ? (
+            <RichText markdown={description.data.markdown} />
+          ) : (
+            <Typography variant="body2" color="textSecondary">
+              {editable ? t('task.addDescription') : t('task.noDescription')}
+            </Typography>
+          )}
+          {editable && (
+            <FieldButton
+              popup="dialog"
+              label={t('task.editDescription')}
+              onClick={() => {
+                setDraft(description.data.markdown)
+                setDraftStart(description.data.markdown)
+                setDraftVersion(description.data.version)
+              }}
+            />
+          )}
+        </FieldArea>
+      )}
       {description.data && draft !== null && (
-        <form
-          onSubmit={event => {
-            event.preventDefault()
-            save.mutate(
-              {
-                markdown: draft,
-                version: stale ? description.data.version : draftVersion
-              },
-              {
-                onSuccess: () => {
-                  setDraft(null)
-                }
-              }
-            )
-          }}
-        >
+        <div role="group" aria-label={t('task.description')}>
           <RichTextEditor
+            onLeave={leave}
             label={t('task.description')}
             initial={description.data.markdown}
             focusOnOpen
@@ -610,43 +614,45 @@ function Description({
             linkPicker={drive.linkPicker}
             emoji={emojiInput.emoji}
             suggestions={[emojiInput.suggestions]}
-            footer={
-              <>
-                <Button
-                  variant="text"
-                  size="small"
-                  onClick={() => {
-                    save.reset()
-                    setDraft(null)
-                  }}
-                >
-                  {t('board.cancel')}
-                </Button>
-                <Button
-                  type="submit"
-                  size="small"
-                  disabled={
-                    save.isPending ||
-                    (stale && description.isFetching) ||
-                    draft.length > MAX_DESCRIPTION
-                  }
-                >
-                  {t('board.save')}
-                </Button>
-              </>
-            }
           />
-          {save.isError && (
+          {(save.isError || tooLong) && (
             <Typography
               role="alert"
               variant="body2"
               color="error"
               className="u-mt-half"
             >
-              {stale ? t('task.stale') : t('task.saveFailed')}
+              {tooLong
+                ? t('task.descriptionTooLong')
+                : stale
+                  ? t('task.stale')
+                  : t('task.saveFailed')}
             </Typography>
           )}
-        </form>
+          {stale && (
+            <div className="u-mt-half">
+              <Button
+                variant="text"
+                size="small"
+                onClick={() => {
+                  save.reset()
+                  setDraft(null)
+                }}
+              >
+                {t('board.cancel')}
+              </Button>
+              <Button
+                size="small"
+                disabled={save.isPending || description.isFetching || tooLong}
+                onClick={() => {
+                  submit(description.data.version)
+                }}
+              >
+                {t('board.save')}
+              </Button>
+            </div>
+          )}
+        </div>
       )}
       {drive.dialog}
     </PanelSection>

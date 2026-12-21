@@ -94,13 +94,13 @@ describe('TaskPanel', () => {
 
     const panel = await openLogo()
 
-    expect(await panel.findByText('No description.')).toBeVisible()
+    expect(await panel.findByText('Add a description…')).toBeVisible()
     expect(panel.getByRole('heading', { name: 'Description' })).not.toHaveClass(
       'u-visuallyhidden'
     )
   })
 
-  it('edits the description from the version it started from', async () => {
+  it('saves the description once its editor is left, from the version it started from', async () => {
     const { board, logo, boardsApi } = logoBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi })
 
@@ -111,7 +111,7 @@ describe('TaskPanel', () => {
     const editor = await panel.findByRole('textbox', { name: 'Description' })
     expect(editor.querySelector('strong')).toHaveTextContent('new')
     await typeRichText(editor, 'Brief')
-    fireEvent.click(panel.getByRole('button', { name: 'Save' }))
+    fireEvent.focusOut(editor)
 
     await waitFor(() => {
       expect(panel.queryByRole('textbox', { name: 'Description' })).toBeNull()
@@ -123,7 +123,7 @@ describe('TaskPanel', () => {
     })
   })
 
-  it('is ready to type in once its pencil is clicked', async () => {
+  it('is ready to type in once clicked', async () => {
     const { board, boardsApi } = logoBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi })
 
@@ -147,14 +147,14 @@ describe('TaskPanel', () => {
         await panel.findByRole('button', { name: 'Edit description' })
       )
       const editor = await panel.findByRole('textbox', { name: 'Description' })
-      const form = editor.closest('form')
-      if (!form) throw new Error('The description editor has no form')
+      const form = editor.closest<HTMLElement>('[role="group"]')
+      if (!form) throw new Error('The description editor has no group')
       editor.focus()
       return { board, logo, boardsApi, panel, editor, form: within(form) }
     }
 
     it('suggests emoji as :name is typed and saves the one chosen', async () => {
-      const { board, logo, boardsApi, panel, editor } = await editDescription()
+      const { board, logo, boardsApi, editor } = await editDescription()
 
       // The names load in the background, after the first keystrokes of a test.
       const list = await waitFor(async () => {
@@ -165,7 +165,7 @@ describe('TaskPanel', () => {
       await waitFor(() => {
         expect(editor.textContent).toBe('Ready 🚀')
       })
-      fireEvent.click(panel.getByRole('button', { name: 'Save' }))
+      fireEvent.focusOut(editor)
 
       await waitFor(() => {
         expect(boardsApi.setDescription).toHaveBeenCalledWith(
@@ -208,11 +208,9 @@ describe('TaskPanel', () => {
     fireEvent.click(
       await panel.findByRole('button', { name: 'Edit description' })
     )
-    await typeRichText(
-      await panel.findByRole('textbox', { name: 'Description' }),
-      'Mine'
-    )
-    fireEvent.click(panel.getByRole('button', { name: 'Save' }))
+    const editor = await panel.findByRole('textbox', { name: 'Description' })
+    await typeRichText(editor, 'Mine')
+    fireEvent.focusOut(editor)
 
     expect(
       await panel.findByText(
@@ -232,10 +230,8 @@ describe('TaskPanel', () => {
     fireEvent.click(
       await panel.findByRole('button', { name: 'Edit description' })
     )
-    await typeRichText(
-      await panel.findByRole('textbox', { name: 'Description' }),
-      'Mine'
-    )
+    const editor = await panel.findByRole('textbox', { name: 'Description' })
+    await typeRichText(editor, 'Mine')
     const reads = boardsApi.getDescription.mock.calls.length
     act(() => {
       boardsApi.descriptions.set(logo.id, { markdown: 'Theirs', version: 4 })
@@ -244,7 +240,7 @@ describe('TaskPanel', () => {
     await waitFor(() => {
       expect(boardsApi.getDescription.mock.calls.length).toBeGreaterThan(reads)
     })
-    fireEvent.click(panel.getByRole('button', { name: 'Save' }))
+    fireEvent.focusOut(editor)
 
     expect(
       await panel.findByText(
@@ -671,8 +667,8 @@ describe('TaskPanel', () => {
     })
   })
 
-  it('asks before closing over an unsaved description', async () => {
-    const { board, boardsApi } = logoBoard()
+  it('asks before closing over an unsaved description, and saves it once its editor is left', async () => {
+    const { board, logo, boardsApi } = logoBoard()
     renderRoute(`/boards/${board.id}`, { boardsApi })
 
     const panel = await openLogo()
@@ -694,20 +690,13 @@ describe('TaskPanel', () => {
         screen.queryByRole('dialog', { name: 'Discard your changes?' })
       ).toBeNull()
     })
-    expect(
-      panel.getByRole('textbox', { name: 'Description' })
-    ).toHaveTextContent('Half typed')
-
-    fireEvent.click(panel.getByRole('button', { name: 'Close' }))
-    fireEvent.click(
-      within(
-        await screen.findByRole('dialog', { name: 'Discard your changes?' })
-      ).getByRole('button', { name: 'Discard' })
-    )
-
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: 'DES-1 Logo' })).toBeNull()
+      expect(boardsApi.setDescription).toHaveBeenCalledWith(board.id, logo.id, {
+        markdown: 'Half typed',
+        version: 3
+      })
     })
+    expect(await panel.findByText('Half typed')).toBeVisible()
   })
 
   it('opens with its comment box focused for a reply, once', async () => {
