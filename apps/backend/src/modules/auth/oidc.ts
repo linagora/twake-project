@@ -112,13 +112,12 @@ export async function discoverIdentityProvider(
       const userinfo = await client.fetchUserInfo(
         config,
         accessToken,
-        // eslint-disable-next-line @typescript-eslint/no-deprecated -- the subjects are compared below, refusing the token instead of throwing
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- LemonLDAP's userinfo subject is that of the token's client, which can differ from the introspected one
         client.skipSubjectCheck
       )
       const parsed = userinfoSchema.safeParse(userinfo)
       if (!parsed.success) return null
       const claims = parsed.data
-      if (token.sub !== undefined && token.sub !== claims.sub) return null
 
       return {
         subject: claims.sub,

@@ -195,14 +195,24 @@ describe('identify', () => {
     ['inactive', { active: false }],
     ['expired', { exp: now() - 1 }],
     ['without aud', { aud: undefined }],
-    ['for another audience', { aud: 'tmail' }],
-    ['for another subject', { sub: 'bob@example.com' }]
+    ['for another audience', { aud: 'tmail' }]
   ])('refuses a token %s', async (_case, override) => {
     const token = validToken()
     token.introspection = { ...token.introspection, ...override }
     const { provider } = await setUp({ token })
 
     await expect(provider.identify('token')).resolves.toBeNull()
+  })
+
+  it('accepts a token of a client whose subject is another attribute', async () => {
+    const token = validToken()
+    token.introspection = { ...token.introspection, sub: 'alice' }
+    const { provider } = await setUp({ token })
+
+    await expect(provider.identify('token')).resolves.toMatchObject({
+      subject: 'alice@example.com',
+      userId: '0b7f6a1e-3c2d-4e5f-8a9b-1c2d3e4f5a6b'
+    })
   })
 
   it.each([

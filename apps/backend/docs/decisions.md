@@ -502,3 +502,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani in chat, issue [#1130](https://github.com/linagora/twake-project/issues/1130)
 - Why: the frontend sends a day a browser kept only when the person has none saved, and a Monday answer hid whether one was.
 - Scope: the settings module, `generalSettingsResponse` in the API contract; the frontend entry "A browser's old first day never replaces the server's" of the same day.
+
+## 2026-12-22, [Tech] The introspected subject is not compared with the userinfo one
+
+- Decision: a token is accepted when its introspection and its userinfo give different subjects. The person is the userinfo's `uuid`, as before.
+- Decided by: Khaled Ferjani in chat
+- Why: LemonLDAP introspects with the subject of the client that asks, and answers userinfo with that of the client the token was issued to. When one client uses the uid and the other the email, the same person has two subjects and was refused. Both answers come from the same access token, so the comparison protected nothing.
+- Scope: `identify` in `modules/auth/oidc.ts`. The audience and expiry checks are unchanged.
