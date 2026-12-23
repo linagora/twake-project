@@ -564,6 +564,33 @@ describe('startPublisher', () => {
     }
   )
 
+  it('names the broker user it publishes as in the user-id', async () => {
+    const url = new URL(container.getAmqpUrl())
+    url.username = 'guest'
+    url.password = 'guest'
+    const publisher = await startPublisher(
+      url.toString(),
+      ACTIVITY_EXCHANGE,
+      pino({ level: 'silent' })
+    )
+    await channel.assertExchange(ACTIVITY_EXCHANGE, 'topic', { durable: true })
+    const { queue } = await channel.assertQueue('', { exclusive: true })
+    await channel.bindQueue(queue, ACTIVITY_EXCHANGE, 'com.twake.tasks.#')
+
+    try {
+      await publisher.publish(event)
+
+      const message = await vi.waitFor(async () => {
+        const got = await channel.get(queue, { noAck: true })
+        if (!got) throw new Error('nothing yet')
+        return got
+      })
+      expect(message.properties.userId).toBe('guest')
+    } finally {
+      await publisher.close()
+    }
+  })
+
   it('gives up on a hung node, then publishes on a new connection', async () => {
     const node = await hangingNode()
     const publisher = await startPublisher(

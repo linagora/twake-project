@@ -354,6 +354,9 @@ export async function startPublisher(
   { timeoutMs = PUBLISH_TIMEOUT_MS } = {}
 ): Promise<Publisher> {
   const client = await boundedPublisher(url, logger, timeoutMs)
+  // The broker refuses a user-id that is not the user of the connection, so a
+  // consumer can tell which app published an event (ADR 075).
+  const userId = decodeURIComponent(new URL(url).username)
   return {
     async publish(event) {
       await client.publish(
@@ -361,7 +364,8 @@ export async function startPublisher(
         event.type,
         { ...event },
         {
-          messageId: event.id
+          messageId: event.id,
+          ...(userId !== '' && { userId })
         }
       )
     },
