@@ -1333,3 +1333,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: the box stays out of the way until used, as in the chat apps the designs follow.
 - Scope: `ds/RichText` (`quiet`), `ds/RichTextToolbar` (`QuietTools`), `ds/DockedComposer` (`SendButton`, wide layout), `ui/boards/CommentComposer`.
+
+## 2026-12-23, [Tech] A phone's boards page takes its type from the design system's variants
+
+- Decision: on a phone, the page title is the design system's `h4` (22 px semibold), a section title of the boards page its `caption` at the medium weight, and a board card's name and open count their `body2` and `caption` at the medium weight, in place of sizes, weights, tracking and line heights written by hand. They draw as before.
+- Decided by: agent (issue [#1224](https://github.com/linagora/twake-project/issues/1224), whose acceptance asks for tokens in place of hardcoded values), to be confirmed by Khaled Ferjani
+- Why: the hand-written values copied twake-mui's own variants, which the app's regular `body2` and `caption` hid; read from the theme, they follow the design system when it changes.
+- Scope: `ds/PageHeader` `PageTitle`, `ds/TileGrid` `CardGridTitle` `BoardCard`.
+
+## 2026-12-23, [UI] A phone's top bar starts with Project's logo and name, and shows help and apps
+
+- Decision: replaces, in "The phone bar is one row, and the phone boards home follows the phone design" (2026-12-16), "its help and apps buttons hidden", and, in "A phone's settings tabs share their row, and its account is 32 px" (2026-12-17), the 32 px account. Below lg, the top bar is 48 px with a divider under it: Project's logo (32 px, 8 px from the edge) and its name (Inter bold 20.8 px, `text.primary`) as a link home, then the search (16 px), help and apps (18 px), 16 px apart, and the 24 px account 16 px from the edge. The bar without the platform takes the same start, search and account. Wide screens are unchanged.
+- Decided by: agent (issue [#1224](https://github.com/linagora/twake-project/issues/1224)), applying Khaled Ferjani's rule of 2026-12-18 that on a phone, Swann's TwakeProject mobile frames win; to be confirmed by Khaled Ferjani
+- Why: the TwakeProject Mobile page's bar (banner 236:3767, name 236:3829) draws it so, where twake-bar's phone bar shows the Workplace logo alone and the app hid help and apps.
+- Scope: `ds/TopBar` (`TopBar`, `PlatformBarFrame`, `PhoneBrand`, `BrandMark`), `ui/shell/AppShell` `Header`.

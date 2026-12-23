@@ -108,11 +108,7 @@ export function PhoneIconButton({
 export const PageTitle = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
   [theme.breakpoints.down('sm')]: {
-    '&.MuiTypography-h3': {
-      fontSize: 22,
-      fontWeight: 600,
-      lineHeight: '25.7px'
-    }
+    '&.MuiTypography-h3': theme.typography.h4
   }
 })) as typeof Typography
 

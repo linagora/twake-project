@@ -71,11 +71,9 @@ export function CardGridTitle({
       sx={theme => ({
         mb: 2,
         [theme.breakpoints.down('sm')]: {
-          mb: 1,
-          fontSize: 12,
-          fontWeight: 500,
-          letterSpacing: 0.5,
-          lineHeight: '15.8px'
+          ...theme.typography.caption,
+          fontWeight: theme.typography.fontWeightMedium,
+          mb: 1
         }
       })}
     >
@@ -182,11 +180,7 @@ export function BoardCard({
                 variant="body2"
                 component={heading}
                 noWrap
-                sx={theme => ({
-                  minWidth: 0,
-                  fontWeight: 500,
-                  [theme.breakpoints.down('sm')]: { letterSpacing: 0.25 }
-                })}
+                sx={{ minWidth: 0, fontWeight: 'fontWeightMedium' }}
               >
                 {title}
               </Typography>
@@ -306,8 +300,7 @@ export function BoardCard({
               flexShrink: 0,
               maxWidth: '100%',
               [theme.breakpoints.down('sm')]: {
-                fontWeight: 500,
-                letterSpacing: 0.5
+                fontWeight: theme.typography.fontWeightMedium
               }
             })}
           >

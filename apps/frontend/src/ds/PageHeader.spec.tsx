@@ -84,8 +84,15 @@ describe('PageTitle', () => {
     const styles = [...document.querySelectorAll('style')]
       .map(style => style.textContent)
       .join('')
-    expect(styles).toMatch(
-      /@media \(max-width:[\d.]+px\)\{[^}]*\.MuiTypography-h3\{font-size:22px;font-weight:600;line-height:25.7px;\}/
-    )
+    const phone =
+      /@media \(max-width:[\d.]+px\)\{[^}]*\.MuiTypography-h3\{([^}]*)\}/.exec(
+        styles
+      )?.[1]
+    for (const rule of [
+      'font-size:22px;',
+      'font-weight:600;',
+      'line-height:1.167;'
+    ])
+      expect(phone).toContain(rule)
   })
 })
