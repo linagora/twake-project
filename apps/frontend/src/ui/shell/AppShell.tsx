@@ -53,7 +53,8 @@ import {
   SidebarSection,
   SidebarShelves
 } from '@/ds/AppFrame'
-import { BrandMark, TopBar, TopBarSearch } from '@/ds/TopBar'
+import projectIcon from '@/assets/project.svg'
+import { BrandMark, PhoneBrand, TopBar, TopBarSearch } from '@/ds/TopBar'
 import { AddButton } from '@/ds/AddButton'
 import { SearchButton } from '@/ds/SearchBar'
 import { useContrast } from '@/ds/contrast'
@@ -278,26 +279,43 @@ function Header({
     </TopBarSearch>
   )
 
+  // A phone's bar starts with the app's logo and name, as the phone design,
+  // where twake-bar shows the Workplace logo alone.
+  const home = (
+    <Link
+      component={RouterLink}
+      to="/"
+      underline="none"
+      aria-label={t('app.name')}
+    >
+      <PhoneBrand icon={projectIcon} name={t('app.shortName')} />
+    </Link>
+  )
+
   // The platform bar holds the account.
   return sdk ? (
     <PlatformBar
       sdk={sdk}
       slots={
         narrow
-          ? { right: search }
+          ? { left: home, right: search }
           : { search: <div className="u-mh-2">{search}</div> }
       }
     />
   ) : (
     <TopBar>
-      <Link
-        component={RouterLink}
-        to="/"
-        underline="none"
-        aria-label={t('app.name')}
-      >
-        <BrandMark name={t('app.name')} />
-      </Link>
+      {narrow ? (
+        home
+      ) : (
+        <Link
+          component={RouterLink}
+          to="/"
+          underline="none"
+          aria-label={t('app.name')}
+        >
+          <BrandMark name={t('app.name')} />
+        </Link>
+      )}
       {search}
       <AccountMenu onHelp={onHelp} />
     </TopBar>

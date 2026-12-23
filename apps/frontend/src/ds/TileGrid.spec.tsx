@@ -16,9 +16,18 @@ describe('CardGridTitle', () => {
     const styles = [...document.querySelectorAll('style')]
       .map(style => style.textContent)
       .join('')
-    expect(styles).toMatch(
-      /@media \(max-width:[\d.]+px\)\{[^{}]*\{[^{}]*font-size:12px;font-weight:500;letter-spacing:0\.5px;/
-    )
+    // The design system's caption, medium
+    const phone =
+      /@media \(max-width:[\d.]+px\)\{[^{}]*\{([^{}]*font-size:12px;[^{}]*)\}/.exec(
+        styles
+      )?.[1]
+    for (const rule of [
+      'font-size:12px;',
+      'font-weight:500;',
+      'letter-spacing:0.5px;',
+      'line-height:1.317;'
+    ])
+      expect(phone).toContain(rule)
     expect(styles).not.toMatch(/@media \(min-width:0px\)/)
   })
 })

@@ -24,7 +24,7 @@ vi.mock('@linagora/twake-bar', () => ({
   SdkProvider: ({ children }: { children: ReactNode }): ReactNode => children,
   TwakeBar: ({ app, slots, onLogOut }: TwakeBarProps): ReactElement => (
     <header role="banner">
-      {app.name}
+      {slots?.left ?? app.name}
       {slots?.search}
       {slots?.right}
       <button onClick={onLogOut}>Log out</button>
@@ -508,6 +508,27 @@ describe('AppShell', () => {
           await screen.findByRole('heading', { level: 1, name: 'Today' })
         ).closest('nav')?.parentElement?.parentElement
       ).toContainElement(screen.getByRole('button', { name: 'Main menu' }))
+    })
+
+    it('starts the platform bar with the app logo and name, a link home', async () => {
+      const session = fakeSession(() => Promise.resolve(fakeUser('id-token')))
+      renderRoute('/today', { session, boardsApi: fakeBoardsApi() })
+
+      const home = within(await screen.findByRole('banner')).getByRole('link', {
+        name: 'Twake Project'
+      })
+      expect(home).toHaveAttribute('href', '/')
+      expect(home).toHaveTextContent('Project')
+    })
+
+    it('starts the bar without the platform with the same logo and name', async () => {
+      renderRoute('/today', { boardsApi: fakeBoardsApi() })
+
+      const home = within(await screen.findByRole('banner')).getByRole('link', {
+        name: 'Twake Project'
+      })
+      expect(home).toHaveAttribute('href', '/')
+      expect(home).toHaveTextContent('Project')
     })
 
     it('keeps the navigation in a menu opened beside the search, closed by the next page', async () => {
