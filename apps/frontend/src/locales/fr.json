@@ -220,7 +220,6 @@
     "fold": "Replier les tableaux",
     "unfold": "Déplier les tableaux",
     "favorites": "Favoris",
-    "dueMore": "%{title}, et %{smart_count} autre |||| %{title}, et %{smart_count} autres",
     "allBoards": "Tous les tableaux",
     "createCard": "Créer un tableau",
     "createHint": "Organisez le travail avec votre équipe",

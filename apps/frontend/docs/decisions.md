@@ -1333,3 +1333,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: the box stays out of the way until used, as in the chat apps the designs follow.
 - Scope: `ds/RichText` (`quiet`), `ds/RichTextToolbar` (`QuietTools`), `ds/DockedComposer` (`SendButton`, wide layout), `ui/boards/CommentComposer`.
+
+## 2026-12-24, [UI] The boards home no longer opens on a Late and Today section
+
+- Decision: the section of late and due today tasks above Favorites is removed at every width, its folded state with it. The boards home goes straight to the boards. Each board card keeps its late count, and the subtitle counting the tasks that need the person today stays at tablet widths.
+- Decided by: Zoé
+- Why: asked by Zoé; the Today page lists the same tasks.
+- Scope: `ui/boards/BoardsScreen`, `ui/boards/TaskFacts` (`DueChip` without `todayWord`), locales (`boards.dueMore`); `ds/DueList` and `ui/boards/DueTasks` deleted. Supersedes "The boards home opens on a Late and Today section" of 2026-12-15.

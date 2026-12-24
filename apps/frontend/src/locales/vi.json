@@ -220,7 +220,6 @@
     "fold": "Thu gọn các bảng",
     "unfold": "Mở rộng các bảng",
     "favorites": "Yêu thích",
-    "dueMore": "%{title} và %{smart_count} việc khác",
     "allBoards": "Tất cả bảng",
     "createCard": "Tạo bảng",
     "createHint": "Lên kế hoạch công việc cùng nhóm",
