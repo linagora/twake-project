@@ -23,6 +23,7 @@ export function PlatformBar({
   const { t } = useI18n()
   const { signOut } = useSession()
   const feedback = useFeedback()
+  const phoneUrl = window.TWAKE_PHONE_URL
 
   return (
     <SdkProvider client={sdk}>
@@ -36,6 +37,7 @@ export function PlatformBar({
           }}
           slots={slots}
           onLogOut={() => void signOut()}
+          {...(phoneUrl && { phone: { url: phoneUrl } })}
           helpItems={
             feedback
               ? [

@@ -18,5 +18,7 @@ declare global {
     SEARCH_MIN_LENGTH?: string
     /** The TwakeSpaces the embedded view talks to, space separated. */
     TWAKE_SPACE_ORIGIN?: string
+    /** The Twake Phone whose calls ring in the platform top bar. */
+    TWAKE_PHONE_URL?: string
   }
 }

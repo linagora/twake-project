@@ -22,12 +22,13 @@ vi.mock('@linagora/twake-sdk', () => ({ createSdk }))
 // The bar is tested in its own package: only its wiring matters here
 vi.mock('@linagora/twake-bar', () => ({
   SdkProvider: ({ children }: { children: ReactNode }): ReactNode => children,
-  TwakeBar: ({ app, slots, onLogOut }: TwakeBarProps): ReactElement => (
+  TwakeBar: ({ app, slots, onLogOut, phone }: TwakeBarProps): ReactElement => (
     <header role="banner">
       {app.name}
       {slots?.search}
       {slots?.right}
       <button onClick={onLogOut}>Log out</button>
+      {phone && <a href={phone.url}>Calls</a>}
     </header>
   )
 }))
@@ -36,6 +37,9 @@ describe('AppShell', () => {
   beforeEach(() => {
     createSdk.mockClear()
     platform.instance = {}
+  })
+  afterEach(() => {
+    delete window.TWAKE_PHONE_URL
   })
 
   it('greets the person by their platform profile name when the SSO gives none', async () => {
@@ -75,6 +79,25 @@ describe('AppShell', () => {
       expect(session.signOut).toHaveBeenCalled()
     }
   )
+
+  it('takes the calls of TWAKE_PHONE_URL in the platform bar, and none without it', async () => {
+    const session = (): ReturnType<typeof fakeSession> =>
+      fakeSession(() => Promise.resolve(fakeUser('id-token')))
+    const { unmount } = renderRoute('/', {
+      session: session(),
+      boardsApi: fakeBoardsApi()
+    })
+    await screen.findByRole('button', { name: 'Log out' })
+    expect(screen.queryByRole('link', { name: 'Calls' })).toBe(null)
+    unmount()
+
+    window.TWAKE_PHONE_URL = 'https://phone.example.com'
+    renderRoute('/', { session: session(), boardsApi: fakeBoardsApi() })
+    expect(await screen.findByRole('link', { name: 'Calls' })).toHaveAttribute(
+      'href',
+      'https://phone.example.com'
+    )
+  })
 
   it.each(['/', '/boards/board-1'])(
     'keeps its own header, with the account menu, when the SSO did not name the platform, on %s',

@@ -21,6 +21,7 @@ docker run -d --name "$NAME" \
   -e SEARCH_MIN_LENGTH='3' \
   -e NGINX_WORKER_CONNECTIONS='2048' \
   -e TWAKE_SPACE_ORIGIN='https://workplace.example.com' \
+  -e TWAKE_PHONE_URL='https://phone.example.com/' \
   -e CSP_FRAME_ANCESTORS='https://workplace.example.com' \
   -e CSP_INTENT_FRAME_ANCESTORS='https://chat.example.com' \
   -e CSP_IMG_SRC='https://avatars.example.com' \
@@ -63,6 +64,7 @@ expect '/.env.js carries the feedback switch' "$(body "$BASE/.env.js")" '*var SE
 expect '/.env.js carries the Drive picker switch' "$(body "$BASE/.env.js")" '*var DRIVE_PICKER_ENABLED = "true"*'
 expect '/.env.js carries the search minimum' "$(body "$BASE/.env.js")" '*var SEARCH_MIN_LENGTH = "3"*'
 expect '/.env.js carries the TwakeSpace origin' "$(body "$BASE/.env.js")" '*var TWAKE_SPACE_ORIGIN = "https://workplace.example.com"*'
+expect '/.env.js carries the Twake Phone' "$(body "$BASE/.env.js")" '*var TWAKE_PHONE_URL = "https://phone.example.com/"*'
 expect '/.env.js is never cached' "$(header /.env.js Cache-Control)" 'no-store'
 script="$(body "$BASE/" | grep -o 'src="/static/js/index[^"]*"' | head -1 | cut -d'"' -f2)"
 expect 'hashed assets are cached for a year' "$(header "$script" Cache-Control)" '*immutable'
@@ -71,7 +73,7 @@ expect 'the bundle names no source map' "$(docker exec "$NAME" grep -rl sourceMa
 csp="$(header / Content-Security-Policy)"
 expect 'CSP sent' "$csp" "default-src 'self'; script-src 'self';*"
 expect 'CSP: SSO and Sentry origins in connect-src, without the DSN key' "$csp" "*connect-src 'self' https://sso.example.com https://errors.example.com;*"
-expect 'CSP: the SSO may be framed, for the silent sign-in' "$csp" "*frame-src 'self' https://sso.example.com;*"
+expect 'CSP: the SSO, for the silent sign-in, and Twake Phone may be framed' "$csp" "*frame-src 'self' https://sso.example.com https://phone.example.com;*"
 expect 'CSP: pictures from the hosts in CSP_IMG_SRC' "$csp" "*img-src 'self' data: blob: https://avatars.example.com;*"
 expect 'CSP: pages refuse to be framed' "$csp" "*frame-ancestors 'none'"
 expect 'CSP: the embedded view may be framed by Tasks and the host' \
