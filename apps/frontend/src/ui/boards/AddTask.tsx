@@ -22,6 +22,7 @@ export function AddTask({
   open,
   onOpen,
   onClose,
+  onAdded,
   filtered
 }: {
   boardId: string
@@ -30,6 +31,7 @@ export function AddTask({
   open: boolean
   onOpen: () => void
   onClose: () => void
+  onAdded?: (taskId: string) => void
   /**
    * The board's filter: a task added while it is on gets what it names, and
    * stays in sight.
@@ -78,6 +80,7 @@ export function AddTask({
               onSuccess: task => {
                 setTitle('')
                 filtered?.keep(task.id)
+                onAdded?.(task.id)
               }
             }
           )

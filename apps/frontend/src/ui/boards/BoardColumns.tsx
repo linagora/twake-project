@@ -3,8 +3,9 @@ import { Fragment, useCallback, useState, type ReactElement } from 'react'
 import { useNavigate } from 'react-router'
 
 import type { SectionMove, Shelf, TaskMove } from '@/application/boards'
-import { CardDragPreview, Column, Columns, EmptyColumn } from '@/ds/Columns'
+import { CardDragPreview, Column, EmptyColumn } from '@/ds/Columns'
 import { CompletedFold } from '@/ds/CompletedFold'
+import { FillingColumns } from '@/ds/FillingColumns'
 import { ListDragPreview } from '@/ds/ListDragPreview'
 import {
   DropColumn,
@@ -45,6 +46,7 @@ import { TaskCard } from '@/ui/boards/TaskCard'
 import { TaskListRow } from '@/ui/boards/TaskListRow'
 import { useCompletedFold } from '@/ui/boards/useCompletedFold'
 import { useOpenTask } from '@/ui/boards/useTaskPanel'
+import { useRevealAdded } from '@/ui/boards/useRevealAdded'
 import { useI18n } from '@/ui/i18n/useI18n'
 
 export function BoardColumns({ board }: { board: Board }): ReactElement {
@@ -68,11 +70,9 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
   }
   const [removal, setRemoval] = useState<Removal | null>(null)
   const [adding, setAdding] = useState<string | null>(null)
-  const stopAdding = (key: string): void => {
-    setAdding(current => (current === key ? null : current))
-  }
   const topLevel = board.tasks.filter(task => task.parentId === null)
   const shown = useShownTasks(board, topLevel)
+  const revealAdded = useRevealAdded(topLevel)
   const loose =
     board.sections.length === 0 ||
     topLevel.some(task => task.sectionId === null)
@@ -128,8 +128,10 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
           setAdding(columnKey(column))
         }}
         onClose={() => {
-          stopAdding(columnKey(column))
+          const key = columnKey(column)
+          setAdding(current => (current === key ? null : current))
         }}
+        onAdded={revealAdded}
         filtered={shown}
       />
     )
@@ -211,7 +213,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
       {shown.filtered && shown.tasks.length === 0 && <NoMatch />}
       {board.layout === 'progress' && <ProgressLayout board={board} />}
       {board.layout === 'board' && !editable && (
-        <Columns>
+        <FillingColumns>
           {columns.map(column => (
             <Column
               key={columnKey(column)}
@@ -223,7 +225,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
               {fold(column)}
             </Column>
           ))}
-        </Columns>
+        </FillingColumns>
       )}
       {board.layout === 'board' && editable && (
         <BoardDrag
@@ -281,10 +283,10 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
                       })}
                     </SortableList>
                     {empty(column, ids.length)}
-                    {addTask(column)}
                     {fold(column)}
                   </>
-                )
+                ),
+                footer: addTask(column)
               }
             }
             // No section stays first; the sections follow in the dragged order.
@@ -293,7 +295,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
               manageable ? order : board.sections.map(section => section.id)
             ).flatMap(id => columns.filter(column => column.id === id))
             return (
-              <Columns>
+              <FillingColumns>
                 {loose.map(column => (
                   <DropColumn
                     key={columnKey(column)}
@@ -329,7 +331,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
                   })}
                 </SortableColumns>
                 {manageable && <NewSectionButton board={board} />}
-              </Columns>
+              </FillingColumns>
             )
           }}
         </BoardDrag>
