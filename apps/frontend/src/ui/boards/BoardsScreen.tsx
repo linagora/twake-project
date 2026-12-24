@@ -28,7 +28,6 @@ import { ArchivedBoards } from '@/ui/boards/ArchivedBoards'
 import { ArchivesActions } from '@/ui/boards/ArchivesActions'
 import { useBoardBackground } from '@/ui/boards/Backgrounds'
 import { BoardCardMenu } from '@/ui/boards/BoardCardMenu'
-import { DueTasks } from '@/ui/boards/DueTasks'
 import {
   FavoriteButton,
   StarFocusContext,
@@ -278,7 +277,6 @@ export function BoardsScreen({
             text={t('boards.emptyArchivedHint')}
           />
         ))}
-      {!archives && all.length > 0 && <DueTasks narrow={narrow} />}
       {archives && all.length > 0 && !isMobile && (
         <ArchivedBoards label={origin.label} boards={all} />
       )}

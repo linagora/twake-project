@@ -220,7 +220,6 @@
     "fold": "Свернуть доски",
     "unfold": "Развернуть доски",
     "favorites": "Избранное",
-    "dueMore": "%{title} и ещё %{smart_count} |||| %{title} и ещё %{smart_count} |||| %{title} и ещё %{smart_count}",
     "allBoards": "Все доски",
     "createCard": "Создать доску",
     "createHint": "Планируйте работу с командой",
