@@ -146,3 +146,75 @@ describe('collisionsAfter', () => {
     expect(over('column:a', true, COLUMN)).toBe('column:ab')
   })
 })
+
+describe('collisionsAfter between columns side by side', () => {
+  const box = (left: number, top: number, height: number): ClientRect => ({
+    left,
+    top,
+    width: 200,
+    height,
+    right: left + 200,
+    bottom: top + height
+  })
+  const item = (id: string, rect: ClientRect, card = true) => ({
+    id,
+    key: id,
+    data: { current: card ? { sortable: {} } : {} },
+    disabled: false,
+    node: { current: null },
+    rect: { current: rect }
+  })
+  // A tall column, a column of one card, then an empty one.
+  const containers = [
+    item('lane:tall', box(0, 0, 1000), false),
+    ...[0, 1, 2, 3, 4, 5, 6, 7].map(index =>
+      item(`tall${String(index)}`, box(0, 50 + index * 110, 100))
+    ),
+    item('lane:short', box(220, 0, 200), false),
+    item('short0', box(220, 50, 100)),
+    item('lane:empty', box(440, 0, 100), false)
+  ] as DroppableContainer[]
+  const over = (
+    pointer: { x: number; y: number } | null,
+    preview: ClientRect
+  ) =>
+    collisionsAfter(
+      false,
+      {
+        active: {
+          id: 'tall7',
+          data: { current: { sortable: {} } },
+          rect: { current: { initial: preview, translated: preview } }
+        },
+        collisionRect: preview,
+        droppableRects: new Map(
+          containers.flatMap(each =>
+            each.rect.current ? [[each.id, each.rect.current]] : []
+          )
+        ),
+        droppableContainers: containers,
+        pointerCoordinates: pointer
+      },
+      true
+    )[0]?.id
+
+  it('lands on the last card of a short column from far below it', () => {
+    expect(over({ x: 230, y: 850 }, box(130, 820, 100))).toBe('short0')
+  })
+
+  it('lands in an empty column from far below it', () => {
+    expect(over({ x: 450, y: 850 }, box(350, 820, 100))).toBe('lane:empty')
+  })
+
+  it('lands in the nearest column from the gap between two', () => {
+    expect(over({ x: 215, y: 850 }, box(115, 820, 100))).toBe('short0')
+  })
+
+  it('still finds the nearest card in a tall column', () => {
+    expect(over({ x: 100, y: 400 }, box(0, 380, 100))).toBe('tall3')
+  })
+
+  it('finds the nearest card from the keyboard, without a pointer', () => {
+    expect(over(null, box(220, 50, 100))).toBe('short0')
+  })
+})

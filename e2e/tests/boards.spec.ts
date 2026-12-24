@@ -180,6 +180,47 @@ test('drags a card to another section and it stays there', async ({ page }) => {
   )
 })
 
+test('drops a card far below the cards of a shorter section', async ({
+  page
+}) => {
+  await signIn(page, 'alice')
+  const { prefix } = await newBoard(page)
+  await addTask(page, 'Print the posters')
+  // The field stays open in the first section, for the next tasks
+  const field = page.getByLabel('Task title')
+  for (const title of ['Book the venue', 'Order the food', 'Hire the band']) {
+    await expect(field).toHaveValue('')
+    await field.fill(title)
+    await field.press('Enter')
+    await expect(page.getByRole('button', { name: title })).toBeVisible()
+  }
+  const card = page.getByRole('article', { name: `${prefix}-4 Hire the band` })
+  const column = (name: string) =>
+    page.locator('section').filter({
+      has: page.getByRole('heading', { name, exact: true })
+    })
+
+  const from = await card.boundingBox()
+  const to = await column('In progress').boundingBox()
+  if (!from || !to) throw new Error('The board is not laid out')
+  // Level with the last card, by the edge nearest to the taller section
+  const y = from.y + 20
+  expect(y).toBeGreaterThan(to.y + to.height)
+  await page.mouse.move(from.x + from.width - 40, y)
+  await page.mouse.down()
+  await page.mouse.move(from.x + from.width - 20, y, { steps: 4 })
+  await page.mouse.move(to.x + 20, y, { steps: 15 })
+  await page.mouse.up()
+  await expect(column('In progress').getByRole('article')).toHaveAccessibleName(
+    `${prefix}-4 Hire the band`
+  )
+
+  await page.reload()
+  await expect(column('In progress').getByRole('article')).toHaveAccessibleName(
+    `${prefix}-4 Hire the band`
+  )
+})
+
 test('drags a row of the list to another section and it stays there', async ({
   page
 }) => {

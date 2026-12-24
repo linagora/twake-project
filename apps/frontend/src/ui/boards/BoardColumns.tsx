@@ -228,6 +228,7 @@ export function BoardColumns({ board }: { board: Board }): ReactElement {
       {board.layout === 'board' && editable && (
         <BoardDrag
           {...drag}
+          sideBySide
           preview={id => {
             const task = byId.get(id)
             return task && taskPreview(task)
