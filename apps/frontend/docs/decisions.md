@@ -1333,3 +1333,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: the box stays out of the way until used, as in the chat apps the designs follow.
 - Scope: `ds/RichText` (`quiet`), `ds/RichTextToolbar` (`QuietTools`), `ds/DockedComposer` (`SendButton`, wide layout), `ui/boards/CommentComposer`.
+
+## 2026-12-24, [UX] Each column of the board scrolls on its own, under its header
+
+- Decision: the Kanban runs down to the bottom of the page, as the Gantt does. A column with more cards than fit scrolls them on its own, between its header and its "Add task" button, which stay in place; a shorter one keeps the height of its cards. The page does not scroll, so the board's header no longer collapses over a long Kanban. The folded completed tasks come before "Add task". A task added from a column is scrolled to.
+- Decided by: Zoé Bellot in chat, 2026-12-24, among columns that scroll on their own, the same past a phone only, and one scroll for the whole board
+- Why: a long column's name, count and menu went out of sight with its first cards.
+- Scope: `BoardColumns`, `AddTask`, `ds/FillingColumns`, `ds/Columns` (`Column`), phones included. Under 320px of room the board keeps 320px and the page scrolls. The embed, which grows with its content, and the columns of a filter's page still show whole.

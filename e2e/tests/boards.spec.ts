@@ -224,6 +224,51 @@ test('drags a row of the list to another section and it stays there', async ({
   ).toHaveAccessibleName(`${prefix}-1 Print the posters`)
 })
 
+test('scrolls a long section under its header, and drags its last card out', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1280, height: 640 })
+  await signIn(page, 'alice')
+  const { prefix } = await newBoard(page)
+  await addTask(page, 'Task 1')
+  // The field stays open in the first section, for the next tasks
+  const field = page.getByLabel('Task title')
+  for (const index of [2, 3, 4, 5, 6, 7, 8]) {
+    await expect(field).toHaveValue('')
+    await field.fill(`Task ${String(index)}`)
+    await field.press('Enter')
+    // Each new task is scrolled to
+    await expect(
+      page.getByRole('button', { name: `Task ${String(index)}` })
+    ).toBeInViewport()
+  }
+  const column = (name: string) =>
+    page.locator('section').filter({
+      has: page.getByRole('heading', { name, exact: true })
+    })
+  const first = page.getByRole('article', { name: `${prefix}-1 Task 1` })
+  const last = page.getByRole('article', { name: `${prefix}-8 Task 8` })
+
+  await expect(first).not.toBeInViewport()
+  await expect(
+    page.getByRole('heading', { name: 'To do', exact: true })
+  ).toBeInViewport({ ratio: 1 })
+  await expect(field).toBeInViewport({ ratio: 1 })
+
+  const from = await last.boundingBox()
+  const to = await column('In progress').boundingBox()
+  if (!from || !to) throw new Error('The board is not laid out')
+  await page.mouse.move(from.x + 40, from.y + 20)
+  await page.mouse.down()
+  await page.mouse.move(from.x + 60, from.y + 10, { steps: 4 })
+  await page.mouse.move(to.x + to.width / 2, to.y + 60, { steps: 15 })
+  await page.mouse.up()
+
+  await expect(column('In progress').getByRole('article')).toHaveAccessibleName(
+    `${prefix}-8 Task 8`
+  )
+})
+
 test('drags a section by its header and it stays in its new place', async ({
   page
 }) => {

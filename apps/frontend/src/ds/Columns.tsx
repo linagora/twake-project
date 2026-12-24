@@ -24,11 +24,23 @@ import { useContrast } from '@/ds/contrast'
 import { Highlight } from '@/ds/Highlight'
 import { Icon } from '@/ds/Icon'
 
-export function Columns({ children }: { children: ReactNode }): ReactElement {
+export function Columns({
+  ref,
+  height,
+  children
+}: {
+  ref?: Ref<HTMLDivElement>
+  /** Longer columns scroll within it: see FillingColumns. */
+  height?: string | undefined
+  children: ReactNode
+}): ReactElement {
   const { high } = useContrast()
   return (
     <Box
+      ref={ref}
       sx={{
+        // Under 320px of room, the page scrolls too, as for the Gantt.
+        ...(height && { height, minHeight: 320 }),
         display: 'flex',
         alignItems: 'flex-start',
         gap: 2,
@@ -158,6 +170,8 @@ export interface ColumnProps {
   /** What the header counts or sums; nothing shows for null. */
   count: ReactNode
   actions?: ReactNode
+  /** Stays under the cards while they scroll. */
+  footer?: ReactNode
   children: ReactNode
 }
 
@@ -166,6 +180,7 @@ export function Column({
   tone = 'neutral',
   count,
   actions,
+  footer,
   children,
   ref,
   highlighted = false,
@@ -198,6 +213,8 @@ export function Column({
         display: 'flex',
         flexDirection: 'column',
         gap: 1,
+        // As tall as its cards, up to the height its row may set.
+        maxHeight: '100%',
         p: { xs: '8px 12px 12px', sm: 1 },
         borderRadius: COLUMN_RADIUS,
         '--column-tone': toneText(theme, tone),
@@ -232,6 +249,7 @@ export function Column({
           display: 'flex',
           alignItems: 'center',
           gap: 1,
+          flexShrink: 0,
           minHeight: 36,
           pl: 1,
           pr: 0.5,
@@ -277,7 +295,29 @@ export function Column({
         )}
         {actions}
       </Box>
-      {children}
+      <Box
+        data-column-cards=""
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
+          flex: '0 1 auto',
+          minHeight: 0,
+          overflowX: 'hidden',
+          overflowY: drag === 'lifted' ? 'hidden' : 'auto',
+          scrollbarWidth: 'thin',
+          // Room for the cards' shadow and focus ring, which the scroll would cut.
+          mx: -1,
+          px: 1,
+          my: -0.5,
+          py: 0.5,
+          // Squeezed, the cards would shrink rather than scroll.
+          '& > *': { flexShrink: 0 }
+        }}
+      >
+        {children}
+      </Box>
+      {footer && <Box sx={{ flexShrink: 0 }}>{footer}</Box>}
     </Box>
   )
 }

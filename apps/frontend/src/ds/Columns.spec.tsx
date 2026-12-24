@@ -12,6 +12,8 @@ import {
   labelTone,
   MetaChip
 } from '@/ds/Columns'
+import { ScrollHostContext } from '@/ds/CrumbBar'
+import { FillingColumns } from '@/ds/FillingColumns'
 import { Icon } from '@/ds/Icon'
 import { renderWithProviders } from '@/testing/renderWithProviders'
 
@@ -102,6 +104,51 @@ describe('Column', () => {
     )
     expect(style.backgroundImage).toContain('action-selected')
     expect(style.borderColor).not.toContain('primary')
+  })
+})
+
+describe('FillingColumns', () => {
+  const columns = (
+    <FillingColumns>
+      <Column title="To do" count={1} footer={<button>Add task</button>}>
+        <Card label="Ship it">
+          <CardTitle>Ship it</CardTitle>
+        </Card>
+      </Column>
+    </FillingColumns>
+  )
+  const rowOf = (heading: HTMLElement) =>
+    heading.closest('section')?.parentElement ?? heading
+
+  it('scrolls the cards between the header and the footer of their column', async () => {
+    renderWithProviders(columns)
+
+    const heading = await screen.findByRole('heading', { name: 'To do' })
+    const cards = screen.getByRole('article').parentElement
+    if (!cards) throw new Error('The card has no parent')
+    expect(getComputedStyle(cards).overflowY).toBe('auto')
+    expect(cards).not.toContainElement(heading)
+    expect(cards).not.toContainElement(
+      screen.getByRole('button', { name: 'Add task' })
+    )
+  })
+
+  it('goes down to the bottom of the page', async () => {
+    renderWithProviders(
+      <ScrollHostContext value={document.createElement('div')}>
+        {columns}
+      </ScrollHostContext>
+    )
+
+    const heading = await screen.findByRole('heading', { name: 'To do' })
+    expect(getComputedStyle(rowOf(heading)).minHeight).toBe('320px')
+  })
+
+  it('grows with its cards out of a page, as in an embed', async () => {
+    renderWithProviders(columns)
+
+    const heading = await screen.findByRole('heading', { name: 'To do' })
+    expect(getComputedStyle(rowOf(heading)).minHeight).not.toBe('320px')
   })
 })
 
