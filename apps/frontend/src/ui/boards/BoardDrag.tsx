@@ -73,9 +73,42 @@ const sectionOf = (id: UniqueIdentifier): string =>
 const isColumn = (item: Pick<Active, 'data'>): boolean =>
   item.data.current?.type === COLUMN
 
+const isCard = (item: Pick<Active, 'data'>): boolean =>
+  item.data.current?.sortable !== undefined && !isColumn(item)
+
+// Side by side, the lane is the one above or below the pointer, however far:
+// under a short column, the nearest card is often one of the next column.
+const inLaneAtPointer: CollisionDetection = args => {
+  const { pointerCoordinates, droppableContainers, droppableRects } = args
+  if (!pointerCoordinates) return closestCorners(args)
+  const { x } = pointerCoordinates
+  const distance = (id: UniqueIdentifier): number => {
+    const rect = droppableRects.get(id)
+    return rect ? Math.max(rect.left - x, x - rect.right, 0) : Infinity
+  }
+  const [lane] = droppableContainers
+    .filter(container => !isCard(container))
+    .sort((a, b) => distance(a.id) - distance(b.id))
+  const laneRect = lane && droppableRects.get(lane.id)
+  if (!laneRect) return closestCorners(args)
+  const cards = droppableContainers.filter(container => {
+    const rect = isCard(container) && droppableRects.get(container.id)
+    if (!rect) return false
+    const center = rect.left + rect.width / 2
+    return center >= laneRect.left && center <= laneRect.right
+  })
+  return closestCorners({
+    ...args,
+    droppableContainers: cards.length > 0 ? cards : [lane]
+  })
+}
+
 // A column lands among columns, on the one under the pointer, a card among
 // cards and lanes.
-const collisions: CollisionDetection = args => {
+const collisions = (
+  args: Parameters<CollisionDetection>[0],
+  sideBySide: boolean
+): ReturnType<CollisionDetection> => {
   const column = isColumn(args.active)
   const within = {
     ...args,
@@ -83,7 +116,9 @@ const collisions: CollisionDetection = args => {
       container => isColumn(container) === column
     )
   }
-  if (!column) return closestCorners(within)
+  if (!column) {
+    return sideBySide ? inLaneAtPointer(within) : closestCorners(within)
+  }
   const under = pointerWithin(within)
   return under.length > 0 ? under : closestCenter(within)
 }
@@ -94,11 +129,12 @@ const collisions: CollisionDetection = args => {
 // frame, the card counts as over itself.
 export const collisionsAfter = (
   crossed: boolean,
-  args: Parameters<CollisionDetection>[0]
+  args: Parameters<CollisionDetection>[0],
+  sideBySide = false
 ): ReturnType<CollisionDetection> =>
   crossed && !isColumn(args.active)
     ? [{ id: args.active.id }]
-    : collisions(args)
+    : collisions(args, sideBySide)
 
 // The arrow keys move a column to the next column, not onto the first card
 // of its own, which lies to its right too.
@@ -202,6 +238,7 @@ export function BoardDrag({
   onMove,
   preview,
   previewAtPointer = false,
+  sideBySide = false,
   columns,
   children
 }: {
@@ -211,6 +248,8 @@ export function BoardDrag({
   preview: (taskId: string) => ReactNode
   /** The preview is smaller than the task, so it follows the pointer. */
   previewAtPointer?: boolean
+  /** The lanes are columns, each taking the cards dropped anywhere below it. */
+  sideBySide?: boolean
   columns?: DraggableColumns | undefined
   /** `order` is the sections in the order to show them. */
   children: (idsOf: (laneKey: string) => string[], order: string[]) => ReactNode
@@ -295,7 +334,9 @@ export function BoardDrag({
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={args => collisionsAfter(crossed.current, args)}
+      collisionDetection={args =>
+        collisionsAfter(crossed.current, args, sideBySide)
+      }
       accessibility={{
         announcements,
         screenReaderInstructions: { draggable: t('drag.instructions') }
