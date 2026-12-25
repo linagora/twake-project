@@ -5,7 +5,7 @@ set -eu
 
 ME=$(basename "$0")
 OUT=/tmp/nginx
-RUNTIME_KEYS="SSO_BASE_URL SSO_CLIENT_ID SSO_SCOPE SSO_REDIRECT_URI SSO_POST_LOGOUT_REDIRECT SENTRY_DSN SENTRY_ENVIRONMENT SENTRY_FEEDBACK_ENABLED DRIVE_PICKER_ENABLED SEARCH_MIN_LENGTH TWAKE_SPACE_ORIGIN"
+RUNTIME_KEYS="SSO_BASE_URL SSO_CLIENT_ID SSO_SCOPE SSO_REDIRECT_URI SSO_POST_LOGOUT_REDIRECT SENTRY_DSN SENTRY_ENVIRONMENT SENTRY_FEEDBACK_ENABLED DRIVE_PICKER_ENABLED SEARCH_MIN_LENGTH TWAKE_SPACE_ORIGIN TWAKE_PHONE_URL"
 
 fail() {
   echo "$ME: error: $*" >&2
@@ -62,6 +62,7 @@ done
 # back to the sign-in callback inside that frame.
 frame_src="'self'"
 [ -n "${SSO_BASE_URL:-}" ] && frame_src="$frame_src $(origin "$SSO_BASE_URL")"
+[ -n "${TWAKE_PHONE_URL:-}" ] && frame_src="$frame_src $(origin "$TWAKE_PHONE_URL")"
 [ -n "${CSP_FRAME_SRC:-}" ] && frame_src="$frame_src $CSP_FRAME_SRC"
 frame_ancestors="'self'${CSP_FRAME_ANCESTORS:+ $CSP_FRAME_ANCESTORS}"
 # Any app of the Workplace may frame the intents page, which checks who does

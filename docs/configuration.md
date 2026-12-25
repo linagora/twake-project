@@ -152,7 +152,7 @@ Backend:
 - `API_UPSTREAM`: the backend's bare origin (`http://backend:8080`), which `/api/` is proxied to. Without it, `/api/` answers 404. nginx ignores the search domains of `resolv.conf`, so in Kubernetes give the service's full name.
 - `NGINX_WORKER_CONNECTIONS` (`4096`): connections each nginx worker holds at once. A live board stream holds two, one from the browser and one to the backend, for as long as its tab stays open. nginx raises its open file limit to twice this.
 
-Security headers. The image builds the Content Security Policy itself, adding the origins of `SSO_BASE_URL` and `SENTRY_DSN`. These add to it:
+Security headers. The image builds the Content Security Policy itself, adding the origins of `SSO_BASE_URL`, `SENTRY_DSN` and `TWAKE_PHONE_URL`. These add to it:
 
 - `TWAKE_SPACE_ORIGIN`: the TwakeSpace origins the embedded view talks to, space separated, such as `https://space.example.com`.
 - `CSP_FRAME_ANCESTORS`: the hosts allowed to frame the [embedded pages](modes.md#embedded-in-twakespace), such as TwakeSpace.
@@ -170,6 +170,10 @@ Search:
 Error reporting: `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_FEEDBACK_ENABLED`. See [error reporting](error-reporting.md).
 
 Cozy-stack intents: no setting turns the [intents page](modes.md#cozy-stack-intents) on. It calls the stack of each workplace, so it needs `workplaceFqdn` in `SSO_SCOPE` and the workplace origins in `CSP_CONNECT_SRC`.
+
+Twake Phone:
+
+- `TWAKE_PHONE_URL`: the address of Twake Phone, such as `https://phone.example.com`. The [platform top bar](modes.md#platform-top-bar) then rings for the calls of a person who has an extension, and they answer there. Unset, no calls. Twake Phone must list the frontend's origin in its `BAR_ORIGINS`.
 
 Twake Drive:
 

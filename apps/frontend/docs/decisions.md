@@ -1333,3 +1333,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Khaled Ferjani, with Swann Maillard (designer)
 - Why: the box stays out of the way until used, as in the chat apps the designs follow.
 - Scope: `ds/RichText` (`quiet`), `ds/RichTextToolbar` (`QuietTools`), `ds/DockedComposer` (`SendButton`, wide layout), `ui/boards/CommentComposer`.
+
+## 2026-12-24, [Product] Calls ring in the platform top bar
+
+- Decision: with `TWAKE_PHONE_URL` set, the platform top bar takes the calls of Twake Phone: they ring over any page of Tasks and are answered there. Unset, no calls. The embedded view has no bar, so no calls.
+- Decided by: agent, to be confirmed by Khaled Ferjani
+- Why: a person at work in Tasks answers without a Phone tab in front of them.
+- Scope: `ui/shell/PlatformBar`, `docker/40-twake-tasks-runtime.sh`. The call window, its microphone and its texts belong to Twake Phone.
